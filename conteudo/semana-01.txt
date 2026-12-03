@@ -1,0 +1,426 @@
+// Semana 1 — Sua Casa: Porta de entrada, Sofá da sala, Mesa de centro, Estante com TV, Janela com relógio
+// Aulas 1 a 10: exemplos tirados da transcrição da planilha (Coluna K).
+
+# 1
+C: Ao abrir a porta, o sol nasce em cima do tapete: é a ROTINA, o Present Simple. Na soleira, um segurança gigante com o crachá DOESN'T arranca uma cobra que faz SSS do verbo. Depois de doesn't, o verbo fica sem o S.
+A: Sol no tapete = rotina e fatos ; Segurança DOESN'T ; Cobra SSS sai do verbo
+R: I, you, we, they = work, live, study ; he, she, it = works, teaches, studies, has ; negativa = don't ou doesn't + verbo base (He doesn't sing) ; pergunta = Do they...? Does she...? Yes, she does.
+P: works = uôrks ; teaches = TÍ-tchiz ; studies = STÂ-diz ; doesn't = DÂ-zânt
+X: The sun rises in the east. | He works at a bank. | I wake up at six every day. | Our class starts at nine.
+L: She always ___ the bus. [take] = takes | He, she, it ganha S: take → takes. Rotina pede Present Simple.
+M: She ___ a cat. {have/has*/haves} | Have é irregular: com he, she, it vira HAS (I have a dog, but she has a cat).
+E: He doesn't sings. => He doesn't sing. | O segurança DOESN'T já arrancou a cobra SSS: depois de doesn't o verbo fica sem S.
+T: Ela não estuda à noite. => She doesn't study at night. / She does not study at night. | She + doesn't + verbo base (study), sem S.
+L: My brother ___ English at school. [teach] = teaches | Verbo terminado em -ch ganha -ES: teach → teaches.
+M: ___ she want a new phone? {Do/Does*/Is} | Pergunta com he, she, it usa DOES. Resposta curta: Yes, she does.
+E: Do he live here? => Does he live here? | He pede DOES na pergunta, e o verbo continua na forma base.
+T: Eles vendem livros online? => Do they sell books online? | They usa DO na pergunta: Do they sell...?
+F: Escreva uma frase sobre a rotina de alguém (he ou she) usando doesn't.
+
+# 2
+C: No sofá, um galo de terno ri alto: é HE, sempre seguido de verbo (He laughs). Ao lado dele está a galinha DELE: HIS chicken, seguido de substantivo. Na outra ponta, uma mulher (SHE + verbo) segura no colo o cachorro DELA: HER dog.
+A: Galo de terno = HE + verbo ; Galinha dele = HIS + substantivo ; Mulher e o cachorro dela = SHE, HER
+R: HE, SHE = vêm antes de VERBO (She likes chickens) ; HIS, HER = vêm antes de SUBSTANTIVO (Her dog is cute) ; mulher = she, her (nunca he) ; homem = he, his
+P: he = rí ; his = rhiz (H soprado) ; she = xí ; her = rhâr
+X: She likes chickens. | He hates apricots. | Her dog is cute. | His chickens are in the nest.
+L: My mom went to the store and ___ bought bread. [ela] = she | Mãe é mulher: SHE + verbo (she bought).
+M: ___ dog is very cute. {She/Her*/He} | Antes de substantivo (dog) vem o possessivo: HER dog.
+E: My mom went to the store, he bought milk. => My mom went to the store, she bought milk. | Mãe é SHE. Esse é o erro que a professora mostra no vídeo.
+T: O cachorro dele é grande. => His dog is big. | Dele + substantivo = HIS dog.
+F: Descreva alguém da sua família usando HE ou SHE + verbo e HIS ou HER + substantivo.
+
+# 3
+C: Em cima da mesa de centro: A banana, que começa com som de consoante; AN apple mordida por um ANjo, porque começa com som de vogal; e THE crown, a única coroa da sala, iluminada por um holofote porque é específica.
+A: A banana = som de consoante ; AN apple mordida pelo ANjo = som de vogal ; THE crown no holofote = específico
+R: AN = antes de som de vogal ou H mudo (an eye, an hour) ; A = qualquer um, antes de som de consoante (a muffin, a cookie) ; THE = específico ou citado pela 2ª vez (The fruit was bad) ; países = sem artigo (Canada), mas the USA, the United Kingdom, the Philippines
+P: an hour = ân ÁU-âr (H mudo) ; the = dhâ ; the (antes de vogal) = dhi ; muffin = MÂ-fin
+X: I'd like an ice cream. | I'd like a cookie, please. | I bought some fruit. | The fruit was bad.
+L: It takes ___ hour to get there. [um] = an | Hour tem H mudo e começa com som de vogal: an hour.
+M: She lives in ___ United Kingdom. {a/an/the*} | País com United no nome leva THE: the United Kingdom, the USA.
+E: I want an cookie. => I want a cookie. | Cookie começa com som de consoante: a cookie.
+T: Eu moro no Canadá. => I live in Canada. | A maioria dos países vai sem artigo: Canada, Japan, Brazil.
+F: Descreva 3 coisas que estão na sua mesa agora usando a, an e the.
+
+# 4
+C: Na estante com TV mora um triângulo de cabeça para baixo. Na PONTA, um alfinete crava um ponto exato: AT 25 Main Street, AT the office. No MEIO, uma rua desenhada na tela: ON Main Street, ON the sixth floor. Na BASE larga, o mapa do mundo: IN Tokyo, IN Brazil.
+A: Ponta do triângulo = AT (ponto exato) ; Meio = ON (rua sem número, andar) ; Base larga = IN (cidade, país)
+R: AT = lugar exato, endereço com número (at Starbucks, at 25 Main Street) ; ON = rua sem número, andar, superfície (on Main Street, on the sixth floor) ; IN = cidade, estado, país, continente (in London, in Brazil) ; dica = do mais específico (AT) ao mais amplo (IN)
+P: at = ét ; street = istrít ; floor = flór ; Tokyo = TÔU-kiou
+X: He works at Burger King on Bay Street. | She lives at 265 Queen Street. | I live in Brazil. | The office is on the sixth floor.
+L: She lives ___ London. [em] = in | Cidade é a base larga do triângulo: IN London.
+M: Meet me ___ Starbucks. {in/on/at*} | Lugar exato, um ponto no mapa: AT Starbucks.
+E: He works in 25 Main Street. => He works at 25 Main Street. | Endereço com número é a ponta do triângulo: AT.
+T: O escritório fica na Main Street. => The office is on Main Street. | Rua sem número fica no meio do triângulo: ON.
+F: Diga onde você mora usando at (número), on (rua) e in (cidade).
+
+# 5
+C: No relógio da parede, ao lado da janela, há um baú enorme guardando anos, meses e estações: IN 2026, IN May. Embaixo, um prato serve os dias e as datas: ON Monday, ON my birthday. E no mostrador, uma flecha cravada na hora exata: AT 7 a.m., AT night.
+A: Baú de anos e meses = IN ; Prato com dias e datas = ON ; Flecha na hora exata = AT
+R: IN = meses, anos, estações, partes do dia (in May, in the morning) ; ON = dias e datas (on Monday, on April 3rd, on Christmas Day) ; AT = horas e momentos (at 7 a.m., at night, at Christmas) ; ordem = do maior para o menor: IN, ON, AT
+P: morning = MÓR-nin ; Thursday = TÂRZ-dei ; Christmas = KRÍS-mâs ; night = náit
+X: I study in the morning. | We have class on Monday. | The party is on my birthday. | She goes to bed at night.
+L: My birthday is ___ May. [em] = in | Mês fica no baú: IN May.
+M: I'll see you ___ Christmas Day. {in/on*/at} | Feriado com a palavra Day vai no prato: ON Christmas Day. Sem Day: AT Christmas.
+E: The class starts on 9 a.m. => The class starts at 9 a.m. | Hora exata é a flecha no relógio: AT.
+T: Eu trabalho à noite. => I work at night. | At night é uma expressão fixa: a flecha AT.
+F: Conte sua rotina de amanhã usando in, on e at.
+
+# 6
+C: Na porta de entrada, sete fãs seguram cartazes com FANBOYS: For, And, Nor, But, Or, Yet, So. Eles seguram a porta aberta para duas frases completas passarem juntas. Atrás deles, um porteiro com crachá IF, WHEN, ALTHOUGH só deixa entrar uma frase que depende da outra.
+A: Sete fãs com FANBOYS = unem frases completas ; Porteiro IF, WHEN, ALTHOUGH = frase dependente ; Porta aberta = duas ideias juntas
+R: FANBOYS = for, and, nor, but, or, yet, so ; coordenadas = duas orações completas (I was tired, so I slept) ; subordinadas = when, if, although, because + oração dependente ; artigo pelo SOM = a UFO (iú), an MRI (ém)
+P: although = ól-DHÔU ; because = bi-KÓZ ; yet = iét ; UFO = iú-éf-ÔU
+X: I was tired, so I went to bed. | I like coffee, but she likes tea. | Call me when you arrive. | Although it was late, we kept talking.
+L: I wanted to go, ___ it was raining. [mas] = but | BUT mostra contraste entre as duas ideias.
+M: I was hungry, ___ I made a sandwich. {but/so*/or} | SO mostra consequência: fiquei com fome, então fiz um sanduíche.
+E: I saw an UFO. => I saw a UFO. | UFO começa com som de consoante (iú): a UFO.
+T: Ligue para mim quando você chegar. => Call me when you arrive. | WHEN junta uma frase que depende da outra.
+F: Escreva uma frase com but e outra com so sobre o seu dia.
+
+# 7
+C: No sofá da sala estão sentados TWO MEN, TWO WOMEN e TWO CHILDREN, todos de pés descalços: FEET com dois E. Nos dentes de cada um brilham TEETH. No chão, um ratinho e seus amigos: MICE. E uma faca virou duas: KNIVES, o F virou V.
+A: Pessoas no sofá = men, women, children, people ; Pés e dentes = feet, teeth ; Ratos e facas = mice, knives
+R: regra geral = + S (one hand, two hands) ; muda a palavra = man → men, child → children, person → people ; muda a vogal = foot → feet, tooth → teeth, mouse → mice ; F ou FE vira VES = leaf → leaves, knife → knives ; igual = one fish, two fish
+P: women = UÍ-min ; children = TCHÍL-dren ; people = PÍ-pou ; knives = náivz
+X: I have two children. | There are three people in the room. | The women are at work. | My feet are cold.
+L: There are two ___ in the kitchen. [knife] = knives | FE vira VES: knife → knives.
+M: Five ___ are waiting outside. {persons/people*/peoples} | No dia a dia, o plural de person é PEOPLE.
+E: I have two childs. => I have two children. | Child é irregular: children. Nunca diga childs.
+T: Eu vi dois peixes no lago. => I saw two fish in the lake. | Fish não muda no plural: one fish, two fish.
+F: Escreva uma frase com dois plurais irregulares (ex.: children, people, feet).
+
+# 8
+C: Na mesa de centro há um pódio de corrida. Os três primeiros lugares têm medalhas especiais e mudam de nome: FIRST, SECOND, THIRD. Do quarto em diante, cada corredor sopra com a língua entre os dentes: fourTH, fifTH, sixTH. Ao lado, um contador de bolas mostra a quantidade: one, two, three.
+A: Pódio = first, second, third ; Sopro da língua = TH do 4th em diante ; Contador de bolas = cardinal (quantidade)
+R: cardinal = quantidade (I have two sisters, She is 14) ; ordinal = posição e datas (He finished sixth) ; mudam = 1st first, 2nd second, 3rd third ; resto = + TH (fourth, fifth, eighth, ninth) ; compostos = mudam só o fim (twenty-first)
+P: fifth = fifth (TH soprado) ; eighth = eitth ; ninth = náinth ; twenty-first = TUÊN-ti fârst
+X: I have two sisters. | He finished sixth in the race. | Today is December 26th. | I'm the fourth person in line.
+L: Today is May ___ (21st). [21º] = twenty-first | Composto muda só o último número: twenty-first.
+M: She was ___ in the competition. {three/third*/threeth} | Posição usa ordinal: third. Os três primeiros são irregulares.
+E: He finished five in the race. => He finished fifth in the race. | Posição na corrida pede ordinal: fifth.
+T: Ela tem catorze anos. => She is fourteen years old. / She is fourteen. | Idade em inglês usa o verbo BE: she is 14.
+F: Escreva a data do seu aniversário e diga quantos irmãos você tem.
+
+# 9
+C: Na estante, um cofrinho de porquinho fala os preços em voz alta: four ninety-nine (£4.99). Ao lado, dois gêmeos brigam: o -TEEN é baixinho (19) e o -TY é alto (90). Para não errar, eles soletram: one-nine ou nine-zero. Na TV passa uma notícia: one point five million dollars.
+A: Cofrinho que fala = preços (four ninety-nine) ; Gêmeos TEEN e TY = 19 x 90 ; Notícia na TV = point, million
+R: preço = £4.99 = four ninety-nine (four pounds ninety-nine) ; TEEN x TY = 19 nineteen, 90 ninety: confirme soletrando ; milhão = $1.5 million = one point five million ; decimais = dígito por dígito: 1.67 = one point six seven
+P: nineteen = nain-TÍN ; ninety = NÁIN-ti ; million = MÍ-liân ; quarter = KUÓR-târ
+X: It costs four ninety-nine. | Is that nineteen or ninety? | The house costs one and a half million dollars. | Sales grew one point six seven percent.
+L: The rate is 1.67%: one point six ___ percent. [7] = seven | Depois do ponto, cada dígito é lido separado: six seven.
+M: How do you say £4.99? {four hundred and ninety-nine/four ninety-nine*/four point ninety-nine} | Preço em libras: four ninety-nine (ou four pounds ninety-nine).
+E: The tax is one point sixty-seven percent. => The tax is one point six seven percent. | Decimais são lidos dígito por dígito: six seven.
+T: Isso custa meio milhão de dólares. => It costs half a million dollars. | Frações: a half, a quarter, three quarters.
+F: Diga em inglês o preço de algo que você comprou esta semana.
+
+# 10
+C: Na janela com relógio, bandeiras do mundo tremulam. Cada bandeira tem duas etiquetas: o país (FROM Brazil) e a nacionalidade (I am Brazilian). A bandeira dos Estados Unidos usa uma faixa THE, e a da Holanda grita DUTCH em vez de Netherlandish.
+A: Etiqueta FROM = país ; Etiqueta da pessoa = nacionalidade ; Faixa THE = the USA, the United Kingdom
+R: país = I am FROM + país (I'm from Brazil) ; nacionalidade = I am + nacionalidade (I'm Brazilian) ; THE = the USA, the United Kingdom, the Netherlands ; especiais = Netherlands → Dutch, Switzerland → Swiss, UK → British
+P: Brazilian = bra-ZÍ-liân ; Portuguese = pór-tchu-GUÍZ ; Japanese = djé-pa-NÍZ ; Dutch = dâtch
+X: I am from Brazil. | She is Brazilian and he is Japanese. | They are from the United States. | My friend is Swiss.
+L: He is from Mexico. He is ___. [nacionalidade] = Mexican | Mexico → Mexican.
+M: People from the Netherlands are ___. {Netherlandish/Dutch*/Hollandish} | Netherlands → Dutch: um dos pares especiais.
+E: I am from Brazilian. => I am from Brazil. / I'm from Brazil. | FROM vem com o país; sem from, use a nacionalidade.
+T: Ela é portuguesa. => She is Portuguese. / She's Portuguese. | Nacionalidade com letra maiúscula: Portuguese.
+F: Diga de onde você é e sua nacionalidade, e a de um amigo de outro país.
+
+# 11
+C: Na porta de entrada, cada maçaneta fala um idioma diferente. Para abrir, você diz I SPEAK + idioma, sem artigo: I speak English. Quando alguém pergunta Can you speak French?, a maçaneta francesa responde só: a little.
+A: Maçanetas que falam = idiomas ; I speak + idioma sem artigo ; A little = um pouco
+R: idioma = sem artigo e com maiúscula (I speak English) ; pergunta = Do you speak Spanish? Can you speak French? ; nível = fluent, a little, not at all ; nativo = Portuguese is my first language
+P: language = LÉN-guidj ; fluent = FLU-ent ; Spanish = SPÉ-nich ; German = DJÂR-man
+X: I speak Portuguese and English. | Do you speak any other languages? | I speak a little Spanish. | Portuguese is my first language.
+L: She ___ three languages. [speak] = speaks | She + verbo com S: speaks.
+M: I speak ___. {the English/English*/english} | Idioma vai sem artigo e com letra maiúscula: English.
+E: I speak the Spanish. => I speak Spanish. | Idiomas não levam THE.
+T: Você fala alemão? => Do you speak German? | Pergunta no Present Simple: Do you speak...?
+F: Diga quais idiomas você fala e em que nível.
+
+# 12
+C: No sofá da sala, um relógio gigante está sentado de pernas cruzadas. O ponteiro grande passou do número? Ele diz PAST (ten past five). Ainda não chegou? Ele diz TO (ten to six). No meio, uma pizza cortada: QUARTER e HALF.
+A: Relógio no sofá = What time is it? ; PAST = passou ; TO = falta ; pizza = quarter, half
+R: hora cheia = It's five o'clock ; passou = ten past five (5:10), half past five (5:30) ; falta = quarter to six (5:45) ; digital = It's five forty-five
+P: o'clock = â-CLÓK ; quarter = KUÓR-târ ; half = réf ; past = pést
+X: What time is it? | It's half past seven. | The meeting is at a quarter to nine. | It's ten past five.
+L: 6:15 = It's a quarter ___ six. [passou] = past | O ponteiro passou do 12: quarter past six.
+M: 4:45 = It's a quarter ___ five. {past/to*/at} | Faltam 15 minutos para as 5: quarter to five.
+E: It's five hours. => It's five o'clock. | Hora cheia usa o'clock, não hours.
+T: São sete e meia. => It's half past seven. / It's seven thirty. | Meia hora = half past.
+F: Diga a hora em que você acorda e a hora em que almoça.
+
+# 13
+C: Na mesa de centro há um calendário de papel. Os dias da semana e os meses sempre começam com letra MAIÚSCULA, como reis com coroa. As quatro estações estão em potes: spring, summer, autumn (fall) e winter. A data se lê com ordinal: May the third.
+A: Coroa = maiúscula em dias e meses ; Potes = estações ; Data = ordinal (the third)
+R: dias = Monday, Tuesday, Wednesday... com maiúscula ; meses = January... December com maiúscula ; data = May 3rd = May the third (EUA: May third) ; ano = 2026 = twenty twenty-six
+P: Wednesday = UÊNZ-dei ; February = FÉ-bru-é-ri ; autumn = Ó-tâm ; year = iír
+X: Today is Wednesday. | My birthday is on May third. | Summer starts in December in Brazil. | I was born in nineteen ninety.
+L: The first month of the year is ___. [mês] = January | Meses sempre com maiúscula: January.
+M: How do you say 2026? {two thousand twenty-six/twenty twenty-six*/twenty-six twenty} | Anos costumam ser lidos em pares: twenty twenty-six.
+E: My birthday is in March 10th. => My birthday is on March 10th. | Data completa (dia e mês) vai no prato: ON March 10th.
+T: Hoje é segunda-feira. => Today is Monday. / Today's Monday. | Dias da semana com maiúscula: Monday.
+F: Escreva a data de hoje e diga sua estação favorita.
+
+# 14
+C: Na estante, miniaturas de lojas: uma farmácia com cruz verde (pharmacy, drugstore), uma padaria com pão quente (bakery), um açougue (butcher's) e um correio (post office). Cada loja tem uma plaquinha: you buy BREAD at the bakery.
+A: Miniaturas de lojas = shops and places ; Plaquinha = o que se compra ali ; Cruz verde = pharmacy
+R: comprar comida = supermarket, bakery, butcher's, grocery store ; saúde = pharmacy, drugstore ; serviços = bank, post office, hairdresser's ; onde fica = Is there a bank near here?
+P: bakery = BÊI-kâ-ri ; pharmacy = FÁR-ma-si ; butcher = BU-tchâr ; post office = pôust Ó-fis
+X: I buy bread at the bakery. | Is there a pharmacy near here? | The bank is next to the post office. | We need to go to the supermarket.
+L: You buy medicine at the ___. [farmácia] = pharmacy / drugstore | Remédio se compra na pharmacy (EUA: drugstore).
+M: Where can I buy meat? {at the bakery/at the butcher's*/at the post office} | Carne se compra no butcher's (açougue).
+E: I buy bread in the pharmacy. => I buy bread at the bakery. | Pão se compra na bakery, e loja como ponto usa AT.
+T: Tem um banco perto daqui? => Is there a bank near here? | Is there...? pergunta se algo existe por perto.
+F: Diga em quais lojas você foi esta semana e o que comprou.
+
+# 15
+C: Na janela, uma pessoa acena e diz HI! Ela estende a mão para um aperto: Nice to meet you. Atrás dela, um crachá formal com Good morning, I'm..., e outro informal com Hey, what's up?
+A: Aceno = Hi, Hello ; Aperto de mão = Nice to meet you ; Crachás formal e informal
+R: cumprimentar = Hi, Hello, Good morning, How are you? ; apresentar-se = I'm André. My name is... ; apresentar alguém = This is my friend Ana ; responder = Nice to meet you, too.
+P: nice = náis ; meet = mít ; How are you = ráu ár iú ; pleasure = PLÉ-jâr
+X: Hi, I'm André. | Nice to meet you, too. | This is my friend Ana. | How are you doing today?
+L: Hi, my ___ is Carla. [nome] = name | My name is... = meu nome é...
+M: A: Nice to meet you. B: ___ {Nice to meet you, too.*/Me too meet you./Fine, thanks.} | A resposta natural repete: Nice to meet you, too.
+E: Nice to know you. => Nice to meet you. | Ao conhecer alguém se diz nice to MEET you.
+T: Esta é minha irmã, Júlia. => This is my sister, Júlia. / This is my sister Júlia. | Para apresentar alguém: This is...
+F: Escreva como você se apresentaria numa reunião de trabalho em inglês.
+
+# 16
+C: Na porta de entrada, um caixa registradora dá as boas-vindas. Ela pergunta HOW MUCH IS IT? para uma coisa e HOW MUCH ARE THEY? para várias. Na gaveta, notas e moedas pulam e dizem: That's twenty dollars.
+A: Caixa registradora = How much...? ; IS para um, ARE para vários ; Gaveta = valor e troco
+R: um item = How much is this shirt? ; vários = How much are these shoes? ; resposta = It's 20 dollars. They're 15 each. ; comprar = I'll take it. Can I pay by card?
+P: how much = ráu mâtch ; dollars = DÓ-lârz ; change = tcheindj ; receipt = ri-SÍT
+X: How much is this jacket? | How much are these shoes? | I'll take it. | Can I pay by card?
+L: How much ___ these apples? [be] = are | These apples é plural: How much ARE...?
+M: How much ___ this bag? {is*/are/does} | Um item no singular: How much IS this bag?
+E: How many is this shirt? => How much is this shirt? | Preço é sempre HOW MUCH.
+T: Posso pagar com cartão? => Can I pay by card? / Can I pay with a card? | Pagar com cartão = pay by card.
+F: Escreva um diálogo curto perguntando o preço de algo e decidindo comprar.
+
+# 17
+C: No sofá da sala, um entrevistador com prancheta faz perguntas: What's your name? Where are you from? What do you do? Cada resposta vira um balão colorido amarrado no braço do sofá.
+A: Entrevistador = perguntas pessoais ; Balões = respostas ; WH = what, where, how old
+R: nome = What's your name? ; origem = Where are you from? ; trabalho = What do you do? I'm an engineer. ; idade = How old are you? I'm 35.
+P: what do you do = uót du iú du ; address = Â-dres ; married = MÉ-rid ; job = djób
+X: What's your name? | What do you do? | Where do you live? | Are you married?
+L: ___ do you live? I live in Goiânia. [onde] = Where | Lugar pede WHERE.
+M: What do you do? {I'm fine./I'm a teacher.*/I do my job.} | What do you do? pergunta a profissão.
+E: How many years do you have? => How old are you? | Idade em inglês usa BE: How old are you?
+T: Qual é o seu endereço? => What's your address? / What is your address? | Address = endereço.
+F: Responda em inglês: nome, cidade, profissão e se você é casado.
+
+# 18
+C: Na mesa de centro há objetos e uma lupa. A lupa descreve em ordem: tamanho, idade, cor, e depois o objeto: a BIG OLD RED car. Para pessoas, um espelho diz: She is TALL and has LONG HAIR.
+A: Lupa = adjetivo antes do substantivo ; Ordem = tamanho, idade, cor ; Espelho = descrever pessoas
+R: posição = adjetivo vem antes do substantivo (a red car) ; plural = adjetivo não tem plural (red cars) ; pessoas = She is tall. He has short hair. ; ordem = tamanho + idade + cor (a big old red car)
+P: tall = tól ; short = xórt ; curly = KÂR-li ; heavy = RÉ-vi
+X: She is tall and has long hair. | He has short curly hair. | It's a big old red car. | My bag is small and black.
+L: She has ___ hair. [longo] = long | Cabelo longo = long hair (adjetivo antes).
+M: I bought ___. {a car red/a red car*/a reds car} | Adjetivo vem ANTES do substantivo e não vai para o plural.
+E: They are talls. => They are tall. | Adjetivo nunca recebe S de plural.
+T: Ele é alto e magro. => He is tall and thin. / He's tall and slim. | Tall = alto, thin ou slim = magro.
+F: Descreva uma pessoa da sua família: altura, cabelo e personalidade.
+
+# 19
+C: Na estante com TV passa um programa sobre a sua rotina: primeiro o despertador (I wake up), depois o chuveiro (I take a shower), o café (I have breakfast) e o carro saindo para o trabalho (I go to work).
+A: Programa da TV = rotina ; Despertador = wake up ; Café = have breakfast ; Carro = go to work
+R: rotina = Present Simple (I get up at 6) ; ligar fatos = first, then, after that, finally ; refeições = have breakfast, have lunch, have dinner ; ir = go to work, go to bed, go home (sem to)
+P: breakfast = BRÉK-fâst ; shower = XÁU-âr ; usually = IÚ-ju-a-li ; afterwards = ÁF-târ-uârdz
+X: I usually get up at six. | I take a shower and have breakfast. | After that, I go to work. | I go to bed at eleven.
+L: Then I ___ breakfast with my family. [ter] = have | Café da manhã: HAVE breakfast.
+M: At six o'clock, I go ___. {to home/home*/at home} | Go home não leva TO.
+E: I take my breakfast at seven. => I have breakfast at seven. | Refeições usam HAVE.
+T: Depois disso, eu vou para o trabalho. => After that, I go to work. | After that = depois disso.
+F: Descreva sua manhã usando first, then e after that.
+
+# 20
+C: Na janela com relógio, um termômetro de frequência vai de ALWAYS (100%) até NEVER (0%). No meio estão usually, often e sometimes. Ao lado, uma ampulheta mede a duração: FOR two hours, HOW LONG?
+A: Termômetro = always, usually, sometimes, never ; Ampulheta = how long, for ; Frequência = how often
+R: frequência = always, usually, often, sometimes, rarely, never ; posição = antes do verbo, depois do BE (I always walk, I'm always late) ; quantas vezes = How often? Once a week, twice a month ; duração = How long? For two hours.
+P: often = Ó-fen ; usually = IÚ-ju-a-li ; once = uâns ; twice = tuáis
+X: I always drink coffee in the morning. | How often do you go to the gym? | I go twice a week. | The movie lasts for two hours.
+L: I go to the gym ___ a week. [duas vezes] = twice | Duas vezes = twice. Uma vez = once.
+M: She ___ late. {is always*/always is/always} | Advérbio de frequência vem DEPOIS do verbo BE: is always.
+E: I go always to work by bus. => I always go to work by bus. | Advérbio de frequência vem antes do verbo principal.
+T: Com que frequência você viaja? => How often do you travel? | Frequência = How often.
+F: Diga com que frequência você estuda inglês e por quanto tempo.
+
+# 21
+C: Na porta de entrada há dois botões gigantes: um coração (I LOVE, I LIKE) e um polegar para baixo (I DON'T LIKE, I HATE). Quem toca o coração recebe um verbo com ING: I love cooking.
+A: Coração = love, like ; Polegar para baixo = don't like, hate ; Verbo depois = ING
+R: gostar = I like, I love, I really like ; não gostar = I don't like, I hate, I can't stand ; depois = like + verbo com ING (I like reading) ; perguntar = Do you like...? What do you like doing?
+P: love = lâv ; hate = rêit ; can't stand = ként stend ; cooking = KU-kin
+X: I love cooking on weekends. | I don't like getting up early. | Do you like Italian food? | She can't stand waiting.
+L: I really enjoy ___ in the park. [walk] = walking | Depois de enjoy vem verbo com ING: walking.
+M: Do you like ___ ? {swim/swimming*/to swimming} | Like + ING é o mais comum: Do you like swimming?
+E: I don't like to waking up early. => I don't like waking up early. / I don't like to wake up early. | Use like + ING ou like + to + verbo base, nunca to + ING.
+T: Eu odeio esperar na fila. => I hate waiting in line. / I hate waiting in a queue. | Hate + ING.
+F: Diga duas coisas que você ama fazer e uma que você não suporta.
+
+# 22
+C: No sofá, um cachorro usa uma coleira com um apóstrofo + S: o osso é do cachorro, the DOG'S bone. Vários cachorros dividem um cobertor: the DOGS' blanket, apóstrofo depois do S.
+A: Coleira com 'S = posse ; Cachorros dividindo = s' (plural) ; WHOSE = de quem?
+R: singular = 'S (my brother's car) ; plural com S = só apóstrofo (my parents' house) ; plural irregular = 'S (the children's toys) ; pergunta = Whose phone is this? It's Ana's.
+P: whose = rúz ; brother's = BRÂ-dhârz ; parents' = PÉ-rents ; children's = TCHÍL-drenz
+X: This is my brother's car. | My parents' house is big. | Whose phone is this? | It's Ana's.
+L: That is Pedro___ bike. [posse] = 's | Posse no singular: Pedro's bike.
+M: The ___ toys are everywhere. {childrens'/children's*/childs'} | Children é plural irregular: recebe 'S.
+E: The car of my father is blue. => My father's car is blue. | Para pessoas, o natural é usar 'S: my father's car.
+T: De quem é esta chave? => Whose key is this? | De quem = WHOSE.
+F: Escreva duas frases sobre coisas de pessoas da sua família usando 'S.
+
+# 23
+C: Na mesa de centro, uma fila de adjetivos espera para descrever um bolo. Eles ficam sempre ANTES do substantivo (a delicious cake) ou depois do verbo BE (the cake is delicious). Nenhum deles usa S de plural, mesmo com três bolos.
+A: Fila de adjetivos = antes do substantivo ; Depois do BE = The cake is delicious ; Sem S no plural
+R: antes do substantivo = a beautiful house ; depois de BE, look, feel = She looks tired ; plural = adjetivo não muda (two beautiful houses) ; opostos = hot ↔ cold, cheap ↔ expensive, easy ↔ difficult
+P: beautiful = BIÚ-ti-ful ; expensive = iks-PÉN-siv ; comfortable = KÂMF-târ-bou ; delicious = di-LÍ-xâs
+X: This is a delicious cake. | The cake is delicious. | They live in a beautiful house. | She looks tired today.
+L: These shoes are very ___. [caro] = expensive | Expensive = caro. O adjetivo não vai para o plural.
+M: I have two ___. {blacks cats/black cats*/cats blacks} | Adjetivo antes do substantivo e sem S: black cats.
+E: She has a car new. => She has a new car. | Adjetivo vem ANTES do substantivo.
+T: Esta cadeira é muito confortável. => This chair is very comfortable. | Comfortable tem 3 sílabas faladas: KÂMF-târ-bou.
+F: Descreva o lugar onde você está agora com três adjetivos.
+
+# 24
+C: Na estante com TV, uma xícara de café fumegante tem duas etiquetas. VERY diz: está muito quente, mas dá para tomar com cuidado. TOO grita: quente DEMAIS, impossível tomar agora! TOO sempre traz um problema.
+A: Xícara VERY = muito, mas ok ; Xícara TOO = demais, há um problema ; TOO + to + verbo = não dá para fazer
+R: VERY = intensifica, sem problema (The coffee is very hot) ; TOO = excesso, problema (The coffee is too hot to drink) ; estrutura = too + adjetivo + to + verbo ; negativo = not very = não muito
+P: too = tchú ; very = VÉ-ri ; heavy = RÉ-vi ; enough = i-NÂF
+X: The coffee is very hot. | This box is too heavy to carry. | The movie was very good. | I'm too tired to go out.
+L: This bag is ___ heavy. I can't carry it. [demais] = too | Há um problema (não consigo carregar): TOO.
+M: The test was ___ easy, so I passed. {too/very*/to} | Sem problema, só intensidade: VERY easy.
+E: She is too beautiful. I love her dress. => She is very beautiful. I love her dress. | Elogio não é problema: use VERY.
+T: Está frio demais para nadar. => It's too cold to swim. / It is too cold to swim. | Too + adjetivo + to + verbo.
+F: Escreva uma frase com very e outra com too sobre o seu dia.
+
+# 25
+C: Na janela com relógio, um super-herói CAN voar pela janela: I can fly. Mas um pinguim tenta e não consegue: I CAN'T fly. O relógio mostra que CAN também diz se algo é possível: You can see the sea from here.
+A: Super-herói = CAN, habilidade ; Pinguim = CAN'T ; Vista da janela = possibilidade
+R: habilidade = I can swim. She can't drive. ; possibilidade = You can park here. ; pergunta = Can you speak English? Yes, I can. ; forma = can + verbo base, sem TO e sem S
+P: can = kén (fraco: kân) ; can't = ként ; could = kud ; swim = suím
+X: I can swim very well. | She can't drive a car. | Can you play the guitar? | You can see the sea from here.
+L: My son ___ ride a bike. He's only two. [não pode] = can't / cannot | Não consegue = CAN'T.
+M: She ___ three languages. {can speaks/can speak*/can to speak} | Depois de CAN, verbo base sem S e sem TO.
+E: He cans play the piano. => He can play the piano. | CAN nunca recebe S.
+T: Você sabe dirigir? => Can you drive? | Habilidade em pergunta: Can you...?
+F: Escreva duas coisas que você consegue fazer e uma que não consegue.
+
+# 26
+C: Na porta de entrada, um porteiro só responde com o auxiliar da pergunta: perguntou com DO, responde Yes, I DO. Perguntou com CAN, responde No, I CAN'T. Ele nunca repete o verbo principal.
+A: Porteiro de respostas curtas ; Mesmo auxiliar da pergunta ; Yes, I do / No, I don't
+R: DO, DOES = Do you work? Yes, I do. Does she? No, she doesn't. ; BE = Are you tired? Yes, I am. Is it? No, it isn't. ; CAN = Can he swim? Yes, he can. ; regra = responda com o auxiliar, sem repetir o verbo
+P: Yes, I do = iés, ai du ; No, I don't = nôu, ai dôunt ; Yes, I am = iés, ai ém ; isn't = ÍZ-ânt
+X: Do you like pizza? Yes, I do. | Are you a teacher? No, I'm not. | Can she swim? Yes, she can. | Does he work here? No, he doesn't.
+L: Is it raining? Yes, it ___. [be] = is | Pergunta com IS, resposta com IS: Yes, it is.
+M: Does your sister live here? {Yes, she does.*/Yes, she lives./Yes, she is.} | Pergunta com DOES pede resposta com DOES.
+E: Do you speak English? Yes, I speak. => Do you speak English? Yes, I do. | Resposta curta usa o auxiliar: Yes, I do.
+T: Você está cansado? Não, não estou. => Are you tired? No, I'm not. / Are you tired? No, I am not. | Com BE, responda com BE.
+F: Responda com respostas curtas: Do you like coffee? Can you cook? Are you busy?
+
+# 27
+C: No sofá da sala, uma mala já está pronta e um calendário marcado: é o plano decidido, GOING TO. A pessoa sentada aponta para a mala e diz: I'm going to travel next week. O plano já existe antes de falar.
+A: Mala pronta = plano decidido ; BE + going to + verbo ; Calendário marcado = futuro planejado
+R: plano = am, is, are + going to + verbo (I'm going to study tonight) ; negativa = She isn't going to come. ; pergunta = Are you going to buy it? ; evidência = Look at the clouds! It's going to rain.
+P: going to = GÔU-in tchu (rápido: gâ-na) ; travel = TRÉ-vou ; tonight = tu-NÁIT ; next week = nékst uík
+X: I'm going to travel next week. | We're going to buy a new car. | Are you going to study tonight? | Look at those clouds! It's going to rain.
+L: She ___ going to visit her mom on Sunday. [be] = is | She + IS + going to.
+M: They ___ to watch a movie tonight. {go/are going*/going} | Plano decidido: are going to + verbo.
+E: I going to call you later. => I'm going to call you later. / I am going to call you later. | Não esqueça o BE: I AM going to.
+T: Nós vamos jantar fora hoje à noite. => We're going to have dinner out tonight. / We are going to eat out tonight. | Plano já decidido: going to.
+F: Escreva dois planos que você já decidiu para o próximo fim de semana.
+
+# 28
+C: Na mesa de centro, alguém deixa cair um monte de livros. Na hora, uma mão aparece com uma etiqueta WILL: I'll help you! É uma decisão tomada no momento, uma oferta. Ao lado, um sino de garçom: Shall I open the window?
+A: Livros caindo = decisão na hora ; Mão com WILL = I'll help ; Sino SHALL I = oferecer ajuda
+R: oferta = I'll carry that for you. ; decisão na hora = The phone is ringing. I'll get it! ; oferecer com pergunta = Shall I close the door? ; forma = will + verbo base, contração I'll, you'll
+P: I'll = áil ; shall = xél ; won't = uônt ; help = rélp
+X: I'll help you with your bags. | The phone is ringing. I'll get it. | Shall I open the window? | Don't worry, I'll pay.
+L: It's cold in here. I ___ close the window. [vou, decisão agora] = 'll / will | Decisão tomada na hora: I'LL close.
+M: A: I'm thirsty. B: ___ get you some water. {I'm going to/I'll*/I} | Oferta espontânea, decidida agora: I'll.
+E: Shall I to help you? => Shall I help you? | Depois de SHALL, verbo base sem TO.
+T: Eu levo você até o aeroporto. => I'll take you to the airport. / I will drive you to the airport. | Oferta: I'll + verbo.
+F: Escreva duas ofertas de ajuda para um colega usando I'll e Shall I.
+
+# 29
+C: Na estante com TV, três prateleiras de troféus: na de cima, PLAY para jogos com bola (play football); na do meio, GO para esportes com ING (go swimming); na de baixo, DO para lutas e atividades (do yoga, do karate).
+A: Prateleira PLAY = bola e jogos ; Prateleira GO = esportes com ING ; Prateleira DO = yoga, lutas
+R: PLAY = jogos com bola ou competição (play tennis, play chess) ; GO = atividades com ING (go running, go cycling) ; DO = artes marciais e exercícios (do yoga, do judo) ; interesse = I'm into music. I'm interested in history.
+P: cycling = SÁI-klin ; yoga = IÔU-ga ; interested = ÍN-tres-tid ; chess = tchés
+X: I play football on Saturdays. | She goes swimming every morning. | We do yoga twice a week. | I'm interested in photography.
+L: He ___ running in the park every day. [go] = goes | Esporte com ING usa GO: goes running.
+M: My kids ___ karate after school. {play/go/do*} | Artes marciais usam DO: do karate.
+E: I play swimming on weekends. => I go swimming on weekends. | Esporte com ING usa GO.
+T: Eu me interesso por música. => I'm interested in music. / I am interested in music. | Interested IN + assunto.
+F: Diga quais esportes ou hobbies você pratica usando play, go e do.
+
+# 30
+C: Na janela com relógio, pessoas passam uniformizadas: um médico (a doctor), uma engenheira (an engineer), um professor (a teacher). Cada uma segura uma placa com A ou AN antes da profissão, e diz: I work as... I work for...
+A: Uniformes na janela = profissões ; A, AN antes da profissão ; I work as, for, in
+R: profissão = I'm A teacher. She's AN engineer. (artigo obrigatório) ; função = I work as a manager. ; empresa = I work for Google. ; área = I work in sales, in IT.
+P: engineer = en-dji-NÍR ; nurse = nârs ; lawyer = LÓ-iâr ; accountant = a-KÁUN-tant
+X: I'm an engineer. | She works as a nurse at a hospital. | He works for a big company. | What do you do for a living?
+L: My father is ___ architect. [um] = an | Profissão leva artigo: AN architect (som de vogal).
+M: I work ___ a software company. {in/for*/as} | Empresa para quem você trabalha: work FOR.
+E: She is doctor. => She is a doctor. / She's a doctor. | Em inglês a profissão leva A ou AN.
+T: Eu trabalho com TI. => I work in IT. | Área de trabalho: work IN.
+F: Diga sua profissão, para quem você trabalha e em que área.
+
+# 31
+C: Na porta de entrada, um mapa da casa se abre como um livro: living room com sofá, kitchen com stove e fridge, bedroom com bed e wardrobe, bathroom com shower. Cada cômodo grita THERE IS ou THERE ARE.
+A: Mapa da casa = cômodos ; Móveis em cada cômodo ; THERE IS, THERE ARE = existe, existem
+R: cômodos = living room, kitchen, bedroom, bathroom, dining room ; móveis = sofa, bed, wardrobe, fridge, stove, shelf ; existir = There is a sofa. There are two beds. ; pergunta = Is there a garage? Are there any windows?
+P: kitchen = KÍ-tchen ; wardrobe = UÓR-drôub ; fridge = fridj ; furniture = FÂR-ni-tchâr
+X: There is a big sofa in the living room. | There are two bedrooms upstairs. | Is there a garage? | The fridge is in the kitchen.
+L: There ___ three chairs in the kitchen. [be] = are | Plural: There ARE.
+M: Is there ___ table in your room? {some/a*/any} | Singular contável na pergunta: Is there A table?
+E: There are a lamp on the shelf. => There is a lamp on the shelf. | Um item só: There IS.
+T: Tem dois banheiros na minha casa. => There are two bathrooms in my house. | Tem = there is ou there are, nunca have.
+F: Descreva sua casa: quantos cômodos tem e o que há na sala.
+
+# 32
+C: No sofá da sala, uma almofada muda de cor a cada pergunta: What color is it? Ela fica red, depois dark blue, depois light green. O adjetivo de cor vem antes do objeto: a yellow cushion.
+A: Almofada camaleão = cores ; Dark e light = escuro e claro ; Cor antes do objeto
+R: pergunta = What color is your car? ; posição = a red dress (cor antes do substantivo) ; tons = dark blue, light green, bright yellow ; gostar = My favorite color is purple.
+P: purple = PÂR-pou ; orange = Ó-rendj ; brown = bráun ; gray = grêi
+X: What color is your car? | My car is dark blue. | She has a yellow dress. | My favorite color is green.
+L: The sky is ___ today. [azul] = blue | Azul = blue.
+M: I bought ___. {a shirt white/a white shirt*/a whites shirt} | Cor vem antes do substantivo: a white shirt.
+E: I like the car red. => I like the red car. | A cor vem antes do substantivo.
+T: Qual é a sua cor favorita? => What's your favorite color? / What is your favourite colour? | Favorite (EUA) ou favourite (UK).
+F: Descreva a cor de três coisas que você está usando agora.
+
+# 33
+C: Na mesa de centro há uma balança e uma fita métrica. A balança pergunta HOW HEAVY? e responde em kilos. A fita pergunta HOW TALL? HOW LONG? HOW BIG? Um elefante (big, heavy) divide a mesa com um rato (small, light).
+A: Balança = how heavy, weigh ; Fita métrica = how tall, how long ; Elefante e rato = opostos
+R: tamanho = big, small, large, tiny, huge ; peso = heavy, light, It weighs 5 kilos. ; medidas = How tall are you? I'm 1.80 m. How long is it? ; pergunta = How big is your apartment?
+P: weigh = uêi ; weight = uêit ; heavy = RÉ-vi ; huge = riúdj
+X: How tall are you? | This suitcase is very heavy. | The elephant weighs five tons. | My apartment is quite small.
+L: How much does it ___? It's 3 kilos. [pesar] = weigh | Peso como verbo: weigh.
+M: The opposite of heavy is ___. {small/light*/short} | Oposto de pesado = light (leve).
+E: How much tall are you? => How tall are you? | Altura: How tall...? sem much.
+T: Quanto você pesa? => How much do you weigh? | Verbo weigh: How much do you weigh?
+F: Descreva o tamanho e o peso de um objeto da sua casa.
+
+# 34
+C: Na estante com TV, um boneco articulado aponta para cada parte do corpo: head, shoulders, arms, hands, legs, feet. Na tela, um retrato falado: He HAS brown eyes, he HAS a beard, he IS tall.
+A: Boneco articulado = partes do corpo ; HAS = tem (olhos, barba) ; IS = é (alto, magro)
+R: corpo = head, face, eyes, nose, mouth, arms, hands, legs, feet ; aparência com HAVE = She has green eyes and long hair. ; aparência com BE = He is tall and slim. ; dor = My back hurts. I have a headache.
+P: shoulder = XÔUL-dâr ; eyes = áiz ; beard = bírd ; knee = ní (K mudo)
+X: She has green eyes and long hair. | He is tall and slim. | My back hurts. | He has a short beard.
+L: My grandfather ___ a white beard. [ter] = has | Aparência com partes do corpo usa HAVE: has a beard.
+M: She ___ blue eyes. {is/has*/have} | Olhos: she HAS blue eyes.
+E: He has tall. => He is tall. | Altura usa o verbo BE: he IS tall.
+T: Eu estou com dor de cabeça. => I have a headache. / I've got a headache. | Dor de cabeça = headache, com HAVE.
+F: Descreva sua aparência com have e be.
+
+# 35
+C: Na janela com relógio, três janelinhas mostram as refeições: breakfast de manhã, lunch ao meio-dia e dinner à noite. Lá fora, um chef mexe uma panela e grita os verbos: boil, fry, bake, chop, mix!
+A: Três janelinhas = breakfast, lunch, dinner ; Chef = verbos de cozinha ; HAVE + refeição
+R: refeições = have breakfast, have lunch, have dinner (sem artigo) ; cozinhar = boil, fry, bake, grill, chop, mix ; contáveis = an egg, two apples ; incontáveis = some rice, some milk
+P: breakfast = BRÉK-fâst ; vegetables = VÉDJ-tâ-bouz ; boil = bóil ; recipe = RÉ-si-pi
+X: I have breakfast at seven. | First, chop the onions. | Bake the cake for forty minutes. | We usually have dinner at eight.
+L: ___ the potatoes in water for twenty minutes. [ferver] = Boil | Cozinhar em água fervente = boil.
+M: What do you usually have for ___? {the breakfast/breakfast*/a breakfast} | Refeições vão sem artigo: have breakfast.
+E: I have the lunch at noon. => I have lunch at noon. | Refeição não leva THE.
+T: Primeiro, misture os ovos e o leite. => First, mix the eggs and the milk. | Receitas usam imperativo: mix, chop, add.
+F: Explique em 3 passos como preparar algo simples que você gosta de comer.

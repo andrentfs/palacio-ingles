@@ -1,0 +1,421 @@
+// Semana 2 — Comércio da Rua e Vizinhança: Porta da padaria, Banco da praça, Balcão do mercadinho, Vitrine da loja, Ponto de ônibus
+
+# 36
+C: Na porta da padaria, o padeiro coloca um pão quente na mão de cada cliente e pergunta: What do you think? Cada um responde segurando o pão: I think..., In my opinion..., I don't think...
+A: Pão quente = opinião ; I think, In my opinion ; I don't think (negativa no think)
+R: dar opinião = I think, I believe, In my opinion ; negativa = I don't think it's good (não: I think it's not) ; perguntar = What do you think about...? ; concordar = I agree. I don't agree.
+P: opinion = o-PÍ-niân ; believe = bi-LÍV ; agree = a-GRÍ ; think = think (TH soprado)
+X: I think this bread is delicious. | In my opinion, the prices are too high. | I don't think it's a good idea. | What do you think about the new shop?
+L: In my ___, this café is the best in town. [opinião] = opinion | In my opinion = na minha opinião.
+M: I ___ it's going to rain. {am think/think*/thinking} | Opinião no presente: I think, sem BE.
+E: I think it's not a good idea. => I don't think it's a good idea. | Em inglês, a negativa vai no think: I don't think...
+T: O que você acha do novo restaurante? => What do you think about the new restaurant? / What do you think of the new restaurant? | Pedir opinião: What do you think about...?
+F: Dê sua opinião sobre um lugar do seu bairro usando I think e In my opinion.
+
+# 37
+C: No banco da praça, um senhor abre um álbum de fotos antigas. Cada foto tem uma data no passado e um verbo com ED: I visited, I lived, I worked. Uma foto rasgada mostra os irregulares: I went, I saw, I ate.
+A: Álbum de fotos = passado terminado ; Verbo com ED = regular ; Foto rasgada = irregulares (went, saw)
+R: regular = verbo + ED (visit → visited, live → lived) ; irregular = go → went, see → saw, eat → ate, have → had ; negativa = didn't + verbo base (I didn't go) ; pergunta = Did you go...? Yes, I did.
+P: visited = VÍ-zi-tid ; worked = uôrkt ; lived = livd ; saw = só
+X: I visited Paris in 2019. | We went to the beach last summer. | She didn't see the movie. | Did you eat at that restaurant?
+L: Last year we ___ to Argentina. [go] = went | Go é irregular: went.
+M: Did you ___ the game yesterday? {watched/watch*/watching} | Depois de DID, verbo base: watch.
+E: I didn't went to work yesterday. => I didn't go to work yesterday. | Depois de didn't, verbo na forma base.
+T: Eu morei em São Paulo por dois anos. => I lived in São Paulo for two years. | Live é regular: lived.
+F: Conte uma experiência marcante que você teve no passado.
+
+# 38
+C: No balcão do mercadinho há uma pilha de convites coloridos. Quem pega um convite ouve: Would you like to come? Há três carimbos para responder: I'd love to! (aceitar), I'm sorry, I can't (recusar) e Thank you so much (agradecer).
+A: Convites coloridos = Would you like to...? ; Carimbo verde = aceitar ; Carimbo vermelho = recusar com desculpa
+R: convidar = Would you like to come to my party? Do you want to...? ; aceitar = I'd love to! Sure, sounds great! ; recusar = I'm sorry, I can't. I have other plans. ; agradecer = Thanks for inviting me. Thank you so much.
+P: would = uud ; I'd love to = aid lâv tchu ; invite = in-VÁIT ; sounds great = sáundz grêit
+X: Would you like to come to my party? | I'd love to, thanks! | I'm sorry, I can't. I have other plans. | Thank you for inviting me.
+L: ___ you like to have dinner with us? [convite] = Would | Convite educado: Would you like to...?
+M: A: Would you like to join us? B: ___ {Yes, I would like./I'd love to!*/Yes, I like.} | Aceitar com entusiasmo: I'd love to!
+E: Would you like come with us? => Would you like to come with us? | Would you like + TO + verbo.
+T: Desculpe, não posso. Tenho outros planos. => I'm sorry, I can't. I have other plans. | Recusar com educação e dar um motivo.
+F: Escreva um convite para um amigo e uma resposta recusando com educação.
+
+# 39
+C: Na vitrine da loja, um manequim estende a mão e pede: Could you help me, please? Outro manequim, ao lado, oferece uma sacola: Can I help you? Would you like a bag? Pedido e oferta ficam lado a lado.
+A: Manequim que pede = Could you...? ; Manequim que oferece = Can I...? Would you like...? ; Please = educação
+R: pedir = Can you...? Could you...? (mais educado) Could you open the door, please? ; oferecer = Can I help you? Would you like some water? ; aceitar = Yes, please. ; recusar oferta = No, thanks. I'm fine.
+P: could = kud ; please = plíz ; would you = UU-djiu ; Can I = ké-nai
+X: Could you help me, please? | Can I help you? | Would you like some coffee? | Yes, please. That's very kind.
+L: ___ you pass me the salt, please? [pedido educado] = Could / Can | Pedido educado: Could you...?
+M: A: Would you like some tea? B: ___ {Yes, I would./No, thanks.*/No, I wouldn't like.} | Recusar uma oferta com naturalidade: No, thanks.
+E: Could you to close the window? => Could you close the window? | Depois de could, verbo base sem TO.
+T: Posso te ajudar? => Can I help you? / May I help you? | Oferecer ajuda: Can I help you?
+F: Escreva um pedido educado e uma oferta de ajuda numa loja.
+
+# 40
+C: No ponto de ônibus, o motorista só abre a porta para quem pede permissão: Can I get on? May I sit here? Is it OK if I open the window? Ele responde: Sure, go ahead! ou Sorry, you can't.
+A: Motorista = pedir permissão ; Can I, May I (formal) ; Sure, go ahead = permitido
+R: informal = Can I use your phone? ; formal = May I come in? Could I ask a question? ; Is it OK if I...? = Is it OK if I sit here? ; responder = Sure. Go ahead. Of course. Sorry, you can't.
+P: may = mêi ; ahead = a-RÉD ; of course = ov córs ; borrow = BÓ-rôu
+X: Can I sit here? | May I come in? | Is it OK if I open the window? | Sure, go ahead.
+L: ___ I borrow your pen? [posso] = Can / May / Could | Pedir permissão: Can I, May I ou Could I.
+M: Which is the most formal? {Can I go?/May I go?*/I go?} | MAY é o mais formal para pedir permissão.
+E: Can I to use your phone? => Can I use your phone? | Depois de can, verbo base sem TO.
+T: Tudo bem se eu sair mais cedo? => Is it OK if I leave early? / Is it okay if I leave early? | Is it OK if + I + verbo.
+F: Peça permissão a um chefe para sair mais cedo, de forma educada.
+
+# 41
+C: Na porta da padaria, um quadro de avisos tem três post-its: LET'S grab a coffee, WHY DON'T WE go to the park?, HOW ABOUT having lunch? O padeiro aponta e diz: You could try the cake!
+A: Post-it LET'S = vamos ; WHY DON'T WE = por que não ; HOW ABOUT + ING
+R: Let's = Let's + verbo (Let's go!) ; Why don't we...? = Why don't we eat out? ; How about, What about = + ING (How about watching a movie?) ; sugerir para outro = You could... You should...
+P: let's = léts ; how about = ráu a-BÁUT ; why don't we = uái dôunt uí ; could = kud
+X: Let's go to the park. | Why don't we eat out tonight? | How about watching a movie? | You could try the chocolate cake.
+L: How about ___ a pizza tonight? [order] = ordering | Depois de how about, verbo com ING.
+M: ___ go to the beach this weekend! {Let's*/Let/Lets to} | Sugestão direta: Let's + verbo base.
+E: Why we don't go out? => Why don't we go out? | A ordem é Why don't we + verbo?
+T: Que tal pedir uma pizza? => How about ordering a pizza? / What about ordering a pizza? | Que tal = How about + ING.
+F: Sugira três programas para o fim de semana usando Let's, Why don't we e How about.
+
+# 42
+C: No banco da praça, dois vizinhos debatem com placas. Um levanta I THINK, outro levanta AS FAR AS I'M CONCERNED, e um terceiro, em cima do banco, grita PERSONALLY! Quem concorda bate palmas: I totally agree!
+A: Placas de opinião = expressões ; Personally = pessoalmente ; Bater palmas = concordar
+R: expressar = Personally, I think... As far as I'm concerned... It seems to me that... ; concordar = I totally agree. That's true. ; discordar = I see your point, but... I'm not so sure. ; suavizar = I might be wrong, but...
+P: personally = PÊR-so-na-li ; concerned = kon-SÂRND ; seems = símz ; point = póint
+X: Personally, I prefer small shops. | As far as I'm concerned, it's too expensive. | I see your point, but I disagree. | It seems to me that people are happier here.
+L: I see your ___, but I don't agree. [ponto] = point | I see your point = entendo seu ponto.
+M: A: This is the best café. B: ___ It's amazing! {I totally agree.*/I'm agree./I am agree with.} | Concordar: I agree (sem BE).
+E: I am agree with you. => I agree with you. | Agree é verbo: I agree, nunca I am agree.
+T: Pessoalmente, eu prefiro o centro. => Personally, I prefer downtown. / Personally, I prefer the city centre. | Personally = pessoalmente.
+F: Dê sua opinião sobre morar em cidade grande, concordando ou discordando com educação.
+
+# 43
+C: No balcão do mercadinho, uma régua de 0 a 100% está pregada na parede. Cada produto tem a sua posição: ALWAYS no topo, USUALLY, OFTEN, SOMETIMES no meio, RARELY e NEVER na base. O advérbio sempre se encaixa antes do verbo.
+A: Régua de 0 a 100% = frequência ; Antes do verbo principal ; Depois do BE
+R: ordem = always, usually, often, sometimes, rarely, never ; posição = antes do verbo principal (I often cook) ; com BE = depois do BE (She is never late) ; sometimes = pode ir no começo (Sometimes I walk)
+P: rarely = RÉR-li ; sometimes = SÂM-taimz ; usually = IÚ-ju-a-li ; never = NÉ-vâr
+X: I always buy bread here. | She is never late for work. | We often eat out on Fridays. | Sometimes I walk to the market.
+L: He ___ drinks coffee. He hates it. [nunca] = never | Odeia café: never (0%).
+M: They ___ busy on Mondays. {always are/are always*/always} | Com o verbo BE, o advérbio vem depois: are always.
+E: I go often to the gym. => I often go to the gym. | Advérbio de frequência vem antes do verbo principal.
+T: Eu raramente assisto TV. => I rarely watch TV. / I seldom watch TV. | Raramente = rarely.
+F: Escreva quatro frases sobre seus hábitos com always, often, sometimes e never.
+
+# 44
+C: Na vitrine da loja, placas de comando piscam: OPEN the door! DON'T TOUCH! PLEASE WAIT here. Os imperativos não têm sujeito: começam direto com o verbo, como ordens curtas.
+A: Placas piscando = imperativo ; Começa com o verbo ; DON'T = proibição
+R: afirmativo = verbo base no começo (Open the door. Turn left.) ; negativo = Don't + verbo (Don't touch.) ; educado = Please + imperativo (Please sit down.) ; usos = instruções, ordens, avisos, receitas
+P: don't = dôunt ; touch = tâtch ; careful = KÉR-ful ; quiet = KUÁI-et
+X: Please wait here. | Don't touch the glass. | Turn left at the bakery. | Be careful with the stairs.
+L: ___ worry, everything is fine. [não] = Don't | Imperativo negativo: Don't + verbo.
+M: ___ quiet, please. The baby is sleeping. {Are/Be*/You be} | Imperativo do verbo BE: Be quiet.
+E: No smoke here. => Don't smoke here. | Proibição com verbo: Don't smoke.
+T: Por favor, feche a porta. => Please close the door. / Close the door, please. | Imperativo + please para ser educado.
+F: Escreva três instruções que você daria a um visitante na sua casa.
+
+# 45
+C: No ponto de ônibus, um ônibus de 2019 passa de ré pela rua: é o PASSADO. Cada passageiro desce segurando uma placa com ED ou com um verbo irregular, e um cobrador DID confere: Did you buy your ticket?
+A: Ônibus de ré = Past Simple ; Placa ED = regular ; Cobrador DID = perguntas e negativas
+R: regular = + ED (work → worked, stop → stopped, study → studied) ; irregular = go → went, buy → bought, take → took ; negativa = didn't + base (I didn't buy) ; pergunta = Did + sujeito + base? (Did she call?)
+P: stopped = stópt ; studied = STÂ-did ; bought = bót ; took = tuk
+X: I took the bus yesterday. | She bought a new dress last week. | We didn't stop at the market. | Did you call your mother?
+L: He ___ English for three years. [study] = studied | Consoante + Y vira IED: studied.
+M: What time ___ you arrive yesterday? {do/did*/were} | Pergunta no passado: DID.
+E: She buyed a new phone. => She bought a new phone. | Buy é irregular: bought.
+T: Eu não peguei o ônibus hoje. => I didn't take the bus today. | Negativa: didn't + verbo base.
+F: Conte o que você fez ontem, do início ao fim do dia.
+
+# 46
+C: Na porta da padaria, o padeiro está AGORA amassando o pão: I'm kneading the dough. Um letreiro de LED pisca NOW com ING no fim de cada verbo. O que está acontecendo neste momento usa BE + ING.
+A: Padeiro trabalhando agora = Present Continuous ; Letreiro NOW ; BE + verbo com ING
+R: forma = am, is, are + verbo com ING (She is working) ; uso = agora, neste momento (now, right now, at the moment) ; negativa = I'm not sleeping. ; pergunta = Are you listening?
+P: working = UÔR-kin ; listening = LÍ-se-nin ; right now = ráit náu ; moment = MÔU-ment
+X: I'm talking to the baker right now. | She is waiting for the bus. | They aren't working today. | Are you listening to me?
+L: Look! The kids ___ in the park. [play] = are playing | Kids é plural: ARE + playing.
+M: What ___ you doing at the moment? {do/are*/is} | Present Continuous com you: ARE you doing.
+E: She is cook dinner now. => She is cooking dinner now. | Depois do BE, o verbo leva ING.
+T: Eu estou estudando inglês agora. => I'm studying English now. / I am studying English right now. | BE + ING para agora.
+F: Descreva três coisas que estão acontecendo ao seu redor neste momento.
+
+# 47
+C: No banco da praça, dois pombos disputam quem é maior. Um estufa o peito com ER: BIGGER! O outro, de chapéu, usa MORE: MORE elegant! No meio, um juiz segura a palavra THAN.
+A: Pombo com ER = adjetivo curto ; Pombo de chapéu MORE = adjetivo longo ; Juiz THAN = do que
+R: curtos = + ER (cheap → cheaper, big → bigger) ; longos = more + adjetivo (more expensive) ; irregulares = good → better, bad → worse, far → farther ; comparar = + THAN (She is taller than me)
+P: cheaper = TXÍ-pâr ; better = BÉ-târ ; worse = uârs ; than = dhén
+X: This shop is cheaper than that one. | My bag is bigger than yours. | The new mall is more expensive. | Today is better than yesterday.
+L: Bananas are ___ than strawberries. [cheap] = cheaper | Adjetivo curto: cheap + ER.
+M: This phone is ___ than my old one. {gooder/better*/more good} | Good é irregular: better.
+E: This café is more cheap than that one. => This café is cheaper than that one. | Cheap é curto: cheaper, sem more.
+T: O ônibus é mais lento do que o metrô. => The bus is slower than the subway. / The bus is slower than the metro. | Slow + ER + than.
+F: Compare duas lojas ou dois lugares do seu bairro.
+
+# 48
+C: No balcão do mercadinho, um pódio de ouro com THE no degrau mais alto. O produto campeão ganha EST (the cheapest, the biggest) ou, se tiver nome longo, the MOST (the most expensive). É o número 1 de todos.
+A: Pódio de ouro = superlativo ; THE + EST ; THE MOST para longos
+R: curtos = the + EST (the cheapest, the biggest) ; longos = the most + adjetivo (the most beautiful) ; irregulares = good → the best, bad → the worst ; grupo = in the city, of all (the best in town)
+P: cheapest = TXÍ-pist ; biggest = BÍ-guist ; the best = dhâ bést ; worst = uârst
+X: This is the cheapest shop in town. | She is the best baker in the neighborhood. | It's the most expensive dress in the store. | That was the worst day of my life.
+L: It's the ___ building in the city. [tall] = tallest | Superlativo curto: the + tall + EST.
+M: This is the ___ pizza I've ever eaten. {goodest/best*/most good} | Good é irregular: the best.
+E: He is the most tall player. => He is the tallest player. | Adjetivo curto: the tallest, sem most.
+T: Esta é a loja mais cara do shopping. => This is the most expensive store in the mall. / This is the most expensive shop in the mall. | Adjetivo longo: the most + adjetivo.
+F: Diga qual é o melhor e o pior lugar para comer no seu bairro.
+
+# 49
+C: Na vitrine da loja, um robô vendedor fala HARD, FAST e WELL sem acrescentar LY, porque esses advérbios são rebeldes. Uma etiqueta GOOD está riscada e trocada por WELL: She sings well.
+A: Robô rebelde = advérbios irregulares ; Sem LY = hard, fast, late, early ; GOOD vira WELL
+R: regra geral = adjetivo + LY (quick → quickly) ; irregulares = good → well, fast → fast, hard → hard ; cuidado = hardly = quase não, lately = ultimamente ; posição = depois do verbo (She drives fast)
+P: well = uél ; hardly = RÁRD-li ; early = ÂR-li ; lately = LÊIT-li
+X: She speaks English very well. | He works hard every day. | The bus drives too fast. | I hardly ever eat sweets.
+L: My brother plays the guitar very ___. [good] = well | Advérbio de good é well.
+M: He runs very ___. {fastly/fast*/fasted} | Fast não muda: run fast.
+E: She dances very good. => She dances very well. | Para modificar o verbo, use o advérbio well.
+T: Ela trabalha muito. => She works hard. / She works a lot. | Trabalhar duro = work hard (sem LY).
+F: Descreva como você faz três coisas usando well, fast e hard.
+
+# 50
+C: No ponto de ônibus, o painel do tempo muda a cada minuto: IT'S SUNNY, IT'S RAINING, IT'S CLOUDY. O IT é o dono do tempo e sempre começa a frase. Um guarda-chuva pergunta: What's the weather like?
+A: Painel do tempo = weather ; IT é o dono do tempo ; What's the weather like?
+R: pergunta = What's the weather like today? ; adjetivos = sunny, cloudy, windy, rainy, hot, cold ; acontecendo = It's raining. It's snowing. ; temperatura = It's 30 degrees.
+P: weather = UÉ-dhâr ; cloudy = KLÁU-di ; windy = UÍN-di ; degrees = di-GRÍZ
+X: What's the weather like today? | It's sunny and hot. | It's raining a lot this week. | It's twenty degrees outside.
+L: Take an umbrella. It's ___. [rain] = raining | Chovendo agora: It's raining.
+M: What's the weather ___ in July? {as/like*/how} | Pergunta fixa: What's the weather LIKE?
+E: Is very cold today. => It's very cold today. / It is very cold today. | Em inglês a frase precisa do sujeito IT.
+T: Está ventando muito hoje. => It's very windy today. / It is really windy today. | Ventando = windy.
+F: Descreva o tempo hoje na sua cidade e como foi ontem.
+
+# 51
+C: Na porta da padaria param vários transportes: um ônibus (BY bus), um carro (BY car), uma bicicleta (BY bike) e um menino a pé com uma placa diferente: ON FOOT. O padeiro pergunta: How do you get here?
+A: Transportes na porta = by + transporte ; A pé = on foot ; How do you get to...?
+R: meio = by bus, by car, by train, by plane, by bike ; a pé = on foot (nunca by foot) ; verbos = take the bus, catch the train, ride a bike, drive a car ; pergunta = How do you get to work?
+P: subway = SÂB-uêi ; train = trêin ; ride = ráid ; foot = fut
+X: I go to work by bus. | She walks to school. She goes on foot. | We take the train on Sundays. | How do you get to the market?
+L: I usually ___ the subway to work. [pegar] = take | Pegar transporte = take the subway.
+M: My kids go to school ___. {by foot/on foot*/in foot} | A pé = on foot.
+E: I go to work with car. => I go to work by car. | Meio de transporte usa BY.
+T: Como você vai para o trabalho? => How do you get to work? / How do you go to work? | Get to = chegar a.
+F: Explique como você vai para o trabalho ou para a escola.
+
+# 52
+C: No banco da praça, um médico de jaleco atende os vizinhos. Cada um aponta para onde dói: I have a headache, I have a sore throat, My back hurts. O médico prescreve: You should rest.
+A: Médico na praça = health ; HAVE A + problema ; HURT = doer
+R: sintomas = I have a headache, a cold, a fever, a sore throat ; doer = My back hurts. My feet hurt. ; perguntar = What's the matter? How are you feeling? ; conselho = You should rest. You should see a doctor.
+P: headache = RÉ-dêik ; throat = thrôut ; fever = FÍ-vâr ; cough = cóf
+X: What's the matter? | I have a terrible headache. | My back hurts a lot. | You should see a doctor.
+L: I have a ___ throat. I can't talk. [inflamada] = sore | Garganta inflamada = sore throat.
+M: My legs ___ after the run. {hurts/hurt*/are hurt} | Legs é plural: hurt (sem S).
+E: I am with fever. => I have a fever. / I've got a fever. | Sintomas usam HAVE: I have a fever.
+T: Você deveria descansar. => You should rest. | Conselho: should + verbo.
+F: Descreva como você se sente quando está gripado.
+
+# 53
+C: No balcão do mercadinho, potes de vidro guardam emoções: um pote amarelo HAPPY, um azul SAD, um vermelho ANGRY e um roxo NERVOUS. Quem abre um pote diz: I feel... ou I'm...
+A: Potes de emoções = feelings ; I feel + adjetivo ; I'm + adjetivo
+R: emoções = happy, sad, angry, nervous, excited, tired, bored, worried ; dizer = I feel happy. I'm worried. ; por quê = I'm nervous because I have an interview. ; perguntar = How do you feel? How are you feeling?
+P: worried = UÂ-rid ; excited = ik-SÁI-tid ; nervous = NÂR-vâs ; angry = ÉN-gri
+X: I feel happy today. | She's worried about her exam. | They're excited about the trip. | Why are you so angry?
+L: I'm ___ about my job interview tomorrow. [nervoso] = nervous / worried | Nervoso = nervous.
+M: How do you ___ today? {feeling/feel*/are feel} | Pergunta: How do you feel?
+E: I am feel tired. => I feel tired. / I am tired. | Use I feel OU I am, não os dois juntos.
+T: Ela está animada com a viagem. => She's excited about the trip. / She is excited about the trip. | Animado = excited about.
+F: Descreva como você se sentiu ontem e por quê.
+
+# 54
+C: Na vitrine da loja há um mapa de papel com setas grandes: GO STRAIGHT, TURN LEFT, TURN RIGHT. Um GPS falante aponta para os prédios: It's NEXT TO the bank, OPPOSITE the church, ON THE CORNER.
+A: Setas no mapa = imperativos de direção ; Next to, opposite = localização ; Excuse me, how do I get to...?
+R: pedir = Excuse me, how do I get to the station? Where is the bank? ; instruções = Go straight. Turn left. Take the second right. ; localização = next to, opposite, between, on the corner ; distância = It's a five-minute walk.
+P: straight = strêit ; opposite = Ó-po-zit ; corner = KÓR-nâr ; between = bi-TUÍN
+X: Excuse me, where is the bank? | Go straight and turn left. | It's next to the pharmacy. | It's a five-minute walk.
+L: Turn ___ at the traffic lights. [esquerda] = left | Esquerda = left.
+M: The bakery is ___ the bank and the church. {next/between*/opposite of} | Entre duas coisas: between.
+E: Go straight and turn to the right in the corner. => Go straight and turn right at the corner. | Turn right, sem to the; na esquina = at the corner.
+T: Fica em frente à igreja. => It's opposite the church. / It's across from the church. | Em frente = opposite ou across from.
+F: Explique como chegar da sua casa até a padaria mais próxima.
+
+# 55
+C: No ponto de ônibus, um varal mostra roupas penduradas: shirt, jeans, dress, jacket, shoes. Cada peça tem uma etiqueta com o verbo certo: WEAR (estar usando), PUT ON (vestir) e TAKE OFF (tirar).
+A: Varal = roupas ; WEAR = usar ; PUT ON e TAKE OFF = vestir e tirar
+R: roupas = shirt, T-shirt, jeans, dress, skirt, jacket, sneakers ; usar = I'm wearing a blue shirt. ; vestir e tirar = Put on your coat. Take off your shoes. ; plural fixo = jeans, pants, shorts são plurais (These jeans are new)
+P: clothes = clôudz ; wear = uér ; jacket = DJÉ-kit ; sneakers = SNÍ-kârz
+X: I'm wearing a blue shirt today. | Put on your jacket. It's cold. | Please take off your shoes. | These jeans are too tight.
+L: Please ___ your shoes before you come in. [tirar] = take off | Tirar a roupa ou o sapato = take off.
+M: My new jeans ___ very comfortable. {is/are*/be} | Jeans é sempre plural: are.
+E: I'm using a red dress. => I'm wearing a red dress. | Roupa no corpo = WEAR, não use.
+T: Coloque o casaco. => Put on your coat. / Put your coat on. | Vestir = put on.
+F: Descreva o que você está vestindo hoje.
+
+# 56
+C: Na porta da padaria há uma árvore genealógica feita de pães. No topo, os avós (grandparents); no meio, pais, tios e tias (parents, uncle, aunt); embaixo, primos e irmãos (cousins, brother, sister).
+A: Árvore de pães = família ; Grandparents no topo ; Cousins embaixo
+R: pais e filhos = parents, mother, father, son, daughter ; irmãos = brother, sister, siblings ; parentes = uncle, aunt, cousin, nephew, niece ; casamento = husband, wife, mother-in-law
+P: daughter = DÓ-târ ; cousin = KÂ-zen ; niece = nís ; nephew = NÉ-fiu
+X: I have two brothers and one sister. | My aunt lives in Portugal. | My cousin is my uncle's son. | She is my mother-in-law.
+L: My sister's son is my ___. [sobrinho] = nephew | Filho do irmão ou irmã = nephew.
+M: My mother's brother is my ___. {cousin/uncle*/nephew} | Irmão da mãe = uncle.
+E: My grandfather's son is my sister. => My grandfather's son is my father. / My grandfather's son is my uncle. | Son é menino: pai ou tio.
+T: Eu tenho três primos. => I have three cousins. / I've got three cousins. | Primo ou prima = cousin.
+F: Descreva sua família: quantas pessoas, nomes e onde moram.
+
+# 57
+C: No banco da praça, uma advogada defende sua opinião com uma balança: num prato a opinião (I think...), no outro o motivo (BECAUSE..., THE REASON IS..., FOR EXAMPLE...). Opinião sem motivo faz a balança cair.
+A: Balança = opinião + motivo ; BECAUSE, SINCE ; FOR EXAMPLE = prova
+R: motivo = because, since, the reason is that ; exemplo = for example, for instance, such as ; reforçar = That's why... This is why... ; ligar = I think..., because...
+P: because = bi-KÓZ ; reason = RÍ-zân ; instance = ÍNS-tâns ; since = sins
+X: I think small shops are better because they're friendly. | The main reason is the price. | For example, the bakery is very cheap. | That's why I come here every day.
+L: I prefer the market ___ it's cheaper. [porque] = because / since | Para justificar: because.
+M: I love this café. ___, the coffee is excellent. {But/For example*/Although} | For example traz uma prova da opinião.
+E: I like this park because of it's quiet. => I like this park because it's quiet. | Because + frase. Because of + substantivo.
+T: Por isso eu moro aqui. => That's why I live here. / That is why I live here. | Por isso = that's why.
+F: Dê uma opinião sobre o seu bairro e justifique com um motivo e um exemplo.
+
+# 58
+C: No balcão do mercadinho, um caderno de hábitos registra o dia de cada vizinho. Tudo que se repete vira Present Simple, e o que você costuma fazer ganha USUALLY e EVERY: every morning, every weekend.
+A: Caderno de hábitos = Present Simple ; Every + tempo ; Usually = costuma
+R: hábito = Present Simple (I go to the gym every day) ; marcadores = every day, every week, on Mondays, at the weekend ; costume = usually, normally, tend to ; perguntar = What do you usually do on weekends?
+P: every = É-vri ; normally = NÓR-ma-li ; weekend = UÍK-end ; habit = RÉ-bit
+X: I usually wake up at seven. | She goes to the market every Saturday. | We normally have lunch at noon. | What do you usually do on weekends?
+L: He ___ his dog every morning. [walk] = walks | Hábito com he: walks.
+M: I go jogging ___ Sundays. {in/on*/at} | Dias da semana usam ON: on Sundays.
+E: I am going to the gym every day. => I go to the gym every day. | Hábito usa Present Simple, não continuous.
+T: Nós normalmente jantamos às oito. => We normally have dinner at eight. / We usually have dinner at eight. | Normalmente = normally ou usually.
+F: Descreva três hábitos seus durante a semana.
+
+# 59
+C: Na vitrine da loja, um cartaz de liquidação com uma mala aberta: I'M GOING TO buy a new suit. Ao lado, um calendário com um círculo: I'M PLANNING TO travel. Intenção é o desejo com plano.
+A: Cartaz com mala = going to ; Calendário com círculo = planning to ; Intenção = plano decidido
+R: intenção = I'm going to + verbo (I'm going to save money) ; planejar = I'm planning to, I intend to ; decidido = I've decided to... ; ainda pensando = I'm thinking about + ING
+P: intend = in-TÉND ; planning = PLÉ-nin ; decided = di-SÁI-did ; save = sêiv
+X: I'm going to buy a new suit. | We're planning to move next year. | I've decided to learn Spanish. | I'm thinking about changing jobs.
+L: I'm ___ to visit my parents in July. [planejando] = planning | Planejar = I'm planning to.
+M: I'm thinking about ___ a car. {buy/buying*/to buy} | Depois de thinking about, verbo com ING.
+E: I'm going to buying a new phone. => I'm going to buy a new phone. | Going to + verbo base.
+T: Eu decidi parar de fumar. => I've decided to stop smoking. / I decided to quit smoking. | Decidir = decide to + verbo.
+F: Escreva três intenções que você tem para o próximo ano.
+
+# 60
+C: No ponto de ônibus, uma passagem com data marcada diz: I'M MEETING Ana at 6. Outra passagem, sem data, diz: I MIGHT go to the party. Quanto mais certa a intenção, mais firme o ticket na mão.
+A: Passagem com data = present continuous para planos marcados ; Sem data = might ; Want to, hope to
+R: plano marcado = Present Continuous (I'm meeting Ana tonight) ; desejo = I want to, I'd like to ; incerto = I might, I may ; esperança = I hope to + verbo
+P: might = máit ; hope = rôup ; meeting = MÍ-tin ; would like = uud láik
+X: I'm meeting my friends tonight. | I'd like to visit Japan one day. | I might go to the party. | I hope to finish this by Friday.
+L: I ___ go to the gym later, but I'm not sure. [talvez] = might / may | Incerto = might.
+M: I'm ___ the dentist tomorrow at 3. {see/seeing*/to see} | Compromisso marcado: Present Continuous.
+E: I hope finish my course this year. => I hope to finish my course this year. | Hope + TO + verbo.
+T: Eu gostaria de morar perto da praia. => I'd like to live near the beach. / I would like to live near the beach. | Gostaria = I'd like to.
+F: Escreva um plano marcado, um desejo e algo que talvez você faça este mês.
+
+# 61
+C: Na porta da padaria, um passaporte cheio de carimbos pergunta a cada cliente: HAVE YOU EVER...? Quem já viveu algo carimba Yes, I have. Quem nunca viveu responde: No, I've NEVER done it. Não importa quando, importa SE já aconteceu.
+A: Passaporte carimbado = experiências de vida ; HAVE YOU EVER...? ; NEVER = nunca na vida
+R: forma = have, has + particípio (I have been, she has seen) ; pergunta = Have you ever been to Chile? ; nunca = I've never tried sushi. ; quando foi = detalhe no passado: I went there in 2020.
+P: been = bín ; ever = É-vâr ; tried = tráid ; seen = sín
+X: Have you ever been to Chile? | I've never tried sushi. | She has visited Europe twice. | Yes, I have. I went there in 2020.
+L: Have you ever ___ a famous person? [meet] = met | Particípio de meet: met.
+M: I ___ been to the United States. {have never*/never have/has never} | I + have + never + particípio.
+E: Have you ever went to Bahia? => Have you ever been to Bahia? | Experiência de lugar: have you ever BEEN to.
+T: Eu nunca andei de avião. => I've never flown in a plane. / I have never been on a plane. | Nunca na vida: have never + particípio.
+F: Conte duas coisas que você já fez na vida e uma que nunca fez.
+
+# 62
+C: No banco da praça, um velho jardineiro mostra as mãos calejadas: I HAVE WORKED here FOR 30 years. Um relógio de sol marca o tempo: FOR (duração) e SINCE (desde quando). A experiência continua até hoje.
+A: Mãos calejadas = experiência acumulada ; FOR = duração ; SINCE = ponto de início
+R: até hoje = Present Perfect (I have worked here for 5 years) ; FOR = período (for two years, for a long time) ; SINCE = início (since 2018, since I was a child) ; perguntar = How long have you worked here?
+P: since = sins ; for = fór ; experience = iks-PÍ-ri-âns ; how long = ráu lóng
+X: I've worked here for five years. | She has lived in this street since 2018. | How long have you known him? | I have a lot of experience in sales.
+L: We have known each other ___ we were kids. [desde] = since | Ponto de início: since.
+M: He has been a teacher ___ ten years. {since/for*/during} | Duração: for ten years.
+E: I work here since 2020. => I've worked here since 2020. / I have worked here since 2020. | Ação que continua até hoje: Present Perfect.
+T: Há quanto tempo você mora aqui? => How long have you lived here? / How long have you been living here? | Há quanto tempo = How long have you...?
+F: Diga há quanto tempo você trabalha, estuda ou mora onde está.
+
+# 63
+C: No balcão do mercadinho, um termômetro de humor marca de 0 a 10. Quem chega fala o número e explica: I'm feeling a bit down, I'm over the moon, I'm fed up with... As expressões pintam a emoção com mais cor do que happy e sad.
+A: Termômetro de humor ; Over the moon = muito feliz ; Fed up = de saco cheio
+R: muito feliz = over the moon, thrilled, delighted ; triste = down, upset, a bit low ; irritado = fed up with, annoyed, frustrated ; perguntar = How are you feeling? What's wrong?
+P: thrilled = thrild ; upset = âp-SÉT ; annoyed = a-NÓID ; delighted = di-LÁI-tid
+X: I'm over the moon about the news. | She's feeling a bit down today. | I'm fed up with the traffic. | What's wrong? You look upset.
+L: I'm really ___ with this noise. [de saco cheio] = fed up | Fed up with = de saco cheio de.
+M: She got the job, so she's ___. {fed up/over the moon*/upset} | Muito feliz = over the moon.
+E: I'm boring today. => I'm bored today. | Bored = entediado. Boring = chato (que causa tédio).
+T: Ela parece chateada. => She looks upset. | Parecer = look + adjetivo.
+F: Descreva como você se sentiu numa situação boa e numa ruim esta semana.
+
+# 64
+C: Na vitrine da loja, dois cestos: um com maçãs que dá para contar (one apple, two apples, HOW MANY?) e outro com arroz, água e dinheiro que não dá para contar (some rice, HOW MUCH?). Quem mistura os cestos leva multa.
+A: Cesto de contáveis = how many ; Cesto de incontáveis = how much ; Some e any
+R: contáveis = a, an, plural, many (two apples, many eggs) ; incontáveis = sem plural, much (water, rice, money, information) ; some e any = some na afirmativa, any na negativa e pergunta ; medidas = a bottle of water, a piece of advice
+P: rice = ráis ; advice = ad-VÁIS ; information = in-for-MÊI-xân ; piece = pís
+X: How many apples do you need? | How much money do you have? | There isn't any milk in the fridge. | Can I give you a piece of advice?
+L: How ___ water do you drink every day? [quanto] = much | Water é incontável: how much.
+M: I need some ___. {informations/information*/an information} | Information é incontável: sem S.
+E: How much eggs do we have? => How many eggs do we have? | Eggs dá para contar: how many.
+T: Não tem açúcar em casa. => There isn't any sugar at home. / There is no sugar at home. | Negativa com incontável: any.
+F: Faça uma lista de compras usando some, any, many e much.
+
+# 65
+C: No ponto de ônibus, um motorista dirige CAREFULLY (com cuidado), um ciclista passa QUICKLY (rápido) e uma senhora espera PATIENTLY (pacientemente). Cada um carrega um LY pendurado como placa: descreve COMO a ação acontece.
+A: Motorista e ciclista = advérbios de modo ; LY = como ; Always, often = frequência
+R: modo = adjetivo + LY (careful → carefully, quick → quickly) ; posição = depois do verbo ou do objeto (She drives carefully) ; frequência = antes do verbo (I always drive carefully) ; Y vira ILY = easy → easily, happy → happily
+P: carefully = KÉR-fu-li ; quickly = KUÍK-li ; patiently = PÊI-xent-li ; easily = Í-zi-li
+X: She drives very carefully. | He always speaks quietly. | They finished the job quickly. | I usually wait patiently.
+L: Please speak ___. The baby is sleeping. [quiet] = quietly | Como fala? Advérbio: quietly.
+M: He passed the test ___. {easy/easily*/easyly} | Easy + LY: Y vira I, easily.
+E: She sings beautiful. => She sings beautifully. | Para descrever o verbo, use o advérbio: beautifully.
+T: Ele sempre dirige devagar. => He always drives slowly. | Frequência antes do verbo, modo depois.
+F: Descreva como você faz três tarefas do dia usando advérbios com LY.
+
+# 66
+C: Na porta da padaria, um pão grande demais não passa pela porta: it's TOO big. Um bolo pequeno não alimenta todos: there isn't ENOUGH cake. Com adjetivo, ENOUGH vem depois: The door isn't big ENOUGH.
+A: Pão grande demais = too ; Bolo insuficiente = not enough ; Adjetivo + enough
+R: TOO = excesso: too + adjetivo (too expensive) ; ENOUGH com adjetivo = depois (not old enough) ; ENOUGH com substantivo = antes (enough money, enough time) ; com verbo = too young to drive, old enough to vote
+P: enough = i-NÂF ; too = tchú ; expensive = iks-PÉN-siv ; afford = a-FÓRD
+X: This dress is too expensive. | I don't have enough money. | He isn't old enough to drive. | There aren't enough chairs for everyone.
+L: The coffee isn't hot ___. [suficiente] = enough | Com adjetivo, enough vem depois: hot enough.
+M: We don't have ___ time. {time enough/enough*/too} | Com substantivo, enough vem antes: enough time.
+E: She is enough tall to reach the shelf. => She is tall enough to reach the shelf. | Adjetivo + enough.
+T: Esta camisa é pequena demais para mim. => This shirt is too small for me. | Excesso = too + adjetivo.
+F: Escreva uma frase com too e outra com not enough sobre a sua casa.
+
+# 67
+C: No banco da praça, dois vizinhos pedem favores. O mais jovem diz CAN YOU lend me a pen? O mais educado, de terno, diz COULD YOU possibly help me? Quanto mais educado o pedido, mais longa a frase.
+A: Jovem com CAN = informal ; Senhor de terno com COULD = educado ; Possibly e Would you mind = mais formal
+R: informal = Can you help me? ; educado = Could you help me, please? ; muito educado = Would you mind + ING? (Would you mind opening the window?) ; responder = Sure! No problem. Of course.
+P: could = kud ; mind = máind ; possibly = PÓ-si-bli ; lend = lénd
+X: Can you lend me a pen? | Could you help me with this bag? | Would you mind opening the window? | Sure, no problem.
+L: ___ you mind closing the door? [Would] = Would | Pedido muito educado: Would you mind + ING?
+M: Could you ___ me the time, please? {telling/tell*/to tell} | Could you + verbo base.
+E: Would you mind to help me? => Would you mind helping me? | Would you mind + ING.
+T: Você poderia falar mais devagar? => Could you speak more slowly? / Could you speak slower, please? | Pedido educado: Could you...?
+F: Escreva três pedidos para um vizinho, do mais informal ao mais educado.
+
+# 68
+C: No balcão do mercadinho, uma fileira de adjetivos faz fila para descrever um produto, sempre nesta ordem: opinião, tamanho, idade, cor, origem, material. A lovely big old red Italian leather bag.
+A: Fila de adjetivos = ordem fixa ; Opinião primeiro ; Material por último
+R: ordem = opinião, tamanho, idade, forma, cor, origem, material ; exemplo = a beautiful small old wooden table ; ED e ING = bored x boring, interested x interesting ; dica = use no máximo 2 ou 3 adjetivos por vez
+P: wooden = UU-den ; leather = LÉ-dhâr ; interesting = ÍN-tres-tin ; lovely = LÂV-li
+X: She bought a lovely red dress. | It's a small old wooden table. | This book is really interesting. | I'm bored. This film is boring.
+L: The class was very ___. I learned a lot. [interessante] = interesting | O que causa interesse: interesting.
+M: I have a ___ bag. {leather black/black leather*/leathers black} | Cor vem antes do material: black leather.
+E: I'm very interesting in history. => I'm very interested in history. | Quem sente o interesse: interested.
+T: Ela tem um carro velho vermelho. => She has an old red car. | Idade antes da cor: old red.
+F: Descreva um objeto que você ama usando três adjetivos na ordem certa.
+
+# 69
+C: Na vitrine da loja, um botão de volume ajusta os adjetivos: A BIT tired, QUITE tired, VERY tired, EXTREMELY tired, ABSOLUTELY exhausted. Os adjetivos fortes (exhausted, amazing) só aceitam ABSOLUTELY ou REALLY.
+A: Botão de volume = intensificadores ; A bit, quite, very, extremely ; Absolutely + adjetivo forte
+R: escala = a bit, fairly, quite, very, really, extremely ; adjetivos fortes = absolutely amazing, absolutely exhausted (não very exhausted) ; adjetivo modificando substantivo = a really nice shop ; advérbio modificando adjetivo = incredibly cheap
+P: extremely = iks-TRÍM-li ; absolutely = ÉB-so-lut-li ; exhausted = ig-ZÓS-tid ; fairly = FÉR-li
+X: I'm a bit tired today. | The view is absolutely amazing. | This shop is really cheap. | She was extremely happy with the result.
+L: The food was ___ delicious! [absolutamente] = absolutely | Adjetivo forte pede absolutely.
+M: I'm ___ exhausted after work. {very/absolutely*/a bit very} | Exhausted é forte: absolutely exhausted.
+E: The movie was very fantastic. => The movie was absolutely fantastic. / The movie was really fantastic. | Fantastic é forte: absolutely ou really.
+T: Estou um pouco cansado. => I'm a bit tired. / I'm a little tired. | Um pouco = a bit ou a little.
+F: Descreva seu dia usando a bit, really e absolutely.
+
+# 70
+C: No ponto de ônibus, uma barraca de camping está montada só por esta semana: I'M STAYING with my aunt THIS WEEK. Um cartaz diz TEMPORARY: o Present Continuous mostra situações que vão acabar.
+A: Barraca provisória = situação temporária ; This week, these days ; Present Continuous
+R: temporário = am, is, are + ING (I'm living with my parents for now) ; marcadores = this week, this month, these days, at the moment ; permanente x temporário = I live in Goiânia. I'm staying in Rio this week. ; mudança = Prices are going up.
+P: staying = STÊI-in ; temporary = TÉM-po-ré-ri ; these days = dhíz dêiz ; currently = KÂ-rent-li
+X: I'm staying with my aunt this week. | She's working from home these days. | Prices are going up every month. | I'm currently looking for a job.
+L: My brother ___ in London this year. [study] = is studying | Situação temporária: is studying.
+M: I usually drive, but this week I ___ the bus. {take/am taking*/took} | Temporário (esta semana): am taking.
+E: I am living in Goiânia all my life. => I have lived in Goiânia all my life. / I've lived in Goiânia all my life. | A vida toda até hoje: Present Perfect.
+T: Estou trabalhando em casa esta semana. => I'm working from home this week. / I am working at home this week. | Temporário: Present Continuous.
+F: Descreva uma situação temporária da sua vida agora.

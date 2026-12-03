@@ -1,0 +1,421 @@
+// Semana 7 — Centro da Cidade, Banco e Serviços: Porta giratória do banco, Cadeira de espera, Guichê do caixa, Mural da prefeitura, Saída para a praça
+
+# 211
+C: Na porta giratória do banco, cada volta mostra um hábito. Do lado de dentro, o presente: She ALWAYS checks her balance. He TENDS TO arrive early. Do lado de fora, o passado: I USED TO queue for hours. We WOULD go every Friday.
+A: Porta giratória = hábitos presente e passado ; Tend to, always ; Used to, would
+R: presente = Present Simple, tend to, usually (I tend to pay by card) ; irritante = always + Present Continuous (He's always losing his card!) ; passado = used to + verbo, would + verbo (We would walk to school) ; would = só para ações, não para estados (não: I would live)
+P: tend = ténd ; would = uud ; queue = kiú ; balance = BÉ-lâns
+X: I tend to pay everything by card. | She always checks her balance online. | We used to queue for hours at the bank. | Every Friday, my dad would take us to the square.
+L: I ___ to get up late on Sundays. [costumo] = tend | Tendência atual: tend to.
+M: When I was young, I ___ in a small town. {would live/used to live*/was used live} | Estado no passado: used to (would só para ações).
+E: I would have long hair when I was a teenager. => I used to have long hair when I was a teenager. | Estado (ter cabelo longo) no passado: used to.
+T: Eu costumava ir ao banco toda semana. => I used to go to the bank every week. | Hábito passado: used to.
+F: Compare um hábito que você tem hoje com um que tinha na infância.
+
+# 212
+C: Na cadeira de espera, dois clientes comparam. Um mostra o resultado: I'VE FILLED IN three forms (quantidade, resultado). O outro mostra o processo: I'VE BEEN WAITING for an hour (duração, ainda acontecendo). Simple = resultado; Continuous = duração.
+A: Cliente com formulários = Present Perfect Simple (resultado) ; Cliente esperando = Present Perfect Continuous (duração) ; How many x how long
+R: simple = resultado, quantidade (I've written three emails) ; continuous = duração, atividade (I've been writing emails all morning) ; how many = simple ; how long = continuous ; verbos de estado = só simple (I've known her for years)
+P: filled in = fild in ; known = nôun ; all morning = ól MÓR-nin ; written = RÍ-ten
+X: I've filled in three forms today. | I've been waiting for an hour. | How many calls have you made? | I've known my bank manager for years.
+L: She's ___ working here since 2015. [estado] = been | Duração: has been + ING.
+M: I ___ my bank manager for ten years. {have been knowing/have known*/know since} | Know é verbo de estado: have known.
+E: I have been read five books this year. => I have read five books this year. / I've read five books this year. | Quantidade: Present Perfect Simple.
+T: Faz duas horas que estou esperando. => I've been waiting for two hours. / I have been waiting for two hours. | Duração: have been + ING.
+F: Diga o que você já fez hoje (resultado) e há quanto tempo vem fazendo algo (duração).
+
+# 213
+C: No guichê do caixa, três câmeras de segurança contam um assalto em camadas: o fundo (Past Continuous: people WERE WAITING), o fato (Past Simple: a man WALKED in) e o que tinha acontecido antes (Past Perfect: he HAD PARKED outside).
+A: Três câmeras = tempos narrativos ; Continuous = fundo ; Simple = ação ; Perfect = antes
+R: past simple = ações principais em sequência (He walked in and shouted) ; past continuous = cenário em andamento (It was raining) ; past perfect = antes do ponto da história (He had parked outside) ; narrar = combine os três
+P: walked = uókt ; shouted = XÁU-tid ; parked = párkt ; robbery = RÓ-bâ-ri
+X: People were waiting in line. | Suddenly, a man walked in. | He had parked his car outside. | The police arrived after he had left.
+L: When I arrived, the bank had already ___. [fechado] = closed | Antes de chegar: had closed.
+M: While I ___ in line, the alarm went off. {waited/was waiting*/had waited} | Fundo em andamento: was waiting.
+E: I was realizing that I lost my card. => I realized that I had lost my card. | Ação pontual: realized; antes disso: had lost.
+T: Estava chovendo quando eu saí do banco. => It was raining when I left the bank. | Fundo: was raining; ação: left.
+F: Narre um pequeno incidente usando os três tempos do passado.
+
+# 214
+C: No mural da prefeitura, dois avisos sobre o futuro. Um prometido na hora: Don't worry, I'LL help you (decisão, promessa, oferta). Outro planejado e com evidência: The city IS GOING TO build a new bridge (plano, sinais visíveis).
+A: Aviso WILL = decisão na hora, promessa ; Aviso GOING TO = plano, evidência ; Previsões
+R: will = decisão espontânea, promessa, oferta, opinião (I'll call you, I promise) ; going to = plano decidido, evidência (They're going to open a bank here) ; previsão = will com opinião, going to com evidência ; agenda = Present Continuous para combinados
+P: promise = PRÓ-mis ; bridge = bridj ; I'll = áil ; going to = GÔU-in tu
+X: Don't worry, I'll help you. | The city is going to build a new bridge. | I promise I won't be late. | Look, the queue is going to be huge.
+L: I ___ open a savings account next month. I've decided. [vou] = 'm going to / am going to | Plano decidido: going to.
+M: A: The phone is ringing. B: I ___ get it! {'m going to/'ll*/am} | Decisão na hora: I'll.
+E: I will to pay the bill tomorrow. => I will pay the bill tomorrow. / I'll pay the bill tomorrow. | Will + verbo base.
+T: Prometo que vou te pagar amanhã. => I promise I'll pay you back tomorrow. / I promise I will pay you tomorrow. | Promessa: will.
+F: Escreva uma promessa, um plano e uma previsão com evidência.
+
+# 215
+C: Na saída para a praça, um relógio olha para o futuro e marca o que vai estar CONCLUÍDO até lá: By 2030, I WILL HAVE PAID OFF my mortgage. By Friday, they'll have finished the work. Will have + particípio.
+A: Relógio do futuro concluído = Future Perfect ; Will have + particípio ; By + tempo
+R: forma = will have + particípio (I will have finished by 6) ; uso = ação concluída antes de um ponto no futuro ; marcadores = by, by the time, before ; negativa = won't have + particípio
+P: paid off = pêid óf ; mortgage = MÓR-guidj ; by the time = bái dhâ táim ; finished = FÍ-nisht
+X: By 2030, I will have paid off my mortgage. | They'll have finished the work by Friday. | By the time you arrive, I'll have left. | We won't have saved enough by June.
+L: By next year, I will have ___ my degree. [completado] = finished / completed | Will have + particípio.
+M: By the time we get there, the bank ___. {will close/will have closed*/closes} | Concluído antes: will have closed.
+E: By Monday I will finish have the report. => By Monday I will have finished the report. | Ordem: will have + particípio.
+T: Até o fim do ano, terei economizado mil reais. => By the end of the year, I'll have saved a thousand reais. / By the end of the year, I will have saved one thousand reais. | Future Perfect.
+F: Escreva três coisas que você terá conquistado até o fim do ano.
+
+# 216
+C: Na porta giratória do banco, verbos entram e saem com uma partícula grudada que muda o sentido: TAKE OUT money, PAY BACK a loan, FILL IN a form, LOOK INTO a problem, RUN OUT OF cash. São os phrasal verbs.
+A: Verbos com partícula = phrasal verbs ; Take out, pay back, fill in ; Run out of = acabar
+R: separáveis = fill in the form = fill the form in; pay me back ; inseparáveis = look into, look after, get on ; com 3 partes = run out of, look forward to, get along with ; pronome no meio = fill it in, pay it back (não: fill in it)
+P: pay back = pêi bék ; fill in = fil in ; run out = rân áut ; look into = luk ÍN-tu
+X: I need to take out some cash. | Please fill in this form. | I'll pay you back tomorrow. | We've run out of money.
+L: Can you fill ___ this form, please? [preencher] = in / out | Preencher = fill in (UK) ou fill out (EUA).
+M: I'll pay ___ next week. {back it/it back*/it backs} | Com pronome, ele vai no meio: pay it back.
+E: We ran out the coffee. => We ran out of coffee. | Acabar algo = run out OF.
+T: O gerente vai investigar o problema. => The manager will look into the problem. | Investigar = look into.
+F: Escreva cinco frases sobre dinheiro usando phrasal verbs.
+
+# 217
+C: Na cadeira de espera, quatro senhas chamam quatro condicionais. Senha 0: fatos (If you heat ice, it melts). Senha 1: real no futuro (If I get paid, I'll buy it). Senha 2: imaginário (If I were rich, I'd...). Senha 3: passado que não aconteceu (If I had saved, I would have...).
+A: Quatro senhas = zero, 1º, 2º, 3º condicional ; Fato, real, imaginário, arrependimento ; Tempos de cada um
+R: zero = If + presente, presente (If you don't pay, they charge interest) ; primeiro = If + presente, will (If I save, I'll travel) ; segundo = If + passado, would (If I had money, I'd invest) ; terceiro = If + had + particípio, would have + particípio (If I had saved, I would have bought a house)
+P: interest = ÍN-trest ; would have = UU-dâv ; heat = rít ; melts = mélts
+X: If you don't pay on time, they charge interest. | If I get paid today, I'll buy it. | If I were rich, I'd travel the world. | If I had saved more, I would have bought a house.
+L: If I had known, I would ___ helped you. [ter] = have | 3º condicional: would have + particípio.
+M: If I ___ you, I'd talk to the manager. {am/was being/were*} | 2º condicional: If I were you.
+E: If I would have studied, I would have passed. => If I had studied, I would have passed. | No IF do 3º, had + particípio.
+T: Se eu tivesse acordado cedo, não teria perdido o ônibus. => If I had woken up early, I wouldn't have missed the bus. / If I had got up early, I wouldn't have missed the bus. | 3º condicional.
+F: Escreva uma frase para cada um dos quatro condicionais.
+
+# 218
+C: No guichê do caixa, o caixa responde tudo com um ISH no final, para ser aproximado: Come at sixish. It's greenish. She's fortyish. Is it expensive? Ish. O ISH é o mais ou menos do inglês.
+A: Caixa do ISH = aproximações ; Sixish, fortyish, greenish ; Ish sozinho = mais ou menos
+R: horas = sixish = por volta das seis ; idade = fortyish = uns quarenta ; cores e qualidades = greenish, tallish, smallish ; sozinho = A: Are you ready? B: Ish. ; formal = around, about, approximately
+P: sixish = SIK-sich ; fortyish = FÓR-ti-ich ; approximately = a-PRÓK-si-met-li ; greenish = GRÍ-nich
+X: Let's meet at sixish. | She's fortyish, I think. | The car was a greenish color. | A: Are you ready? B: Ish.
+L: The meeting ends at five___. [mais ou menos] = ish | Por volta das cinco = fiveish.
+M: Which is the most formal way to say about? {ish/approximately*/kinda} | Formal: approximately.
+E: Come around at seven ish o'clock. => Come around sevenish. / Come at about seven o'clock. | Use sevenish ou about seven o'clock, não os dois.
+T: Ele tem uns trinta anos. => He's thirtyish. / He's about thirty. | Uns trinta = thirtyish.
+F: Descreva três coisas da sua semana de forma aproximada usando ish.
+
+# 219
+C: No mural da prefeitura, um mapa do transporte público mostra linhas coloridas: commute, rush hour, traffic jam, bike lane, public transport. Um cartaz: Get a monthly pass and save money!
+A: Mapa do transporte = transportation ; Commute, rush hour ; Monthly pass, traffic jam
+R: deslocamento = commute, journey, ride, trip ; trânsito = traffic jam, rush hour, roadworks, detour ; transporte público = subway, tram, ferry, monthly pass, top up a card ; alternativas = car-sharing, bike lane, ride-hailing app
+P: commute = ko-MIÚT ; tram = trém ; ferry = FÉ-ri ; detour = DÍ-túr
+X: My commute takes forty minutes. | I got stuck in a traffic jam. | Avoid driving during rush hour. | I need to top up my transport card.
+L: I got ___ in traffic for an hour. [preso] = stuck | Preso no trânsito = stuck in traffic.
+M: The time when everybody goes to work is ___. {fast hour/rush hour*/busy time} | Horário de pico = rush hour.
+E: There was a big traffic in the avenue. => There was a lot of traffic on the avenue. / There was a traffic jam on the avenue. | Traffic é incontável; na avenida = on the avenue.
+T: Preciso recarregar meu cartão de transporte. => I need to top up my transport card. / I need to recharge my travel card. | Recarregar = top up.
+F: Descreva seu trajeto diário e como é o trânsito.
+
+# 220
+C: Na saída para a praça, casais e amigos passam em fases: they MET at work, they HIT IT OFF, they started DATING, they GOT ENGAGED, then they BROKE UP. Uma estátua de cupido aponta para cada fase.
+A: Cupido na praça = relationships ; Hit it off, date ; Break up, make up
+R: começo = meet, hit it off, ask out, go on a date, fall in love ; relação = be in a relationship, get engaged, settle down ; problemas = argue, fall out, break up, split up ; voltar = make up, get back together
+P: engaged = en-GUÊIDJD ; argue = ÁR-guiu ; settle = SÉ-tou ; relationship = ri-LÊI-xân-xip
+X: We hit it off right away. | He asked her out last week. | They broke up after five years. | They made up the next day.
+L: They had a fight, but they made ___ quickly. [fizeram as pazes] = up | Fazer as pazes = make up.
+M: When two people like each other immediately, they ___. {hit it off*/break up/fall out} | Se dar bem logo = hit it off.
+E: She is dating with Carlos. => She is dating Carlos. / She's going out with Carlos. | Date sem with.
+T: Eles terminaram no ano passado. => They broke up last year. / They split up last year. | Terminar o namoro = break up.
+F: Conte como dois amigos ou um casal que você conhece se conheceram.
+
+# 221
+C: Na porta giratória do banco, um senhor econômico é descrito por três pessoas: THRIFTY (elogio), FRUGAL (neutro), CHEAP (crítica). A porta gira e mostra que a mesma pessoa muda de cor conforme a palavra.
+A: Mesma pessoa, três palavras = connotation ; Positivo, neutro, negativo ; Escolha muda a impressão
+R: dinheiro = thrifty (+), frugal (=), stingy, cheap (−) ; idade = mature (+), old (=), ancient (−) ; firmeza = determined (+), stubborn (−) ; curiosidade = curious (+), nosy (−)
+P: thrifty = THRÍF-ti ; frugal = FRÚ-gal ; nosy = NÔU-zi ; determined = di-TÂR-mind
+X: My grandmother is very thrifty. | He's determined, not stubborn. | Don't be so nosy! | She's curious about everything.
+L: He always asks about my private life. He's so ___. [intrometido] = nosy | Curioso negativo = nosy.
+M: Which word is the most positive? {stingy/cheap/thrifty*} | Positivo para quem economiza: thrifty.
+E: My boss is very stubborn and that's why he succeeded. => My boss is very determined and that's why he succeeded. | Para elogiar, determined.
+T: Ela é muito determinada. => She is very determined. / She's really determined. | Positivo: determined.
+F: Descreva a mesma pessoa de forma positiva e de forma negativa.
+
+# 222
+C: Na cadeira de espera, palavras gêmeas se sentam lado a lado, iguais por fora e diferentes por dentro: a river BANK e a money BANK, a baseball BAT e a flying BAT, to BOOK a table e a BOOK. São os homônimos.
+A: Gêmeos na cadeira = homonyms ; Bank (rio e banco) ; Contexto decide o sentido
+R: homônimos = mesma forma, sentidos diferentes (bank, bat, right, fair, match) ; homófonos = mesmo som, escrita diferente (their, there, they're; to, too, two) ; dica = o contexto mostra o sentido ; armadilhas = right (direita, certo), fair (justo, feira)
+P: there = dhér ; their = dhér ; fair = fér ; match = métch
+X: We had a picnic on the river bank. | I need to go to the bank. | That's not fair! | They're waiting for their tickets over there.
+L: ___ going to the bank later. [Eles estão] = They're | They are = they're.
+M: I bought ___ tickets for the show. {to/too/two*} | Dois = two.
+E: There car is parked outside. => Their car is parked outside. | Posse = their.
+T: Você está certo, vire à direita. => You're right, turn right. | Right = certo e direita.
+F: Escreva frases com dois sentidos diferentes de bank e de right.
+
+# 223
+C: No guichê do caixa, um caixa fala só por expressões idiomáticas: It COSTS AN ARM AND A LEG. Money DOESN'T GROW ON TREES. Let's CALL IT A DAY. Os clientes só entendem quem conhece as expressões.
+A: Caixa idiomático = idiomatic expressions ; Cost an arm and a leg ; Call it a day
+R: dinheiro = cost an arm and a leg, money doesn't grow on trees, break the bank ; trabalho = call it a day, get the ball rolling, cut corners ; fácil = a piece of cake ; segredo = spill the beans, let the cat out of the bag
+P: arm = árm ; leg = lég ; piece of cake = pís ov kêik ; beans = bínz
+X: That car costs an arm and a leg. | Money doesn't grow on trees. | Let's call it a day. | The test was a piece of cake.
+L: The exam was a piece of ___. [fácil] = cake | Muito fácil = a piece of cake.
+M: If something is very expensive, it ___. {costs an eye/costs an arm and a leg*/breaks the leg} | Custa os olhos da cara = costs an arm and a leg.
+E: Don't tell the secret, don't spill the beanies. => Don't tell the secret, don't spill the beans. | Expressão fixa: spill the beans.
+T: Vamos encerrar por hoje. => Let's call it a day. | Encerrar o dia = call it a day.
+F: Use três expressões idiomáticas numa conversa sobre o seu dia.
+
+# 224
+C: No mural da prefeitura, cartazes de esportes e lazer na cidade: a marathon, a football match, a yoga class in the park. Cada cartaz tem um verbo: WIN, LOSE, DRAW, BEAT, SCORE. Quem vence BEATS o adversário.
+A: Cartazes de esportes = sport and leisure ; Win, lose, draw ; Beat + adversário, score + gol
+R: resultado = win a game, lose a game, draw (empatar), beat a team ; jogo = score a goal, referee, fans, stadium, match ; lazer = go for a jog, join a club, work out ; competir = take part in, compete, sign up for
+P: referee = re-fe-RÍ ; marathon = MÉ-ra-thon ; score = skór ; draw = dró
+X: Brazil beat Argentina two to one. | The game ended in a draw. | He scored the winning goal. | I signed up for a yoga class.
+L: Our team ___ the game. It was 3 to 0. [ganhou] = won | Ganhar o jogo = win (won).
+M: We ___ the other team 2 to 1. {won/beat*/gained} | Vencer o adversário = beat.
+E: We won Argentina in the final. => We beat Argentina in the final. | Win o jogo; beat o adversário.
+T: Eu me inscrevi para a maratona. => I signed up for the marathon. / I registered for the marathon. | Inscrever-se = sign up for.
+F: Conte sobre um jogo ou evento esportivo que você assistiu ou jogou.
+
+# 225
+C: Na saída para a praça, um guarda de trânsito dá instruções detalhadas com gestos: MAKE SURE you..., BE CAREFUL NOT TO..., ONCE you've done that, then... Instruir é guiar passo a passo, prevendo erros.
+A: Guarda de trânsito = instructing ; Make sure, be careful not to ; Once you've done that
+R: sequência = First..., Once you've done that..., After that... ; cuidados = Make sure you..., Be careful not to..., Remember to... ; checar = Got it? Is that clear? Any questions? ; condicional = If it doesn't work, try...
+P: careful = KÉR-ful ; once = uâns ; remember = ri-MÉM-bâr ; got it = GÓ-tit
+X: First, insert your card. | Make sure you cover the keypad. | Be careful not to share your PIN. | Once you've done that, take your cash.
+L: Be careful ___ to forget your card in the machine. [não] = not | Be careful NOT to.
+M: ___ you've finished, press OK. {While/Once*/Since} | Assim que terminar = once.
+E: Remember to don't share your password. => Remember not to share your password. | Remember NOT to + verbo.
+T: Certifique-se de assinar o formulário. => Make sure you sign the form. / Make sure to sign the form. | Certifique-se = make sure.
+F: Explique passo a passo como sacar dinheiro num caixa eletrônico.
+
+# 226
+C: Na porta giratória do banco, cada volta muda o tom da opinião. Para o gerente, a formal: In my view..., It could be argued that... Para o amigo, a informal: If you ask me..., To be honest... Mesma opinião, roupas diferentes.
+A: Porta que muda o tom = opinião formal x informal ; In my view, it could be argued ; If you ask me, to be honest
+R: formal = In my view..., From my perspective..., It could be argued that... ; informal = If you ask me..., To be honest..., I reckon... ; formal para concordar = I fully agree. ; informal para concordar = Totally! Exactly!
+P: perspective = pâr-SPÉK-tiv ; argued = ÁR-guiud ; reckon = RÉ-kon ; honest = Ó-nest
+X: In my view, the policy is unfair. | It could be argued that taxes are too high. | If you ask me, it's a waste of money. | To be honest, I don't really care.
+L: To be ___, I didn't like the movie. [sincero] = honest | Sinceramente = to be honest.
+M: Which one is the most formal? {If you ask me/It could be argued that*/I reckon} | Mais formal: It could be argued that.
+E: In my opinion I think it's too expensive. => In my opinion, it's too expensive. / I think it's too expensive. | Não repita: in my opinion já é opinião.
+T: Se você quer saber, é perda de tempo. => If you ask me, it's a waste of time. | Se você quer saber = if you ask me.
+F: Dê a mesma opinião de forma formal (para um chefe) e informal (para um amigo).
+
+# 227
+C: Na cadeira de espera, um atendente checa cada dado antes de abrir a conta: Can I just check your address? Did you say fifteen or fifty? So that's B for Bravo? Verificar evita erros que custam caro.
+A: Atendente que confere = checking information ; Can I just check...? ; Did you say...?
+R: checar = Can I just check...? Did you say...? Is that right? ; repetir = So that's... Let me read that back to you. ; soletrar = Could you spell that? Is that B for Bravo? ; corrigir = Sorry, I meant...
+P: spell = spél ; fifteen = fif-TÍN ; fifty = FÍF-ti ; read back = ríd bék
+X: Can I just check your address? | Did you say fifteen or fifty? | Let me read that back to you. | Could you spell your surname?
+L: Let me read that ___ to you. [de volta] = back | Ler de volta para confirmar = read back.
+M: ___ you say Tuesday or Thursday? {Do/Did*/Are} | Confirmar o que disse: Did you say...?
+E: Can you repeat again your number? => Can you repeat your number? / Could you say your number again? | Repeat já é de novo; não use again junto.
+T: Só para confirmar, seu e-mail é com dois L? => Just to confirm, is your email with two Ls? / Just to check, does your email have two Ls? | Só para confirmar = just to confirm.
+F: Escreva um diálogo conferindo nome, telefone e endereço por telefone.
+
+# 228
+C: No guichê do caixa, um tradutor dentro da mesma língua reescreve frases difíceis: In other words..., What I'm saying is..., To put it simply... Paráfrase é dizer a mesma coisa com outras palavras.
+A: Tradutor interno = paraphrasing ; In other words ; To put it simply
+R: anunciar = In other words..., To put it simply..., What I mean is... ; técnicas = sinônimos, mudar a ordem, trocar ativa e passiva ; exemplo = The rate went up = Interest became more expensive. ; checar = So what you're saying is...?
+P: paraphrase = PÉ-ra-frêiz ; simply = SÍM-pli ; rate = rêit ; saying = SÊI-in
+X: In other words, we can't afford it. | To put it simply, the loan is too expensive. | What I'm saying is that we should wait. | So what you're saying is we need more time?
+L: To put it ___, you spend more than you earn. [simples] = simply | Simplificando = to put it simply.
+M: Which is a paraphrase of "I'm broke"? {I have no money.*/I'm broken./I'm busy.} | Broke = sem dinheiro.
+E: So what you are saying it's that we need a loan? => So what you're saying is that we need a loan? | What you're saying IS that...
+T: Ou seja, não temos dinheiro. => In other words, we don't have money. / In other words, we have no money. | Ou seja = in other words.
+F: Parafraseie duas frases difíceis de um contrato ou notícia.
+
+# 229
+C: No mural da prefeitura, um cartaz começa com uma ideia pequena e vai crescendo com mais detalhes e exemplos: To expand on that..., What's more..., Let me give you an example... A ideia ganha corpo.
+A: Cartaz que cresce = expanding and exemplifying ; To expand on that ; Let me give you an example
+R: expandir = To expand on that..., In more detail..., What's more... ; exemplificar = Let me give you an example. Take X, for instance. ; ilustrar = This is clearly shown by... A case in point is... ; voltar = Going back to my main point...
+P: expand = iks-PÉND ; detail = DÍ-têil ; case in point = kêis in póint ; clearly = KLÍR-li
+X: Let me expand on that idea. | Let me give you an example. | A case in point is the new park. | What's more, it's free for everyone.
+L: Let me ___ on that point a little. [expandir] = expand | Desenvolver uma ideia = expand on.
+M: A ___ in point is the new library. {fact/case*/thing} | Exemplo típico = a case in point.
+E: Let me give to you an example. => Let me give you an example. | Give you, sem to.
+T: Vou dar um exemplo. => Let me give you an example. / I'll give you an example. | Dar um exemplo = give an example.
+F: Pegue uma ideia simples sobre sua cidade e desenvolva com um exemplo concreto.
+
+# 230
+C: Na saída para a praça, um vendedor de feira convence a multidão: Just imagine..., Wouldn't it be great if...?, You won't regret it! Trust me. Persuadir mistura benefício, emoção e urgência.
+A: Vendedor de feira = persuading ; Imagine..., Wouldn't it be great if...? ; You won't regret it
+R: benefício = This will save you money. ; emoção = Just imagine... Wouldn't it be great if...? ; garantia = Trust me. You won't regret it. ; urgência = It's a once-in-a-lifetime opportunity. Don't miss out!
+P: persuade = pâr-SUÊID ; regret = ri-GRÉT ; opportunity = ó-pâr-TIÚ-ni-ti ; convince = kon-VÍNS
+X: Just imagine living by the beach. | Wouldn't it be great if we traveled together? | Trust me, you won't regret it. | Don't miss out on this opportunity!
+L: Trust me, you won't ___ it. [se arrepender] = regret | Não vai se arrepender = won't regret it.
+M: ___ it be great if we had more parks? {Won't/Wouldn't*/Don't} | Wouldn't it be great if...?
+E: I convinced him for buy the car. => I convinced him to buy the car. | Convince someone TO + verbo.
+T: É uma oportunidade única. => It's a once-in-a-lifetime opportunity. / It's a unique opportunity. | Única na vida = once-in-a-lifetime.
+F: Convença um amigo a começar a estudar inglês com você.
+
+# 231
+C: Na porta giratória do banco, um grupo especula sobre o motivo da fila enorme: There MIGHT HAVE BEEN a system failure. I WONDER IF the manager is sick. PRESUMABLY they're short-staffed. Ninguém sabe, todos imaginam.
+A: Fila misteriosa = speculating ; Might have been, I wonder if ; Presumably, chances are
+R: presente = might be, could be, I wonder if..., I bet... ; passado = might have been, must have + particípio ; probabilidade = Chances are..., Presumably..., The odds are... ; hipótese = Suppose..., What if...?
+P: presumably = pri-ZIÚ-ma-bli ; wonder = UÂN-dâr ; odds = ódz ; bet = bét
+X: There might have been a system failure. | I wonder if the manager is sick. | Presumably they're short-staffed. | Chances are it'll open late.
+L: I ___ if they're going to close the branch. [me pergunto] = wonder | I wonder if = me pergunto se.
+M: The queue is huge. There ___ have been a problem. {must*/can/should to} | Dedução forte no passado: must have been.
+E: I wonder what is the problem. => I wonder what the problem is. | Pergunta indireta: sujeito antes do verbo.
+T: Aposto que ele esqueceu. => I bet he forgot. / I bet he has forgotten. | Aposto que = I bet.
+F: Especule sobre por que algo estranho aconteceu na sua cidade.
+
+# 232
+C: Na cadeira de espera, um poço dos desejos aceita moedas de dois tipos. Moeda do presente: I WISH I HAD more money (agora). Moeda do passado: IF ONLY I HAD SAVED (lamento). E a moeda que irrita: I wish you WOULD stop talking.
+A: Poço de desejos = wish e if only ; Wish + passado = desejo presente ; Wish + had + particípio = lamento
+R: presente = I wish + passado (I wish I lived closer) ; passado = I wish + had + particípio (I wish I had studied) ; irritação = I wish + would (I wish he would call) ; if only = mais forte (If only I had more time)
+P: wish = uích ; if only = if ÔUN-li ; would = uud ; closer = KLÔU-sâr
+X: I wish I had more money. | I wish I lived closer to work. | If only I had saved more. | I wish you would stop interrupting me.
+L: I wish I ___ speak French. [pudesse] = could | Desejo de habilidade: wish + could.
+M: If only I ___ that email! It was a big mistake. {didn't send/hadn't sent*/don't send} | Lamento do passado: hadn't sent.
+E: I wish I have a car. => I wish I had a car. | Desejo presente: wish + passado.
+T: Quem me dera ter mais tempo. => I wish I had more time. / If only I had more time. | Quem me dera = I wish ou if only.
+F: Escreva um desejo para o presente, um lamento do passado e uma irritação com would.
+
+# 233
+C: No guichê do caixa, quatro gavetas guardam pessoas, coisas e lugares: SOME (somebody, something, somewhere), ANY (anybody, anything), NO (nobody, nothing, nowhere) e EVERY (everybody, everything, everywhere).
+A: Quatro gavetas = compounds ; Some, any, no, every + body, thing, where ; Singular com verbo
+R: some = afirmativa e oferta (Somebody called you) ; any = pergunta e negativa (Is anybody there? I don't know anything) ; no = negativa sem not (Nobody came. I have nothing) ; every = todos, verbo no singular (Everybody is here)
+P: somebody = SÂM-bó-di ; nowhere = NÔU-uér ; everything = É-vri-thin ; anywhere = É-ni-uér
+X: Somebody called you this morning. | Is anybody here? | Nobody knows the answer. | Everybody is waiting outside.
+L: I looked for my keys, but they're ___. [em lugar nenhum] = nowhere | Lugar nenhum (sem not) = nowhere.
+M: ___ is ready for the meeting. {Everybody*/Everybodies/All people are} | Every + body com verbo no singular.
+E: I don't know nothing about it. => I don't know anything about it. / I know nothing about it. | Não use dupla negativa.
+T: Tem alguém em casa? => Is anybody home? / Is anyone at home? | Alguém em pergunta = anybody.
+F: Escreva quatro frases, uma com cada: something, anybody, nobody e everywhere.
+
+# 234
+C: No mural da prefeitura, quatro placas de contraste em níveis de formalidade: THOUGH (informal, até no fim da frase), ALTHOUGH (padrão), DESPITE e IN SPITE OF (+ substantivo ou ING). It was cold. We went out, though.
+A: Quatro placas = though, although, despite, in spite of ; Though no fim da frase ; Despite + ING
+R: though = informal, pode ir no fim (It's expensive. I'll buy it, though.) ; although = + frase completa ; despite, in spite of = + substantivo ou ING ; even though = mais forte que although
+P: though = dhôu ; although = ól-DHÔU ; despite = dis-PÁIT ; even though = Í-ven dhôu
+X: It was cold. We went out, though. | Although it was cold, we went out. | Despite the cold, we went out. | In spite of feeling sick, she went to work.
+L: I liked the movie. It was too long, ___. [mesmo assim] = though | No fim da frase: though.
+M: ___ having little money, they were happy. {Although/Despite*/Though} | Com ING: despite.
+E: In spite of it was raining, we played. => In spite of the rain, we played. / Although it was raining, we played. | In spite of + substantivo; although + frase.
+T: Mesmo sendo caro, eu comprei. => Even though it was expensive, I bought it. / Although it was expensive, I bought it. | Mesmo sendo = even though.
+F: Escreva uma frase com cada: though, although e despite.
+
+# 235
+C: Na saída para a praça, um portão só abre com uma condição: UNLESS you show your ID, you can't enter. UNLESS = IF NOT. O guarda repete: You won't get in unless you pay.
+A: Portão condicional = unless ; Unless = if not ; Sem not depois do unless
+R: significado = unless = if... not (Unless you hurry = If you don't hurry) ; estrutura = Unless + presente, will (Unless it rains, we'll go) ; posição = início ou meio da frase ; cuidado = não use not depois de unless (não: unless you don't)
+P: unless = ân-LÉS ; hurry = RÂ-ri ; ID = ai-DÍ ; enter = ÉN-târ
+X: Unless you show your ID, you can't enter. | You won't get in unless you pay. | Unless it rains, we'll go to the square. | I won't call unless it's urgent.
+L: We'll miss the bus ___ we leave now. [a menos que] = unless | A menos que = unless.
+M: Unless you ___, you'll fail the test. {don't study/study*/won't study} | Unless + afirmativa.
+E: Unless you don't hurry, you'll be late. => Unless you hurry, you'll be late. / If you don't hurry, you'll be late. | Unless já é negativo.
+T: Não vou sair a menos que você venha comigo. => I won't go out unless you come with me. | A menos que = unless.
+F: Escreva três regras da sua casa usando unless.
+
+# 236
+C: Na porta giratória do banco, um aviso com duas portas: Pay before Friday. OTHERWISE, you'll pay a fine. OTHERWISE abre a porta do "senão": a consequência de não fazer algo.
+A: Aviso com duas portas = otherwise ; Otherwise = senão ; Or else = informal
+R: significado = otherwise = senão, caso contrário (Hurry up, otherwise we'll be late) ; informal = or, or else (Hurry up, or else we'll miss it) ; outro sentido = de outra forma (The food was cold, but otherwise it was great) ; pontuação = ponto ou ponto e vírgula antes, vírgula depois
+P: otherwise = Â-dhâr-uáiz ; or else = ór éls ; fine = fáin ; deadline = DÉD-láin
+X: Pay before Friday. Otherwise, you'll pay a fine. | Hurry up, or else we'll miss the bus. | Save your work, otherwise you might lose it. | The room was small, but otherwise it was perfect.
+L: Take a coat, ___ you'll be cold. [senão] = otherwise / or | Senão = otherwise.
+M: The service was slow, but ___ the meal was excellent. {unless/otherwise*/although} | De resto = otherwise.
+E: Call me, otherwise I will to worry. => Call me, otherwise I will worry. / Call me, otherwise I'll worry. | Will + verbo base.
+T: Leve o guarda-chuva, senão vai se molhar. => Take the umbrella, otherwise you'll get wet. / Take the umbrella or you'll get wet. | Senão = otherwise.
+F: Dê três conselhos com otherwise sobre finanças pessoais.
+
+# 237
+C: Na cadeira de espera, os modais aparecem em dois relógios. No relógio de agora: You SHOULD call, He MIGHT be busy. No relógio de antes, com HAVE + particípio: You SHOULD HAVE called. He MIGHT HAVE BEEN busy.
+A: Dois relógios = modais presente e perfeito ; Modal + verbo = agora ; Modal + have + particípio = passado
+R: crítica passada = should have, shouldn't have (You should have told me) ; possibilidade passada = might, may, could have (She might have forgotten) ; certeza passada = must have, can't have (He must have left) ; possibilidade não usada = could have (I could have won!)
+P: should have = XU-dâv ; could have = KU-dâv ; might have = MÁI-tâv ; must have = MÂS-tâv
+X: You should have told me earlier. | She might have forgotten the meeting. | He must have left already. | I could have won the race!
+L: You ___ have parked there. Now you have a fine. [não deveria] = shouldn't | Crítica ao passado: shouldn't have.
+M: I can't find my wallet. I ___ have left it at the bank. {must/might*/should} | Possibilidade no passado: might have.
+E: You should have came earlier. => You should have come earlier. | Should have + particípio: come.
+T: Eu poderia ter ido, mas fiquei em casa. => I could have gone, but I stayed home. | Poderia ter = could have + particípio.
+F: Escreva uma crítica e uma possibilidade sobre algo que aconteceu ontem.
+
+# 238
+C: No guichê do caixa, um cliente irritado reclama de outro cliente que sempre faz a mesma coisa: He's ALWAYS COMPLAINING! She's CONSTANTLY losing her card! Always + Present Continuous = hábito que irrita.
+A: Cliente irritado = always + Present Continuous ; Hábito irritante ; Constantly, forever
+R: forma = is, are + always + ING (He's always interrupting) ; uso = reclamar de hábito repetido e irritante ; sinônimos = constantly, forever, continually ; diferença = I always go = hábito neutro; I'm always going = reclamação
+P: complaining = kom-PLÊI-nin ; constantly = KÓNS-tant-li ; interrupting = in-te-RÂP-tin ; forever = fo-RÉ-vâr
+X: He's always complaining about the service. | She's constantly losing her card. | You're always interrupting me! | They're forever arriving late.
+L: My brother is always ___ my things without asking. [take] = taking | Irritação: always + ING.
+M: Which sentence shows irritation? {I always drink coffee./You're always leaving the lights on!*/She always works hard.} | Irritação: always + ING.
+E: He always is forgetting his password. => He is always forgetting his password. / He's always forgetting his password. | Ordem: is always + ING.
+T: Você está sempre reclamando! => You're always complaining! / You are always complaining! | Reclamação: always + ING.
+F: Reclame de dois hábitos irritantes de alguém usando always + ING.
+
+# 239
+C: No mural da prefeitura, avisos duros recebem uma camada de verniz para soar mais gentis: fired vira LET GO, died vira PASSED AWAY, old vira SENIOR, toilet vira RESTROOM. São os eufemismos.
+A: Verniz nas palavras = euphemisms ; Let go, passed away ; Suavizar o que é duro
+R: trabalho = let go, laid off (demitido) ; morte = passed away, lost (She lost her father) ; idade e corpo = senior citizen, full-figured ; lugares = restroom, bathroom ; dinheiro = economically disadvantaged, between jobs
+P: passed away = pést a-UÊI ; laid off = lêid óf ; senior = SÍ-niâr ; restroom = RÉST-rúm
+X: He was let go last month. | Her grandfather passed away last year. | Senior citizens get a discount. | Excuse me, where's the restroom?
+L: Her grandmother passed ___ peacefully. [faleceu] = away | Falecer = pass away.
+M: A polite way to say "fired" is ___. {kicked out/let go*/thrown} | Eufemismo para demitido = let go.
+E: My uncle passed out last year, we miss him so much. => My uncle passed away last year, we miss him so much. | Pass out = desmaiar; pass away = falecer.
+T: Ele está entre empregos no momento. => He's between jobs at the moment. / He is between jobs right now. | Eufemismo para desempregado.
+F: Reescreva três frases duras de forma mais gentil usando eufemismos.
+
+# 240
+C: Na saída para a praça, um globo enorme mostra o relevo e o clima: mountains, valleys, plains, rainforests, deserts. Placas indicam: The Amazon is the largest rainforest. The Andes run along the west coast.
+A: Globo na praça = geography and climate ; Mountains, plains, rainforest ; The + rios, oceanos, cordilheiras
+R: relevo = mountain, valley, plain, plateau, coast, island ; água = river, lake, ocean, waterfall ; clima = tropical, arid, temperate, polar ; artigo = the Amazon, the Atlantic, the Andes (rios, oceanos e cordilheiras levam THE)
+P: valley = VÉ-li ; plateau = pla-TÔU ; rainforest = RÊIN-fó-rest ; temperate = TÉM-pe-ret
+X: The Amazon is the largest rainforest in the world. | Goiás is on a high plateau. | The Andes run along the west coast. | The climate in the south is temperate.
+L: Brazil is washed by ___ Atlantic Ocean. [artigo] = the | Oceanos levam THE.
+M: A large area of flat land is a ___. {valley/plain*/coast} | Planície = plain.
+E: Amazon river is very long. => The Amazon River is very long. / The Amazon is very long. | Rios levam THE.
+T: O clima no Nordeste é semiárido. => The climate in the Northeast is semi-arid. | Semiárido = semi-arid.
+F: Descreva a geografia e o clima da sua região.
+
+# 241
+C: Na porta giratória do banco, cada volta leva a um serviço: open an account, deposit money, withdraw cash, transfer funds, apply for a loan. Um gerente de terno explica as taxas: interest rate, overdraft, fees.
+A: Serviços do banco = at the bank ; Deposit, withdraw, transfer ; Loan, interest rate, fees
+R: conta = open an account, checking account, savings account, balance ; operações = deposit, withdraw, transfer, pay a bill ; crédito = apply for a loan, mortgage, interest rate, overdraft ; cartão = debit card, credit card, PIN, contactless
+P: withdraw = uidh-DRÓ ; overdraft = ÔU-vâr-dréft ; mortgage = MÓR-guidj ; balance = BÉ-lâns
+X: I'd like to open a savings account. | I need to withdraw some cash. | What's the interest rate on this loan? | Can I check my balance, please?
+L: I want to ___ two hundred reais from my account. [sacar] = withdraw | Sacar = withdraw.
+M: Money you borrow to buy a house is a ___. {overdraft/mortgage*/deposit} | Financiamento imobiliário = mortgage.
+E: I want to take a loan of the bank. => I want to take out a loan from the bank. / I'd like to get a loan from the bank. | Empréstimo do banco = loan FROM the bank.
+T: Qual é a taxa de juros? => What's the interest rate? / What is the interest rate? | Taxa de juros = interest rate.
+F: Escreva um diálogo abrindo uma conta e pedindo informações sobre cartão.
+
+# 242
+C: Na cadeira de espera, dois jovens conversam em gírias enquanto o banco atrasa: This line is SO LAME. No worries, it's CHILL. Gonna grab a coffee, WANNA come? Gírias e reduções do inglês falado.
+A: Jovens na fila = slang ; Gonna, wanna, gotta ; Chill, lame, awesome
+R: reduções = gonna (going to), wanna (want to), gotta (have got to), kinda (kind of) ; positivo = awesome, cool, chill, legit ; negativo = lame, sketchy, gross ; uso = só em contextos informais, nunca em e-mail formal
+P: gonna = GÂ-na ; wanna = UÓ-na ; gotta = GÓ-ta ; awesome = Ó-sâm
+X: I'm gonna grab a coffee. | Wanna come with me? | That party was awesome! | This line is so lame.
+L: I ___ go now. My boss is waiting. [tenho que] = gotta / have to | Informal: gotta = have got to.
+M: Which is the informal form of "want to"? {gonna/wanna*/gotta} | Want to = wanna.
+E: Dear Sir, I wanna request a meeting. => Dear Sir, I would like to request a meeting. / Dear Sir, I'd like to request a meeting. | Em e-mail formal, nada de gírias.
+T: Vou tomar um café, quer vir? => I'm gonna grab a coffee, wanna come? / I'm going to get a coffee, do you want to come? | Informal: gonna e wanna.
+F: Escreva uma mensagem informal para um amigo usando gonna e wanna.
+
+# 243
+C: No guichê do caixa, duas emoções lado a lado: o filme é BORING (causa o tédio) e o cliente está BORED (sente o tédio). ING é a causa; ED é quem sente. O caixa cansativo é TIRING; você fica TIRED.
+A: ING = o que causa ; ED = quem sente ; Bored x boring
+R: ING = causa (The meeting was boring. The news is shocking.) ; ED = sentimento (I was bored. I'm shocked.) ; pares = interested x interesting, excited x exciting, confused x confusing ; armadilha = I'm boring = sou chato
+P: confusing = kon-FIÚ-zin ; exhausting = ig-ZÓS-tin ; embarrassed = im-BÉ-râst ; shocking = XÓ-kin
+X: The meeting was really boring. | I was bored the whole time. | This form is so confusing. | I'm confused. Can you help me?
+L: The bank's new rules are very ___. Nobody understands them. [confuse] = confusing | O que causa confusão: confusing.
+M: I'm ___ in learning about investments. {interesting/interested*/interest} | Quem sente o interesse: interested.
+E: I'm very boring today, nothing to do. => I'm very bored today, nothing to do. | Quem sente o tédio: bored.
+T: Foi um dia exaustivo. => It was an exhausting day. | Exaustivo (causa cansaço) = exhausting.
+F: Descreva sua semana usando três pares de ING e ED.
+
+# 244
+C: No mural da prefeitura, um calendário de festas mostra crenças e signos: horoscope, zodiac sign, religion, faith, belief. Uma placa respeitosa: People have different beliefs. Respect them all.
+A: Calendário de crenças = astrology and religions ; Zodiac sign, horoscope ; Faith, belief, believe in
+R: astrologia = zodiac sign, horoscope, star sign (What's your sign? I'm a Leo) ; religião = religion, faith, belief, worship, pray ; pessoas e lugares = believer, church, temple, mosque, synagogue ; crer = believe in, be religious, be spiritual
+P: horoscope = RÓ-ros-kôup ; zodiac = ZÔU-di-ék ; mosque = mósk ; synagogue = SÍ-na-gog
+X: What's your star sign? I'm a Leo. | Do you read your horoscope? | People have different beliefs. | She goes to the temple every week.
+L: Do you believe ___ astrology? [em] = in | Acreditar em = believe in.
+M: The place of worship for Muslims is a ___. {church/mosque*/synagogue} | Mesquita = mosque.
+E: I believe on God. => I believe in God. | Believe IN.
+T: Qual é o seu signo? => What's your star sign? / What's your zodiac sign? | Signo = star sign.
+F: Explique com respeito as tradições religiosas ou culturais da sua cidade.
+
+# 245
+C: Na saída para a praça, um velho cinema de rua toca músicas antigas e lembranças voltam: I REMEMBER playing here as a child. Those were the days! I MISS the old square. Nostalgia é saudade bonita.
+A: Cinema de rua = nostalgia ; Those were the days ; I miss + substantivo ou ING
+R: lembrar = I remember + ING (I remember playing here) ; saudade = I miss + substantivo ou ING (I miss my grandmother. I miss living here.) ; expressões = Those were the days! It brings back memories. ; passado = We used to... We would...
+P: nostalgia = nos-TÉL-dja ; memories = MÉ-mo-riz ; miss = mis ; those were = dhôuz uâr
+X: I remember playing in this square as a kid. | Those were the days! | This song brings back memories. | I really miss my old neighborhood.
+L: I really ___ my childhood friends. [sinto falta] = miss | Sentir falta = miss.
+M: I remember ___ to this cinema with my dad. {go/going*/to go} | Lembrar algo do passado: remember + ING.
+E: I have saudades of my grandmother. => I miss my grandmother. | Saudade = miss.
+T: Essa música me traz lembranças. => This song brings back memories. | Trazer lembranças = bring back memories.
+F: Escreva sobre um lugar da sua infância do qual você sente saudade.

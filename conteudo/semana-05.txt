@@ -1,0 +1,421 @@
+// Semana 5 — Aeroporto, Hotel e Viagens: Portão de embarque, Poltrona do avião, Balcão do check-in, Painel de voos, Janela do quarto de hotel
+
+# 141
+C: No portão de embarque, duas filas: uma diz I PREFER window seats TO aisle seats, a outra diz I'D RATHER fly at night THAN in the morning. A comissária confere: PREFER usa TO, WOULD RATHER usa THAN.
+A: Duas filas = preferências ; Prefer A to B ; I'd rather + verbo + than
+R: geral = I prefer tea to coffee. I prefer traveling by train. ; agora = I'd prefer to stay in. I'd rather stay in. ; would rather = I'd rather + verbo base + than + verbo base ; perguntar = Which do you prefer? Would you rather...?
+P: prefer = pri-FÂR ; rather = RÉ-dhâr ; aisle = áil ; I'd = áid
+X: I prefer window seats to aisle seats. | I'd rather fly at night. | Would you rather go by train or by plane? | I'd prefer to stay at a small hotel.
+L: I'd ___ take the train than drive. [preferiria] = rather | Would rather + verbo + than.
+M: I prefer beaches ___ mountains. {than/to*/that} | Prefer A TO B.
+E: I'd rather to stay home tonight. => I'd rather stay home tonight. | Would rather + verbo base, sem TO.
+T: Eu prefiro chá a café. => I prefer tea to coffee. | Prefer A to B.
+F: Diga suas preferências de viagem usando prefer e would rather.
+
+# 142
+C: Na poltrona do avião, uma tela de entretenimento pergunta antes de cada filme: Which would you prefer? Os passageiros respondem com nuances: I'm not too keen on horror. I'm a big fan of comedies. Either is fine.
+A: Tela do avião = expressar preferências ; Keen on, big fan of ; Either is fine = qualquer um
+R: gosto forte = I'm a big fan of..., I'm crazy about... ; gosto fraco = I'm not too keen on..., It's not really my thing. ; indiferente = I don't mind. Either is fine. ; escolher = I'd go for the chicken.
+P: keen = kín ; either = Í-dhâr ou ÁI-dhâr ; crazy = KRÊI-zi ; mind = máind
+X: I'm a big fan of comedies. | Horror films aren't really my thing. | I don't mind. Either is fine. | I'd go for the pasta, please.
+L: I'm not too ___ on spicy food. [chegado] = keen | Not keen on = não muito chegado.
+M: A: Chicken or fish? B: I don't ___. Either is fine. {care/mind*/matter} | Tanto faz = I don't mind.
+E: I'm very fan of jazz. => I'm a big fan of jazz. | Ser fã = be a big fan of.
+T: Não é muito a minha praia. => It's not really my thing. | Não é a minha praia = not my thing.
+F: Expresse três preferências com intensidades diferentes.
+
+# 143
+C: No balcão do check-in, a atendente investiga as malas como uma detetive. Etiqueta de Paris? You MUST have been on holiday. Mala leve demais? You CAN'T have packed much. Passado deduzido: modal + HAVE + particípio.
+A: Atendente detetive = deduções no passado ; Must have + particípio ; Can't have + particípio
+R: certeza no passado = must have + particípio (She must have missed the flight) ; impossível no passado = can't have + particípio (He can't have seen me) ; possível = might, may, could have + particípio ; presente = must be, can't be, might be
+P: must have = MÂS-tâv ; can't have = KÉN-tâv ; might have = MÁI-tâv ; missed = mist
+X: She must have missed her flight. | He can't have seen me. I was hiding. | They might have taken a taxi. | You must be tired after such a long trip.
+L: The plane is late. There ___ have been a storm. [deve] = must | Dedução no passado: must have been.
+M: She ___ have left already. Her bag is still here. {must/can't*/should} | Impossível no passado: can't have.
+E: He must went home early. => He must have gone home early. | Dedução no passado: must have + particípio.
+T: Eles devem ter perdido o voo. => They must have missed the flight. | Devem ter = must have + particípio.
+F: Veja uma situação estranha e faça deduções sobre o que deve ter acontecido.
+
+# 144
+C: No painel de voos, as letras giram e mostram previsões: Flights WILL PROBABLY be delayed. It's BOUND TO be busy. There's a GOOD CHANCE of rain. Cada previsão tem um grau de certeza.
+A: Painel de voos = previsões ; Will probably, likely to ; Bound to = com certeza
+R: certo = will definitely, be bound to, be sure to ; provável = will probably, be likely to, there's a good chance ; improvável = probably won't, be unlikely to ; evidência = going to (The plane is going to land)
+P: likely = LÁIK-li ; unlikely = ân-LÁIK-li ; bound = báund ; chance = tchéns
+X: The flight will probably be delayed. | It's bound to be busy at Christmas. | Prices are likely to go up. | There's a good chance it will rain.
+L: The airport is ___ to be crowded tomorrow. [provável] = likely | Provável = be likely to.
+M: She ___ won't come. She's very busy. {definitely probably/probably*/likely} | Probably vem antes de won't.
+E: It's likely that will rain. => It's likely to rain. / It's likely that it will rain. | Likely to + verbo ou likely that + frase completa.
+T: Os preços provavelmente vão subir. => Prices will probably go up. / Prices are likely to go up. | Provavelmente = probably.
+F: Faça três previsões sobre viagens no futuro, com graus de certeza diferentes.
+
+# 145
+C: Na janela do quarto de hotel, um concierge debruçado sugere passeios: Why don't you visit the old town? You could try the local food. If I were you, I'd take a boat tour. Have you thought about...?
+A: Concierge na janela = making suggestions ; You could, Why don't you ; Have you thought about + ING?
+R: sugerir = Why don't you...? You could... ; mais forte = If I were you, I'd... You should definitely... ; suave = Have you thought about + ING? It might be worth + ING. ; responder = That's a good idea. I'll think about it.
+P: concierge = kón-si-ÉRDJ ; worth = uârth ; definitely = DÉ-fi-nit-li ; local = LÔU-kou
+X: Why don't you visit the old town? | You could try the local food. | Have you thought about renting a car? | It might be worth booking in advance.
+L: Have you thought about ___ a guide? [contratar] = hiring | Thought about + ING.
+M: It might be worth ___ early. {to leave/leaving*/leave} | Worth + ING.
+E: Why you don't take a taxi? => Why don't you take a taxi? | A ordem é Why don't you + verbo?
+T: Você poderia alugar uma bicicleta. => You could rent a bike. | Sugestão: You could.
+F: Dê três sugestões para um turista que vai visitar a sua cidade.
+
+# 146
+C: No portão de embarque, um carregador de malas oferece ajuda a todos: Would you like me to carry that? I'll get you a trolley. Do you want me to call a taxi? Want someone to do something = WANT + pessoa + TO.
+A: Carregador de malas = making offers ; Would you like me to...? ; Do you want me to...?
+R: oferecer ação = Would you like me to help? Do you want me to call a taxi? ; espontâneo = I'll get it for you. Let me take that. ; Shall I = Shall I book a table? ; responder = That would be great, thanks. Don't worry, I can manage.
+P: trolley = TRÓ-li ; manage = MÉ-nidj ; carry = KÉ-ri ; would be = uud bí
+X: Would you like me to carry your bag? | Do you want me to call a taxi? | I'll get you a trolley. | Don't worry, I can manage.
+L: Would you like ___ to open the window? [eu] = me | Would you like ME to + verbo.
+M: Do you want me ___ you to the hotel? {take/to take*/taking} | Want me TO + verbo.
+E: Do you want that I help you? => Do you want me to help you? | Want + pessoa + to + verbo.
+T: Quer que eu reserve um táxi? => Do you want me to book a taxi? / Would you like me to book a taxi? | Want me to.
+F: Ofereça três tipos de ajuda a um amigo que acabou de chegar de viagem.
+
+# 147
+C: Na poltrona do avião, os avisos luminosos acendem: You MUST fasten your seatbelt. Passengers ARE REQUIRED TO switch off devices. You DON'T NEED TO show your passport again. Regras de bordo em vários níveis.
+A: Avisos luminosos = obrigação ; Must, have to, be required to ; Don't need to = não é necessário
+R: forte e oficial = must, be required to, be obliged to ; externa = have to (We have to check in 2 hours before) ; passado = had to (I had to wait 3 hours) ; ausência = don't need to, don't have to, needn't
+P: required = ri-KUÁIRD ; fasten = FÉ-sen (T mudo) ; seatbelt = SÍT-bélt ; needn't = NÍ-dent
+X: You must fasten your seatbelt. | Passengers are required to show their passports. | I had to wait three hours at the airport. | You don't need to print your ticket.
+L: Yesterday I ___ to wait two hours for my luggage. [tive] = had | Obrigação no passado: had to.
+M: You ___ bring your passport. It's an international flight. {don't have to/have to*/needn't} | Obrigação: have to.
+E: I must to check in online. => I must check in online. | Depois de must, verbo base.
+T: Os passageiros são obrigados a usar máscara. => Passengers are required to wear a mask. | Obrigado oficialmente = be required to.
+F: Escreva as regras de um voo: duas obrigações e uma coisa que não é necessária.
+
+# 148
+C: No balcão do check-in, etiquetas ligam informações às malas: The man WHO lost his bag. The suitcase WHICH is red. The hotel WHERE we stayed. WHOSE ligado ao dono. As etiquetas são orações relativas.
+A: Etiquetas nas malas = relative clauses ; Who = pessoas, which = coisas ; Where = lugar, whose = de quem
+R: pessoas = who ou that (The woman who helped me) ; coisas = which ou that (The bag which I bought) ; lugar = where (The city where I was born) ; posse = whose (The man whose bag was lost)
+P: whose = rúz ; which = uítch ; where = uér ; suitcase = SÚT-kêis
+X: The woman who helped me was very kind. | This is the hotel where we stayed. | I lost the bag which I bought in Paris. | That's the man whose suitcase was stolen.
+L: That's the city ___ I was born. [onde] = where | Lugar: where.
+M: The passenger ___ passport was lost is waiting. {who/whose*/which} | Posse: whose.
+E: The man which sits next to me is a doctor. => The man who sits next to me is a doctor. / The man that sits next to me is a doctor. | Pessoas: who ou that.
+T: O voo que eu peguei estava atrasado. => The flight that I took was delayed. / The flight I took was late. | Coisa: that ou which.
+F: Descreva uma viagem usando who, which e where.
+
+# 149
+C: No painel de voos, duas informações opostas piscam juntas: ALTHOUGH the flight was delayed, we arrived on time. The hotel was expensive. HOWEVER, it was worth it. Contraste numa frase ou entre duas frases.
+A: Painel com opostos = contraste ; Although na mesma frase ; However entre frases, com vírgula
+R: although = dentro da frase (Although it rained, we went out) ; however = começa nova frase, com vírgula (It rained. However, we went out.) ; but = informal, no meio ; even though = mais forte que although
+P: although = ól-DHÔU ; however = rau-É-vâr ; though = dhôu ; even though = Í-ven dhôu
+X: Although the flight was late, we made our connection. | The hotel was expensive. However, it was worth it. | Even though I was tired, I went out. | It was cold, but we had fun.
+L: ___ it was raining, we went to the beach. [embora] = Although / Even though | Embora = although.
+M: The room was small. ___, it was very clean. {Although/However*/But although} | Nova frase com contraste: However.
+E: Although it was late, but we went out. => Although it was late, we went out. | Não use although e but juntos.
+T: Embora estivesse cansado, ele dirigiu. => Although he was tired, he drove. / Even though he was tired, he drove. | Embora = although.
+F: Conte uma viagem com um problema e um lado bom, usando although e however.
+
+# 150
+C: Na janela do quarto de hotel, um cartão-postal antigo: We USED TO stay here every summer. Ao lado, outro diz: I'M USED TO the noise now (acostumado). Dois USED TO diferentes: hábito antigo x estar acostumado.
+A: Cartão-postal antigo = used to + verbo (hábito do passado) ; Be used to + ING = estar acostumado ; Get used to = acostumar-se
+R: hábito antigo = used to + verbo base (I used to travel a lot) ; acostumado = be used to + ING ou substantivo (I'm used to flying) ; acostumar-se = get used to + ING (I'm getting used to the time zone) ; would = hábito antigo em histórias (We would swim every day)
+P: used to = IÚS-tu ; get used to = guét IÚS-tu ; time zone = táim zôun ; noise = nóiz
+X: We used to stay here every summer. | I'm used to flying alone. | I'm still getting used to the time difference. | She isn't used to the cold weather.
+L: I'm not used to ___ up so early. [wake] = waking | Be used to + ING.
+M: When I was a child, I ___ go fishing with my dad. {am used to/used to*/use to} | Hábito antigo: used to + verbo.
+E: I am used to wake up early. => I am used to waking up early. / I'm used to waking up early. | Be used to + ING.
+T: Estou me acostumando com a comida daqui. => I'm getting used to the food here. | Acostumar-se = get used to.
+F: Escreva uma coisa que você costumava fazer e uma com a qual já está acostumado.
+
+# 151
+C: No portão de embarque, dois relógios: um parado numa data (I VISITED Paris IN 2019) e outro ainda girando até agora (I'VE VISITED Paris three times). Tempo terminado = Past Simple. Sem tempo ou até agora = Present Perfect.
+A: Relógio parado = Past Simple com data ; Relógio girando = Present Perfect até agora ; Yesterday x ever, yet
+R: past simple = tempo terminado e definido (yesterday, last year, in 2019, ago) ; present perfect = sem tempo definido ou até agora (ever, never, already, yet, so far) ; notícia = I've lost my passport! (agora importa) ; detalhes = I've been to Japan. I went there in 2018.
+P: ago = a-GÔU ; so far = sôu fár ; already = ól-RÉ-di ; three times = thrí táimz
+X: I visited Paris in 2019. | I've been to Paris three times. | Have you ever lost your luggage? | I lost it two years ago in Rome.
+L: I ___ to Japan last year. [ir] = went | Tempo terminado (last year): Past Simple.
+M: She ___ never flown business class. {did/has*/was} | Experiência até agora: has never flown.
+E: I have arrived yesterday. => I arrived yesterday. | Com yesterday, Past Simple.
+T: Até agora, visitamos três cidades. => So far, we've visited three cities. / So far we have visited three cities. | Até agora: Present Perfect.
+F: Diga três lugares onde você já esteve e quando foi a cada um.
+
+# 152
+C: Na poltrona do avião, dois passageiros concordam como espelhos: I'm tired. SO AM I. I don't like turbulence. NEITHER DO I. O espelho repete o auxiliar da frase original, invertido.
+A: Passageiros espelho = so e neither ; SO + auxiliar + I = eu também ; NEITHER + auxiliar + I = eu também não
+R: afirmativa = So + auxiliar + sujeito (I love travel. So do I.) ; negativa = Neither + auxiliar + sujeito (I can't sleep. Neither can I.) ; auxiliar certo = am, do, can, have, did conforme a frase ; informal = Me too. Me neither.
+P: neither = NÍ-dhâr ou NÁI-dhâr ; so am I = sôu ém ai ; me neither = mi NÍ-dhâr ; turbulence = TÂR-biu-lens
+X: I'm tired. So am I. | I don't like turbulence. Neither do I. | I've been to Lisbon. So have I. | I can't sleep on planes. Neither can I.
+L: A: I went to Spain last year. B: So ___ I. [auxiliar] = did | Passado: So DID I.
+M: A: I can't swim. B: ___ {So can I./Neither can I.*/Neither can't I.} | Negativa: Neither can I.
+E: A: I love coffee. B: So I do. => A: I love coffee. B: So do I. | A ordem é So + auxiliar + sujeito.
+T: Nem eu. (respondendo a: I'm not hungry.) => Neither am I. / Me neither. | Nem eu = Neither am I (formal) ou Me neither (informal).
+F: Responda concordando: I love traveling. I don't like airports. I've never been to Asia.
+
+# 153
+C: No balcão do check-in, uma caixa de ferramentas com os modais: CAN (habilidade), COULD (pedido educado), MAY (permissão formal), MUST (obrigação), SHOULD (conselho), MIGHT (possibilidade). Todos sem TO e sem S.
+A: Caixa de ferramentas = modal verbs ; Sem TO e sem S ; Cada modal, uma função
+R: forma = modal + verbo base (She can swim, não She cans to swim) ; funções = can habilidade, may permissão, must obrigação, should conselho, might possibilidade ; negativa = can't, mustn't, shouldn't, might not ; pergunta = Can I...? Should we...? May I...?
+P: should = xud ; might = máit ; mustn't = MÂ-sent ; may = mêi
+X: You should arrive two hours early. | May I see your passport, please? | We might miss the connection. | You mustn't leave your bags unattended.
+L: You ___ smoke on the plane. It's forbidden. [não pode] = mustn't / can't | Proibição: mustn't.
+M: She ___ speak four languages. {cans/can*/can to} | Modal nunca tem S nem TO.
+E: He should to take a taxi. => He should take a taxi. | Modal + verbo base.
+T: Posso ver sua passagem? => May I see your ticket? / Can I see your ticket? | Formal: May I.
+F: Escreva uma frase com cada um destes modais: can, should, might e must.
+
+# 154
+C: No painel de voos, uma mensagem de ontem é repetida hoje com um passo para trás no tempo. Ela disse: I AM tired. Hoje: She SAID (THAT) she WAS tired. O verbo recua, como as letras do painel voltando.
+A: Painel repete o recado = reported speech ; Said that ; Tempo recua (am → was)
+R: recuo = am, is → was; are → were; will → would; can → could ; passado = went → had gone, ou mantém went ; said x told = She said that... She told me that... ; pronomes e tempo = I → she, today → that day, tomorrow → the next day
+P: said = séd ; told = tôuld ; would = uud ; that = dhét
+X: She said she was tired. | He told me he would call later. | They said the flight was delayed. | She told us she had lost her passport.
+L: He ___ me that he was hungry. [disse] = told | Told + pessoa: told me.
+M: She said that she ___ come tomorrow. {will/would*/is} | Will recua para would.
+E: He said me that he was busy. => He told me that he was busy. / He said that he was busy. | Said não leva pessoa direto; told sim.
+T: Ela disse que estava cansada. => She said she was tired. / She said that she was tired. | Discurso indireto: was.
+F: Conte duas coisas que alguém te disse ontem, em discurso indireto.
+
+# 155
+C: Na janela do quarto de hotel, a TV mostra o noticiário político do país visitado: elections, a new government, the president was elected. Bandeiras mudam ao vento: REFORM, DEMOCRACY, CHANGE.
+A: TV do hotel = sistemas políticos ; Election, government ; Vote, elect, reform
+R: sistemas = democracy, republic, monarchy, dictatorship ; pessoas e grupos = government, president, prime minister, parliament, party ; eleições = vote, elect, run for office, campaign ; mudança = reform, change, protest, law
+P: democracy = di-MÓ-kra-si ; parliament = PÁR-la-ment ; government = GÂ-vern-ment ; election = i-LÉK-xân
+X: The country is a democracy. | People vote every four years. | The government announced a new reform. | She was elected president in 2022.
+L: Citizens ___ in the elections every four years. [votam] = vote | Votar = vote.
+M: The UK has a king and a parliament. It's a ___. {dictatorship/constitutional monarchy*/republic of king} | Rei + parlamento = constitutional monarchy.
+E: The president was elect last year. => The president was elected last year. | Passiva: was elected.
+T: O governo aprovou uma nova lei. => The government passed a new law. / The government approved a new law. | Aprovar lei = pass a law.
+F: Explique em inglês como funciona o sistema político do Brasil.
+
+# 156
+C: No portão de embarque, um zoológico de bagagem espera o voo: um cachorro numa caixa (pet), um cavalo no porão (farm animal), um leão de pelúcia (wild animal). Cada animal tem o nome do filhote: puppy, kitten, calf.
+A: Zoológico no portão = animals ; Pets, farm animals, wild animals ; Filhotes = puppy, kitten
+R: domésticos = dog, cat, rabbit, parrot, hamster ; fazenda = cow, horse, pig, sheep, chicken ; selvagens = lion, elephant, monkey, snake, whale ; filhotes = puppy, kitten, calf, lamb
+P: sheep = xíp ; horse = rórs ; whale = uêil ; parrot = PÉ-rot
+X: I have a dog and two cats. | Sheep and cows live on farms. | Lions are wild animals. | My daughter wants a puppy.
+L: A baby cat is a ___. [gatinho] = kitten | Filhote de gato = kitten.
+M: Which one is NOT a farm animal? {cow/pig/lion*} | Lion é selvagem.
+E: I saw three sheeps on the farm. => I saw three sheep on the farm. | Sheep não muda no plural.
+T: Você tem algum animal de estimação? => Do you have any pets? / Have you got any pets? | Pet = animal de estimação.
+F: Fale sobre os animais que você tem ou gostaria de ter.
+
+# 157
+C: Na poltrona do avião, um guia de bolso lista os lugares para curtir no destino: a bistro, a pub, a nightclub, a theater, an amusement park. Cada um tem uma frase: It's a great place to... It has a nice atmosphere.
+A: Guia de bolso = restaurants and leisure venues ; It's a great place to... ; Atmosphere = ambiente
+R: lugares = bistro, pub, bar, nightclub, cinema, theater, amusement park, gallery ; descrever = cozy, lively, crowded, quiet, trendy ; recomendação = It's a great place to relax. It has a nice atmosphere. ; reservar = You need to book in advance.
+P: atmosphere = ÉT-mos-fir ; cozy = KÔU-zi ; lively = LÁIV-li ; theater = THÍ-a-târ
+X: It's a great place to relax. | The pub has a lively atmosphere. | We went to a cozy little bistro. | You need to book in advance.
+L: The restaurant was very ___. There were people everywhere. [lotado] = crowded / busy | Lotado = crowded.
+M: A small, warm and comfortable café is ___. {crowded/cozy*/trendy} | Aconchegante = cozy.
+E: It's a great place for relax. => It's a great place to relax. | A great place TO + verbo.
+T: Você precisa reservar com antecedência. => You need to book in advance. / You have to book in advance. | Com antecedência = in advance.
+F: Recomende um bar, café ou restaurante da sua cidade e descreva o ambiente.
+
+# 158
+C: No balcão do check-in, uma câmera de reconhecimento facial descreve cada passageiro: She LOOKS young for her age. He SEEMS tired. She's GOOD-LOOKING. As aparências podem enganar: Appearances can be deceiving.
+A: Câmera facial = appearances ; Look, seem + adjetivo ; Appearances can be deceiving
+R: parecer = look + adjetivo (She looks tired), seem + adjetivo (He seems nervous) ; atraente = good-looking, attractive, handsome, pretty ; idade = He looks young for his age. ; ditado = Don't judge a book by its cover.
+P: handsome = RÉN-sam ; deceiving = di-SÍ-vin ; seems = símz ; attractive = a-TRÉK-tiv
+X: She looks young for her age. | He seems a bit nervous. | Appearances can be deceiving. | Don't judge a book by its cover.
+L: You ___ tired. Did you sleep well? [parece] = look / seem | Parecer = look.
+M: My grandfather is very ___. All the ladies like him. {pretty/handsome*/beautiful man} | Homem bonito = handsome.
+E: She looks like tired. => She looks tired. | Look + adjetivo, sem like.
+T: Ele parece mais velho do que é. => He looks older than he is. | Parecer mais velho = look older.
+F: Descreva a aparência de alguém e se ela combina com a personalidade.
+
+# 159
+C: No painel de voos, em vez de destinos aparecem traços de caráter: RELIABLE, TRUSTWORTHY, MODEST, ARROGANT, CONSIDERATE. Cada um tem um voo oposto: modest ↔ arrogant, considerate ↔ selfish.
+A: Painel de caráter ; Reliable, trustworthy, considerate ; Opostos em pares
+R: positivo = reliable, trustworthy, considerate, modest, mature ; negativo = arrogant, selfish, immature, unreliable ; expressões = He's got a good heart. She's down-to-earth. ; tendência = He tends to be... She can be quite...
+P: trustworthy = TRÂST-uâr-dhi ; considerate = kon-SÍ-de-ret ; arrogant = É-ro-gant ; mature = ma-TCHÚR
+X: She's very reliable and trustworthy. | He tends to be a bit arrogant. | My boss is very down-to-earth. | It was very considerate of you.
+L: You can always count on him. He's very ___. [confiável] = reliable | Confiável (cumpre) = reliable.
+M: She never shows off. She's very ___. {arrogant/modest*/proud of} | Modesta = modest.
+E: He is a very trustable person. => He is a very trustworthy person. | Confiável (de confiança) = trustworthy.
+T: Foi muito atencioso da sua parte. => It was very considerate of you. / That was very thoughtful of you. | Atencioso = considerate.
+F: Descreva o caráter de alguém que você admira.
+
+# 160
+C: Na janela do quarto de hotel, duas camareiras dividem o trabalho. MAKE cria coisas novas: make the bed, make coffee, make a mistake. DO faz tarefas e atividades: do the laundry, do homework, do business.
+A: Camareira MAKE = criar, produzir ; Camareira DO = tarefas, atividades ; Expressões fixas
+R: MAKE = make a mistake, make a decision, make money, make friends, make a phone call ; DO = do homework, do the dishes, do business, do a favor, do your best ; MAKE + pessoa + adjetivo = It makes me happy. ; dica = make cria resultado; do executa tarefa
+P: mistake = mis-TÊIK ; laundry = LÓN-dri ; favor = FÊI-vâr ; decision = di-SÍ-jân
+X: Can you make the bed, please? | I need to do the laundry. | Everyone makes mistakes. | Could you do me a favor?
+L: Could you ___ me a favor? [fazer] = do | Fazer um favor = do a favor.
+M: I need to ___ a decision today. {do/make*/take a do} | Tomar decisão = make a decision.
+E: I did a mistake in the report. => I made a mistake in the report. | Cometer erro = make a mistake.
+T: Ela ganha muito dinheiro. => She makes a lot of money. | Ganhar dinheiro = make money.
+F: Escreva duas frases com make e duas com do sobre o seu dia.
+
+# 161
+C: No portão de embarque, antes de viajar, você deixa a casa arrumada. Um robô doméstico lista as tarefas: do the dishes, take out the trash, vacuum the floor, iron the clothes, tidy up. Quem divide as tarefas diz: It's your turn!
+A: Robô doméstico = housework ; Do the dishes, take out the trash ; It's your turn = sua vez
+R: tarefas = do the dishes, do the laundry, vacuum, sweep, mop the floor, iron, tidy up, take out the trash ; dividir = We share the housework. It's your turn to cook. ; gostar = I don't mind cooking, but I hate ironing. ; chores = household chores
+P: chores = tchórz ; vacuum = VÉ-kium ; tidy = TÁI-di ; iron = ÁI-ârn
+X: It's your turn to do the dishes. | Can you take out the trash? | I don't mind cooking, but I hate ironing. | We share the household chores.
+L: Please ___ up your room before you go. [arrumar] = tidy / clean | Arrumar = tidy up.
+M: Who's going to ___ the laundry today? {make/do*/wash the} | Lavar roupa = do the laundry.
+E: I hate to make the dishes. => I hate doing the dishes. / I hate to do the dishes. | Lavar a louça = do the dishes.
+T: É a sua vez de cozinhar. => It's your turn to cook. | Sua vez = your turn.
+F: Descreva como as tarefas de casa são divididas onde você mora.
+
+# 162
+C: Na poltrona do avião, o botão de chamar a comissária acende. Cada passageiro pede de um jeito: Could I have a blanket? Would it be possible to change seats? I was wondering if you could... Quanto mais delicado o pedido, mais rodeio.
+A: Botão da comissária = requesting ; Would it be possible to...? ; I was wondering if you could...
+R: simples = Can I have...? Could I get...? ; educado = Would you mind + ING? Would it be possible to...? ; muito educado = I was wondering if you could... ; responder = Of course. I'm afraid not.
+P: wondering = UÂN-de-rin ; possible = PÓ-si-bou ; blanket = BLÉN-kit ; afraid = a-FRÊID
+X: Could I have a blanket, please? | Would it be possible to change seats? | I was wondering if you could help me. | I'm afraid that's not possible.
+L: I was ___ if you could help me with my bag. [me perguntando] = wondering | Muito educado: I was wondering if...
+M: Would it be possible ___ a window seat? {have/to have*/having} | Would it be possible TO + verbo.
+E: Would you mind to bring me water? => Would you mind bringing me some water? / Would you mind bringing me water? | Would you mind + ING.
+T: Seria possível trocar de quarto? => Would it be possible to change rooms? | Seria possível = Would it be possible to.
+F: Escreva três pedidos para a recepção de um hotel, do simples ao muito educado.
+
+# 163
+C: No balcão do check-in, um painel de achados e perdidos descreve tudo com precisão: a small black bag WITH a red label, the man IN the blue jacket, the café NEXT TO gate 5. WITH, IN e NEXT TO deixam a descrição exata.
+A: Achados e perdidos = descrever com precisão ; With, in = com, de ; Next to, opposite = localização
+R: coisas = a black bag with a red label, a box full of books ; pessoas = the man in the blue jacket, the woman with long hair ; lugares = next to, opposite, behind, in front of, between ; ponto de referência = It's just past the café.
+P: label = LÊI-bou ; behind = bi-RÁIND ; in front of = in FRÂNT ov ; opposite = Ó-po-zit
+X: I lost a small black bag with a red label. | Ask the man in the blue jacket. | The café is next to gate five. | My car is behind the bus.
+L: The woman ___ the green dress is my sister. [de] = in | Vestida com = in + roupa.
+M: The pharmacy is ___ the bank, across the street. {next/opposite*/between} | Do outro lado da rua = opposite.
+E: The taxi is waiting in front the hotel. => The taxi is waiting in front of the hotel. | Em frente a = in front OF.
+T: A farmácia fica atrás do hotel. => The pharmacy is behind the hotel. | Atrás de = behind.
+F: Descreva um objeto que você perdeu ou uma pessoa num lugar cheio.
+
+# 164
+C: No painel de voos, dois comentaristas debatem destinos: I'd much rather go to Italy. Personally, I'd choose Japan. If it were up to me, we'd go to Chile. Preferência e opinião misturadas com argumentos.
+A: Comentaristas no painel = preferências e opiniões ; Much rather ; If it were up to me
+R: preferência forte = I'd much rather..., I'd definitely choose... ; opinião = Personally, I think... From my point of view... ; hipótese = If it were up to me, I'd... ; justificar = mainly because..., The thing is...
+P: point of view = póint ov viú ; mainly = MÊIN-li ; choose = tchúz ; definitely = DÉ-fi-nit-li
+X: I'd much rather go to Italy. | From my point of view, Japan is more interesting. | If it were up to me, we'd stay longer. | The thing is, it's too expensive.
+L: If it ___ up to me, we'd go by train. [fosse] = were | Hipótese: If it were up to me.
+M: From my point ___ view, it's the best city. {in/of*/at} | Point OF view.
+E: In my point of view, it's too far. => From my point of view, it's too far. / In my view, it's too far. | From my point of view ou In my view.
+T: Se dependesse de mim, a gente viajaria amanhã. => If it were up to me, we'd travel tomorrow. / If it were up to me, we would travel tomorrow. | Se dependesse de mim = If it were up to me.
+F: Defenda sua opinião sobre o melhor destino de férias, com dois argumentos.
+
+# 165
+C: Na janela do quarto de hotel, um interfone repete recados do gerente: He told me TO CLEAN the room. She asked me NOT TO make noise. Ordem e pedido reportados viram TOLD ou ASKED + pessoa + TO + verbo.
+A: Interfone de recados = reportar pedidos e ordens ; Told me to ; Asked me not to
+R: ordem = told + pessoa + to + verbo (He told me to wait) ; pedido = asked + pessoa + to + verbo (She asked me to help) ; negativa = not to (He told us not to smoke) ; outros = advised, reminded, warned + pessoa + to
+P: asked = ést ; reminded = ri-MÁIN-did ; warned = uórnd ; advised = ad-VÁIZD
+X: The manager told me to wait outside. | She asked me not to make noise. | He reminded us to check out by noon. | They warned us not to swim there.
+L: The guide told us ___ take pictures. [não] = not to | Ordem negativa: told us not to.
+M: She asked me ___ the door. {close/to close*/closing} | Asked + pessoa + TO + verbo.
+E: He told me that I wait here. => He told me to wait here. | Ordem reportada: told me to + verbo.
+T: Ela me pediu para ligar mais tarde. => She asked me to call later. / She asked me to call back later. | Pedir para = ask someone to.
+F: Reporte duas ordens e dois pedidos que você recebeu esta semana.
+
+# 166
+C: No portão de embarque, um jogo de adivinhação enquanto o voo atrasa: I'd say she's about 30. I reckon it's from Spain. At a guess, around 200 people. Ninguém tem certeza, então todos chutam com cuidado.
+A: Jogo de adivinhação = guessing ; I'd say, I reckon ; At a guess, about, around
+R: chutar = I'd say..., I reckon..., I guess..., At a guess... ; aproximar = about, around, roughly, -ish (30ish) ; incerteza = I'm not sure, but maybe... It's hard to say. ; perguntar = Any idea how old he is? What's your guess?
+P: reckon = RÉ-kon ; guess = gués ; roughly = RÂF-li ; around = a-RÁUND
+X: I'd say she's about thirty. | I reckon it's from Spain. | At a guess, there are two hundred people here. | It's hard to say.
+L: I'd ___ he's around forty years old. [diria] = say | Chutar: I'd say.
+M: It's ___ five o'clock. Not exactly, but close. {exactly/roughly*/sharp} | Aproximadamente = roughly.
+E: I guess that she has about 30 years. => I guess she's about 30. / I guess she's about thirty years old. | Idade com BE.
+T: É difícil dizer. => It's hard to say. / It's difficult to say. | Difícil dizer = hard to say.
+F: Olhe uma foto e faça três chutes sobre ela (idade, lugar, época).
+
+# 167
+C: No painel de voos, uma barra de certeza vai de 0 a 100%: It's CERTAIN the flight will leave. It's PROBABLY delayed. It MIGHT be cancelled. There's NO WAY we'll make it. Cada palavra é um degrau da barra.
+A: Barra de certeza = possibility, probability, certainty ; Certainly, probably, possibly ; No way = impossível
+R: 100% = definitely, certainly, I'm sure ; 75% = probably, likely ; 50% = possibly, might, may, perhaps ; 0% = definitely not, no way, there's no chance
+P: certainly = SÂR-ten-li ; possibly = PÓ-si-bli ; probability = pro-ba-BÍ-li-ti ; chance = tchéns
+X: The flight will definitely leave today. | It will probably be delayed. | It might possibly be cancelled. | There's no way we'll make our connection.
+L: There's no ___ we'll arrive on time. [jeito] = way | Impossível: There's no way.
+M: I'm 75% sure. It will ___ rain. {definitely/probably*/possibly not} | 75% = probably.
+E: Probably it will rain tomorrow. => It will probably rain tomorrow. | Probably vem depois de will.
+T: Ele certamente vai gostar. => He will definitely like it. / He'll certainly like it. | Certamente = definitely ou certainly.
+F: Diga o quanto você tem certeza de três coisas sobre o próximo ano.
+
+# 168
+C: No balcão do check-in, uma mala chega quebrada: the zipper is BROKEN, the wheel is MISSING, there's a SCRATCH on it. O passageiro reclama: It doesn't work properly. I'd like a refund or a replacement.
+A: Mala quebrada = faulty goods ; Broken, missing, scratched ; Refund ou replacement
+R: defeitos = broken, cracked, scratched, torn, stained, missing ; não funciona = It doesn't work properly. It keeps stopping. ; reclamar = I'd like to make a complaint. ; solução = refund, replacement, repair, exchange
+P: faulty = FÓL-ti ; scratched = scrétcht ; torn = tórn ; replacement = ri-PLÊIS-ment
+X: The zipper on my suitcase is broken. | There's a scratch on the screen. | It doesn't work properly. | I'd like a refund or a replacement.
+L: One of the buttons is ___. It's not there. [faltando] = missing | Faltando = missing.
+M: My new shirt has a hole. It's ___. {stained/torn*/scratched} | Rasgado = torn.
+E: The phone is not working well, it keeps to stop. => The phone is not working well, it keeps stopping. / The phone isn't working properly, it keeps stopping. | Keep + ING.
+T: Eu gostaria de fazer uma reclamação. => I'd like to make a complaint. / I would like to make a complaint. | Reclamação = complaint.
+F: Escreva uma reclamação sobre um produto com defeito que você comprou.
+
+# 169
+C: Na janela do quarto de hotel, dois cartões-postais: um real (IF it's sunny tomorrow, WE'LL go to the beach) e um imaginário (IF I WON the lottery, I'D buy this hotel). Real = 1º condicional. Imaginário = 2º condicional.
+A: Postal real = 1º condicional (if + presente, will) ; Postal imaginário = 2º condicional (if + passado, would) ; If I were...
+R: 1º real = If + presente, will + verbo (If it rains, we'll stay in) ; 2º imaginário = If + passado, would + verbo (If I had money, I'd travel) ; BE no 2º = If I were you, If she were here ; diferença = 1º é possível; 2º é improvável ou impossível
+P: would = uud ; lottery = LÓ-te-ri ; were = uâr ; I'd = áid
+X: If it's sunny tomorrow, we'll go to the beach. | If I won the lottery, I'd buy a house. | If I were you, I'd take the train. | What would you do if you lost your passport?
+L: If I ___ more time, I'd learn to surf. [tivesse] = had | 2º condicional: If + passado.
+M: If she studies hard, she ___ the test. {would pass/will pass*/passed} | Possível (1º): will pass.
+E: If I would have money, I would travel more. => If I had money, I would travel more. / If I had money, I'd travel more. | No IF do 2º condicional, passado simples (sem would).
+T: Se eu fosse rico, moraria na praia. => If I were rich, I'd live by the beach. / If I were rich, I would live near the beach. | 2º condicional: If I were.
+F: Escreva uma frase com o 1º e uma com o 2º condicional sobre viagens.
+
+# 170
+C: No portão de embarque, o locutor anuncia com advérbios: The flight is SLIGHTLY delayed. Please board QUICKLY and QUIETLY. The plane is ALMOST full. Os advérbios ajustam o volume e o jeito da mensagem.
+A: Locutor = adverbs of manner and modifiers ; Slightly, almost, completely ; Quickly, quietly
+R: modo = quickly, carefully, quietly, politely (como) ; intensidade = slightly, fairly, rather, completely, totally ; quase = almost, nearly, hardly ; posição = modo depois do verbo; modificador antes do adjetivo
+P: slightly = SLÁIT-li ; politely = po-LÁIT-li ; nearly = NÍR-li ; completely = kom-PLÍT-li
+X: The flight is slightly delayed. | Please board quickly and quietly. | The plane is almost full. | I completely forgot about the meeting.
+L: The hotel was ___ empty. Only a few guests. [quase] = almost / nearly | Quase = almost.
+M: She answered the question very ___. {polite/politely*/politeness} | Como respondeu? Advérbio: politely.
+E: The room was complete dark. => The room was completely dark. | Para modificar o adjetivo, use o advérbio: completely.
+T: Eu quase perdi o voo. => I almost missed the flight. / I nearly missed my flight. | Quase = almost.
+F: Descreva sua última viagem usando três advérbios.
+
+# 171
+C: Na poltrona do avião, três passageiros descrevem a mesma pessoa magra com palavras de sabores diferentes: SLIM (elogio), THIN (neutro), SKINNY (crítica). Cada palavra carrega uma cor: positiva, neutra ou negativa.
+A: Três sabores = conotação ; Slim (+), thin (=), skinny (−) ; Mesma ideia, impressão diferente
+R: positivo x negativo = slim x skinny, confident x arrogant, thrifty x stingy ; neutro = thin, careful with money ; idade = elderly (respeitoso) x old ; escolha = a conotação muda como a pessoa se sente
+P: skinny = SKÍ-ni ; stingy = STÍN-dji ; thrifty = THRÍF-ti ; confident = KÓN-fi-dent
+X: She's slim and very elegant. | He's careful with money, not stingy. | My grandfather is elderly but active. | She's confident, not arrogant.
+L: He never spends money on anyone. He's so ___! [pão-duro] = stingy / cheap | Negativo: stingy.
+M: Which word is a compliment? {skinny/slim*/bony} | Elogio: slim.
+E: Your daughter is very skinny and beautiful. => Your daughter is very slim and beautiful. | Para elogiar, slim soa melhor.
+T: Ela é muito confiante. => She's very confident. / She is very self-confident. | Confiante = confident (positivo).
+F: Descreva a mesma pessoa de forma positiva e de forma negativa.
+
+# 172
+C: No balcão do check-in, um passageiro está na fila HÁ DUAS HORAS e continua lá: I'VE BEEN WAITING for two hours! O relógio mostra a duração de algo que começou no passado e ainda está rolando: have been + ING.
+A: Fila que não acaba = Present Perfect Continuous ; Have been + ING ; For e since com duração
+R: forma = have, has + been + ING (I've been waiting) ; uso = ação que começou no passado e continua, com foco na duração ; pergunta = How long have you been waiting? ; resultado visível = You're wet! Have you been swimming?
+P: been waiting = bín UÊI-tin ; how long = ráu lóng ; lately = LÊIT-li ; recently = RÍ-sent-li
+X: I've been waiting for two hours. | How long have you been learning English? | She's been working here since 2020. | Your eyes are red. Have you been crying?
+L: We ___ been traveling for three weeks. [temos] = have / 've | Have + been + ING.
+M: How long ___ she been living in London? {have/has*/is} | She: has been.
+E: I am waiting here since 10 o'clock. => I have been waiting here since 10 o'clock. / I've been waiting here since 10 o'clock. | Começou no passado e continua: have been + ING.
+T: Faz uma hora que está chovendo. => It's been raining for an hour. / It has been raining for an hour. | Duração até agora: has been + ING.
+F: Diga há quanto tempo você vem fazendo três coisas da sua vida.
+
+# 173
+C: No painel de voos, as fotos dos destinos têm legendas de dois tipos: LOOKS + adjetivo (Rome looks beautiful) e LOOKS LIKE + substantivo (That cloud looks like a dragon). Adjetivo sem like; substantivo com like.
+A: Legendas das fotos ; Look + adjetivo ; Look like + substantivo
+R: look + adjetivo = You look tired. It looks expensive. ; look like + substantivo = She looks like her mother. It looks like a castle. ; look like + frase = It looks like it's going to rain. ; outros sentidos = sound, smell, taste, feel + adjetivo ou like
+P: looks like = lúks láik ; castle = KÉ-sou ; sounds = sáundz ; smells = smélz
+X: Rome looks beautiful at night. | That cloud looks like a dragon. | She looks like her mother. | It looks like it's going to rain.
+L: You look ___ your father. You have the same eyes. [com] = like | Parecido com pessoa: look like.
+M: This hotel looks ___. {like expensive/expensive*/as expensive} | Look + adjetivo, sem like.
+E: You look like tired. => You look tired. | Adjetivo sem like.
+T: Parece que vai nevar. => It looks like it's going to snow. | Parece que = It looks like + frase.
+F: Descreva três fotos de viagem usando looks e looks like.
+
+# 174
+C: Na janela do quarto de hotel, três chaves abrem a porta de formas diferentes: CAN (habilidade geral), BE ABLE TO (todos os tempos) e MANAGE TO (conseguiu com esforço). A porta emperrada só abriu com MANAGE TO.
+A: Três chaves = can, be able to, manage to ; Manage to = conseguir com esforço ; Couldn't x didn't manage
+R: can = habilidade agora (I can speak French) ; be able to = outros tempos (I'll be able to come) ; manage to = conseguiu apesar da dificuldade (I managed to find a taxi) ; was able to = conseguiu numa situação específica
+P: manage = MÉ-nidj ; managed = MÉ-nidjd ; able = ÊI-bou ; despite = dis-PÁIT
+X: I can speak a little French. | I managed to find a taxi in the rain. | Will you be able to come? | We didn't manage to get tickets.
+L: After two hours, I finally ___ to open the window. [consegui] = managed | Com esforço: managed to.
+M: Next year, I ___ to speak English fluently. {can/will be able*/manage} | Futuro: will be able to.
+E: I managed open the door. => I managed to open the door. | Manage TO + verbo.
+T: Não conseguimos pegar o último ônibus. => We didn't manage to catch the last bus. / We couldn't catch the last bus. | Não conseguir = didn't manage to.
+F: Conte uma situação difícil em que você conseguiu algo usando manage to.
+
+# 175
+C: No portão de embarque, duas fotos em sequência: na segunda, você chega correndo e o avião já tinha partido: When I arrived, the plane HAD ALREADY LEFT. HAD + particípio mostra o passado do passado.
+A: Avião que já tinha partido = Past Perfect ; Had + particípio ; Already, before, by the time
+R: forma = had + particípio (I had eaten, she had left) ; uso = ação anterior a outra no passado ; marcadores = already, before, by the time, when, after ; negativa = hadn't (I hadn't seen it before)
+P: had left = réd léft ; already = ól-RÉ-di ; by the time = bái dhâ táim ; hadn't = RÉ-dent
+X: When I arrived, the plane had already left. | She had never flown before that trip. | By the time we got there, the shop had closed. | I realized I had forgotten my passport.
+L: By the time we arrived, the movie had ___. [começado] = started / begun | Past Perfect: had + particípio.
+M: I ___ never seen snow before I went to Canada. {have/had*/was} | Antes de outro passado: had.
+E: When I got home, my wife already cooked dinner. => When I got home, my wife had already cooked dinner. | Ação anterior: had + particípio.
+T: Eu nunca tinha viajado de avião antes. => I had never traveled by plane before. / I'd never flown before. | Nunca tinha = had never.
+F: Conte algo que já tinha acontecido quando você chegou a algum lugar.

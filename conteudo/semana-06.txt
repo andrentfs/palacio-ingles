@@ -1,0 +1,421 @@
+// Semana 6 — Clínica, Academia e Bem-Estar: Porta da clínica, Maca do consultório, Mesa do médico, Espelho da academia, Janela do spa
+
+# 176
+C: Na porta da clínica, a sala de espera tem folhetos de viagem coloridos: STUNNING beaches, BREATHTAKING views, an ALL-INCLUSIVE resort. Os folhetos exageram tudo com adjetivos fortes para vender.
+A: Folhetos de viagem = linguagem de brochura ; Stunning, breathtaking ; All-inclusive, package holiday
+R: adjetivos de folheto = stunning, breathtaking, unspoiled, picturesque, luxurious ; pacotes = package holiday, all-inclusive, half board, full board ; atrações = within walking distance, a stone's throw from the beach ; persuadir = Don't miss... Discover... Escape to...
+P: breathtaking = BRÉTH-têi-kin ; picturesque = pik-tchâ-RÉSK ; luxurious = lâg-JÚ-riâs ; inclusive = in-KLÚ-siv
+X: Enjoy breathtaking views of the sea. | The resort is all-inclusive. | The hotel is within walking distance of the beach. | Discover the picturesque old town.
+L: The hotel is just a stone's ___ from the beach. [arremesso] = throw | A stone's throw = pertinho.
+M: Meals and drinks are included. It's ___. {half board/all-inclusive*/self-catering} | Tudo incluído = all-inclusive.
+E: The views are very breathtaking. => The views are absolutely breathtaking. / The views are breathtaking. | Adjetivo forte não usa very.
+T: O hotel fica a uma curta caminhada da praia. => The hotel is within walking distance of the beach. / The hotel is a short walk from the beach. | Dá para ir a pé = within walking distance.
+F: Escreva o texto de um folheto de viagem para a sua cidade.
+
+# 177
+C: Na maca do consultório, o médico examina com estetoscópio e vai nomeando: You've got an infection. It's nothing serious. You'll need antibiotics. Na parede, um cartaz: symptoms, diagnosis, treatment, recovery.
+A: Maca do consultório = illness ; Symptoms, diagnosis, treatment ; Recover, get over
+R: doenças = an infection, a virus, an allergy, asthma, diabetes ; médico = examine, diagnose, prescribe, give an injection ; tratamento = take antibiotics, have an operation, get vaccinated ; recuperar = recover from, get over, feel better
+P: diagnosis = dai-ag-NÔU-sis ; antibiotics = én-ti-bai-Ó-tiks ; recovery = ri-KÂ-ve-ri ; allergy = É-lâr-dji
+X: The doctor examined me carefully. | It's just a virus. It's nothing serious. | He prescribed antibiotics. | It took me a week to get over the flu.
+L: It took her two weeks to ___ from the surgery. [recuperar] = recover | Recuperar-se = recover from.
+M: The doctor ___ me some medicine. {prescribed*/described/subscribed} | Receitar = prescribe.
+E: I'm allergic of peanuts. => I'm allergic to peanuts. | Alérgico A = allergic to.
+T: Não é nada grave. => It's nothing serious. | Nada grave = nothing serious.
+F: Descreva uma doença que você teve: sintomas, diagnóstico e tratamento.
+
+# 178
+C: Na mesa do médico, um nutricionista cozinha ao vivo enquanto explica: chop the vegetables, steam the broccoli, grill the fish, season with salt. Cada técnica é mais saudável que fritar: deep-fry.
+A: Nutricionista cozinhando = cooking ; Steam, grill, roast, stir-fry ; Season, chop, peel
+R: técnicas = boil, steam, grill, roast, bake, fry, stir-fry ; preparar = chop, slice, peel, grate, mix, season ; ponto = raw, rare, well done, overcooked ; receita = ingredients, recipe, serves four
+P: steam = stím ; roast = rôust ; grate = grêit ; overcooked = ôu-vâr-KÚKT
+X: Chop the onions and garlic. | Steam the broccoli for five minutes. | Season the fish with salt and lemon. | This recipe serves four people.
+L: ___ the carrots before you cut them. [descascar] = Peel | Descascar = peel.
+M: Cooking food with hot water vapor is called ___. {boiling/steaming*/frying} | No vapor = steam.
+E: Fry the onion until it's gold. => Fry the onion until it's golden. | A cor do alimento dourado = golden.
+T: Rale o queijo e coloque por cima. => Grate the cheese and put it on top. | Ralar = grate.
+F: Escreva uma receita saudável em 5 passos.
+
+# 179
+C: No espelho da academia aparece o reflexo de um apartamento inteiro: um sofá-cama (sofa bed), uma cômoda (chest of drawers), uma estante (bookcase) e eletrodomésticos com selo de energia: energy-efficient.
+A: Reflexo do apartamento = furniture and appliances ; Chest of drawers, bookcase ; Energy-efficient
+R: móveis = sofa bed, armchair, chest of drawers, bookcase, bedside table, desk ; eletrodomésticos = fridge, freezer, oven, dishwasher, tumble dryer ; descrever = built-in, foldable, energy-efficient, second-hand ; mobiliado = furnished, unfurnished
+P: drawers = drórz ; armchair = ÁRM-tchér ; furnished = FÂR-nisht ; efficient = i-FÍ-xent
+X: The apartment is fully furnished. | I keep my clothes in a chest of drawers. | We bought an energy-efficient fridge. | The desk is foldable.
+L: The flat comes ___, with a bed and a sofa. [mobiliado] = furnished | Mobiliado = furnished.
+M: Where do you keep your books? {In a chest of drawers/On a bookcase*/In the fridge} | Estante de livros = bookcase.
+E: We bought new furnitures for the living room. => We bought new furniture for the living room. | Furniture é incontável: sem S.
+T: Comprei uma poltrona usada. => I bought a second-hand armchair. / I bought a used armchair. | Usado = second-hand.
+F: Descreva os móveis e eletrodomésticos do seu quarto ou cozinha.
+
+# 180
+C: Na janela do spa, uma tela de relaxamento troca de gênero a cada respiração: a thriller, a romantic comedy, a documentary, a sitcom, a biography. O terapeuta pergunta: What kind of stories do you enjoy?
+A: Tela de relaxamento = tipos de livros, filmes e TV ; Thriller, sitcom, documentary ; Plot, cast, ending
+R: filmes = thriller, horror, comedy, drama, sci-fi, animation, documentary ; TV = sitcom, series, reality show, soap opera, talk show ; livros = novel, biography, short stories, self-help ; comentar = The plot was gripping. The ending was predictable.
+P: thriller = THRÍ-lâr ; documentary = dó-kiu-MÉN-ta-ri ; sitcom = SÍT-kóm ; gripping = GRÍ-pin
+X: I love psychological thrillers. | That sitcom always makes me laugh. | The plot was really gripping. | The ending was too predictable.
+L: I watched a ___ about the ocean. It was very informative. [documentário] = documentary | Documentário = documentary.
+M: A funny TV series with the same characters in each episode is a ___. {thriller/sitcom*/biography} | Comédia de TV = sitcom.
+E: I'm reading a romance of Machado de Assis. => I'm reading a novel by Machado de Assis. | Romance (livro) = novel; de autor = by.
+T: O final foi muito previsível. => The ending was very predictable. | Previsível = predictable.
+F: Recomende um livro, filme ou série e diga do que trata, sem contar o final.
+
+# 181
+C: Na porta da clínica há uma delegacia improvisada. Um ladrão (thief) foi preso (arrested), vai a julgamento (trial) e recebe uma sentença (sentence): a fine ou prison. O policial anota: commit a crime, break the law.
+A: Delegacia improvisada = crime and punishment ; Commit, arrest, sentence ; Fine x prison
+R: crimes = theft, robbery, burglary, fraud, vandalism ; pessoas = thief, robber, burglar, witness, judge, lawyer ; processo = arrest, charge, trial, guilty, innocent ; punição = fine, community service, prison sentence
+P: burglar = BÂR-glâr ; guilty = GUÍL-ti ; trial = TRÁI-al ; witness = UÍT-nes
+X: The thief was arrested last night. | He was found guilty of fraud. | She had to pay a heavy fine. | The witness saw everything.
+L: He was ___ guilty and sent to prison. [considerado] = found | Ser considerado culpado = be found guilty.
+M: Someone who breaks into houses is a ___. {robber/burglar*/thief of house} | Ladrão de residência = burglar.
+E: He made a crime last year. => He committed a crime last year. | Cometer crime = commit a crime.
+T: Ela pagou uma multa por estacionar errado. => She paid a fine for parking illegally. / She got a parking fine. | Multa = fine.
+F: Explique em inglês qual seria uma punição justa para um crime comum.
+
+# 182
+C: Na maca do consultório, um "check-up" de países: o médico mede a saúde da democracia. Três órgãos aparecem: o Executive (governa), o Legislative (faz leis) e o Judiciary (julga). Separation of powers mantém o paciente saudável.
+A: Check-up de países = political systems ; Três poderes ; Checks and balances
+R: poderes = executive, legislative, judiciary ; sistemas = presidential, parliamentary, federal, one-party state ; cargos = president, prime minister, senator, congressman, mayor ; processos = pass a law, veto, impeach, hold elections
+P: legislative = LÉ-djis-lei-tiv ; judiciary = dju-DÍ-xi-é-ri ; impeach = im-PÍTCH ; federal = FÉ-de-ral
+X: Brazil is a federal presidential republic. | Congress passes the laws. | The president can veto a bill. | Elections are held every four years.
+L: Congress ___ a new law last week. [aprovou] = passed | Aprovar lei = pass a law.
+M: The power that judges laws is the ___. {executive/legislative/judiciary*} | Judiciário = judiciary.
+E: The elections are made every four years. => The elections are held every four years. | Realizar eleições = hold elections.
+T: O prefeito é eleito pelo povo. => The mayor is elected by the people. | Prefeito = mayor.
+F: Compare o sistema político do Brasil com o de outro país.
+
+# 183
+C: Na mesa do médico, um paciente recusa cada sugestão com educação: I'm afraid I can't. Thanks, but I'd rather not. That's kind of you, but... Cada recusa tem um amortecedor: agradecer, lamentar, explicar.
+A: Paciente que recusa = refusing ; I'm afraid I can't ; Agradecer + motivo
+R: suave = I'm afraid I can't. I'd rather not. ; agradecer antes = Thanks for asking, but... That's kind of you, but... ; motivo = I've got too much on. I'm not really into that. ; firme = No, thank you. I'm going to have to say no.
+P: afraid = a-FRÊID ; rather = RÉ-dhâr ; kind = káind ; unfortunately = ân-FÓR-tchu-net-li
+X: I'm afraid I can't make it. | Thanks for asking, but I'd rather not. | That's kind of you, but I'm busy. | Unfortunately, I have other plans.
+L: I'm ___ I can't help you this time. [receio] = afraid | Recusa educada: I'm afraid.
+M: A: Would you like more wine? B: ___ {No, I don't want./No, thanks. I'm fine.*/I refuse.} | Recusa educada e natural.
+E: I'm afraid I can't to go. => I'm afraid I can't go. | Depois de can't, verbo base.
+T: Infelizmente, não posso ir. => Unfortunately, I can't go. / Unfortunately, I can't make it. | Infelizmente = unfortunately.
+F: Recuse com educação um convite de trabalho no fim de semana.
+
+# 184
+C: No espelho da academia, um personal trainer resume o treino em 3 frases antes de você ir embora: TO SUM UP, today we worked legs. IN SHORT, you did great. OVERALL, you're improving. Resumo = poucas palavras, ideias principais.
+A: Resumo do treino = summarizing ; To sum up, in short ; Overall, basically
+R: abrir = To sum up..., In summary..., In short... ; geral = Overall..., All in all..., Basically... ; ideia central = The main point is... The bottom line is... ; conclusão = In conclusion...
+P: summarize = SÂ-ma-ráiz ; overall = ôu-vâr-ÓL ; basically = BÊI-si-kli ; bottom line = BÓ-tâm láin
+X: To sum up, we need more time. | In short, the project was a success. | Overall, I'm very happy with the results. | The bottom line is that we need more money.
+L: ___ all, it was a great day. [tudo somado] = All in | Resumindo = all in all.
+M: ___, the plan is good but expensive. {To summary/In short*/Shortly} | Em resumo = in short.
+E: Resuming, the meeting was productive. => To sum up, the meeting was productive. / In summary, the meeting was productive. | Resumindo = to sum up (resume é outra coisa).
+T: Em resumo, precisamos de mais pessoas. => In short, we need more people. / To sum up, we need more people. | Em resumo = in short.
+F: Resuma em três frases o seu último mês.
+
+# 185
+C: Na janela do spa, um paciente olha para trás no tempo e suspira: I WISH I HAD exercised more. I SHOULD HAVE eaten better. IF ONLY I HAD listened. Lamentar o passado: verbo dois passos atrás.
+A: Olhar para trás = expressing regret ; I wish I had + particípio ; Should have + particípio
+R: lamentar passado = I wish I had + particípio (I wish I had studied more) ; crítica a si = I should have + particípio (I should have called) ; forte = If only I had... ; arrependido = I regret + ING (I regret not going)
+P: regret = ri-GRÉT ; should have = XU-dâv ; if only = if ÔUN-li ; wish = uích
+X: I wish I had exercised more. | I should have called you yesterday. | If only I had listened to the doctor. | I regret not going to the party.
+L: I should ___ taken my medicine. [ter] = have | Should have + particípio.
+M: I wish I ___ harder at school. {studied/had studied*/have studied} | Lamento do passado: wish + had + particípio.
+E: I regret to not go to the party. => I regret not going to the party. | Regret + ING para arrependimento.
+T: Eu deveria ter dormido mais cedo. => I should have gone to bed earlier. / I should have slept earlier. | Deveria ter = should have.
+F: Escreva dois arrependimentos e o que você faria diferente.
+
+# 186
+C: Na porta da clínica, uma médica lê exames e tira conclusões: The results SUGGEST that..., THEREFORE you need rest. THIS MEANS THAT... Cada dado leva a uma conclusão, como uma seta.
+A: Exames = drawing conclusions ; Therefore, so ; This means that, it follows that
+R: conectar = therefore, so, as a result, consequently ; concluir = This means that..., It seems that..., The results suggest... ; certeza = It's clear that... There's no doubt that... ; cuidado = It's too early to say. We can't conclude that...
+P: therefore = DHÉR-fór ; consequently = KÓN-se-kuent-li ; suggest = sâ-DJÉST ; conclude = kon-KLÚD
+X: The results suggest that you need more rest. | Therefore, we should start the treatment now. | This means that the diet is working. | It's too early to say.
+L: Sales fell. ___, we need a new plan. [portanto] = Therefore / So | Conclusão: therefore.
+M: The data ___ that people are sleeping less. {suggests*/suggest to/is suggesting to} | The data suggests that...
+E: Therefore that, we decided to stop. => Therefore, we decided to stop. | Therefore sozinho, com vírgula.
+T: Isso significa que precisamos de mais tempo. => This means that we need more time. / That means we need more time. | Isso significa que = this means that.
+F: A partir de um dado do seu dia a dia, tire uma conclusão em inglês.
+
+# 187
+C: Na maca do consultório, uma fileira de dominós de saúde: lack of sleep LEADS TO stress, stress CAUSES headaches, AS A RESULT you feel tired. Cada peça derruba a próxima: causa e efeito.
+A: Dominós de saúde = cause and effect ; Leads to, causes ; As a result, due to
+R: causa → efeito = cause, lead to, result in (Stress causes headaches) ; efeito ← causa = be caused by, result from, due to ; conectores = so, therefore, as a result, because of ; frase = That's why... This is because...
+P: cause = cóz ; result = ri-ZÂLT ; due to = diú tu ; lack = lék
+X: Lack of sleep can lead to stress. | Stress often causes headaches. | The delay was due to bad weather. | As a result, I felt tired all day.
+L: Too much sugar can ___ to health problems. [levar] = lead | Levar a = lead to.
+M: The accident was caused ___ the rain. {of/by*/from} | Causado por = caused by.
+E: Because of I was sick, I stayed home. => Because I was sick, I stayed home. / Because of my illness, I stayed home. | Because + frase; because of + substantivo.
+T: O jogo foi cancelado por causa da chuva. => The game was cancelled because of the rain. / The match was cancelled due to the rain. | Por causa de = because of.
+F: Explique as causas e os efeitos de um hábito ruim.
+
+# 188
+C: Na mesa do médico, cada remédio tem uma etiqueta de finalidade: TO reduce pain, IN ORDER TO sleep better, SO THAT you can breathe, FOR headaches. Finalidade responde: para quê?
+A: Etiquetas dos remédios = stating purpose ; To + verbo ; So that + frase ; For + substantivo
+R: to + verbo = I exercise to stay healthy. ; in order to = mais formal (in order to reduce costs) ; so that + frase = I go to bed early so that I can wake up fresh. ; for + substantivo = This cream is for dry skin.
+P: purpose = PÂR-pâs ; reduce = ri-DIÚS ; in order to = in ÓR-dâr tu ; breathe = brídh
+X: I exercise to stay healthy. | She takes vitamins in order to feel better. | I go to bed early so that I can wake up fresh. | This cream is for dry skin.
+L: I went to the pharmacy ___ buy some medicine. [para] = to | Finalidade com verbo: to.
+M: I'm saving money ___ I can travel next year. {for/so that*/to} | Finalidade com frase completa: so that.
+E: I went to the gym for lose weight. => I went to the gym to lose weight. | Finalidade com verbo: to, não for.
+T: Ela estuda inglês para conseguir um emprego melhor. => She studies English to get a better job. / She studies English in order to get a better job. | Para + verbo = to.
+F: Diga três coisas que você faz e com qual finalidade.
+
+# 189
+C: No espelho da academia, um halterofilista levanta palavras pesadas para dar ênfase: I DO love this place! It was SUCH a good class. WHAT I need is rest. The thing that matters IS consistency. Ênfase aumenta o peso da frase.
+A: Halterofilista = emphasizing ; Do, does, did + verbo ; What I need is...
+R: auxiliar enfático = I do like it! She did call me! ; frase clivada = What I need is a holiday. It was Ana who called. ; intensificadores = really, absolutely, such, so ; repetição = It's very, very important.
+P: emphasize = ÉM-fa-sáiz ; matter = MÉ-târ ; consistency = kon-SÍS-ten-si ; absolutely = ÉB-so-lut-li
+X: I do love this gym! | What I need is a good night's sleep. | It was Ana who called you. | It was such a great class!
+L: I ___ want to go, but I can't. [enfático] = do | Ênfase no presente: I do want.
+M: ___ I need is a holiday. {That/What*/Which} | Frase clivada: What I need is...
+E: I did called you yesterday! => I did call you yesterday! | Depois do did enfático, verbo base.
+T: O que eu mais gosto é a piscina. => What I like most is the pool. / What I like the most is the pool. | Ênfase: What I like most is...
+F: Escreva três frases enfáticas sobre algo que você ama.
+
+# 190
+C: Na janela do spa, dois roupões diferentes no cabide: o americano com HAVE (I have a towel, Do you have...?) e o britânico com HAVE GOT (I've got a towel, Have you got...?). Mesmo significado de posse, estilos diferentes.
+A: Dois roupões = have x have got ; Have got = britânico e informal ; Ações = só have (have lunch)
+R: posse = I have a car = I've got a car ; pergunta = Do you have...? = Have you got...? ; negativa = I don't have = I haven't got ; ações = só have (have breakfast, have a shower, have fun)
+P: I've got = áiv gót ; haven't = RÉ-vent ; towel = TÁU-el ; shower = XÁU-âr
+X: I've got two sisters. | Have you got a pen? | She doesn't have a car. | Let's have lunch together.
+L: ___ you got any questions? [tem] = Have | Pergunta com have got: Have you got...?
+M: I ___ got time today. {don't have/haven't*/hasn't} | Negativa com I: haven't got.
+E: Do you have got a towel? => Have you got a towel? / Do you have a towel? | Não misture do com have got.
+T: Eu tenho dor de cabeça. => I've got a headache. / I have a headache. | Ter (sintoma) = have ou have got.
+F: Escreva três frases sobre o que você tem, uma com have e duas com have got.
+
+# 191
+C: Na porta da clínica, um segurança com duas placas: ALLOWED TO (pode, há permissão) e SUPPOSED TO (deveria, é o esperado, mas nem sempre acontece). You're not allowed to use your phone. You're supposed to arrive 15 minutes early.
+A: Placa ALLOWED TO = permissão ; Placa SUPPOSED TO = expectativa ou regra que se espera ; Not allowed = proibido
+R: permissão = be allowed to (We're allowed to bring a friend) ; proibição = not be allowed to (You aren't allowed to smoke) ; expectativa = be supposed to (I'm supposed to rest, but...) ; passado = was supposed to = era para (He was supposed to call me)
+P: allowed = a-LÁUD ; supposed = sâ-PÔUZD ; was supposed to = uóz sâ-PÔUZ-tu ; early = ÂR-li
+X: You aren't allowed to use your phone here. | You're supposed to arrive fifteen minutes early. | Are we allowed to bring food? | He was supposed to call me yesterday.
+L: I'm ___ to rest, but I keep working. [deveria] = supposed | Expectativa não cumprida: supposed to.
+M: Visitors ___ allowed to enter after 8 p.m. {aren't*/don't/isn't} | Visitors: aren't allowed.
+E: We don't allowed to park here. => We aren't allowed to park here. / We're not allowed to park here. | Be allowed to, com o verbo BE.
+T: Era para ele chegar às oito. => He was supposed to arrive at eight. | Era para = was supposed to.
+F: Escreva duas regras de uma academia com allowed e uma expectativa com supposed to.
+
+# 192
+C: Na maca do consultório, o médico conta comprimidos. A FEW pills (alguns, o suficiente) e FEW pills (poucos, quase nada) para contáveis; A LITTLE water (um pouco) e LITTLE water (pouca, insuficiente) para incontáveis. O A deixa o copo meio cheio.
+A: Comprimidos contáveis = few, a few ; Água incontável = little, a little ; Com A = positivo, sem A = negativo
+R: contáveis = a few (alguns: I have a few friends) e few (poucos: few people came) ; incontáveis = a little (um pouco: a little time) e little (pouco: little time) ; tom = com A é positivo; sem A é negativo ; formal = very few, very little
+P: few = fiú ; little = LÍ-tou ; pills = pilz ; plenty = PLÉN-ti
+X: I have a few questions. | There's a little water left. | Very few people came to the meeting. | We have little time, so hurry up.
+L: Can I have ___ sugar in my coffee? [um pouco] = a little | Incontável e positivo: a little.
+M: The class was empty. ___ students came. {A few/Few*/A little} | Negativo e contável: few.
+E: I need a few informations. => I need a little information. / I need some information. | Information é incontável: a little.
+T: Tenho alguns amigos em Londres. => I have a few friends in London. / I've got a few friends in London. | Alguns (contável) = a few.
+F: Escreva duas frases com a few e duas com a little sobre a sua semana.
+
+# 193
+C: Na mesa do médico, três frascos de remédio para contrastes: ALTHOUGH (+ frase), DESPITE (+ substantivo ou ING) e IN SPITE OF (+ substantivo ou ING). Despite the pain, he ran. Although he was in pain, he ran.
+A: Três frascos = contraste ; Although + frase ; Despite, in spite of + substantivo ou ING
+R: although = + sujeito e verbo (Although it was cold, we swam) ; despite = + substantivo ou ING (Despite the cold, we swam) ; in spite of = igual a despite (In spite of being tired, she trained) ; despite the fact that = + frase
+P: despite = dis-PÁIT ; in spite of = in SPÁIT ov ; although = ól-DHÔU ; pain = pêin
+X: Although he was in pain, he finished the race. | Despite the pain, he finished the race. | In spite of being tired, she went to the gym. | Despite the fact that it rained, we had fun.
+L: ___ the rain, we went for a walk. [apesar da] = Despite / In spite of | Com substantivo: despite.
+M: ___ she was sick, she went to work. {Despite/Although*/In spite of} | Com frase completa: although.
+E: Despite of the traffic, we arrived on time. => Despite the traffic, we arrived on time. / In spite of the traffic, we arrived on time. | Despite sem OF.
+T: Apesar de estar cansado, ele treinou. => Despite being tired, he trained. / Although he was tired, he worked out. | Despite + ING.
+F: Escreva três frases de contraste sobre sua rotina de saúde.
+
+# 194
+C: No espelho da academia, o reflexo sempre devolve uma perguntinha no fim da frase: It's hot today, ISN'T IT? You don't smoke, DO YOU? Frase positiva, tag negativa; frase negativa, tag positiva.
+A: Reflexo que pergunta = question tags ; Positiva + tag negativa ; Mesmo auxiliar da frase
+R: frase positiva = tag negativa (You're tired, aren't you?) ; frase negativa = tag positiva (She can't swim, can she?) ; sem auxiliar = use do, does, did (You live here, don't you?) ; especiais = I'm right, aren't I? Let's go, shall we?
+P: isn't it = Í-zent it ; aren't I = ÁR-ent ai ; shall we = xél uí ; don't you = DÔUN-tchu
+X: It's hot today, isn't it? | You don't smoke, do you? | She can swim, can't she? | You went to the gym yesterday, didn't you?
+L: You like yoga, ___ you? [tag] = don't | Present Simple positivo: don't you?
+M: She hasn't finished yet, ___? {hasn't she/has she*/did she} | Negativa com has: has she?
+E: You are a doctor, isn't it? => You are a doctor, aren't you? | A tag repete o auxiliar e o sujeito: aren't you.
+T: Vamos começar, certo? => Let's start, shall we? | Let's... shall we?
+F: Escreva quatro frases com question tags para puxar conversa na academia.
+
+# 195
+C: Na janela do spa, um calendário avança até o futuro e mostra a duração: By next June, I WILL HAVE BEEN WORKING here for ten years. Will have been + ING mede quanto tempo algo vai estar acontecendo num ponto do futuro.
+A: Calendário do futuro = Future Perfect Continuous ; Will have been + ING ; By + data futura, for + duração
+R: forma = will have been + ING (I will have been living here for 5 years) ; uso = duração até um ponto no futuro ; marcadores = by + tempo futuro, for + duração ; foco = quanto tempo a ação estará em andamento
+P: will have been = uíl-âv-bín ; by next year = bái nékst iír ; for ten years = fór tén iírz ; working = UÔR-kin
+X: By June, I will have been working here for ten years. | She'll have been running for three hours by noon. | Next month we will have been living here for a year. | How long will you have been studying by then?
+L: By 2030, I will ___ been teaching for twenty years. [ter] = have | Will have been + ING.
+M: By 6 p.m., we ___ waiting for four hours. {will be/will have been*/have been} | Duração até ponto futuro: will have been.
+E: By next year, I will have been work here for 5 years. => By next year, I will have been working here for 5 years. | Will have been + ING.
+T: Em dezembro, vou estar estudando inglês há um ano. => In December, I will have been studying English for a year. / By December, I'll have been studying English for a year. | Duração até o futuro.
+F: Escreva duas frases sobre durações que você vai completar no futuro.
+
+# 196
+C: Na porta da clínica, um paciente chega suado ao consultório. A enfermeira deduz o que vinha acontecendo antes: He HAD BEEN RUNNING. She was tired because she HAD BEEN WORKING all night. Had been + ING = duração antes de outro passado.
+A: Paciente suado = Past Perfect Continuous ; Had been + ING ; Duração antes de outro momento passado
+R: forma = had been + ING (She had been working for hours) ; uso = ação longa antes de outro ponto no passado ; causa visível = He was wet because he had been swimming. ; com for e since = I had been waiting for an hour when she arrived.
+P: had been = réd bín ; sweaty = SUÉ-ti ; exhausted = ig-ZÓS-tid ; waiting = UÊI-tin
+X: He was sweaty because he had been running. | I had been waiting for an hour when she arrived. | She was tired because she had been working all night. | How long had you been living there?
+L: Her eyes were red. She had ___ crying. [estado] = been | Had been + ING.
+M: When I arrived, they ___ for two hours. {were waiting/had been waiting*/have been waiting} | Duração antes de outro passado: had been waiting.
+E: I was tired because I had been work all day. => I was tired because I had been working all day. | Had been + ING.
+T: Fazia anos que ele estava doente. => He had been sick for years. / He had been ill for years. | Duração antes do passado.
+F: Conte uma situação em que você estava cansado e explique o que vinha fazendo.
+
+# 197
+C: Na maca do consultório, uma árvore genealógica médica mostra laços e relações: stepfather, half-brother, in-laws, ex-wife. O médico pergunta: Do you get along with your family? Who are you close to?
+A: Árvore genealógica médica = family relationships ; Step, half, in-law ; Get along, be close to
+R: famílias novas = stepmother, stepson, half-sister, ex-husband ; casamento = in-laws, mother-in-law, brother-in-law ; relação = get along with, be close to, fall out with, take after ; momentos = raise, bring up, grow apart
+P: stepfather = STÉP-fá-dhâr ; in-laws = IN-lóz ; get along = guét a-LÓNG ; take after = têik ÁF-târ
+X: I get along really well with my sister. | She takes after her mother. | My in-laws live nearby. | He was brought up by his grandparents.
+L: I really take ___ my father. We're very similar. [puxei] = after | Puxar a alguém = take after.
+M: My mother's husband, but not my father, is my ___. {half-father/stepfather*/father-in-law} | Padrasto = stepfather.
+E: I get along good with my boss. => I get along well with my boss. | Get along well with.
+T: Ela foi criada pela avó. => She was brought up by her grandmother. / She was raised by her grandmother. | Criar = bring up ou raise.
+F: Descreva sua relação com três pessoas da sua família.
+
+# 198
+C: Na mesa do médico, um veterinário atende ao lado: um cachorro abana o rabo (wag its tail), um gato ronrona (purr), um papagaio fala. O veterinário explica: Pets need care, vaccines and walks.
+A: Veterinário ao lado = pets and animals ; Wag, purr, bark ; Take care of, walk the dog
+R: cuidar = feed, walk the dog, take to the vet, adopt, look after ; sons = bark, purr, meow, tweet, roar ; partes = tail, paw, fur, feathers, claws ; abrigo = shelter, adopt, stray dog
+P: purr = pâr ; paw = pó ; shelter = XÉL-târ ; stray = strêi
+X: My dog always wags its tail. | I adopted a cat from a shelter. | Who's going to walk the dog? | The cat is purring on the sofa.
+L: I need to ___ the dog to the vet. [levar] = take | Levar ao veterinário = take to the vet.
+M: A dog ___ when a stranger comes. {purrs/barks*/meows} | Cachorro late = barks.
+E: My dog is very cute, he loves when I scratch it's belly. => My dog is very cute, he loves when I scratch his belly. | Possessivo de it é its; para o pet, use his ou her.
+T: Adotei um cachorro de rua. => I adopted a stray dog. | Cachorro de rua = stray dog.
+F: Descreva um animal de estimação que você tem ou teve.
+
+# 199
+C: No espelho da academia, uma central de atendimento aparece refletida: Press 1 for billing. Your call is important to us. I'd like to cancel my subscription. Clientes reclamam, pedem reembolso e esperam na linha.
+A: Central de atendimento = consumer services ; Customer service, subscription ; Hold, cancel, refund
+R: contato = customer service, call center, hotline, live chat ; problemas = overcharged, wrong item, late delivery ; pedir = I'd like to cancel, to upgrade, to speak to a manager ; espera = Please hold. You're on hold.
+P: subscription = sâb-SKRÍP-xân ; overcharged = ôu-vâr-TCHÁRDJD ; hold = rôuld ; upgrade = ÂP-grêid
+X: I'd like to cancel my subscription. | I think I was overcharged. | Please hold the line. | Can I speak to a manager?
+L: I've been on ___ for twenty minutes! [espera] = hold | Na espera = on hold.
+M: They charged me twice. I was ___. {undercharged/overcharged*/charged over} | Cobrar a mais = overcharge.
+E: I want to talk with the responsible. => I'd like to speak to the person in charge. / I want to speak to a manager. | Responsável = the person in charge.
+T: Minha encomenda não chegou. => My order hasn't arrived. / My order didn't arrive. | Encomenda = order.
+F: Escreva o que você diria ao atendimento para resolver uma cobrança errada.
+
+# 200
+C: Na janela do spa, um folheto de hotel desdobra suas instalações: a gym, a heated pool, a sauna, a business center, free parking, 24-hour room service. O recepcionista pergunta: Is there anything else you need?
+A: Folheto de instalações = hotel facilities ; Pool, sauna, gym ; 24-hour, free, on-site
+R: instalações = gym, pool, spa, sauna, restaurant, bar, business center, laundry service ; serviços = room service, wake-up call, airport shuttle, concierge ; perguntar = Does the hotel have a pool? Is parking free? ; horários = The pool is open from 7 to 10.
+P: sauna = SÓ-na ; shuttle = XÂ-tou ; facilities = fa-SÍ-li-tiz ; heated = RÍ-tid
+X: Does the hotel have a heated pool? | Room service is available 24 hours. | Is there an airport shuttle? | The gym is open from six to ten.
+L: Is ___ free? I'm coming by car. [estacionamento] = parking | Estacionamento = parking.
+M: A bus that takes guests to the airport is a ___. {taxi/shuttle*/tour} | Traslado = shuttle.
+E: The hotel has a pool heated. => The hotel has a heated pool. | Adjetivo antes do substantivo.
+T: O café da manhã é servido das seis às dez. => Breakfast is served from six to ten. | Servido = served.
+F: Descreva as instalações do hotel ideal para você.
+
+# 201
+C: Na porta da clínica, um cirurgião de palavras opera com peças: prefixos na frente (UN, RE, MIS, OVER) e sufixos atrás (ABLE, NESS, IZE). Unhappy, redo, misunderstand, overwork, readable, kindness, modernize.
+A: Cirurgião de palavras = affixes ; Prefixos mudam o sentido ; Sufixos mudam a classe
+R: prefixos negativos = un, in, im, dis, ir (unhappy, impossible, dislike, irregular) ; prefixos de sentido = re (de novo), mis (errado), over (demais), under (de menos), pre (antes) ; sufixos = able, ful, less, ness, ment, ize, ly ; exemplos = rewrite, misunderstand, overcook, preview
+P: misunderstand = mis-ân-dâr-STÉND ; overwork = ôu-vâr-UÔRK ; irregular = i-RÉ-guiu-lâr ; modernize = MÓ-dâr-náiz
+X: I'm sorry, I misunderstood you. | Don't overwork yourself. | Please rewrite the last paragraph. | It's impossible to finish today.
+L: The steak is dry because I ___cooked it. [demais] = over | Cozinhou demais: overcooked.
+M: The opposite of honest is ___. {unhonest/dishonest*/inhonest} | Prefixo certo: dishonest.
+E: Your idea is unpossible. => Your idea is impossible. | Antes de P, o prefixo é IM: impossible.
+T: Por favor, refaça o exercício. => Please redo the exercise. / Please do the exercise again. | Fazer de novo = redo.
+F: Crie cinco palavras com prefixos e use duas em frases.
+
+# 202
+C: Na maca do consultório, palavras vêm em pares como gêmeos que nunca se separam: HEAVY rain (não strong rain), MAKE a decision, TAKE a break, STRONG coffee, FAST food. São as collocations: combinações naturais.
+A: Gêmeos inseparáveis = collocations ; Heavy rain, strong coffee ; Make, take, do + substantivo
+R: adjetivo + substantivo = heavy rain, strong coffee, high price, deep sleep ; verbo + substantivo = make a mistake, take a break, pay attention, catch a cold ; advérbio + adjetivo = highly recommended, deeply sorry ; dica = aprenda em blocos, não palavra por palavra
+P: heavy = RÉ-vi ; attention = a-TÉN-xân ; highly = RÁI-li ; deeply = DÍP-li
+X: There was heavy rain last night. | I need a strong coffee. | Please pay attention. | This restaurant is highly recommended.
+L: I always ___ a cold in winter. [pego] = catch / get | Pegar resfriado = catch a cold.
+M: We had ___ rain yesterday. {strong/heavy*/big} | Chuva forte = heavy rain.
+E: I need to do a decision. => I need to make a decision. | Tomar decisão = make a decision.
+T: Vamos fazer uma pausa. => Let's take a break. | Fazer pausa = take a break.
+F: Escreva cinco collocations que você usa no trabalho em frases completas.
+
+# 203
+C: Na mesa do médico, um medidor de pressão mede o estresse do trabalho: long hours, overtime, a heavy workload, flexible hours, a good work-life balance. O médico receita: Ask for remote work.
+A: Medidor de estresse = working conditions ; Workload, overtime ; Work-life balance, remote work
+R: condições = long hours, overtime, shifts, workload, deadline ; benefícios = health insurance, paid leave, flexible hours, remote work ; ambiente = supportive, stressful, toxic, friendly ; equilíbrio = work-life balance, burnout
+P: workload = UÔRK-lôud ; overtime = ÔU-vâr-taim ; insurance = in-XÚ-râns ; burnout = BÂRN-aut
+X: I have a heavy workload this month. | We often work overtime. | The company offers flexible hours. | Work-life balance is very important.
+L: I've been working too much. I think I'm close to ___. [esgotamento] = burnout | Esgotamento = burnout.
+M: Extra hours you work after your normal schedule are ___. {overwork/overtime*/extra time job} | Hora extra = overtime.
+E: My job gives me a good balance of work and life. => My job gives me a good work-life balance. | Expressão fixa: work-life balance.
+T: Trabalho de casa duas vezes por semana. => I work from home twice a week. / I work remotely twice a week. | De casa = from home.
+F: Descreva as condições do seu trabalho: horas, benefícios e ambiente.
+
+# 204
+C: No espelho da academia, o reflexo mostra o oposto: o lado esquerdo diz ON THE ONE HAND, the gym is expensive; o direito diz ON THE OTHER HAND, it's very good. No meio, WHEREAS e WHILE ligam os dois lados.
+A: Espelho de opostos = stating contrast ; On the one hand, on the other hand ; Whereas, while
+R: dois lados = On the one hand... On the other hand... ; comparação = whereas, while (I like running, whereas my wife prefers yoga) ; mesma frase = but, yet ; nova frase = However, Nevertheless, In contrast
+P: whereas = uér-ÉZ ; nevertheless = né-vâr-dhe-LÉS ; contrast = KÓN-trést ; hand = rénd
+X: On the one hand, the gym is expensive. | On the other hand, the classes are excellent. | I like running, whereas my wife prefers yoga. | The plan is risky. Nevertheless, we'll try.
+L: I love summer, ___ my sister prefers winter. [enquanto] = whereas / while | Comparação de contraste: whereas.
+M: It's expensive. On the ___ hand, it's very good. {another/other*/second} | On the OTHER hand.
+E: In the other hand, it's cheaper. => On the other hand, it's cheaper. | A preposição é ON.
+T: Por um lado, é longe; por outro, é tranquilo. => On the one hand, it's far; on the other hand, it's quiet. / On the one hand it's far, but on the other hand it's quiet. | Por um lado... por outro.
+F: Compare dois tipos de exercício usando on the one hand e whereas.
+
+# 205
+C: Na janela do spa, uma esteira de toalhas vai somando benefícios: The spa is relaxing. IN ADDITION, it's affordable. MOREOVER, the staff is kind. ON TOP OF THAT, there's free tea. Cada toalha empilha mais uma informação.
+A: Esteira de toalhas = adding information ; In addition, moreover ; On top of that, as well as
+R: informal = also, too, as well, plus, on top of that ; formal = in addition, moreover, furthermore ; dentro da frase = as well as, not only... but also ; posição = too e as well no fim; also antes do verbo
+P: moreover = mór-ÔU-vâr ; furthermore = FÂR-dhâr-mór ; addition = a-DÍ-xân ; affordable = a-FÓR-da-bou
+X: The spa is relaxing. In addition, it's affordable. | Moreover, the staff is very kind. | She speaks English as well as French. | It's not only cheap but also very good.
+L: The hotel is cheap. On ___ of that, breakfast is free. [além disso] = top | Além disso (informal) = on top of that.
+M: He is not only smart ___ also very kind. {and/but*/or} | Not only... but also.
+E: She speaks English and also French too. => She speaks English and also French. / She speaks English and French too. | Não use also e too juntos.
+T: Além disso, o preço é ótimo. => In addition, the price is great. / Moreover, the price is great. | Além disso = in addition, moreover.
+F: Convença alguém a ir ao seu lugar favorito, somando três argumentos.
+
+# 206
+C: Na porta da clínica, uma enfermeira acolhe quem recebeu má notícia: I'M SO SORRY TO HEAR THAT. THAT MUST BE HARD. IF THERE'S ANYTHING I CAN DO... Commiserating é mostrar empatia com palavras.
+A: Enfermeira acolhedora = commiserating ; I'm sorry to hear that ; That must be hard
+R: empatia = I'm so sorry to hear that. That must be really hard. ; leve = Oh no! What a shame! That's too bad. ; oferecer ajuda = If there's anything I can do, let me know. ; luto = My condolences. I'm sorry for your loss.
+P: condolences = kon-DÔU-len-siz ; shame = xêim ; loss = lós ; anything = É-ni-thin
+X: I'm so sorry to hear that. | That must be really hard for you. | What a shame! | If there's anything I can do, let me know.
+L: I'm sorry ___ hear about your accident. [de] = to | Sorry TO hear.
+M: A: I failed my driving test. B: ___ {Congratulations!/Oh no, that's too bad!*/Well done!} | Empatia com má notícia: That's too bad.
+E: I'm sorry for hear that. => I'm sorry to hear that. | Sorry TO hear.
+T: Sinto muito pela sua perda. => I'm sorry for your loss. / I'm so sorry for your loss. | Pêsames = I'm sorry for your loss.
+F: Escreva uma mensagem de apoio para um amigo que perdeu o emprego.
+
+# 207
+C: Na maca do consultório, o paciente não entendeu a receita e pede esclarecimento: Sorry, what do you mean by...? Could you say that again? So, you mean I should...? O médico repete: What I mean is...
+A: Receita confusa = clarifying ; What do you mean by...? ; So, you mean... ; What I mean is...
+R: pedir = Sorry, what do you mean by...? Could you explain that? Could you say that again? ; confirmar = So, you mean... Just to be clear... Do you mean...? ; esclarecer = What I mean is... In other words... Let me put it another way. ; soletrar = Could you spell that, please?
+P: clarify = KLÉ-ri-fái ; mean = mín ; spell = spél ; in other words = in Â-dhâr uôrdz
+X: Sorry, what do you mean by that? | Just to be clear, I take it twice a day? | What I mean is you need more rest. | In other words, it's not serious.
+L: Just to be ___, the meeting is at nine? [claro] = clear | Para confirmar: just to be clear.
+M: Sorry, could you ___ that, please? I didn't hear you. {repeat again/say again/say that again*} | Pedir para repetir: Could you say that again?
+E: What means this word? => What does this word mean? | Pergunta com DOES: What does it mean?
+T: Em outras palavras, precisamos esperar. => In other words, we need to wait. / In other words, we have to wait. | Em outras palavras = in other words.
+F: Escreva um diálogo pedindo esclarecimento sobre uma instrução confusa.
+
+# 208
+C: Na mesa do médico, os argumentos de um relatório estão numerados como fichas de prontuário: FIRSTLY..., SECONDLY..., MOREOVER..., FINALLY... Organizar os argumentos ajuda o ouvinte a seguir o raciocínio.
+A: Fichas numeradas = ordering arguments ; Firstly, secondly, finally ; To begin with, last but not least
+R: começar = Firstly, First of all, To begin with ; continuar = Secondly, Next, Then, Moreover ; terminar = Finally, Lastly, Last but not least ; concluir = In conclusion, To conclude
+P: firstly = FÂRST-li ; secondly = SÉ-kond-li ; lastly = LÉST-li ; conclude = kon-KLÚD
+X: First of all, exercise improves your mood. | Secondly, it helps you sleep better. | Last but not least, it's fun. | In conclusion, everyone should exercise.
+L: Last but not ___, I'd like to thank my team. [menos importante] = least | Por último, mas não menos importante = last but not least.
+M: ___, let me explain the problem. {Begin/To begin with*/Beginning} | Para começar = to begin with.
+E: At first, I'd like to talk about costs. Second, about time. => First, I'd like to talk about costs. Second, about time. / Firstly, I'd like to talk about costs. Secondly, about time. | Para ordenar argumentos: first ou firstly (at first = no começo de uma história).
+T: Em conclusão, o projeto é viável. => In conclusion, the project is viable. / To conclude, the project is feasible. | Em conclusão = in conclusion.
+F: Defenda uma ideia com três argumentos ordenados.
+
+# 209
+C: No espelho da academia, um treinador mostra exemplos de exercícios na tela: FOR EXAMPLE, squats. SUCH AS push-ups and lunges. LIKE running. TAKE yoga, FOR INSTANCE. Exemplos tornam a ideia concreta.
+A: Tela de exemplos = giving examples ; For example, for instance ; Such as, like, take... for instance
+R: frase nova = For example..., For instance... ; dentro da frase = such as, like (sports such as tennis) ; destacar = Take yoga, for instance. A good example of this is... ; escrito = e.g. (for example), i.e. (that is)
+P: instance = ÍNS-tâns ; such as = sâtch éz ; squats = skuóts ; lunges = lândjiz
+X: Some exercises, such as squats, are easy to do at home. | For example, you can walk to work. | Take yoga, for instance. | A good example of this is swimming.
+L: I love fruits ___ as mangoes and bananas. [como] = such | Dentro da frase: such as.
+M: Take my brother, ___ instance. {in/for*/by} | For instance.
+E: There are many sports, as football and tennis. => There are many sports, such as football and tennis. / There are many sports, like football and tennis. | Para exemplos: such as ou like.
+T: Por exemplo, você pode nadar. => For example, you can swim. / For instance, you can go swimming. | Por exemplo = for example.
+F: Explique uma ideia sobre saúde e dê dois exemplos.
+
+# 210
+C: Na janela do spa, dois especialistas discordam com educação. Um diz: Actually, that's not quite right. O outro: I'm afraid I disagree. On the contrary... Contradizer sem brigar: suavizar antes de corrigir.
+A: Especialistas discordando = contradicting ; Actually ; I'm afraid I disagree ; On the contrary
+R: suave = Actually, I think... I'm not sure that's right. ; educado = I'm afraid I disagree. I see what you mean, but... ; forte = That's not true. On the contrary... ; corrigir fato = Actually, it's the other way around.
+P: actually = ÉK-tchu-a-li ; contrary = KÓN-tra-ri ; disagree = dis-a-GRÍ ; around = a-RÁUND
+X: Actually, that's not quite right. | I'm afraid I disagree. | I see what you mean, but I think it's different. | On the contrary, it's very healthy.
+L: ___, it's the other way around. [na verdade] = Actually | Na verdade = actually.
+M: A: Coffee is bad for you. B: ___, in moderation it's fine. {Actually*/Currently/Really true} | Contradizer com suavidade: Actually.
+E: I don't agree with you, actually you are wrong completely. => I don't agree with you. Actually, you're completely wrong. | Advérbio antes do adjetivo: completely wrong.
+T: Na verdade, é o contrário. => Actually, it's the other way around. / Actually, it's the opposite. | Ao contrário = the other way around.
+F: Contradiga com educação uma opinião sobre saúde com a qual você não concorda.

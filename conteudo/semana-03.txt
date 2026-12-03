@@ -1,0 +1,421 @@
+// Semana 3 — Escritório: Porta da recepção, Cadeira giratória, Mesa de reunião, Quadro branco, Janela com relógio de ponto
+
+# 71
+C: Na porta da recepção do escritório, uma bandeja de almoço passa de mão em mão. Cada colega escolhe: I'll have the chicken. Can I get a salad? A recepcionista anota quem quer SOME (afirmativa) e quem não quer ANY (negativa).
+A: Bandeja na recepção = pedir comida ; I'll have, Can I get ; Some e any
+R: pedir = I'll have the soup. Can I get a sandwich? ; oferecer = Would you like some dessert? ; some e any = some na oferta, any na negativa (I don't want any sugar) ; refeições do trabalho = lunch break, snack, coffee break
+P: dessert = di-ZÂRT ; salad = SÉ-lad ; vegetarian = ve-dje-TÉ-riân ; snack = snék
+X: I'll have the chicken, please. | Would you like some dessert? | I don't want any sugar in my coffee. | Let's take a lunch break.
+L: Can I ___ a coffee, please? [conseguir] = get / have | Pedir: Can I get...? ou Can I have...?
+M: Would you like ___ cake? {any/some*/a some} | Oferta usa SOME mesmo sendo pergunta.
+E: I want a chicken with rice. => I'd like chicken with rice. / I'll have the chicken with rice. | Pedido educado: I'd like ou I'll have.
+T: Eu sou vegetariano. => I'm vegetarian. / I am a vegetarian. | Vegetariano = vegetarian.
+F: Peça seu almoço ideal no restaurante da empresa.
+
+# 72
+C: Na cadeira giratória, um provador portátil gira com roupas de trabalho. Cada vez que para, uma vendedora pergunta: What size are you? Do you want to try it on? E você responde: It fits well. It doesn't suit me.
+A: Provador giratório = comprar roupas ; Size e try on ; Fit = tamanho, Suit = combina
+R: tamanho = What size are you? I'm a medium. ; experimentar = Can I try it on? Where's the fitting room? ; FIT = serve no corpo (It fits perfectly) ; SUIT = combina com você (Blue suits you)
+P: size = sáiz ; fitting room = FÍ-tin rúm ; suit = sút ; medium = MÍ-diâm
+X: Can I try this on? | What size are you? | These shoes fit perfectly. | That color really suits you.
+L: Where is the ___ room? [provador] = fitting | Provador = fitting room.
+M: The jacket is too small. It doesn't ___ me. {suit/fit*/match} | Tamanho errado: não serve = doesn't fit.
+E: Can I prove this shirt? => Can I try on this shirt? / Can I try this shirt on? | Experimentar = try on.
+T: Você tem isso em tamanho grande? => Do you have this in a large? / Do you have this in large? | Em tamanho X = in a + size.
+F: Escreva um diálogo comprando uma roupa para o trabalho.
+
+# 73
+C: Na mesa de reunião, uma planilha de preços projetada no quadro. O gerente lê os valores: It's two hundred and fifty dollars, It costs about... Uma calculadora pergunta: Is it worth it? Can you give me a discount?
+A: Planilha projetada = preços ; It costs, It's worth ; Discount = desconto
+R: perguntar = How much does it cost? What's the price? ; números = $250 = two hundred and fifty dollars ; negociar = Can you give me a discount? Is that your best price? ; valor = It's worth it. It's a good deal.
+P: cost = cóst ; discount = DÍS-kaunt ; worth = uârth ; deal = díl
+X: How much does it cost? | It costs two hundred and fifty dollars. | Can you give me a discount? | It's a bit expensive, but it's worth it.
+L: That price is a really good ___. [negócio] = deal | Bom negócio = a good deal.
+M: How much ___ this laptop cost? {is/does*/do} | Com o verbo cost: How much does it cost?
+E: How much costs this chair? => How much does this chair cost? / How much is this chair? | Pergunta precisa de DOES: How much does it cost?
+T: Vale a pena. => It's worth it. / It is worth it. | Valer a pena = be worth it.
+F: Escreva como você negociaria o preço de um equipamento para o escritório.
+
+# 74
+C: No quadro branco, o dia de trabalho está desenhado como uma linha do tempo: clock in at 9, check emails, have meetings, take a break, clock out at 6. Cada marcador tem a cor de uma rotina.
+A: Linha do tempo no quadro = rotina de trabalho ; Clock in, clock out ; Check emails, have meetings
+R: começar = I start work at nine. I clock in at 9. ; tarefas = check emails, attend meetings, make calls ; pausa = take a break, have lunch ; terminar = I finish at six. I leave the office at 6.
+P: emails = Í-mêilz ; meetings = MÍ-tinz ; schedule = SKÉ-djul ; deadline = DÉD-láin
+X: I start work at nine o'clock. | First, I check my emails. | I have meetings every morning. | I usually leave the office at six.
+L: I usually ___ a break at 3 p.m. [fazer] = take | Fazer uma pausa = take a break.
+M: She ___ her emails before the meeting. {checks*/check/checking} | Rotina com she: checks.
+E: I make a meeting every Monday. => I have a meeting every Monday. | Reunião: HAVE a meeting.
+T: Eu saio do escritório às seis. => I leave the office at six. | Sair de um lugar = leave.
+F: Descreva sua rotina de trabalho do começo ao fim do dia.
+
+# 75
+C: Na janela com relógio de ponto, cada colega bate o ponto e ganha um crachá com sua personalidade: FRIENDLY, HARD-WORKING, OUTGOING, SHY, BOSSY. O relógio pergunta: What's he like?
+A: Crachás de personalidade ; What's he like? = como ele é ; Positivos e negativos
+R: positivos = friendly, kind, hard-working, reliable, outgoing ; negativos = lazy, rude, bossy, selfish ; neutro = shy, quiet, talkative ; pergunta = What's she like? She's very friendly.
+P: reliable = ri-LÁI-a-bou ; outgoing = áut-GÔU-in ; selfish = SÉL-fich ; talkative = TÓ-ka-tiv
+X: What's your manager like? | She's very friendly and hard-working. | He's a bit shy at first. | My colleague is really reliable.
+L: He never helps anyone. He's very ___. [egoísta] = selfish | Que só pensa em si = selfish.
+M: What's your new boss ___? {as/like*/how} | Personalidade: What's he LIKE?
+E: How is your sister like? => What is your sister like? / What's your sister like? | A pergunta é What... like?
+T: Ela é muito extrovertida. => She's very outgoing. / She is very outgoing. | Extrovertido = outgoing.
+F: Descreva a personalidade de dois colegas ou amigos.
+
+# 76
+C: Na porta da recepção, um espelho de corpo inteiro descreve quem entra: He's TALL with SHORT DARK hair, She's in her thirties, He has a BEARD. A recepcionista usa o espelho para achar visitantes.
+A: Espelho da recepção = aparência ; Altura e corpo com BE ; Cabelo e olhos com HAVE
+R: corpo = tall, short, slim, medium height, well-built ; cabelo = straight, curly, wavy, dark, blond, bald ; idade = in his twenties, in her thirties ; estrutura = She's tall with long hair. He has a beard.
+P: wavy = UÊI-vi ; blond = blónd ; bald = bóld ; thirties = THÂR-tiz
+X: He's tall with short dark hair. | She's in her thirties. | My boss has a gray beard. | She has long wavy hair.
+L: He doesn't have any hair. He's ___. [careca] = bald | Careca = bald.
+M: She's about 35. She's in her ___. {thirty/thirties*/thirtieth} | Faixa de idade: in her thirties.
+E: She has 1.70 meters. => She is 1.70 meters tall. / She's 1.70 m tall. | Altura usa BE.
+T: Ele tem cabelo cacheado e olhos verdes. => He has curly hair and green eyes. / He's got curly hair and green eyes. | Cabelo e olhos com HAVE.
+F: Descreva a aparência de alguém do seu trabalho para que outra pessoa o reconheça.
+
+# 77
+C: Na cadeira giratória, a cadeira gira para trás no tempo: quando criança você COULD climb trees; hoje você CAN drive. Um patinete velho representa o COULD e uma chave de carro o CAN.
+A: Cadeira que gira no tempo ; COULD = habilidade no passado ; CAN = habilidade hoje
+R: hoje = can, can't (I can speak English) ; passado = could, couldn't (I could swim when I was five) ; aprendeu depois = I learned to swim at 10. ; conseguiu num momento = I managed to finish on time.
+P: could = kud ; couldn't = KU-dent ; climb = cláim (B mudo) ; managed = MÉ-nidjd
+X: I can speak three languages. | When I was a child, I could climb trees. | She couldn't read until she was seven. | I managed to finish the report on time.
+L: When I was ten, I ___ play the piano. [podia] = could | Habilidade no passado: could.
+M: I ___ ride a bike when I was four. {can/could*/can't} | Passado: could.
+E: When I was young I can run very fast. => When I was young I could run very fast. | Passado: could.
+T: Eu não sabia nadar quando era criança. => I couldn't swim when I was a child. / I could not swim when I was a kid. | Negativa no passado: couldn't.
+F: Compare uma coisa que você sabia fazer quando criança e uma que sabe hoje.
+
+# 78
+C: Na mesa de reunião, dois relatórios lado a lado numa balança. Um é AS GOOD AS o outro (iguais). O mais leve NOT AS heavy AS. E o vencedor recebe MUCH BETTER: comparativos com força.
+A: Balança de relatórios = comparações ; AS...AS = igual ; MUCH, A LOT + comparativo
+R: igualdade = as + adjetivo + as (as fast as) ; inferioridade = not as + adjetivo + as (not as expensive as) ; intensificar = much better, a lot cheaper, a bit faster ; similar = the same as, similar to, different from
+P: similar = SÍ-mi-lâr ; different = DÍ-fâ-rent ; much = mâtch ; same = sêim
+X: This plan is as good as the old one. | The new office isn't as big as the old one. | Our sales are much better this year. | My job is different from yours.
+L: The train is ___ faster than the bus. [muito] = much / a lot | Intensificar o comparativo: much faster.
+M: My laptop is the same ___ yours. {than/as*/like} | The same AS.
+E: He is so tall as his father. => He is as tall as his father. | Igualdade: as + adjetivo + as.
+T: Este escritório não é tão grande quanto o outro. => This office isn't as big as the other one. / This office is not as big as the other one. | Não tão... quanto = not as... as.
+F: Compare seu emprego atual com um anterior, ou duas empresas.
+
+# 79
+C: No quadro branco, um calendário corporativo cheio de convites coloridos: Would you like to join us for lunch? Are you free on Friday? Do you fancy a coffee? Ao lado, setas para RSVP: aceitar ou propor outra data.
+A: Calendário com convites ; Are you free...? ; How about another day? = propor outra data
+R: convidar = Would you like to join us? Are you free on Friday? Do you fancy...? ; aceitar = That sounds great! Count me in. ; recusar = I'd love to, but I'm busy. ; remarcar = How about next week instead?
+P: fancy = FÉN-si ; count me in = cáunt mi in ; instead = ins-TÉD ; free = frí
+X: Are you free on Friday evening? | Would you like to join us for lunch? | That sounds great! Count me in. | I'd love to, but I'm busy. How about next week?
+L: That sounds great! Count me ___. [dentro] = in | Count me in = pode contar comigo.
+M: Do you fancy ___ a drink after work? {have/having*/to have} | Do you fancy + ING.
+E: Are you free in Friday? => Are you free on Friday? | Dias da semana usam ON.
+T: Que tal na semana que vem? => How about next week? / What about next week? | Propor outra data: How about...?
+F: Convide um colega para algo depois do trabalho e proponha uma data.
+
+# 80
+C: Na janela com relógio de ponto, uma moeda gira no ar enquanto o relógio corre. Quem decide na hora diz I'LL...; quem já tinha decidido diz I'M GOING TO... Quem ainda pensa diz I'M NOT SURE. I NEED TO THINK ABOUT IT.
+A: Moeda girando = decisão ; I'll = decisão na hora ; Going to = já decidido
+R: na hora = I'll take the blue one. ; já decidido = I'm going to accept the offer. ; indeciso = I can't decide. I need to think about it. ; pesar = On one hand... on the other hand...
+P: decide = di-SÁID ; decision = di-SÍ-jân ; option = ÓP-xân ; hand = rénd
+X: OK, I'll take the morning shift. | I've decided. I'm going to accept the offer. | I can't make up my mind. | On the other hand, the salary is lower.
+L: I can't make ___ my mind. [up] = up | Make up my mind = me decidir.
+M: A: Tea or coffee? B: Hmm, ___ have coffee. {I'm going to/I'll*/I} | Decisão no momento: I'll.
+E: I need to think on it. => I need to think about it. | Pensar a respeito = think about.
+T: Eu tomei uma decisão. => I've made a decision. / I made a decision. | Tomar uma decisão = make a decision.
+F: Conte uma decisão importante que você já tomou e como decidiu.
+
+# 81
+C: Na porta da recepção, uma caixa misteriosa chega. Para descobrir o que tem dentro, todos descrevem: It's MADE OF plastic, It's USED FOR cutting, It LOOKS LIKE a pen. A descrição revela o objeto sem dizer o nome.
+A: Caixa misteriosa = descrever objetos ; Made of, used for ; It looks like
+R: material = It's made of metal, wood, glass, plastic ; uso = It's used for + ING (used for opening bottles) ; forma = round, square, rectangular ; parecido = It looks like a pen. It's a kind of...
+P: rectangular = rek-TÉN-guiu-lâr ; glass = gléss ; plastic = PLÉS-tik ; square = skuér
+X: It's made of metal and plastic. | It's used for opening bottles. | It looks like a small box. | It's a kind of kitchen tool.
+L: It's used for ___ paper. [cut] = cutting | Used for + ING.
+M: This table is made ___ wood. {from/of*/by} | Material visível: made OF.
+E: It's used for cut paper. => It's used for cutting paper. | Depois de used for, verbo com ING.
+T: É feito de vidro. => It's made of glass. / It is made of glass. | Feito de = made of.
+F: Descreva um objeto da sua mesa sem dizer o nome dele.
+
+# 82
+C: Na cadeira giratória, um carrinho de compras corporativo gira entre setores. Ele pergunta: Can I pay by card? Do you deliver? Can I get a receipt? No fim, recebe a nota: Here's your receipt.
+A: Carrinho de compras = comprar coisas ; Pay by card, in cash ; Receipt = recibo
+R: pagar = by card, in cash, in installments ; perguntar = Do you have this in stock? Do you deliver? ; nota = Can I get a receipt? ; troca = Can I exchange it? Can I get a refund?
+P: receipt = ri-SÍT ; refund = RÍ-fând ; installments = ins-TÓL-ments ; stock = stók
+X: Can I pay in cash? | Do you have this in stock? | Can I get a receipt, please? | I'd like a refund, please.
+L: Can I pay in ___? [parcelas] = installments | Parcelado = in installments.
+M: I'd like to return this and get a ___. {receipt/refund*/change} | Dinheiro de volta = refund.
+E: Can I pay with cash? => Can I pay in cash? | Em dinheiro = in cash.
+T: Vocês entregam? => Do you deliver? | Entregar = deliver.
+F: Escreva um diálogo comprando algo e pedindo a nota fiscal.
+
+# 83
+C: Na mesa de reunião, um dado gigante rola. Antes de parar, cada gerente aposta: It MIGHT rain, It COULD be expensive, It MAY happen, PERHAPS... Ninguém tem certeza: são possibilidades.
+A: Dado rolando = possibilidade ; Might, may, could ; Perhaps, maybe
+R: possível = might, may, could + verbo (It might rain) ; talvez = maybe, perhaps (no início da frase) ; negativa = might not, may not ; provável = It's likely to... It's possible that...
+P: might = máit ; perhaps = pâr-RÉPS ; likely = LÁIK-li ; possible = PÓ-si-bou
+X: It might rain this afternoon. | Maybe the meeting will be cancelled. | The project could take longer. | It's likely to be busy today.
+L: Take an umbrella. It ___ rain later. [pode] = might / may / could | Possibilidade: might.
+M: ___ he's in a meeting. {Might/Maybe*/May be} | No início da frase: Maybe (uma palavra).
+E: It might to snow tomorrow. => It might snow tomorrow. | Depois de might, verbo base sem TO.
+T: Talvez eu chegue atrasado. => I might be late. / Maybe I'll be late. | Talvez = might ou maybe.
+F: Escreva três coisas que talvez aconteçam no seu trabalho esta semana.
+
+# 84
+C: No quadro branco, alguém desenhou um poço dos desejos. Cada colega joga uma moeda e diz: I HOPE we get the contract, I HOPE SO, I HOPE NOT. Hope vem com o presente ou com TO + verbo.
+A: Poço dos desejos = hope ; I hope + frase ; I hope so, I hope not
+R: hope + frase = I hope you're well. I hope it doesn't rain. ; hope + to = I hope to see you soon. ; resposta curta = I hope so. I hope not. ; formal = Looking forward to + ING
+P: hope = rôup ; forward = FÓR-uârd ; contract = KÓN-trékt ; soon = sún
+X: I hope you have a great weekend. | I hope to see you soon. | A: Will it rain? B: I hope not. | I'm looking forward to meeting you.
+L: I'm looking forward ___ hearing from you. [a] = to | Looking forward TO + ING.
+M: A: Will we get the job? B: I hope ___. {it/so*/yes} | Resposta positiva curta: I hope so.
+E: I hope see you soon. => I hope to see you soon. | Hope + TO + verbo: I hope to see you.
+T: Espero que você melhore logo. => I hope you get better soon. / I hope you feel better soon. | Hope + presente.
+F: Escreva um e-mail curto para um colega com duas frases usando hope.
+
+# 85
+C: Na janela com relógio de ponto, uma agenda aberta mostra compromissos já marcados: I'M MEETING the client at 3. I'M FLYING to Rio on Monday. O relógio confirma: é futuro, mas usa ING porque já está combinado.
+A: Agenda marcada = Present Continuous para o futuro ; Com hora e data ; Combinado com outra pessoa
+R: compromisso = am, is, are + ING + tempo futuro (I'm meeting Ana tomorrow) ; diferença = going to = intenção; continuous = combinado e marcado ; marcadores = tomorrow, next week, on Monday, at 3 ; pergunta = What are you doing this weekend?
+P: flying = FLÁI-in ; client = KLÁI-ent ; tomorrow = tu-MÓ-rôu ; weekend = UÍK-end
+X: I'm meeting the client at three tomorrow. | We're flying to Rio on Monday. | What are you doing this weekend? | She's having dinner with her boss tonight.
+L: What ___ you doing tonight? [be] = are | Pergunta sobre planos: What are you doing...?
+M: I ___ the dentist at 4 p.m. tomorrow. {see/am seeing*/saw} | Compromisso marcado: am seeing.
+E: I meet my manager tomorrow at 10. => I'm meeting my manager tomorrow at 10. / I am meeting my manager tomorrow at 10. | Compromisso marcado: Present Continuous.
+T: Nós vamos viajar para Lisboa no sábado. => We're traveling to Lisbon on Saturday. / We are flying to Lisbon on Saturday. | Viagem marcada: Present Continuous.
+F: Escreva três compromissos marcados na sua agenda da próxima semana.
+
+# 86
+C: Na porta da recepção, um pódio corporativo com três degraus: o produto bom (good), o melhor que o outro (better than), e o campeão absoluto (the best of all). A escada de ER e EST sobe, e a de MORE e MOST sobe ao lado.
+A: Pódio de três degraus = comparativo e superlativo ; ER, EST ; MORE, MOST
+R: curtos = cheap, cheaper, the cheapest ; longos = modern, more modern, the most modern ; irregulares = good, better, the best; bad, worse, the worst ; CVC = big, bigger, the biggest (dobra a consoante)
+P: biggest = BÍ-guist ; worst = uârst ; modern = MÓ-dârn ; efficient = i-FÍ-xent
+X: Our new office is bigger than the old one. | She is the most efficient person on the team. | This is the best coffee in the building. | Monday is the worst day of the week.
+L: This is the ___ project we've ever had. [bad] = worst | Bad é irregular: the worst.
+M: Which is ___, the train or the plane? {fast/faster*/the fastest} | Comparando dois: faster.
+E: This is the more important meeting of the year. => This is the most important meeting of the year. | Superlativo de longo: the most.
+T: Ela é a funcionária mais rápida do time. => She is the fastest employee on the team. / She's the fastest worker on the team. | Superlativo curto: the fastest.
+F: Compare três empresas ou produtos que você conhece usando comparativo e superlativo.
+
+# 87
+C: Na cadeira giratória, uma ponte liga o passado ao presente. Quem atravessa carrega HAVE + particípio: I HAVE FINISHED the report (não importa quando, importa o resultado agora). JUST, ALREADY e YET ficam nos corrimãos.
+A: Ponte passado-presente = Present Perfect ; Resultado agora ; Just, already, yet
+R: forma = have, has + particípio (I have sent, she has finished) ; just = acabou de (I've just arrived) ; already = já (She has already left) ; yet = ainda e já em perguntas (Have you finished yet? I haven't finished yet)
+P: already = ól-RÉ-di ; yet = iét ; finished = FÍ-nisht ; sent = sént
+X: I've just sent the email. | She has already left the office. | Have you finished the report yet? | I haven't called the client yet.
+L: I haven't read the report ___. [ainda] = yet | Negativa com ainda: yet no fim.
+M: He ___ just arrived. {have/has*/is} | He + HAS + particípio.
+E: I have finished the report yesterday. => I finished the report yesterday. | Com yesterday (tempo terminado), use Past Simple.
+T: Eu acabei de chegar. => I've just arrived. / I have just arrived. | Acabar de = have just + particípio.
+F: Diga o que você já fez hoje e o que ainda não fez.
+
+# 88
+C: Na mesa de reunião, um conselheiro de óculos ouve os problemas e responde com SHOULD: You should take a break. You shouldn't work so late. Quando a situação é séria: You'd better see a doctor.
+A: Conselheiro de óculos = should ; Shouldn't = não deveria ; You'd better = é melhor você
+R: conselho = should + verbo (You should rest) ; negativa = shouldn't (You shouldn't skip lunch) ; pergunta = Should I call him? What should I do? ; forte = You'd better + verbo (You'd better hurry)
+P: should = xud ; shouldn't = XU-dent ; you'd better = iud BÉ-târ ; advice = ad-VÁIS
+X: You should take a break. | You shouldn't work so late. | What should I do? | You'd better talk to your manager.
+L: You look tired. You ___ go home early. [deveria] = should | Conselho: should.
+M: You ___ drink so much coffee. {should/shouldn't*/should to} | Conselho negativo: shouldn't.
+E: You should to rest more. => You should rest more. | Depois de should, verbo base sem TO.
+T: O que eu devo dizer ao meu chefe? => What should I say to my boss? / What should I tell my boss? | Pedir conselho: What should I...?
+F: Dê três conselhos para um colega que está estressado.
+
+# 89
+C: No quadro branco, três placas de obrigação: HAVE TO (regra de fora: the company says), MUST (regra que eu sinto: I must call mom) e NEED TO (necessidade). Uma quarta placa, DON'T HAVE TO, diz: não precisa, é opcional.
+A: HAVE TO = regra externa ; MUST = obrigação forte ou pessoal ; DON'T HAVE TO = não precisa
+R: have to = obrigação externa (I have to wear a uniform) ; must = forte, pessoal ou escrita (You must wear a helmet) ; need to = necessidade (I need to finish this) ; don't have to x mustn't = não precisa x é proibido
+P: have to = RÉF-tu ; must = mâst ; mustn't = MÂ-sent ; need to = NÍD-tu
+X: I have to wear a uniform at work. | You must wear a badge in the building. | We don't have to work on Saturdays. | You mustn't smoke in the office.
+L: It's optional. You ___ come. [não precisa] = don't have to / don't need to | Opcional: don't have to.
+M: Visitors ___ sign in at the reception. It's the rule. {mustn't/must*/don't have to} | Regra obrigatória: must.
+E: She have to work tomorrow. => She has to work tomorrow. | She + HAS to.
+T: Eu preciso terminar isso hoje. => I need to finish this today. / I have to finish this today. | Precisar = need to.
+F: Escreva duas regras do seu trabalho: uma obrigação e uma coisa que não é necessária.
+
+# 90
+C: Na janela com relógio de ponto, uma janela embaçada só mostra silhuetas. Para descobrir, o vigia pergunta: What's she LIKE? (personalidade), What does she LOOK LIKE? (aparência), What does she LIKE? (gostos).
+A: Janela embaçada = perguntas com like ; What's she like? = como ela é ; What does she look like? = aparência
+R: personalidade = What's he like? He's friendly. ; aparência = What does he look like? He's tall. ; gostos = What does he like? He likes jazz. ; coisa = What's the new office like? It's modern.
+P: look like = lúk láik ; like = láik ; neighborhood = NÊI-bor-rud ; modern = MÓ-dârn
+X: What's your new boss like? | What does she look like? | What's the new office like? | She's tall with dark hair.
+L: What does your brother ___ like? He's tall and thin. [aparência] = look | Aparência: What does he LOOK like?
+M: A: What's he like? B: ___ {He likes pizza./He's very funny.*/He looks tall.} | What's he like? pergunta a personalidade.
+E: How is your new house like? => What is your new house like? / What's your new house like? | Descrição: What... like?
+T: Como é a sua cidade? => What's your city like? / What is your city like? | Descrever algo: What's it like?
+F: Responda: What's your best friend like? What does he or she look like?
+
+# 91
+C: Na porta da recepção, um painel de horários fixos: The train LEAVES at 8. The meeting STARTS at 9. The store OPENS at 10. Horário de tabela é futuro, mas usa Present Simple porque não muda.
+A: Painel de horários = Present Simple para o futuro ; Leaves, starts, opens ; Tabelas e calendários
+R: horário fixo = Present Simple (The train leaves at 8 tomorrow) ; verbos comuns = start, begin, leave, arrive, open, close ; pergunta = What time does the meeting start? ; programa oficial = The course begins on Monday.
+P: leaves = lívz ; begins = bi-GUÍNZ ; arrives = a-RÁIVZ ; schedule = SKÉ-djul
+X: The train leaves at eight tomorrow. | The meeting starts at nine. | What time does the store open? | The course begins next Monday.
+L: The flight ___ at 10:30 tonight. [arrive] = arrives | Horário fixo: Present Simple, com S.
+M: What time ___ the conference start tomorrow? {is/does*/will be} | Horário fixo: What time does... start?
+E: The bus is leaving at 7 every morning. => The bus leaves at 7 every morning. | Horário de tabela que se repete: Present Simple.
+T: A loja fecha às dez. => The store closes at ten. / The shop closes at ten. | Horário fixo com Present Simple.
+F: Escreva três horários fixos da sua semana (aula, ônibus, reunião).
+
+# 92
+C: Na cadeira giratória, um kit de montar palavras: peças de final que transformam a raiz. ER faz a pessoa (teach → teacher), NESS faz o sentimento (happy → happiness), FUL e LESS fazem adjetivos (useful, useless), MENT faz o substantivo (develop → development).
+A: Kit de montar palavras = sufixos ; ER, OR = pessoa ; FUL x LESS = com e sem
+R: pessoas = ER, OR, IST (teacher, actor, dentist) ; substantivos = NESS, MENT, TION (kindness, payment, education) ; adjetivos = FUL, LESS, ABLE (helpful, careless, comfortable) ; advérbios = LY (quickly)
+P: development = di-VÉ-lop-ment ; happiness = RÉ-pi-nes ; useful = IÚS-ful ; useless = IÚS-les
+X: She is a very good teacher. | This tool is really useful. | Happiness is important at work. | We made the payment yesterday.
+L: This old phone doesn't work. It's ___. [use + sem] = useless | Sem utilidade: use + LESS.
+M: The person who manages is the ___. {managment/manager*/manageful} | Pessoa: manage + ER.
+E: Thank you for your kindful. => Thank you for your kindness. | Substantivo de kind: kindness.
+T: Ele é muito prestativo. => He is very helpful. / He's really helpful. | Prestativo = help + FUL.
+F: Escreva três palavras com sufixos que você usa no trabalho e uma frase com cada.
+
+# 93
+C: Na mesa de reunião, cartões de visita espalhados mostram profissões e cargos: manager, sales rep, developer, accountant. Cada cartão tem duas linhas: o que faço (I'm in charge of...) e onde trabalho (I work for...).
+A: Cartões de visita = cargos ; I'm in charge of = sou responsável por ; I work for, in
+R: cargo = I'm a project manager. ; responsabilidade = I'm in charge of the sales team. I'm responsible for... ; empresa e área = I work for a bank. I work in marketing. ; perguntar = What do you do? What does your job involve?
+P: responsible = res-PÓN-si-bou ; involve = in-VÓLV ; developer = di-VÉ-lo-pâr ; colleague = KÓ-líg
+X: I'm a software developer. | I'm in charge of the sales team. | I work for an international company. | What does your job involve?
+L: She's ___ for hiring new people. [responsável] = responsible | Responsável por = responsible for.
+M: I'm in charge ___ the budget. {for/of*/on} | In charge OF.
+E: I work in a bank as manager. => I work in a bank as a manager. / I work at a bank as a manager. | Cargo leva artigo: as a manager.
+T: Meu trabalho envolve muitas reuniões. => My job involves a lot of meetings. / My work involves many meetings. | Envolver = involve.
+F: Descreva seu trabalho: cargo, responsabilidades e empresa.
+
+# 94
+C: No quadro branco, um mapa da cidade com rotas desenhadas: o metrô em azul, o ônibus em verde, o táxi em amarelo. Cada rota tem uma pergunta: How long does it take? How much is the fare? Where do I change?
+A: Mapa de rotas = transporte na cidade ; How long does it take? ; Fare = tarifa
+R: duração = How long does it take? It takes 20 minutes. ; tarifa = How much is the fare? ; baldeação = change trains, transfer at Central Station ; perder = I missed the bus. I caught the last train.
+P: fare = fér ; transfer = TRÉNS-fâr ; missed = mist ; caught = cót
+X: How long does it take to get there? | It takes about twenty minutes by subway. | I missed the bus this morning. | You need to change at Central Station.
+L: It ___ forty minutes to get to work. [leva] = takes | Duração: It takes + tempo.
+M: I was late because I ___ the train. {lost/missed*/left} | Perder o transporte = miss.
+E: How much time it takes? => How long does it take? | Duração: How long does it take?
+T: Quanto é a passagem? => How much is the fare? / How much is the ticket? | Passagem de transporte = fare.
+F: Explique quanto tempo você leva para chegar ao trabalho e como vai.
+
+# 95
+C: Na janela com relógio de ponto, uma mala de viagem de negócios gira na esteira. Etiquetas presas nela: book a flight, business trip, abroad, jet lag. Quem pega a mala diz: I'm going on a business trip next week.
+A: Mala na esteira = viagem ; Business trip ; Abroad = no exterior
+R: planejar = book a flight, book a hotel, pack ; tipos = business trip, vacation, day trip ; exterior = go abroad, travel abroad (sem to) ; efeitos = jet lag, delay, layover
+P: abroad = a-BRÓD ; journey = DJÂR-ni ; layover = LÊI-ôu-vâr ; luggage = LÂ-guidj
+X: I'm going on a business trip next week. | Have you ever traveled abroad? | I need to book a hotel. | I always get jet lag on long flights.
+L: I'd like to travel ___ next year. [para o exterior] = abroad | No exterior = abroad, sem to.
+M: Let's ___ the flight today. {make/book*/do} | Reservar = book.
+E: I went to abroad last year. => I went abroad last year. | Abroad não leva TO.
+T: Minha bagagem está pesada. => My luggage is heavy. / My baggage is heavy. | Luggage é incontável: is.
+F: Conte uma viagem que você fez ou vai fazer, a trabalho ou a passeio.
+
+# 96
+C: Na porta da recepção, um museu de invenções: a lâmpada, o telefone, o computador. Cada placa diz WAS INVENTED BY e IN: The telephone was invented by Bell in 1876. Uma máquina de café moderna diz IT'S USED TO make coffee.
+A: Museu de invenções ; Was invented by = passiva ; It's used to + verbo = serve para
+R: inventar = invent, inventor, invention ; passiva = was invented by + pessoa, in + ano ; função = It's used to + verbo, It's used for + ING ; tecnologia = device, gadget, machine, app
+P: invention = in-VÉN-xân ; device = di-VÁIS ; gadget = GÉ-djet ; machine = ma-XÍN
+X: The telephone was invented by Bell. | The computer changed the way we work. | This device is used to measure temperature. | Smartphones are very useful gadgets.
+L: The light bulb was ___ by Thomas Edison. [inventar] = invented | Passiva: was invented.
+M: The internet was invented ___ the 1960s. {on/in*/at} | Décadas e anos: IN.
+E: The printer was invent in 1440. => The printer was invented in 1440. / The printing press was invented in 1440. | Passiva usa particípio: invented.
+T: Esta máquina é usada para fazer café. => This machine is used to make coffee. / This machine is used for making coffee. | Serve para = is used to + verbo.
+F: Escolha uma invenção que mudou sua vida e explique para que serve.
+
+# 97
+C: Na cadeira giratória, confetes caem do teto: é festa no escritório! Um bolo diz HAPPY BIRTHDAY, uma faixa diz CONGRATULATIONS e um calendário marca Christmas, New Year's Eve e Carnival. Cada festa tem seu verbo: celebrate, throw a party.
+A: Confetes = festivals and celebrations ; Celebrate, throw a party ; New Year's Eve = véspera
+R: celebrar = celebrate, throw a party, have a party ; datas = Christmas, New Year's Eve, Easter, Carnival, Thanksgiving ; desejar = Happy birthday! Merry Christmas! Happy New Year! ; preposição = on New Year's Eve, at Christmas
+P: celebrate = SÉ-le-breit ; Eve = ív ; Easter = ÍS-târ ; Thanksgiving = thénks-GUÍ-vin
+X: We're throwing a party for Ana. | How do you celebrate New Year's Eve? | Merry Christmas and Happy New Year! | Carnival is a big festival in Brazil.
+L: We're going to ___ a party for his birthday. [dar] = throw / have | Dar uma festa = throw a party.
+M: What do you do ___ Christmas? {in/at*/on} | Feriado sem a palavra Day: at Christmas.
+E: Happy Christmas and merry new year! => Merry Christmas and Happy New Year! | Merry Christmas e Happy New Year.
+T: Como vocês comemoram o Carnaval? => How do you celebrate Carnival? | Comemorar = celebrate.
+F: Descreva como você comemora uma data importante.
+
+# 98
+C: Na mesa de reunião, uma recepção de hotel em miniatura: uma campainha (ring the bell), uma chave de quarto (room key), um cartaz CHECK-IN 2 PM e CHECK-OUT 11 AM. O recepcionista pergunta: Do you have a reservation?
+A: Campainha da recepção = hotel ; Check in, check out ; Reservation = reserva
+R: chegar = I have a reservation under the name... I'd like to check in. ; quarto = single room, double room, with a view ; serviços = room service, wake-up call, Wi-Fi password ; sair = I'd like to check out. Can I leave my bags here?
+P: reservation = re-zâr-VÊI-xân ; suite = suít ; receptionist = ri-SÉP-xâ-nist ; double = DÂ-bou
+X: I have a reservation under the name Silva. | I'd like to check in, please. | What's the Wi-Fi password? | Can I leave my bags here after check-out?
+L: I'd like a double room ___ a sea view. [com] = with | Quarto com vista = with a view.
+M: What time is ___? {checkout*/check of/the out} | Hora de sair do hotel: checkout.
+E: I have a reserve for two nights. => I have a reservation for two nights. / I have a booking for two nights. | Reserva = reservation ou booking.
+T: Pode me acordar às seis? => Could I have a wake-up call at six? / Can you wake me up at six? | Serviço de despertar = wake-up call.
+F: Escreva o diálogo do seu check-in num hotel.
+
+# 99
+C: No quadro branco, o regulamento da empresa em letras grandes: You MUST wear a badge. You CAN'T park here. You'RE ALLOWED TO work from home on Fridays. You'RE SUPPOSED TO arrive by nine.
+A: Regulamento = regras e obrigações ; Allowed to = permitido ; Supposed to = deveria (esperado)
+R: obrigação = must, have to ; proibição = can't, mustn't, not allowed to ; permissão = can, be allowed to (We're allowed to wear jeans) ; expectativa = be supposed to (I'm supposed to finish today)
+P: allowed = a-LÁUD ; supposed = sâ-PÔUZD ; badge = bédj ; forbidden = for-BÍ-den
+X: You must wear a badge in the building. | We're allowed to work from home on Fridays. | You can't park in front of the door. | I'm supposed to send the report today.
+L: Employees are not ___ to smoke inside. [permitidos] = allowed | Permitido = allowed to.
+M: We ___ wear a uniform. It's a rule. {can/have to*/are allowed} | Regra obrigatória: have to.
+E: We are not allow to use our phones. => We are not allowed to use our phones. / We aren't allowed to use our phones. | Allowed é particípio: be allowed to.
+T: Eu deveria chegar às oito. => I'm supposed to arrive at eight. / I am supposed to arrive at eight. | Deveria (esperado) = be supposed to.
+F: Escreva quatro regras do seu trabalho ou da sua casa.
+
+# 100
+C: Na janela com relógio de ponto, um manual de instruções se abre em passos numerados com FIRST, THEN, NEXT, FINALLY. Cada passo começa com um verbo no imperativo: Click, Press, Turn on, Make sure.
+A: Manual numerado = dar instruções ; First, then, next, finally ; Imperativo
+R: sequência = first, second, then, next, after that, finally ; imperativo = Press the button. Turn on the computer. ; cuidado = Make sure you... Don't forget to... ; verificar = Is that clear? Does that make sense?
+P: press = prés ; make sure = mêik xur ; finally = FÁI-na-li ; button = BÂ-ton
+X: First, turn on the computer. | Then, click on the blue icon. | Make sure you save the file. | Finally, close the program.
+L: ___ sure you lock the door when you leave. [faça] = Make | Make sure = certifique-se.
+M: Does that make ___? {meaning/sense*/clear} | Faz sentido? = Does that make sense?
+E: Don't forget lock the door. => Don't forget to lock the door. | Don't forget + TO + verbo.
+T: Primeiro, aperte o botão vermelho. => First, press the red button. | Instrução: imperativo.
+F: Explique em 4 passos como fazer algo que você sabe (ex.: preparar café, enviar um e-mail).
+
+# 101
+C: Na porta da recepção, um mordomo com bandeja oferece ajuda a todos que entram: SHALL I take your coat? WOULD YOU LIKE some water? LET ME help you. I CAN do it for you.
+A: Mordomo oferecendo = making offers ; Shall I...? Would you like...? ; Let me = deixa comigo
+R: oferecer = Shall I open the door? Can I help you? Let me carry that. ; oferecer algo = Would you like a coffee? ; aceitar = Yes, please. That's very kind of you. ; recusar = No, thanks. I'm fine. Thanks anyway.
+P: shall = xél ; let me = LÉT-mi ; anyway = É-ni-uêi ; kind = káind
+X: Shall I help you with that? | Let me carry your bag. | Would you like a glass of water? | That's very kind of you.
+L: ___ me help you with those boxes. [deixe] = Let | Let me + verbo: deixa que eu faço.
+M: A: Would you like some tea? B: ___ {No, thanks. I'm fine.*/No, I wouldn't like./No, I don't.} | Recusar com educação: No, thanks.
+E: Shall I to open the window? => Shall I open the window? | Depois de shall, verbo base.
+T: Quer que eu ligue para ele? => Shall I call him? / Do you want me to call him? | Oferecer: Shall I...?
+F: Escreva três ofertas de ajuda para um visitante no seu trabalho.
+
+# 102
+C: Na cadeira giratória senta um mentor experiente. Ele gira, aponta e aconselha: If I were you, I'd... Why don't you...? It might be a good idea to... You ought to... Cada frase é uma ferramenta de conselho.
+A: Mentor na cadeira = advising ; If I were you, I'd ; Ought to = deveria
+R: conselho = You should, You ought to ; If I were you = If I were you, I'd talk to him. ; suave = Why don't you...? It might be a good idea to... ; pedir conselho = What would you do? Any advice?
+P: ought = ót ; were = uâr ; advise = ad-VÁIZ ; advice = ad-VÁIS
+X: If I were you, I'd ask for a raise. | Why don't you take a day off? | You ought to talk to HR. | It might be a good idea to rest.
+L: If I ___ you, I'd accept the offer. [ser] = were | Conselho: If I WERE you.
+M: Can you give me some ___? {advise/advice*/advices} | Substantivo conselho = advice (incontável).
+E: If I was you, I will study more. => If I were you, I'd study more. / If I were you, I would study more. | If I were you, I would...
+T: Se eu fosse você, eu iria. => If I were you, I'd go. / If I were you, I would go. | Se eu fosse você = If I were you.
+F: Dê um conselho com If I were you para alguém que quer mudar de emprego.
+
+# 103
+C: Na mesa de reunião, um balão de brainstorm flutua com ideias: Let's..., How about..., What if we...?, We could... Cada colega joga uma ideia no balão, e quem gosta diz: That's a great idea!
+A: Balão de brainstorm = sugerir ; What if we...? ; We could
+R: sugerir = Let's try..., We could..., What if we...?, How about + ING ; com cuidado = Maybe we should... ; reagir bem = Great idea! Sounds good! ; reagir mal = I'm not sure about that.
+P: suggest = sâ-DJÉST ; suggestion = sâ-DJÉS-tchân ; idea = ai-DÍA ; brainstorm = BRÊIN-stórm
+X: What if we started the meeting earlier? | We could ask the client for feedback. | How about using a new app? | That's a great idea!
+L: I ___ that we take a short break. [sugiro] = suggest | Sugerir = suggest.
+M: How about ___ the meeting to Monday? {move/moving*/to move} | How about + ING.
+E: I suggest you to call the client. => I suggest you call the client. / I suggest calling the client. | Suggest + you + verbo ou suggest + ING.
+T: E se a gente trabalhasse de casa amanhã? => What if we worked from home tomorrow? | E se = What if.
+F: Sugira três ideias para melhorar seu ambiente de trabalho.
+
+# 104
+C: No quadro branco, alguém apagou um gráfico importante por engano. Um balde de desculpas aparece: I'M SO SORRY. I APOLOGIZE. IT WON'T HAPPEN AGAIN. Quem desculpa responde: NO WORRIES. IT'S OK.
+A: Gráfico apagado = pedir desculpas ; Sorry for + ING ; No worries = sem problemas
+R: desculpar-se = I'm sorry. I'm so sorry. I apologize. ; motivo = I'm sorry for being late. Sorry I forgot. ; prometer = It won't happen again. ; aceitar = No worries. That's OK. Don't worry about it.
+P: apologize = a-PÓ-lo-djáiz ; sorry = SÓ-ri ; worries = UÂ-riz ; again = a-GUÉN
+X: I'm so sorry for being late. | I apologize for the mistake. | It won't happen again. | No worries. It's OK.
+L: Sorry ___ the delay. [pelo] = for / about | Desculpa por = sorry for.
+M: I'm sorry for ___ late. {be/being*/to be} | Sorry for + ING.
+E: Sorry, I am late because the traffic. => Sorry I'm late because of the traffic. / Sorry I'm late. The traffic was terrible. | Because of + substantivo.
+T: Peço desculpas pelo erro. => I apologize for the mistake. / I'm sorry for the mistake. | Formal: I apologize for.
+F: Escreva um pedido de desculpas a um cliente por um atraso na entrega.
+
+# 105
+C: Na janela com relógio de ponto, fogos de artifício explodem às 6 da tarde: alguém foi promovido! Balões dizem CONGRATULATIONS ON your promotion! WELL DONE! YOU DESERVE IT! I'M SO HAPPY FOR YOU!
+A: Fogos = parabenizar ; Congratulations on + substantivo ; Well done, you deserve it
+R: parabenizar = Congratulations on your new job! Well done! Good job! ; sentir = I'm so happy for you. You deserve it. ; responder = Thank you so much! Thanks, I really appreciate it. ; congratulations = sempre com S
+P: congratulations = kon-gré-tchu-LÊI-xânz ; deserve = di-ZÂRV ; appreciate = a-PRÍ-xi-eit ; promotion = pro-MÔU-xân
+X: Congratulations on your promotion! | Well done! You deserve it. | I'm so happy for you. | Thanks, I really appreciate it.
+L: Congratulations ___ your new job! [pelo] = on | Congratulations ON.
+M: A: I passed the exam! B: ___ {Congratulation!/Well done!*/Good luck!} | Já passou: Well done! Good luck é para antes.
+E: Congratulation for your wedding! => Congratulations on your wedding! | Sempre congratulations, e a preposição é ON.
+T: Estou muito feliz por você! => I'm so happy for you! / I am really happy for you! | Feliz por alguém = happy for you.
+F: Escreva uma mensagem de parabéns para um colega promovido.

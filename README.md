@@ -11,7 +11,7 @@ São 5 aulas por dia (264 aulas em 53 dias), e cada uma fica ancorada em um pont
 | 4 | Estante, parede ou TV | preposições espaciais, descrições |
 | 5 | Janela, saída ou relógio | marcadores de tempo, fechamento do dia |
 
-Cada aula tem 4 etapas: **Assistir** (vídeo + cena do palácio) → **Praticar** (3 exercícios) → **Sua frase** (veredito: correta, pouco natural ou incorreta) → **Falar** (ouvir, repetir no microfone e comparar).
+Cada aula tem 4 etapas: **Assistir** (vídeo + cena do palácio) → **Praticar** (10 exercícios) → **Sua frase** (veredito: correta, pouco natural ou incorreta) → **Falar** (ouvir, repetir no microfone e comparar).
 
 ## Rodar localmente (Docker)
 
@@ -26,44 +26,54 @@ Não abra o `index.html` direto do disco: o navegador bloqueia a leitura do JSON
 ## Estrutura
 
 ```
-index.html            casca da página
-assets/style.css      visual (claro e escuro)
-assets/app.js         app: palácio, aulas, exercícios, voz, revisão
-data/semana-01.json   conteúdo da semana (uma aula por objeto)
-scripts/baixar-legendas.sh   baixa as legendas dos vídeos com yt-dlp
+index.html                    casca da página
+assets/style.css              visual (claro e escuro)
+assets/app.js                 app: palácio por dia, aulas, exercícios, voz, revisão
+data/curso.json               curso completo gerado (264 aulas) — não edite à mão
+conteudo/semana-01..08.txt    conteúdo das aulas, uma semana por arquivo
+planilha/                     planilha original das 264 aulas (links, ambientes, transcrições)
+scripts/build_curso.py        junta planilha + conteúdo e valida tudo → data/curso.json
+scripts/baixar-legendas.sh    baixa as legendas dos vídeos com yt-dlp
 ```
 
-## Adicionar aulas
+## O curso
 
-Cada aula em `data/semana-XX.json` segue este formato:
+- **53 dias, 8 ambientes**, 5 aulas por dia (o Dia 53 tem 4). Cada semana é um ambiente do palácio, com seus 5 pontos: Sua Casa, Comércio da Rua, Escritório, Restaurante, Aeroporto, Clínica, Centro da Cidade e Auditório.
+- **10 exercícios por aula**: 6 da própria aula (lacuna, múltipla escolha, montar a frase, achar o erro, traduzir e ditado) e 4 de revisão (uma pergunta sobre a cena do palácio e 3 exercícios de aulas anteriores, priorizando os que você errou). O que você erra volta no fim da rodada.
+- **Aulas 1 a 10** usam os exemplos da transcrição do vídeo (Coluna K da planilha). **Aulas 11 a 264** foram escritas a partir do tema da aula, porque a planilha não tem transcrição para elas.
 
-```json
-{
-  "id": 6, "ponto": 1, "movel": "Porta de entrada",
-  "titulo": "…",
-  "video": { "id": "ID_DO_YOUTUBE", "canal": "…", "nome": "…" },
-  "cena": "Cena visual do palácio (Coluna J)",
-  "ancoras": ["…"],
-  "regra": [["chave", "valor"]],
-  "pronuncia": [{ "en": "word", "pt": "pronúncia escrita" }],
-  "exemplos": ["Exemplos reais do vídeo (Coluna K)"],
-  "exercicios": [
-    { "tipo": "lacuna", "frase": "She ___ …", "dica": "…", "resposta": ["…"], "explica": "…" },
-    { "tipo": "escolha", "frase": "…", "opcoes": ["a", "b", "c"], "resposta": "a", "explica": "…" },
-    { "tipo": "ordem", "palavras": ["Does", "he", "work?"], "explica": "…" }
-  ],
-  "tarefa": "Pedido da frase própria"
-}
+## Editar ou adicionar conteúdo
+
+Cada aula em `conteudo/semana-XX.txt` segue este formato (o próprio script explica no topo):
+
+```
+# 11
+C: cena do Palácio da Memória
+A: âncora ; âncora ; âncora
+R: chave = valor ; chave = valor ; chave = valor
+P: palavra = pronúncia ; palavra = pronúncia ; palavra = pronúncia
+X: exemplo 1 | exemplo 2 (vira "montar a frase") | exemplo 3 | exemplo 4 (vira "ditado")
+L: frase com ___ [dica] = resposta / alternativa | explicação
+M: frase com ___ {opção/opção certa*/opção} | explicação
+E: frase errada => correção / alternativa | explicação
+T: frase em português => tradução / alternativa | explicação
+F: tarefa da frase própria
 ```
 
-Para os exercícios serem fiéis ao vídeo, rode `./scripts/baixar-legendas.sh data/semana-01.json` (precisa de `yt-dlp` e `jq`) e use as legendas como base para os `exemplos` e os `exercicios`.
+Depois de editar, gere o curso de novo (o script para com uma mensagem clara se algo estiver mal formado):
+
+```bash
+python3 scripts/build_curso.py planilha/plano_estudos_ingles_264_aulas.csv
+```
+
+Para deixar os exercícios fiéis aos vídeos, rode `./scripts/baixar-legendas.sh` (precisa de `yt-dlp` e `jq`) e use as legendas para reescrever os exemplos das aulas.
 
 ## Como a correção funciona
 
 - **No GitHub Pages:** o vídeo toca embutido e o progresso (80% assistido) libera os exercícios. A frase é corrigida pelo prompt copiado para o Claude ou para o ChatGPT. Voz pelo próprio navegador (Chrome recomendado).
 - **Como artefato do Claude:** o vídeo abre no YouTube, e a correção da frase, as dúvidas, o ditado e a leitura em voz alta usam o Claude direto na página.
 
-O progresso fica no `localStorage` do navegador e pode ser copiado e importado na tela **Revisão**.
+O progresso fica no `localStorage` do navegador e pode ser copiado e importado na tela **Revisão**. (Login com conta própria para cada aluno está planejado com Firebase.)
 
 ## Publicar no GitHub Pages
 
