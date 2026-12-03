@@ -177,7 +177,7 @@ Responda em português, em até 6 linhas, com 1 ou 2 exemplos em inglês. Se fiz
 /* ---------- sala do palácio (desenho por ambiente) ---------- */
 const PINS = [{ n: 1, x: 120, y: 112 }, { n: 2, x: 360, y: 252 }, { n: 3, x: 640, y: 492 }, { n: 4, x: 695, y: 160 }, { n: 5, x: 880, y: 44 }];
 const TAGS = [{ x: 120, y: 300 }, { x: 360, y: 338 }, { x: 505, y: 512 }, { x: 695, y: 266 }, { x: 880, y: 230 }];
-const lblSVG = (p, lbl) => p.n === 5 ? `<text class="lbl" x="${p.x - 34}" y="${p.y + 6}" text-anchor="end">${esc(lbl)}</text>` : `<text class="lbl" x="${p.x}" y="${p.y - 34}">${esc(lbl)}</text>`;
+const lblSVG = (p, lbl) => p.n === 5 ? `<text class="lbl" x="${p.x - 34}" y="${p.y + 6}" style="text-anchor:end">${esc(lbl)}</text>` : `<text class="lbl" x="${p.x}" y="${p.y - 34}">${esc(lbl)}</text>`;
 function roomSVG(dia) {
   const env = envOfDay(dia), ls = dayLessons(dia), nx = nextLesson();
   const W = c => `light-dark(${c},color-mix(in srgb,${c} 16%,#141a26))`, F = c => `light-dark(${c},color-mix(in srgb,${c} 28%,#10141c))`;
@@ -253,7 +253,7 @@ function renderPalace(dia) {
       <div class="kicker">Semana ${sem} · ${esc(env.nome)} · Dia ${dia}</div>
       <h1>${feitas === ls.length ? 'Dia completo. Hora de revisar!' : feitas ? 'Continue o passeio pelo cômodo' : 'Entre e percorra os 5 pontos'}</h1>
       <p class="lead">Cada ponto guarda uma aula. Foco da semana: ${esc(env.foco)}.</p>
-      <div class="daybar" role="progressbar" aria-valuemin="0" aria-valuemax="${ls.length}" aria-valuenow="${feitas}"><i style="width:${feitas / ls.length * 100}%"></i></div>
+      <div class="daybar" role="progressbar" aria-valuemin="0" aria-valuemax="${ls.length}" aria-valuenow="${feitas}"><i style="transform:scaleX(${feitas / ls.length})"></i></div>
       <div class="daynums"><span>${feitas} de ${ls.length} aulas do dia</span><span>${pctTotal}% das ${DATA.total}</span></div>
       <div class="row">${prox ? `<a class="btn honey" href="#aula-${prox.id}">${feitas ? 'Continuar' : 'Começar'}: ponto ${prox.ponto}</a>` : nx ? `<a class="btn honey" href="#dia-${nx.dia}">Ir para o Dia ${nx.dia}</a>` : `<a class="btn honey" href="#revisao">Revisar o palácio</a>`}
         ${dia > 1 ? `<a class="btn ghost" href="#dia-${dia - 1}">← Dia ${dia - 1}</a>` : ''}${dia < DAYS ? `<a class="btn ghost" href="#dia-${dia + 1}">Dia ${dia + 1} →</a>` : ''}</div>
@@ -401,13 +401,30 @@ function stepAllowed(l, n) {
 }
 function firstOpenStep(l) { if (done(l.id)) return 1; for (let n = 4; n >= 1; n--) if (stepAllowed(l, n)) return n; return 1; }
 
+const STEP_NAMES = ['Assistir', 'Praticar', 'Sua frase', 'Falar'];
+const STEP_FNS = () => [stepWatch, stepPractice, stepSentence, stepSpeak];
+function stepsBar(l, s, step) {
+  const okStep = n => n === 1 ? s.viu : n === 2 ? s.pratica : n === 3 ? (s.veredito === 'correta' || s.veredito === 'pouco_natural') : done(l.id);
+  return `<ol class="steps">${STEP_NAMES.map((nm, i) => `<li><button data-act="step" data-n="${i + 1}" class="${step === i + 1 ? 'on' : ''} ${okStep(i + 1) ? 'ok' : ''}" ${stepAllowed(l, i + 1) ? '' : 'disabled'} aria-current="${step === i + 1 ? 'step' : 'false'}"><span class="badge">${okStep(i + 1) ? '✓' : i + 1}</span>${nm}</button></li>`).join('')}</ol>`;
+}
+/* troca só a etapa da aula, sem redesenhar a página */
+function patchLesson(l, animate) {
+  const ol = $('.steps'), box = $('#stepbox');
+  if (!ol || !box) { render(); return; }
+  const s = S(l.id);
+  let step = curStep[l.id] || firstOpenStep(l); if (!stepAllowed(l, step)) step = 1; curStep[l.id] = step;
+  ol.outerHTML = stepsBar(l, s, step);
+  clearInterval(tick);
+  box.innerHTML = STEP_FNS()[step - 1](l, s);
+  if (animate) swapIn([box]);
+  if (step === 1 && !inArtifact) mountPlayer(l);
+  renderMeta();
+}
 function renderLesson(id) {
   const l = BYID.get(id); if (!l) { location.hash = 'palacio'; return; }
   const s = S(l.id);
   let step = curStep[id] || firstOpenStep(l); if (!stepAllowed(l, step)) step = 1; curStep[id] = step;
   const prev = BYID.get(id - 1), next = BYID.get(id + 1);
-  const names = ['Assistir', 'Praticar', 'Sua frase', 'Falar'];
-  const okStep = n => n === 1 ? s.viu : n === 2 ? s.pratica : n === 3 ? (s.veredito === 'correta' || s.veredito === 'pouco_natural') : done(l.id);
   app.innerHTML = `
   <section class="band hero"><div class="wrap">
     <div class="lhead"><div>
@@ -415,10 +432,10 @@ function renderLesson(id) {
       <h1>${esc(l.titulo)}</h1></div>
       <div class="row" style="margin:0">${prev ? `<a class="btn ghost" href="#aula-${prev.id}">← Aula ${prev.id}</a>` : `<a class="btn ghost" href="#palacio">← Palácio</a>`}${next ? `<a class="btn ghost" href="#aula-${next.id}">Aula ${next.id} →</a>` : ''}</div>
     </div>
-    <ol class="steps">${names.map((nm, i) => `<li><button data-act="step" data-n="${i + 1}" class="${step === i + 1 ? 'on' : ''} ${okStep(i + 1) ? 'ok' : ''}" ${stepAllowed(l, i + 1) ? '' : 'disabled'} aria-current="${step === i + 1 ? 'step' : 'false'}"><span class="badge">${okStep(i + 1) ? '✓' : i + 1}</span>${nm}</button></li>`).join('')}</ol>
+    ${stepsBar(l, s, step)}
   </div></section>
   <section class="band"><div class="wrap lgrid">
-    <div id="stepbox">${[stepWatch, stepPractice, stepSentence, stepSpeak][step - 1](l, s)}</div>
+    <div id="stepbox">${STEP_FNS()[step - 1](l, s)}</div>
     <aside>${sceneHTML(l)}${askHTML(l)}</aside>
   </div></section>`;
   if (step === 1 && !inArtifact) mountPlayer(l);
@@ -559,8 +576,12 @@ function currentLesson() { const m = location.hash.match(/^#aula-(\d+)$/); retur
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
   const act = b.dataset.act, l = currentLesson(), s = l ? S(l.id) : null;
-  if (act === 'step') { curStep[l.id] = +b.dataset.n; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  else if (act === 'viu') { s.viu = true; save(); curStep[l.id] = 2; render(); toast('Exercícios liberados!'); }
+  if (act === 'step') {
+    curStep[l.id] = +b.dataset.n; patchLesson(l, true);
+    const st = $('.steps'); if (st && st.getBoundingClientRect().top < 0) st.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+  }
+  else if (act === 'viu') { s.viu = true; save(); curStep[l.id] = 2; patchLesson(l, true); toast('Exercícios liberados!'); }
+  else if (act === 'theme') toggleTheme();
   else if (act === 'say') speak(b.dataset.text);
   else if (act === 'say-slow') { if (cap.tts) cap.tts.speak(b.dataset.text, { language: 'en', rate: 0.7 }).catch(() => {}); else { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.text); u.lang = 'en-US'; u.rate = 0.65; speechSynthesis.speak(u); } }
   else if (act === 'opt') answer(l, b.dataset.v);
@@ -632,7 +653,7 @@ document.addEventListener('keydown', ev => {
   if (ev.key !== 'Enter' || ev.target.id !== 'ans') return;
   ev.preventDefault(); const btn = $('[data-act=check]'); if (btn) btn.click();
 });
-function rerenderStep(l) { const y = window.scrollY; render(); window.scrollTo(0, y); }
+function rerenderStep(l) { patchLesson(l, false); }
 
 /* ---------- roteador ---------- */
 function render() {
@@ -647,7 +668,47 @@ function render() {
   else renderPalace(currentDay());
   renderMeta();
 }
-window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+/* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
+const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' ? 'revisao' : 'palacio';
+let lastHash = location.hash.replace('#', '') || 'palacio';
+window.addEventListener('hashchange', () => {
+  const h = location.hash.replace('#', '') || 'palacio';
+  const sameKind = viewKind(h) === viewKind(lastHash) && viewKind(h) === 'palacio';
+  lastHash = h;
+  const y = window.scrollY;
+  render();
+  if (sameKind) { window.scrollTo(0, y); swapIn(['.hero .wrap', '.lessons', '.days']); }
+  else { window.scrollTo(0, 0); swapIn(['#app']); }
+});
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function swapIn(targets) {
+  const els = targets.map(t => typeof t === 'string' ? $(t) : t).filter(Boolean);
+  if (!els.length || !els[0].animate) return;
+  const frames = reduceMotion()
+    ? [{ opacity: 0 }, { opacity: 1 }]
+    : [{ opacity: 0, transform: 'translateY(6px)', filter: 'blur(2px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
+  els.forEach((el, i) => el.animate(frames, { duration: 220, delay: i * 45, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' }));
+}
+
+/* tema claro e escuro */
+const THEME_KEY = 'palacio-tema';
+const currentTheme = () => document.documentElement.dataset.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const SUN = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+function paintThemeButton() {
+  const b = $('#theme'); if (!b) return;
+  const dark = currentTheme() === 'dark';
+  b.innerHTML = dark ? SUN : MOON;
+  b.setAttribute('aria-label', dark ? 'Mudar para o tema claro' : 'Mudar para o tema escuro');
+  b.title = dark ? 'Tema claro' : 'Tema escuro';
+}
+function toggleTheme() {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  const apply = () => { document.documentElement.dataset.theme = next; try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* sem armazenamento */ } paintThemeButton(); };
+  if (document.startViewTransition && !reduceMotion()) document.startViewTransition(apply); else apply();
+}
+paintThemeButton();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintThemeButton);
 
 fetch('data/curso.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   DATA = d; LESSONS = d.aulas; BYID = new Map(LESSONS.map(l => [l.id, l])); DAYS = Math.max(...LESSONS.map(l => l.dia));
