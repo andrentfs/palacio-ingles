@@ -1,0 +1,10 @@
+services:
+  site:
+    build: .
+    ports:
+      - "8083:80"
+    volumes:
+      # edição ao vivo: altere os arquivos e só recarregue o navegador
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./assets:/usr/share/nginx/html/assets:ro
+      - ./data:/usr/share/nginx/html/data:ro

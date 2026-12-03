@@ -1,0 +1,185 @@
+{
+  "semana": 1,
+  "ambiente": "Sua Casa",
+  "comodo": "Sala de estar",
+  "foco": "Fundamentos, Present Simple, objetos pessoais e rotina diária",
+  "dias": [
+    {
+      "dia": 1,
+      "aulas": [
+        {
+          "id": 1,
+          "ponto": 1,
+          "movel": "Porta de entrada",
+          "titulo": "Present Simple: rotina e o S do he/she/it",
+          "video": { "id": "dAz3UmAKvDU", "canal": "Bob the Canadian", "nome": "Present Simple" },
+          "cena": "Ao abrir a porta, o sol nasce em cima do tapete: é a ROTINA, o Present Simple. Na soleira, um segurança gigante com o crachá DOESN'T arranca uma cobra que faz SSS do verbo. Depois de doesn't, o verbo fica sem o S.",
+          "ancoras": ["Sol no tapete = rotina", "Segurança DOESN'T", "Cobra SSS sai do verbo"],
+          "regra": [
+            ["I / you / we / they", "work"],
+            ["he / she / it", "works (+S)"],
+            ["negativa", "He doesn't work (sem S)"],
+            ["pergunta", "Does she work?"]
+          ],
+          "pronuncia": [
+            { "en": "works", "pt": "uôrks" },
+            { "en": "doesn't", "pt": "DÂ-zânt" },
+            { "en": "does", "pt": "dâz" },
+            { "en": "watches", "pt": "UÓ-tchiz" }
+          ],
+          "exemplos": [
+            "I wake up at seven every day.",
+            "She works from home.",
+            "He doesn't drink coffee.",
+            "Does she live near here?"
+          ],
+          "exercicios": [
+            { "tipo": "lacuna", "frase": "My brother ___ TV every night.", "dica": "watch", "resposta": ["watches"], "explica": "He/she/it + verbo terminado em -ch ganha -ES: watch → watches." },
+            { "tipo": "escolha", "frase": "She doesn't ___ coffee.", "opcoes": ["likes", "like", "liking"], "resposta": "like", "explica": "Depois de doesn't, a cobra SSS já saiu: o verbo volta para a forma base." },
+            { "tipo": "ordem", "palavras": ["Does", "he", "work", "on", "Saturdays?"], "explica": "Pergunta no Present Simple: Does + he/she/it + verbo base." }
+          ],
+          "tarefa": "Escreva 1 frase sobre a rotina de alguém (he ou she) usando doesn't."
+        },
+        {
+          "id": 2,
+          "ponto": 2,
+          "movel": "Sofá",
+          "titulo": "Pronomes e possessivos: he/his, she/her",
+          "video": { "id": "oBYfoG5wBP8", "canal": "Shaw English Online", "nome": "Possessive Adjectives" },
+          "cena": "No sofá, um galo de terno ri alto: é HE. Ao lado dele está a galinha DELE, HIS, e o galo ri 'hisss'. Na outra ponta, uma mulher (SHE) segura no colo o cachorro DELA: HER dog.",
+          "ancoras": ["Galo de terno = HE", "Galinha dele = HIS", "Mulher e o cachorro dela = SHE / HER"],
+          "regra": [
+            ["I → my", "you → your"],
+            ["he → his", "she → her"],
+            ["it → its", "we → our"],
+            ["they → their", "o dono decide, não a coisa"]
+          ],
+          "pronuncia": [
+            { "en": "his", "pt": "rhiz (H soprado)" },
+            { "en": "her", "pt": "rhâr" },
+            { "en": "their", "pt": "dhér (língua entre os dentes)" },
+            { "en": "its", "pt": "its" }
+          ],
+          "exemplos": [
+            "He is my friend. His name is Carlos.",
+            "She has a dog. Her dog is small.",
+            "They love their house.",
+            "The cat eats its food."
+          ],
+          "exercicios": [
+            { "tipo": "lacuna", "frase": "Maria is my neighbor. ___ house is blue.", "dica": "dela", "resposta": ["her"], "explica": "A casa é da Maria (she), então: her house." },
+            { "tipo": "escolha", "frase": "John and ___ wife live in Goiânia.", "opcoes": ["his", "her", "he"], "resposta": "his", "explica": "O dono é o John (he), então é his wife, mesmo sendo a esposa." },
+            { "tipo": "ordem", "palavras": ["They", "love", "their", "new", "sofa."], "explica": "Possessivo vem antes do substantivo: their new sofa." }
+          ],
+          "tarefa": "Descreva alguém da sua família usando HE/HIS ou SHE/HER."
+        },
+        {
+          "id": 3,
+          "ponto": 3,
+          "movel": "Mesa de centro",
+          "titulo": "Artigos: a, an, the",
+          "video": { "id": "3zJQoQLCeNo", "canal": "YouTube", "nome": "A, AN, THE: Articles in English" },
+          "cena": "Em cima da mesa: A banana, que começa com som de consoante; AN apple com uma mordida de ANjo, porque começa com som de vogal; e THE crown, a única coroa da sala, brilhando sob um holofote porque é específica.",
+          "ancoras": ["A banana = som de consoante", "AN apple mordida pelo ANjo = som de vogal", "THE crown no holofote = específico"],
+          "regra": [
+            ["a + som de consoante", "a banana, a university (iú)"],
+            ["an + som de vogal", "an apple, an hour (H mudo)"],
+            ["the", "algo específico, já citado ou único"],
+            ["o que manda é o SOM", "não a letra"]
+          ],
+          "pronuncia": [
+            { "en": "an", "pt": "ân" },
+            { "en": "the (antes de consoante)", "pt": "dhâ" },
+            { "en": "the (antes de vogal)", "pt": "dhi" },
+            { "en": "hour", "pt": "ÁU-âr (H mudo)" }
+          ],
+          "exemplos": [
+            "I eat a banana every morning.",
+            "She has an apple in her bag.",
+            "The crown on the table is gold.",
+            "It takes an hour."
+          ],
+          "exercicios": [
+            { "tipo": "lacuna", "frase": "I need ___ umbrella.", "dica": "um", "resposta": ["an"], "explica": "Umbrella começa com som de vogal: an umbrella." },
+            { "tipo": "escolha", "frase": "She studies at ___ university in Goiânia.", "opcoes": ["a", "an", "the"], "resposta": "a", "explica": "University começa com o som 'iú' (consoante), então é a university." },
+            { "tipo": "ordem", "palavras": ["The", "keys", "are", "on", "the", "table."], "explica": "Chaves específicas, mesa específica: the... the." }
+          ],
+          "tarefa": "Descreva 3 objetos que estão na sua mesa agora usando a, an e the."
+        },
+        {
+          "id": 4,
+          "ponto": 4,
+          "movel": "Estante com TV",
+          "titulo": "Preposições de lugar: in, on, at",
+          "video": { "id": "XzkbcWh8s4w", "canal": "mmmEnglish", "nome": "Prepositions of PLACE: IN / ON / AT / BY" },
+          "cena": "Diante da TV, você está parado num ponto exato: AT the TV. Um gato dorme em cima do aparelho: ON the TV. E dentro da tela nada um peixe: IN the TV.",
+          "ancoras": ["Você parado no ponto = AT", "Gato em cima = ON", "Peixe dentro da tela = IN"],
+          "regra": [
+            ["IN", "dentro de um espaço: in the room, in Goiânia"],
+            ["ON", "em cima de uma superfície: on the table, on the wall"],
+            ["AT", "um ponto ou lugar de atividade: at home, at work"],
+            ["dica", "parede é superfície: on the wall"]
+          ],
+          "pronuncia": [
+            { "en": "at", "pt": "ét" },
+            { "en": "on", "pt": "ân (EUA) / ón (UK)" },
+            { "en": "in", "pt": "in" },
+            { "en": "wall", "pt": "uól" }
+          ],
+          "exemplos": [
+            "The cat is on the TV.",
+            "My keys are in my bag.",
+            "I'm at home now.",
+            "The picture is on the wall."
+          ],
+          "exercicios": [
+            { "tipo": "lacuna", "frase": "There is a picture ___ the wall.", "dica": "na", "resposta": ["on"], "explica": "A parede é uma superfície: on the wall." },
+            { "tipo": "escolha", "frase": "I'm ___ work right now.", "opcoes": ["at", "in", "on"], "resposta": "at", "explica": "Work é um lugar de atividade: at work, at home, at school." },
+            { "tipo": "ordem", "palavras": ["My", "phone", "is", "in", "my", "pocket."], "explica": "O bolso é um espaço fechado: in my pocket." }
+          ],
+          "tarefa": "Diga onde estão 2 coisas da sua sala usando in, on ou at."
+        },
+        {
+          "id": 5,
+          "ponto": 5,
+          "movel": "Janela com relógio",
+          "titulo": "Preposições de tempo: in, on, at",
+          "video": { "id": "ZlpiPGWPiV4", "canal": "YouTube", "nome": "Prepositions of time: in, on, at (jogo de prática)" },
+          "cena": "Na janela, um baú enorme guarda os anos e os meses: IN 2026, IN December. No parapeito, um prato serve os dias: ON Monday, ON December 3rd. E no relógio, uma flecha cravada na hora exata: AT 8 o'clock.",
+          "ancoras": ["Baú de anos e meses = IN", "Prato com os dias = ON", "Flecha na hora exata = AT"],
+          "regra": [
+            ["IN", "anos, meses, estações, partes do dia: in May, in the morning"],
+            ["ON", "dias e datas: on Monday, on my birthday"],
+            ["AT", "hora exata e momentos: at 8:00, at night, at noon"],
+            ["do maior pro menor", "IN → ON → AT"]
+          ],
+          "pronuncia": [
+            { "en": "o'clock", "pt": "â-CLÓK" },
+            { "en": "Monday", "pt": "MÂN-dei" },
+            { "en": "night", "pt": "náit" },
+            { "en": "morning", "pt": "MÓR-nin" }
+          ],
+          "exemplos": [
+            "I study at eight o'clock.",
+            "My birthday is in May.",
+            "We have class on Monday.",
+            "She works at night."
+          ],
+          "exercicios": [
+            { "tipo": "lacuna", "frase": "The class starts ___ 8 o'clock.", "dica": "às", "resposta": ["at"], "explica": "Hora exata: a flecha cravada no relógio, AT." },
+            { "tipo": "escolha", "frase": "I was born ___ 1990.", "opcoes": ["in", "on", "at"], "resposta": "in", "explica": "Ano vai no baú: IN 1990." },
+            { "tipo": "ordem", "palavras": ["We", "don't", "work", "on", "Sundays."], "explica": "Dia da semana vai no prato: ON Sundays." }
+          ],
+          "tarefa": "Conte sua rotina de amanhã usando in, on e at (horário, dia, parte do dia)."
+        }
+      ]
+    }
+  ],
+  "checkins": [
+    { "hora": "08:00", "nome": "Manhã", "acao": "Início da trilha: primeiras aulas" },
+    { "hora": "13:00", "nome": "Almoço", "acao": "Vídeos e cenas no cômodo" },
+    { "hora": "19:00", "nome": "Noite 1", "acao": "Exercícios + frase própria" },
+    { "hora": "20:00", "nome": "Noite 2", "acao": "Revisão e registro" },
+    { "hora": "21:00", "nome": "Noite 3", "acao": "Treino de voz" }
+  ]
+}
