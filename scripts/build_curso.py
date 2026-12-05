@@ -15,7 +15,8 @@ Formato de cada aula em conteudo/semana-XX.txt:
   E: frase errada => correção / alternativa | explicação                 (achar o erro)
   T: frase em português => tradução / alternativa | explicação           (traduzir)
   F: tarefa da frase própria
-L, M, E e T podem se repetir: as repetições viram exercícios extras.
+  Q: m:ss > m:ss | pergunta {opção/opção certa*/opção} | explicação        (parada no vídeo: pausa > fala que responde)
+L, M, E, T e Q podem se repetir: as repetições viram exercícios extras.
 """
 import csv, json, re, sys, pathlib
 
@@ -73,12 +74,12 @@ def parse_blocks():
             if m:
                 cur = int(m.group(1))
                 if cur in aulas: fail(f"{f.name}:{ln} aula {cur} repetida")
-                aulas[cur] = {"_src": f"{f.name}:{ln}", "L": [], "M": [], "E": [], "T": []}
+                aulas[cur] = {"_src": f"{f.name}:{ln}", "L": [], "M": [], "E": [], "T": [], "Q": []}
                 continue
-            m = re.match(r"^([CARPXLMETF]):\s*(.+)$", line)
+            m = re.match(r"^([CARPXLMETFQ]):\s*(.+)$", line)
             if not m or cur is None: fail(f"{f.name}:{ln} linha inválida: {line[:60]}")
             k, v = m.groups()
-            if k in "LMET": aulas[cur][k].append(v)
+            if k in "LMETQ": aulas[cur][k].append(v)
             else: aulas[cur][k] = v
     return aulas
 
@@ -105,6 +106,19 @@ def build_ex(k, v, where):
         if not alts: fail(f"{where} {k} sem resposta")
         if k == "E": return {"tipo": "erro", "frase": a, "resposta": alts, "explica": explica}
         return {"tipo": "traduzir", "pt": a, "resposta": alts, "explica": explica}
+
+def secs(v, where):
+    m = re.match(r"^(\d+):(\d{2}(?:\.\d+)?)$", v.strip())
+    if not m: fail(f"{where} tempo inválido: {v}")
+    return round(int(m.group(1)) * 60 + float(m.group(2)), 1)
+
+def build_parada(v, where):
+    parts = [p.strip() for p in v.split("|")]
+    if len(parts) != 3 or " > " not in parts[0]: fail(f"{where} Q precisa de 'pausa > resposta | pergunta {{...}} | explicação'")
+    a, b = [secs(x, where) for x in parts[0].split(" > ")]
+    if b <= a: fail(f"{where} Q: a resposta precisa vir depois da pausa")
+    e = build_ex("M", parts[1] + " | " + parts[2], where)
+    return {"t": a, "fim": b, "frase": e["frase"], "opcoes": e["opcoes"], "resposta": e["resposta"], "explica": e["explica"]}
 
 def main():
     if len(sys.argv) < 2: fail("informe o CSV da planilha")
@@ -134,6 +148,8 @@ def main():
                   E[0], T[0],
                   {"tipo": "ditado", "en": ex[3], "explica": "Exemplo-chave da aula: ouça de novo e repare em cada palavra."}]
         extras = L[1:] + M[1:] + E[1:] + T[1:]
+        paradas = [build_parada(v, where) for v in b["Q"]]
+        if any(paradas[i]["t"] >= paradas[i + 1]["t"] for i in range(len(paradas) - 1)): fail(f"{where} Q fora de ordem")
         ponto = int(r["Ponto do Cômodo & Âncora Visual"].split(".")[0])
         sem = int(re.search(r"\d+", r["Semana"]).group())
         amb = AMBIENTES[sem - 1]
@@ -152,6 +168,7 @@ def main():
             "regra": regra, "pronuncia": pron, "exemplos": ex,
             "exercicios": nucleo + extras, "tarefa": b["F"],
         })
+        if paradas: aulas[-1]["paradas"] = paradas
     sobra = sorted(set(blocks) - {int(r["Nº Aula"]) for r in rows})
     if sobra: fail(f"conteúdo para aulas que não existem na planilha: {sobra}")
     out = {"ambientes": AMBIENTES, "checkins": CHECKINS, "total": len(rows), "aulas": aulas}

@@ -17,7 +17,7 @@ const cap = { sample: null, dictation: null, tts: null };
 const curStep = {};           // etapa aberta por aula
 const orderPick = {};         // palavras escolhidas em "montar a frase"
 const answered = {};          // resposta do exercício atual por aula: {ok, given}
-let player = null, tick = null, recRow = null, recText = '', browserRec = null;
+let player = null, tick = null, pzTick = null, pz = null, recRow = null, recText = '', browserRec = null;
 
 /* ---------- estado ---------- */
 function fresh() { return { aulas: {}, videos: {}, erros: {} }; }
@@ -401,6 +401,7 @@ function renderPalace(dia) {
 
 /* ---------- fila de exercícios ---------- */
 function poolOf(l) { return l.exercicios.map((e, i) => `${l.id}:${i}`); }
+function pzPool(l) { return (l.paradas || []).map((p, i) => `P:${l.id}:${i}`); }
 function buildQueue(l) {
   const own = poolOf(l).slice(0, NUCLEO);
   const prev = LESSONS.filter(x => x.id < l.id);
@@ -408,15 +409,21 @@ function buildQueue(l) {
   if (prev.length) {
     const recent = prev.slice(-15), seed = hash('rev' + l.id);
     const alvo = recent[seed % recent.length]; review.push(`C:${alvo.id}`);
-    const cand = prev.flatMap(x => poolOf(x).slice(0, NUCLEO));
+    const cand = prev.flatMap(x => [...poolOf(x).slice(0, NUCLEO), ...pzPool(x)]);
     const wrong = cand.filter(r => (ST.erros[r] || 0) > 0).sort((a, b) => ST.erros[b] - ST.erros[a]);
     const rec = recent.flatMap(x => poolOf(x).slice(0, NUCLEO)).filter(r => !wrong.includes(r));
     const shuffled = perm(rec.length, seed).map(i => rec[i]);
     review.push(...[...wrong, ...shuffled].slice(0, REVISAO - 1));
   }
-  const extras = poolOf(l).slice(NUCLEO).slice(0, Math.max(0, META_EX - own.length - review.length));
-  const q = [own[0], own[1], own[2], review[0], own[3], own[4], review[1], own[5], review[2], review[3], ...extras].filter(Boolean);
-  return q;
+  // perguntas das paradas: as que você errou ou pulou no vídeo voltam primeiro (2 por aula, no lugar de 2 revisões)
+  const ap = S(l.id).apostas || {};
+  const pzq = pzPool(l).map((r, i) => [r, ap[i] === l.paradas[i].resposta ? 1 : 0]).sort((a, b) => a[1] - b[1]).map(x => x[0]).slice(0, 2);
+  if (pzq.length) review.splice(pzq.length > 1 ? 2 : 3);
+  const extras = poolOf(l).slice(NUCLEO).slice(0, Math.max(0, META_EX - own.length - review.length - pzq.length));
+  const q = pzq.length
+    ? [own[0], pzq[0], own[1], own[2], review[0], own[3], own[4], pzq[1] || review[2], own[5], review[1], ...extras]
+    : [own[0], own[1], own[2], review[0], own[3], own[4], review[1], own[5], review[2], review[3], ...extras];
+  return q.filter(Boolean);
 }
 function getEx(ref) {
   if (ref.startsWith('C:')) {
@@ -425,23 +432,27 @@ function getEx(ref) {
     const opcoes = perm(outros.length + 1, seed + 7).map(i => [alvo.titulo, ...outros][i]);
     return { src: alvo, ex: { tipo: 'cena', frase: `No palácio, o que está ancorado no ponto ${alvo.ponto} (${alvo.movel}) do Dia ${alvo.dia}?`, opcoes, resposta: alvo.titulo, explica: alvo.cena } };
   }
+  if (ref.startsWith('P:')) {
+    const [, lid, i] = ref.split(':').map(Number), src = BYID.get(lid), p = src.paradas && src.paradas[i];
+    return { src, ex: p && { tipo: 'parada', frase: p.frase, opcoes: p.opcoes, resposta: p.resposta, explica: p.explica, t: p.t } };
+  }
   const [lid, i] = ref.split(':').map(Number); const src = BYID.get(lid);
   return { src, ex: src.exercicios[i] };
 }
 function expected(e) {
   if (e.tipo === 'lacuna') return e.frase.replace('___', e.resposta[0]);
-  if (e.tipo === 'escolha' || e.tipo === 'cena') return e.resposta;
+  if (e.tipo === 'escolha' || e.tipo === 'cena' || e.tipo === 'parada') return e.resposta;
   if (e.tipo === 'ordem') return e.palavras.join(' ');
   if (e.tipo === 'ditado') return e.en;
   return e.resposta[0];
 }
 function checkAnswer(ref, e, given) {
-  if (e.tipo === 'escolha' || e.tipo === 'cena') return given === e.resposta;
+  if (e.tipo === 'escolha' || e.tipo === 'cena' || e.tipo === 'parada') return given === e.resposta;
   if (e.tipo === 'ordem') { const p = orderPick[ref] || []; return p.length === e.palavras.length && p.every((k, n) => e.palavras[k] === e.palavras[n]); }
   if (e.tipo === 'ditado') return sameText(given, e.en);
   return e.resposta.some(r => sameText(given, r));
 }
-const TIPO = { lacuna: 'Complete', escolha: 'Escolha', ordem: 'Monte a frase', erro: 'Ache o erro', traduzir: 'Traduza', ditado: 'Ouça e escreva', cena: 'Revisão do palácio' };
+const TIPO = { lacuna: 'Complete', escolha: 'Escolha', ordem: 'Monte a frase', erro: 'Ache o erro', traduzir: 'Traduza', ditado: 'Ouça e escreva', cena: 'Revisão do palácio', parada: 'Pergunta do vídeo' };
 
 function stepPractice(l, s) {
   if (!s.fila) { s.fila = buildQueue(l); s.pos = 0; s.primeira = 0; s.erradas = []; save(); }
@@ -460,7 +471,7 @@ function stepPractice(l, s) {
   if (e.tipo === 'lacuna') {
     const [x, y] = e.frase.split('___');
     body = `<div class="q">${esc(x)}<input type="text" id="ans" aria-label="Resposta" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis} value="${a ? esc(a.given) : ''}" style="width:170px;margin:0 6px">${esc(y)} <span class="muted small">(${esc(e.dica)})</span></div>`;
-  } else if (e.tipo === 'escolha' || e.tipo === 'cena') {
+  } else if (e.tipo === 'escolha' || e.tipo === 'cena' || e.tipo === 'parada') {
     body = `<div class="q">${esc(e.frase)}</div><div class="opts">${e.opcoes.map(o => `<button data-act="opt" data-v="${esc(o)}" ${dis} class="${a && a.given === o ? 'sel' : ''} ${a && o === e.resposta ? 'right' : ''}">${esc(o)}</button>`).join('')}</div>`;
   } else if (e.tipo === 'ordem') {
     const order = perm(e.palavras.length, hash(ref)), pick = orderPick[ref] || [];
@@ -485,10 +496,10 @@ function stepPractice(l, s) {
     <div class="pbar"><span><b>Exercício ${Math.min(s.pos + 1, total)} de ${total}</b>${total > META_EX ? ' (com repetições)' : ''}</span><span class="small muted">${s.primeira} acertos de primeira</span></div>
     <div class="meter"><i style="width:${s.pos / total * 100}%"></i></div>
     <div class="ex">
-      <div class="extag${isRev ? ' rev' : ''}">${TIPO[e.tipo]}${isRev && e.tipo !== 'cena' ? ` · revisão da aula ${src.id}: ${esc(short(src.titulo, 40))}` : ''}</div>
+      <div class="extag${isRev ? ' rev' : ''}">${TIPO[e.tipo]}${e.tipo === 'parada' && !isRev ? ` · aos ${mmss(e.t)}` : ''}${isRev && e.tipo !== 'cena' ? ` · revisão da aula ${src.id}: ${esc(short(src.titulo, 40))}` : ''}</div>
       ${body}
       ${fb}
-      <div class="row">${a ? `<button class="btn honey" data-act="next" id="nextbtn">${s.pos + 1 >= total && a.ok ? 'Concluir prática' : 'Próximo →'}</button>` : (e.tipo === 'escolha' || e.tipo === 'cena' ? '' : '<button class="btn" data-act="check">Verificar</button>')}</div>
+      <div class="row">${a ? `<button class="btn honey" data-act="next" id="nextbtn">${s.pos + 1 >= total && a.ok ? 'Concluir prática' : 'Próximo →'}</button>` : (['escolha', 'cena', 'parada'].includes(e.tipo) ? '' : '<button class="btn" data-act="check">Verificar</button>')}</div>
     </div></div>`;
 }
 function answer(l, given) {
@@ -576,6 +587,7 @@ function stepWatch(l, s) {
        <a class="btn honey" href="${url}" target="_blank" rel="noopener">Assistir no YouTube ↗</a></div>`
     : `<div class="video"><div id="yt"></div></div>`;
   return `${vbox}
+    ${paradasHTML(l, s)}
     <div class="watch">${inArtifact ? '' : `<div class="meter" aria-label="Quanto do vídeo foi assistido"><i id="pct" style="width:${s.pct}%"></i></div><span class="small" id="pcttxt">${s.pct}% assistido</span>`}
       <button class="btn" data-act="viu" ${s.viu ? 'disabled' : ''}>${s.viu ? 'Vídeo assistido ✓' : 'Já assisti: liberar exercícios'}</button></div>
     <div class="panel" style="margin-top:16px"><h3>Exemplos-chave</h3>
@@ -583,6 +595,63 @@ function stepWatch(l, s) {
       ${l.exemplos.map(e => `<p><button class="icon" data-act="say" data-text="${esc(e)}" aria-label="Ouvir">${ICON.play}</button> ${esc(e)}</p>`).join('')}
     </div>`;
 }
+/* ---------- paradas no vídeo (piloto: aulas 1 a 9) ---------- */
+const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+function paradasHTML(l, s) {
+  const P = l.paradas || []; if (!P.length) return '';
+  if (inArtifact) return `<div class="panel pzlist"><b>${P.length} perguntas do vídeo</b> <span class="muted small">No GitHub Pages o vídeo pausa sozinho nesses momentos. Aqui elas aparecem na prática.</span></div>`;
+  const ap = s.apostas || {};
+  return `<div class="parada" id="parada" hidden></div>
+    <div class="pzlist"><span class="small muted">O vídeo vai pausar ${P.length} vezes para você apostar no que o professor vai dizer:</span>
+      ${P.map((p, i) => { const a = ap[i]; const st = a == null ? '' : a === p.resposta ? 'ok' : a === '' ? 'skip' : 'no';
+        return `<button class="pzchip ${st}" data-act="pz-seek" data-i="${i}" title="Ir para ${mmss(p.t)}">${st === 'ok' ? '✓' : st === 'no' ? '✗' : st === 'skip' ? '–' : '?'} ${mmss(p.t)}</button>`; }).join('')}</div>`;
+}
+function pzCard() {
+  const box = $('#parada'), l = currentLesson(); if (!box || !l || !pz) return;
+  const p = l.paradas[pz.i], s = S(l.id), n = `${pz.i + 1} de ${l.paradas.length}`;
+  let html = '';
+  if (pz.fase === 'aposta') {
+    html = `<div class="kicker">Pausa ${n} · ${mmss(p.t)}</div><h3>${esc(p.frase)}</h3>
+      <p class="muted small">Aposte antes de ouvir. Errar aqui não conta ponto: o que importa é o cérebro procurar a resposta.</p>
+      <div class="opts">${p.opcoes.map(o => `<button data-act="pz-opt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+      <div class="row"><button class="btn ghost small" data-act="pz-skip">Pular e continuar</button></div>`;
+  } else if (pz.fase === 'espera') {
+    html = `<div class="kicker">Pausa ${n} · ${mmss(p.t)}</div><h3>${esc(p.frase)}</h3>
+      <p>Sua aposta: <b>${esc(pz.escolha)}</b>. Continue o vídeo: a resposta vem nos próximos segundos.</p>
+      <div class="row"><button class="btn honey" data-act="pz-go">${ICON.play} Continuar o vídeo</button></div>`;
+  } else {
+    const a = (s.apostas || {})[pz.i], ok = a === p.resposta;
+    html = `<div class="kicker">Pausa ${n} · resultado</div>
+      <div class="fb ${ok ? 'ok' : 'no'}">${ok ? '<b>Acertou a aposta!</b>' : a ? `<b>Não foi dessa vez.</b> Você apostou em “${esc(a)}”. Resposta: <b>${esc(p.resposta)}</b>.` : `Resposta: <b>${esc(p.resposta)}</b>.`} ${esc(p.explica)}</div>
+      <div class="row"><button class="btn ghost small" data-act="pz-rever">↺ Rever o trecho</button><button class="btn ghost small" data-act="pz-close">Fechar</button></div>`;
+  }
+  box.innerHTML = html; box.hidden = false;
+}
+function pzClose() { pz = null; const box = $('#parada'); if (box) { box.hidden = true; box.innerHTML = ''; } }
+function pzChips(l) { const w = $('.pzlist'); if (w) w.outerHTML = paradasHTML(l, S(l.id)).replace(/^<div class="parada"[^>]*><\/div>\s*/, ''); }
+function pzWatch(l) {
+  clearInterval(pzTick); pz = null;
+  const P = l.paradas || []; if (!P.length) return;
+  const fired = new Set(); let last = -1;
+  pzTick = setInterval(() => {
+    if (!player || typeof player.getCurrentTime !== 'function') return;
+    const t = player.getCurrentTime(), playing = player.getPlayerState() === 1;
+    if (last >= 0 && (t < last - 2 || t > last + 3)) {               // o aluno pulou no vídeo
+      P.forEach((p, i) => { if (t < p.t - 0.5) fired.delete(i); });
+      if (pz && pz.fase !== 'resultado' && t < P[pz.i].t - 1) pzClose();
+    }
+    last = t;
+    if (pz && pz.fase === 'espera' && t >= P[pz.i].fim) { pz.fase = 'resultado'; pzCard(); pzChips(l); return; }
+    if (pz && pz.fase === 'aposta' && playing && t >= P[pz.i].fim) { const s = S(l.id); (s.apostas ||= {})[pz.i] ??= ''; save(); pz.fase = 'resultado'; pzCard(); pzChips(l); return; }
+    if (!playing || (pz && pz.fase !== 'resultado')) return;
+    const i = P.findIndex((p, k) => !fired.has(k) && t >= p.t && t < p.t + 1.5);
+    if (i < 0) return;
+    fired.add(i); player.pauseVideo();
+    pz = { i, fase: 'aposta', escolha: '' }; pzCard();
+    const box = $('#parada'); if (box && box.getBoundingClientRect().bottom > innerHeight) box.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+  }, 200);
+}
+
 function stepSentence(l, s) {
   const v = s.veredito, labels = { correta: 'Correta', pouco_natural: 'Compreensível, mas pouco natural', incorreta: 'Incorreta' };
   const ai = s.ai ? `<div class="ai"><span class="tag ${esc(s.ai.veredito)}">${esc(labels[s.ai.veredito] || s.ai.veredito)}</span>
@@ -648,7 +717,7 @@ function renderReview() {
 
 /* ---------- player do YouTube ---------- */
 function mountPlayer(l) {
-  clearInterval(tick); player = null;
+  clearInterval(tick); clearInterval(pzTick); pz = null; player = null;
   if (!$('#yt')) return;
   if (!window.YT || !window.YT.Player) {
     if (!document.getElementById('ytapi')) { const sc = document.createElement('script'); sc.id = 'ytapi'; sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc); }
@@ -660,6 +729,7 @@ function mountPlayer(l) {
     videoId: videoId(l), playerVars: { rel: 0, cc_load_policy: 1, cc_lang_pref: 'en', hl: 'pt-BR', playsinline: 1 },
     events: { onError: () => { const box = $('.video'); if (box) box.outerHTML = `<div class="vlink"><h3>${esc(l.video.nome)}</h3><p>Este vídeo não pode ser incorporado. Assista no YouTube e volte aqui.</p><a class="btn honey" href="https://www.youtube.com/watch?v=${videoId(l)}" target="_blank" rel="noopener">Assistir no YouTube ↗</a></div>`; } }
   });
+  pzWatch(l);
   const seen = (s.seen || '').padEnd(100, '0').split('');
   tick = setInterval(() => {
     if (!player || typeof player.getPlayerState !== 'function' || player.getPlayerState() !== 1) return;
@@ -689,6 +759,12 @@ document.addEventListener('click', async ev => {
   }
   else if (act === 'viu') { s.viu = true; save(); curStep[l.id] = 2; patchLesson(l, true); toast('Exercícios liberados!'); }
   else if (act === 'theme') toggleTheme();
+  else if (act === 'pz-opt' && pz) { (s.apostas ||= {})[pz.i] = b.dataset.v; save(); pz.escolha = b.dataset.v; pz.fase = 'espera'; pzCard(); }
+  else if (act === 'pz-go' && player) player.playVideo();
+  else if (act === 'pz-skip' && pz) { (s.apostas ||= {})[pz.i] ??= ''; save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; if (player) player.playVideo(); pzCard(); }
+  else if (act === 'pz-rever' && pz && player) { const p = l.paradas[pz.i]; pzClose(); player.seekTo(Math.max(0, p.t - 6), true); player.playVideo(); }
+  else if (act === 'pz-close') pzClose();
+  else if (act === 'pz-seek' && player) { const p = l.paradas[+b.dataset.i]; pzClose(); player.seekTo(Math.max(0, p.t - 8), true); player.playVideo(); }
   else if (act === 'say') speak(b.dataset.text);
   else if (act === 'say-slow') { if (cap.tts) cap.tts.speak(b.dataset.text, { language: 'en', rate: 0.7 }).catch(() => {}); else { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.text); u.lang = 'en-US'; u.rate = 0.65; speechSynthesis.speak(u); } }
   else if (act === 'opt') answer(l, b.dataset.v);

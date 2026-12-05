@@ -200,3 +200,17 @@ input.wide{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;borde
   @starting-style{.fb,.ai,.copybox{transform:none}}
 }
 @media (max-width:600px){.theme{margin-left:auto;order:2}.meta{order:3}}
+
+/* ---------- paradas no vídeo ---------- */
+.parada{margin-top:12px;padding:16px 18px;border-radius:14px;background:var(--card);border:2px solid var(--honey);box-shadow:0 14px 30px -18px rgba(0,0,0,.45);
+  transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
+@starting-style{.parada{opacity:0;transform:translateY(6px) scale(.98)}}
+.parada h3{margin:4px 0 6px}
+.pzlist{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.pzchip{min-height:32px;padding:4px 10px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;
+  transition:transform 160ms var(--ease-out),border-color 150ms ease}
+.pzchip:active{transform:scale(.97)}
+.pzchip.ok{border-color:var(--teal);background:var(--teal-bg);color:var(--teal)}
+.pzchip.no{border-color:var(--coral);background:var(--coral-bg);color:var(--coral)}
+@media (hover:hover) and (pointer:fine){.pzchip:hover{border-color:var(--muted)}}
+@media (prefers-reduced-motion:reduce){.parada{transition:none}}

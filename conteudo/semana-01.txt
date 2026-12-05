@@ -1,5 +1,6 @@
 // Semana 1 — Sua Casa: Porta de entrada, Sofá da sala, Mesa de centro, Estante com TV, Janela com relógio
 // Aulas 1 a 10: exemplos tirados da transcrição da planilha (Coluna K).
+// Aulas 1 a 9: Q = parada no vídeo (piloto). Tempos conferidos nas legendas do YouTube: pausa > fala que responde.
 
 # 1
 C: Ao abrir a porta, o sol nasce em cima do tapete: é a ROTINA, o Present Simple. Na soleira, um segurança gigante com o crachá DOESN'T arranca uma cobra que faz SSS do verbo. Depois de doesn't, o verbo fica sem o S.
@@ -15,6 +16,9 @@ L: My brother ___ English at school. [teach] = teaches | Verbo terminado em -ch 
 M: ___ she want a new phone? {Do/Does*/Is} | Pergunta com he, she, it usa DOES. Resposta curta: Yes, she does.
 E: Do he live here? => Does he live here? | He pede DOES na pergunta, e o verbo continua na forma base.
 T: Eles vendem livros online? => Do they sell books online? | They usa DO na pergunta: Do they sell...?
+Q: 1:45.2 > 1:51.4 | Com he, she e it, o que o professor vai dizer que acontece com o verbo? {Nada muda/Ganha um S no final*/Ganha -ing} | He takes, she enjoys, it works: com he, she, it o verbo ganha S.
+Q: 2:13.0 > 2:19.0 | Em "he doesn't sing", por que sing ficou sem S? {Porque é um erro do vídeo/Porque depois de doesn't o verbo fica na forma base*/Porque sing é irregular} | O DOES já carrega o S. Depois de doesn't, o verbo principal volta para a forma base.
+Q: 3:32.0 > 3:35.6 | Com I, you, we, they é have. E com he, she, it, o verbo vira…? {haves/has*/had} | Have é irregular: he, she, it HAS (I have a dog, but she has a cat).
 F: Escreva uma frase sobre a rotina de alguém (he ou she) usando doesn't.
 
 # 2
@@ -27,6 +31,9 @@ L: My mom went to the store and ___ bought bread. [ela] = she | Mãe é mulher: 
 M: ___ dog is very cute. {She/Her*/He} | Antes de substantivo (dog) vem o possessivo: HER dog.
 E: My mom went to the store, he bought milk. => My mom went to the store, she bought milk. | Mãe é SHE. Esse é o erro que a professora mostra no vídeo.
 T: O cachorro dele é grande. => His dog is big. | Dele + substantivo = HIS dog.
+Q: 1:03.9 > 1:17.5 | "My mom went to the store. He bought…" O que está errado? {Nada/Mãe é she, não he*/Faltou um artigo} | Mãe é mulher: SHE bought. É o erro que a Ronnie diz ouvir todo dia.
+Q: 1:24.5 > 1:35.7 | O truque da Ronnie: depois de SHE ou HE vem sempre…? {um substantivo/um verbo*/um adjetivo} | Sujeito + verbo: she likes, he hates.
+Q: 2:02.4 > 2:13.4 | E depois de HER ou HIS, o que vem? {um verbo/um substantivo*/outro pronome} | Her e his são possessivos: her dog, his chicken.
 F: Descreva alguém da sua família usando HE ou SHE + verbo e HIS ou HER + substantivo.
 
 # 3
@@ -39,6 +46,9 @@ L: It takes ___ hour to get there. [um] = an | Hour tem H mudo e começa com som
 M: She lives in ___ United Kingdom. {a/an/the*} | País com United no nome leva THE: the United Kingdom, the USA.
 E: I want an cookie. => I want a cookie. | Cookie começa com som de consoante: a cookie.
 T: Eu moro no Canadá. => I live in Canada. | A maioria dos países vai sem artigo: Canada, Japan, Brazil.
+Q: 4:27.5 > 4:39.6 | O H de hour é mudo e a palavra soa como vogal. A Ronnie vai dizer…? {a hour/an hour*/the hour} | H mudo = som de vogal: AN hour.
+Q: 8:53.1 > 9:03.2 | Na segunda vez que você fala do mesmo substantivo, qual artigo ela diz que entra? {a ou an de novo/the*/nenhum artigo} | Segunda menção pede THE: I bought some fruit. The fruit was bad.
+Q: 12:30.8 > 12:40.8 | The United States, the United Kingdom, the United Arab Emirates. Por que eles levam THE? {Porque são países grandes/Porque têm United no nome*/Porque falam inglês} | A palavra United no nome do país pede THE. Canada e Japan vão sem artigo.
 F: Descreva 3 coisas que estão na sua mesa agora usando a, an e the.
 
 # 4
@@ -51,6 +61,9 @@ L: She lives ___ London. [em] = in | Cidade é a base larga do triângulo: IN Lo
 M: Meet me ___ Starbucks. {in/on/at*} | Lugar exato, um ponto no mapa: AT Starbucks.
 E: He works in 25 Main Street. => He works at 25 Main Street. | Endereço com número é a ponta do triângulo: AT.
 T: O escritório fica na Main Street. => The office is on Main Street. | Rua sem número fica no meio do triângulo: ON.
+Q: 5:23.8 > 5:31.5 | I live ___ Hill Road. Qual a Rebecca vai escolher? {at/on*/in} | Rua sem número fica no meio do triângulo: ON Hill Road.
+Q: 6:45.2 > 7:06.3 | They live ___ 40 Park Avenue. E agora, com o número? {at*/on/in} | Endereço com número é bem específico, a ponta do triângulo: AT 40 Park Avenue.
+Q: 8:43.7 > 9:02.9 | She lives ___ 265 Queen Street ___ London. {at … in*/on … in/in … at} | AT para o endereço exato e IN para a cidade.
 F: Diga onde você mora usando at (número), on (rua) e in (cidade).
 
 # 5
@@ -63,6 +76,9 @@ L: My birthday is ___ May. [em] = in | Mês fica no baú: IN May.
 M: I'll see you ___ Christmas Day. {in/on*/at} | Feriado com a palavra Day vai no prato: ON Christmas Day. Sem Day: AT Christmas.
 E: The class starts on 9 a.m. => The class starts at 9 a.m. | Hora exata é a flecha no relógio: AT.
 T: Eu trabalho à noite. => I work at night. | At night é uma expressão fixa: a flecha AT.
+Q: 2:38.7 > 3:02.5 | A próxima preposição do vídeo serve para dias da semana e datas. Qual é? {in/on*/at} | ON Monday, ON Thursday, ON Sunday.
+Q: 4:29.4 > 4:52.3 | Para horas exatas, como 7 a.m., qual preposição vem agora? {in/on/at*} | AT 7 a.m., AT 5 p.m.: hora exata é AT.
+Q: 5:08.5 > 5:23.7 | Com Day é ON Christmas Day. E sem a palavra Day? {on Christmas/at Christmas*/in Christmas} | Feriado sem Day vai com AT: at Easter, at Christmas, at New Year.
 F: Conte sua rotina de amanhã usando in, on e at.
 
 # 6
@@ -75,6 +91,9 @@ L: I wanted to go, ___ it was raining. [mas] = but | BUT mostra contraste entre 
 M: I was hungry, ___ I made a sandwich. {but/so*/or} | SO mostra consequência: fiquei com fome, então fiz um sanduíche.
 E: I saw an UFO. => I saw a UFO. | UFO começa com som de consoante (iú): a UFO.
 T: Ligue para mim quando você chegar. => Call me when you arrive. | WHEN junta uma frase que depende da outra.
+Q: 5:17.7 > 5:33.5 | UFO começa com a letra U, que é vogal. O Adam vai dizer…? {an UFO/a UFO*} | O que vale é o SOM: UFO soa "iú", som de consoante, então A UFO.
+Q: 5:36.7 > 5:54.8 | E MRI scan, que começa com a consoante M? {a MRI scan/an MRI scan*} | M se lê "ém", som de vogal: AN MRI scan.
+Q: 9:38.2 > 9:44.1 | Para juntar uma oração independente a uma dependente, que tipo de conjunção ele vai indicar? {coordenativa (and, but, so)/subordinativa (when, if, although)*} | Subordinating conjunctions: when, which, that, although, if.
 F: Escreva uma frase com but e outra com so sobre o seu dia.
 
 # 7
@@ -87,6 +106,9 @@ L: There are two ___ in the kitchen. [knife] = knives | FE vira VES: knife → k
 M: Five ___ are waiting outside. {persons/people*/peoples} | No dia a dia, o plural de person é PEOPLE.
 E: I have two childs. => I have two children. | Child é irregular: children. Nunca diga childs.
 T: Eu vi dois peixes no lago. => I saw two fish in the lake. | Fish não muda no plural: one fish, two fish.
+Q: 0:58.8 > 1:04.8 | One man, two…? {mans/men*/mens} | Não é mans: two MEN, com som de E.
+Q: 1:57.6 > 2:14.2 | O Alex pergunta: "One fish, two fishes?" No dia a dia, o certo é…? {two fishes/two fish*/two fishs} | Fish não muda: one fish, two fish. Fishes só para espécies diferentes.
+Q: 3:01.6 > 3:07.0 | One mouse, two…? {mouses/mice*/meese} | One mouse, two MICE.
 F: Escreva uma frase com dois plurais irregulares (ex.: children, people, feet).
 
 # 8
@@ -99,6 +121,9 @@ L: Today is May ___ (21st). [21º] = twenty-first | Composto muda só o último 
 M: She was ___ in the competition. {three/third*/threeth} | Posição usa ordinal: third. Os três primeiros são irregulares.
 E: He finished five in the race. => He finished fifth in the race. | Posição na corrida pede ordinal: fifth.
 T: Ela tem catorze anos. => She is fourteen years old. / She is fourteen. | Idade em inglês usa o verbo BE: she is 14.
+Q: 0:50.3 > 0:54.7 | Números cardinais (one, two, three) servem para falar de…? {posição/quantidade*/datas} | Cardinal = quantidade: I have two sisters.
+Q: 2:12.4 > 2:19.4 | Quais ordinais soam diferentes do resto, que só ganha TH? {first, second, third*/fourth, fifth, sixth/eighth, ninth, tenth} | Só first, second e third mudam. Do fourth em diante, é só somar TH.
+Q: 3:39.1 > 3:47.8 | E os ordinais (first, second, sixth) servem para…? {quantidade/posição e datas*/idade} | Ordinal = posição, ranking e datas: He finished sixth, December 26th.
 F: Escreva a data do seu aniversário e diga quantos irmãos você tem.
 
 # 9
@@ -111,6 +136,9 @@ L: The rate is 1.67%: one point six ___ percent. [7] = seven | Depois do ponto, 
 M: How do you say £4.99? {four hundred and ninety-nine/four ninety-nine*/four point ninety-nine} | Preço em libras: four ninety-nine (ou four pounds ninety-nine).
 E: The tax is one point sixty-seven percent. => The tax is one point six seven percent. | Decimais são lidos dígito por dígito: six seven.
 T: Isso custa meio milhão de dólares. => It costs half a million dollars. | Frações: a half, a quarter, three quarters.
+Q: 2:48.5 > 2:56.5 | O vendedor de vinho disse "it's four ninety-nine". Qual é o risco? {Nenhum, é claro/Pode ser £4.99 ou £499*/Pode ser £49.90} | Four ninety-nine pode ser £4.99 ou £499, uma garrafa de safra rara.
+Q: 5:04.0 > 5:21.4 | Você ouviu "ninety p". Como o Rich confirma se é 19 ou 90? {Falando mais alto/Soletrando os dígitos: one-nine ou nine-zero*/Pedindo o preço em libras} | Repita dígito por dígito: is that one-nine or nine-zero?
+Q: 9:13.4 > 9:20.6 | Muita gente diz "zero point forty-five percent". Qual o jeito certo? {zero point forty-five percent/zero point four five percent*/zero forty-five percent} | Depois do ponto, cada dígito é lido separado: point four five.
 F: Diga em inglês o preço de algo que você comprou esta semana.
 
 # 10
