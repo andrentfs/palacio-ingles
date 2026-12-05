@@ -174,6 +174,13 @@ def main():
         src = [f for f in (ROOT / "legendas").glob(f"{vid.group(1)}.*") if f.suffix in (".srt", ".vtt")]
         if src:
             leg = build_legendas.convert(src[0], [q["t"] for q in paradas])
+            tsv = ROOT / "legendas" / "pt" / f"{vid.group(1)}.tsv"
+            if tsv.exists():                                   # tradução: casada pelo texto em inglês da frase
+                pt = dict(ln.split("\t", 1) for ln in tsv.read_text(encoding="utf-8").splitlines() if "\t" in ln)
+                falta = [x[3] for x in leg if x[3] not in pt]
+                if falta: print(f"aviso: aula {n}: {len(falta)} frases sem tradução (ex.: {falta[0][:50]})")
+                for x in leg: x.append(pt.get(x[3], ""))
+                aulas[-1]["video"]["traducao"] = True
             (ROOT / "data" / "legendas").mkdir(parents=True, exist_ok=True)
             (ROOT / "data" / "legendas" / f"{vid.group(1)}.json").write_text(json.dumps(leg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             aulas[-1]["video"]["legenda"] = True

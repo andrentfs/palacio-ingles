@@ -262,3 +262,11 @@ input.wide{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;borde
 .icon.cc{font-weight:800;font-size:12px;letter-spacing:.02em;opacity:.55}
 .icon.cc.on{opacity:1;border-color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.vcover,.vcover-in{transition:none}}
+
+/* ---------- tradução em português, fora do vídeo ---------- */
+.vpt{display:flex;align-items:flex-start;gap:10px;margin-top:8px;padding:10px 14px;min-height:calc(2 * 1.45em + 20px);border-radius:12px;
+  background:var(--bg2);border:1px solid var(--line);font-size:clamp(14px,1.5vw,16px);line-height:1.45;color:var(--ink)}
+.vpt-tag{flex:none;display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.flag{width:18px;height:13px;flex:none;border-radius:2px}
+.icon.cc.pt{display:inline-flex;align-items:center;gap:5px;width:auto;padding:0 12px;border-radius:999px}
+@media (max-width:560px){.vpt{flex-direction:column;gap:4px}.vctl{gap:8px}.vctl .btn{min-width:0}}

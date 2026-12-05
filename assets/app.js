@@ -590,9 +590,11 @@ function stepWatch(l, s) {
         <div class="video"><div id="yt"></div><button class="vshield" data-act="vplay" aria-label="Tocar ou pausar o vídeo"></button>
           <div class="vcap" id="vcap" aria-live="off"></div>
           <button class="vcover" id="vcover" data-act="vplay" aria-label="Tocar o vídeo"><span class="vcover-in"><span class="vcover-play">${ICON.play}</span><b id="vcover-t">Toque para assistir</b><span class="small" id="vcover-s">${esc(l.titulo)}</span></span></button></div>
+        ${l.video.traducao ? `<div class="vpt" id="vpt" lang="pt-BR" ${ptOn() ? '' : 'hidden'}><span class="vpt-tag">${FLAG_BR} Tradução</span><span id="vpt-t"></span></div>` : ''}
         <div class="vctl"><button class="btn small" data-act="vplay" id="vplaybtn">${ICON.play} Assistir</button>
           <span class="small vtime" id="vtime">0:00</span><div class="vbar" aria-hidden="true"><i id="vprog"></i></div>
-          ${l.video.legenda ? `<button class="icon cc ${ccOn() ? 'on' : ''}" data-act="cc" aria-pressed="${ccOn()}" aria-label="Legenda em inglês" title="Legenda em inglês">CC</button>` : ''}
+          ${l.video.legenda ? `<button class="icon cc ${ccOn() ? 'on' : ''}" data-act="cc" aria-pressed="${ccOn()}" aria-label="Legenda em inglês" title="Legenda em inglês no vídeo">CC</button>` : ''}
+          ${l.video.traducao ? `<button class="icon cc pt ${ptOn() ? 'on' : ''}" data-act="pt" aria-pressed="${ptOn()}" aria-label="Tradução em português" title="Tradução em português embaixo do vídeo">${FLAG_BR}PT</button>` : ''}
           <button class="icon" data-act="vfull" aria-label="Tela cheia" title="Tela cheia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
         ${(l.paradas || []).length ? '<div class="parada" id="parada" hidden></div>' : ''}
       </div>`;
@@ -747,28 +749,34 @@ function renderReview() {
 /* legenda própria (aulas com legenda em data/legendas) e capa que esconde a interface do YouTube */
 const CC_KEY = 'palacio-cc', caps = {};
 const ccOn = () => { try { return localStorage.getItem(CC_KEY) !== '0'; } catch (e) { return true; } };
+// tradução em português: desligada por padrão (o aluno tenta primeiro só com o inglês)
+const PT_KEY = 'palacio-pt';
+const ptOn = () => { try { return localStorage.getItem(PT_KEY) === '1'; } catch (e) { return false; } };
+const FLAG_BR = '<svg class="flag" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#169c46"/><path d="M14 3 25 10 14 17 3 10z" fill="#fcd116"/><circle cx="14" cy="10" r="4.1" fill="#1f3a93"/><path d="M10.2 9.2c2.6-.6 5.3-.2 7.6 1.2" stroke="#fff" stroke-width=".8" fill="none"/></svg>';
 function ytCaptionsOff() { try { player.unloadModule('captions'); player.unloadModule('cc'); } catch (e) { /* módulo já fora */ } }
 function loadCaps(l) {
   if (!l.video.legenda || caps[l.video.id]) return;
   caps[l.video.id] = [];
   fetch(`data/legendas/${l.video.id}.json`).then(r => r.ok ? r.json() : []).then(d => { caps[l.video.id] = d; }).catch(() => {});
 }
-let capTxt = null;
-// cada item: [aparece, começa, termina, frase]. A frase entra quando a anterior acaba (ou antes, se houver silêncio)
+let capTxt = null, ptTxt = null;
+// cada item: [aparece, começa, termina, frase, tradução]. A frase entra quando a anterior acaba (ou antes, se houver silêncio)
 // e sai quando o professor termina de falá-la. Parado numa pausa, nada do que vem depois dela aparece.
 function vcaption(l, t) {
-  const box = $('#vcap'); if (!box) return;
+  const box = $('#vcap'), ptb = $('#vpt-t');
   const c = caps[l.video.id] || [];
-  let txt = '';
-  if (ccOn() && c.length) {
+  let cur = null;
+  if (c.length) {
     const P = l.paradas || [];
     const lim = pz && pz.fase !== 'resultado' && player && player.getPlayerState() !== 1 ? P[pz.i].t : null;
     let lo = 0, hi = c.length - 1, k = -1;
     while (lo <= hi) { const m = (lo + hi) >> 1; if (c[m][0] <= t) { k = m; lo = m + 1; } else hi = m - 1; }
     while (k >= 0 && lim != null && c[k][1] >= lim - 0.05) k--;
-    if (k >= 0 && t < c[k][2] + 0.5) txt = c[k][3];
+    if (k >= 0 && t < c[k][2] + 0.5) cur = c[k];
   }
-  if (txt !== capTxt) { capTxt = txt; box.hidden = !txt; box.innerHTML = txt ? `<span>${esc(txt)}</span>` : ''; }
+  const txt = cur && ccOn() ? cur[3] : '', pt = cur && ptOn() ? (cur[4] || '') : '';
+  if (box && txt !== capTxt) { capTxt = txt; box.hidden = !txt; box.innerHTML = txt ? `<span>${esc(txt)}</span>` : ''; }
+  if (ptb && pt !== ptTxt) { ptTxt = pt; ptb.textContent = pt; }
 }
 // Ao voltar a tocar, o YouTube mostra título, compartilhar e "Mais vídeos" por uns 3 s.
 // Então a capa fica por cima nesse tempo: ao continuar, o vídeo volta 3 s (nada se perde);
@@ -798,7 +806,7 @@ function vcover(state) {
   if (t) t.textContent = guarding ? (guard.first ? 'Preparando o vídeo…' : 'Voltando 3 s…') : state === 0 ? 'Fim do vídeo · ver de novo' : pz && pz.fase === 'aposta' ? 'Pausa para pergunta ↓' : pz && pz.fase === 'espera' ? 'Continue para ouvir a resposta' : state === 2 ? 'Pausado · toque para continuar' : 'Toque para assistir';
 }
 function mountPlayer(l) {
-  clearInterval(tick); clearInterval(pzTick); pz = null; player = null; capTxt = null;
+  clearInterval(tick); clearInterval(pzTick); pz = null; player = null; capTxt = null; ptTxt = null;
   loadCaps(l);
   if (!$('#yt')) return;
   if (!window.YT || !window.YT.Player) {
@@ -852,6 +860,11 @@ document.addEventListener('click', async ev => {
     else if (player.getPlayerState() === 1) { guard = null; player.pauseVideo(); } else { if (pz && pz.fase === 'resultado') pzClose(); playGuarded(); }
   }
   else if (act === 'cc') { const on = !ccOn(); try { localStorage.setItem(CC_KEY, on ? '1' : '0'); } catch (e) { /* ok */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); toast(on ? 'Legenda ligada' : 'Legenda desligada'); capTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime()); }
+  else if (act === 'pt') {
+    const on = !ptOn(); try { localStorage.setItem(PT_KEY, on ? '1' : '0'); } catch (e) { /* ok */ }
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); const v = $('#vpt'); if (v) v.hidden = !on;
+    toast(on ? 'Tradução em português ligada' : 'Tradução desligada'); ptTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime());
+  }
   else if (act === 'vfull') { const w = $('#vwrap'); if (document.fullscreenElement) document.exitFullscreen(); else if (w && w.requestFullscreen) w.requestFullscreen().catch(() => {}); }
   else if (act === 'pz-skip' && pz) { (s.apostas ||= {})[pz.i] = ''; s.reveladas = (s.reveladas || []).filter(i => i !== pz.i); pzChips(l); save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; playGuarded(); pzCard(); }
   else if (act === 'pz-rever' && pz && player) { const p = l.paradas[pz.i]; pzClose(); player.seekTo(Math.max(0, p.t - 3), true); playGuarded(); }
