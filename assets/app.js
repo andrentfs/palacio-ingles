@@ -118,6 +118,7 @@ function finishRec() {
   if (sc) sc.textContent = `${r.score}%`;
 }
 const ICON = {
+  pause: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
   play: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>',
   mic: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
   stop: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>'
@@ -585,7 +586,13 @@ function stepWatch(l, s) {
     ? `<div class="vlink">${l.video.canal ? `<div class="small" style="color:#c9d0db">${esc(l.video.canal)}</div>` : ''}<h3>${esc(l.video.nome)}</h3>
        <p>Aqui dentro do Claude o vídeo abre no YouTube. Na versão do GitHub Pages ele toca embutido e o progresso é medido sozinho.</p>
        <a class="btn honey" href="${url}" target="_blank" rel="noopener">Assistir no YouTube ↗</a></div>`
-    : `<div class="video"><div id="yt"></div></div>`;
+    : `<div class="vwrap" id="vwrap">
+        <div class="video"><div id="yt"></div><button class="vshield" data-act="vplay" aria-label="Tocar ou pausar o vídeo"></button></div>
+        <div class="vctl"><button class="btn small" data-act="vplay" id="vplaybtn">${ICON.play} Assistir</button>
+          <span class="small vtime" id="vtime">0:00</span><div class="vbar" aria-hidden="true"><i id="vprog"></i></div>
+          <button class="icon" data-act="vfull" aria-label="Tela cheia" title="Tela cheia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        ${(l.paradas || []).length ? '<div class="parada" id="parada" hidden></div>' : ''}
+      </div>`;
   return `${vbox}
     ${paradasHTML(l, s)}
     <div class="watch">${inArtifact ? '' : `<div class="meter" aria-label="Quanto do vídeo foi assistido"><i id="pct" style="width:${s.pct}%"></i></div><span class="small" id="pcttxt">${s.pct}% assistido</span>`}
@@ -601,10 +608,9 @@ function paradasHTML(l, s) {
   const P = l.paradas || []; if (!P.length) return '';
   if (inArtifact) return `<div class="panel pzlist"><b>${P.length} perguntas do vídeo</b> <span class="muted small">No GitHub Pages o vídeo pausa sozinho nesses momentos. Aqui elas aparecem na prática.</span></div>`;
   const ap = s.apostas || {};
-  return `<div class="parada" id="parada" hidden></div>
-    <div class="pzlist"><span class="small muted">O vídeo vai pausar ${P.length} vezes para você apostar no que o professor vai dizer:</span>
+  return `<div class="pzlist"><span class="small muted">O vídeo vai pausar ${P.length} vezes para você apostar no que o professor vai dizer:</span>
       ${P.map((p, i) => { const a = ap[i]; const st = a == null ? '' : a === p.resposta ? 'ok' : a === '' ? 'skip' : 'no';
-        return `<button class="pzchip ${st}" data-act="pz-seek" data-i="${i}" title="Ir para ${mmss(p.t)}">${st === 'ok' ? '✓' : st === 'no' ? '✗' : st === 'skip' ? '–' : '?'} ${mmss(p.t)}</button>`; }).join('')}</div>`;
+        return `<button class="pzchip ${st}" data-act="pz-seek" data-i="${i}" ${a == null ? 'disabled title="Ainda não chegou"' : `title="Rever a pausa de ${mmss(p.t)}"`}>${st === 'ok' ? '✓' : st === 'no' ? '✗' : st === 'skip' ? '–' : '?'} ${mmss(p.t)}</button>`; }).join('')}</div>`;
 }
 function pzCard() {
   const box = $('#parada'), l = currentLesson(); if (!box || !l || !pz) return;
@@ -622,20 +628,34 @@ function pzCard() {
   } else {
     const a = (s.apostas || {})[pz.i], ok = a === p.resposta;
     html = `<div class="kicker">Pausa ${n} · resultado</div>
-      <div class="fb ${ok ? 'ok' : 'no'}">${ok ? '<b>Acertou a aposta!</b>' : a ? `<b>Não foi dessa vez.</b> Você apostou em “${esc(a)}”. Resposta: <b>${esc(p.resposta)}</b>.` : `Resposta: <b>${esc(p.resposta)}</b>.`} ${esc(p.explica)}</div>
+      ${ok ? `<div class="yay"><span class="yaycheck" aria-hidden="true">✓${burst()}</span><div><b>Parabéns!</b><span>Você acertou antes de o professor dizer.</span></div></div>` : ''}
+      <div class="fb ${ok ? 'ok' : 'no'}">${ok ? '' : a ? `<b>Não foi dessa vez.</b> Você apostou em “${esc(a)}”. Resposta: <b>${esc(p.resposta)}</b>.` : `Resposta: <b>${esc(p.resposta)}</b>.`} ${esc(p.explica)}</div>
       <div class="row"><button class="btn ghost small" data-act="pz-rever">↺ Rever o trecho</button><button class="btn ghost small" data-act="pz-close">Fechar</button></div>`;
   }
   box.innerHTML = html; box.hidden = false;
 }
+const BURST_C = ['var(--honey)', 'var(--teal)', 'var(--coral)', '#7c6cf2'];
+function burst() {
+  return `<span class="burst">${Array.from({ length: 14 }, (_, i) => { const ang = i / 14 * Math.PI * 2 + (i % 2) * .2, d = 44 + (i * 37 % 30);
+    return `<i style="--x:${(Math.cos(ang) * d).toFixed(1)}px;--y:${(Math.sin(ang) * d).toFixed(1)}px;--c:${BURST_C[i % 4]};--r:${i * 47 % 360}deg"></i>`; }).join('')}</span>`;
+}
 function pzClose() { pz = null; const box = $('#parada'); if (box) { box.hidden = true; box.innerHTML = ''; } }
-function pzChips(l) { const w = $('.pzlist'); if (w) w.outerHTML = paradasHTML(l, S(l.id)).replace(/^<div class="parada"[^>]*><\/div>\s*/, ''); }
+function pzChips(l) { const w = $('.pzlist'); if (w) w.outerHTML = paradasHTML(l, S(l.id)); }
+function vui(t, playing) {
+  const d = player.getDuration ? player.getDuration() : 0, b = $('#vplaybtn'), tm = $('#vtime'), pr = $('#vprog');
+  if (tm) tm.textContent = `${mmss(t)}${d ? ' / ' + mmss(d) : ''}`;
+  if (pr && d) pr.style.transform = `scaleX(${Math.min(1, t / d)})`;
+  if (b && b.dataset.on !== String(playing)) { b.dataset.on = playing; b.innerHTML = playing ? `${ICON.pause} Pausar` : `${ICON.play} ${t > 1 ? 'Continuar' : 'Assistir'}`; }
+}
 function pzWatch(l) {
   clearInterval(pzTick); pz = null;
-  const P = l.paradas || []; if (!P.length) return;
+  const P = l.paradas || [];
+  if (!P.length) { pzTick = setInterval(() => { if (player && typeof player.getCurrentTime === 'function') vui(player.getCurrentTime(), player.getPlayerState() === 1); }, 250); return; }
   const fired = new Set(); let last = -1;
   pzTick = setInterval(() => {
     if (!player || typeof player.getCurrentTime !== 'function') return;
     const t = player.getCurrentTime(), playing = player.getPlayerState() === 1;
+    vui(t, playing);
     if (last >= 0 && (t < last - 2 || t > last + 3)) {               // o aluno pulou no vídeo
       P.forEach((p, i) => { if (t < p.t - 0.5) fired.delete(i); });
       if (pz && pz.fase !== 'resultado' && t < P[pz.i].t - 1) pzClose();
@@ -726,7 +746,7 @@ function mountPlayer(l) {
   }
   const s = S(l.id);
   player = new YT.Player('yt', {
-    videoId: videoId(l), playerVars: { rel: 0, cc_load_policy: 1, cc_lang_pref: 'en', hl: 'pt-BR', playsinline: 1 },
+    videoId: videoId(l), playerVars: { rel: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, cc_load_policy: 1, cc_lang_pref: 'en', hl: 'pt-BR', playsinline: 1 },
     events: { onError: () => { const box = $('.video'); if (box) box.outerHTML = `<div class="vlink"><h3>${esc(l.video.nome)}</h3><p>Este vídeo não pode ser incorporado. Assista no YouTube e volte aqui.</p><a class="btn honey" href="https://www.youtube.com/watch?v=${videoId(l)}" target="_blank" rel="noopener">Assistir no YouTube ↗</a></div>`; } }
   });
   pzWatch(l);
@@ -761,6 +781,11 @@ document.addEventListener('click', async ev => {
   else if (act === 'theme') toggleTheme();
   else if (act === 'pz-opt' && pz) { (s.apostas ||= {})[pz.i] = b.dataset.v; save(); pz.escolha = b.dataset.v; pz.fase = 'espera'; pzCard(); }
   else if (act === 'pz-go' && player) player.playVideo();
+  else if (act === 'vplay' && player && typeof player.getPlayerState === 'function') {
+    if (pz && pz.fase === 'aposta') { toast('Escolha uma resposta ou toque em Pular.'); const c = $('#parada'); if (c) c.scrollIntoView({ block: 'nearest' }); }
+    else if (player.getPlayerState() === 1) player.pauseVideo(); else { if (pz && pz.fase === 'resultado') pzClose(); player.playVideo(); }
+  }
+  else if (act === 'vfull') { const w = $('#vwrap'); if (document.fullscreenElement) document.exitFullscreen(); else if (w && w.requestFullscreen) w.requestFullscreen().catch(() => {}); }
   else if (act === 'pz-skip' && pz) { (s.apostas ||= {})[pz.i] ??= ''; save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; if (player) player.playVideo(); pzCard(); }
   else if (act === 'pz-rever' && pz && player) { const p = l.paradas[pz.i]; pzClose(); player.seekTo(Math.max(0, p.t - 6), true); player.playVideo(); }
   else if (act === 'pz-close') pzClose();
