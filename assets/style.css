@@ -87,7 +87,7 @@ button{cursor:pointer}
 .steps button:disabled{opacity:.45;cursor:not-allowed}
 .lgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
 .video{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000}
-.video iframe,.video>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video iframe,.video>#yt{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vlink{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;aspect-ratio:16/9;padding:clamp(18px,4vw,40px);border-radius:var(--r);background:linear-gradient(135deg,#1b1f2a,#2d1f1b);color:#fff}
 .vlink h3{color:#fff;font-size:clamp(20px,2.4vw,28px)}
 .vlink p{color:#d6dbe4}
@@ -239,3 +239,26 @@ input.wide{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;borde
 @keyframes yay-pop{from{transform:scale(.5);opacity:0}60%{transform:scale(1.08);opacity:1}to{transform:scale(1)}}
 @keyframes yay-burst{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.5);opacity:0}}
 @media (prefers-reduced-motion:reduce){.yaycheck{animation:none}.burst{display:none}}
+
+/* ---------- capa sobre o vídeo (esconde título, canal, "Mais vídeos" e logo do YouTube) ---------- */
+.vcover{position:absolute;inset:0;z-index:4;display:grid;place-items:center;width:100%;height:100%;border:0;padding:20px;cursor:pointer;color:#fff;text-align:center;
+  background:radial-gradient(120% 120% at 50% 40%,#2b2f3d 0%,#14161d 70%);opacity:1;transition:opacity 220ms var(--ease-out)}
+.vcover.off{opacity:0;pointer-events:none}
+.vcover-in{display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform 220ms var(--ease-out)}
+.vcover.off .vcover-in{transform:scale(.96)}
+.vcover-play{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--honey);color:#1b1f2a}
+.vcover-play svg{width:30px;height:30px;margin-left:4px}
+.vcover b{font-family:Fredoka,inherit;font-size:clamp(18px,2.4vw,24px);color:#fff}
+.vcover .small{color:#c9d0db}
+@media (hover:hover) and (pointer:fine){.vcover:hover .vcover-play{transform:scale(1.04)}}
+.vcover-play{transition:transform 160ms var(--ease-out)}
+.vcover:active .vcover-play{transform:scale(.97)}
+
+/* ---------- legenda própria ---------- */
+.vcap{position:absolute;left:50%;bottom:6%;z-index:3;transform:translateX(-50%);width:max-content;max-width:88%;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.vcap span{background:rgba(8,8,10,.78);color:#fff;padding:2px 10px;border-radius:6px;font-size:clamp(14px,2.1vw,22px);line-height:1.35;font-weight:600}
+.vwrap:fullscreen .vcap span{font-size:clamp(18px,2.4vw,30px)}
+.icon.cc{font-weight:800;font-size:12px;letter-spacing:.02em;opacity:.55}
+.icon.cc.on{opacity:1;border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.vcover,.vcover-in{transition:none}}

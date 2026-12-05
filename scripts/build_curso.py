@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Monta data/curso.json a partir da planilha (CSV) e dos arquivos de conteúdo (conteudo/semana-XX.txt).
 
-Uso: python3 scripts/build_curso.py planilha.csv
+Uso: python3 scripts/build_legendas.py && python3 scripts/build_curso.py planilha.csv
 
 Formato de cada aula em conteudo/semana-XX.txt:
   # <nº da aula>
@@ -169,6 +169,7 @@ def main():
             "exercicios": nucleo + extras, "tarefa": b["F"],
         })
         if paradas: aulas[-1]["paradas"] = paradas
+        if (ROOT / "data" / "legendas" / f"{vid.group(1)}.json").exists(): aulas[-1]["video"]["legenda"] = True
     sobra = sorted(set(blocks) - {int(r["Nº Aula"]) for r in rows})
     if sobra: fail(f"conteúdo para aulas que não existem na planilha: {sobra}")
     out = {"ambientes": AMBIENTES, "checkins": CHECKINS, "total": len(rows), "aulas": aulas}

@@ -587,9 +587,12 @@ function stepWatch(l, s) {
        <p>Aqui dentro do Claude o vídeo abre no YouTube. Na versão do GitHub Pages ele toca embutido e o progresso é medido sozinho.</p>
        <a class="btn honey" href="${url}" target="_blank" rel="noopener">Assistir no YouTube ↗</a></div>`
     : `<div class="vwrap" id="vwrap">
-        <div class="video"><div id="yt"></div><button class="vshield" data-act="vplay" aria-label="Tocar ou pausar o vídeo"></button></div>
+        <div class="video"><div id="yt"></div><button class="vshield" data-act="vplay" aria-label="Tocar ou pausar o vídeo"></button>
+          <div class="vcap" id="vcap" aria-live="off"></div>
+          <button class="vcover" id="vcover" data-act="vplay" aria-label="Tocar o vídeo"><span class="vcover-in"><span class="vcover-play">${ICON.play}</span><b id="vcover-t">Toque para assistir</b><span class="small" id="vcover-s">${esc(l.titulo)}</span></span></button></div>
         <div class="vctl"><button class="btn small" data-act="vplay" id="vplaybtn">${ICON.play} Assistir</button>
           <span class="small vtime" id="vtime">0:00</span><div class="vbar" aria-hidden="true"><i id="vprog"></i></div>
+          ${l.video.legenda ? `<button class="icon cc ${ccOn() ? 'on' : ''}" data-act="cc" aria-pressed="${ccOn()}" aria-label="Legenda em inglês" title="Legenda em inglês">CC</button>` : ''}
           <button class="icon" data-act="vfull" aria-label="Tela cheia" title="Tela cheia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
         ${(l.paradas || []).length ? '<div class="parada" id="parada" hidden></div>' : ''}
       </div>`;
@@ -644,6 +647,8 @@ function pzReveal(l) { const s = S(l.id); s.reveladas ||= []; if (!s.reveladas.i
 function pzClose() { pz = null; const box = $('#parada'); if (box) { box.hidden = true; box.innerHTML = ''; } }
 function pzChips(l) { const w = $('.pzlist'); if (w) w.outerHTML = paradasHTML(l, S(l.id)); }
 function vui(t, playing) {
+  const cl = currentLesson(); if (cl) vcaption(cl, t);
+  vcover(player.getPlayerState());
   const d = player.getDuration ? player.getDuration() : 0, b = $('#vplaybtn'), tm = $('#vtime'), pr = $('#vprog');
   if (tm) tm.textContent = `${mmss(t)}${d ? ' / ' + mmss(d) : ''}`;
   if (pr && d) pr.style.transform = `scaleX(${Math.min(1, t / d)})`;
@@ -669,7 +674,7 @@ function pzWatch(l) {
     const i = P.findIndex((p, k) => !fired.has(k) && t >= p.t && t < p.t + 1.5);
     if (i < 0) return;
     fired.add(i); player.pauseVideo();
-    pz = { i, fase: 'aposta', escolha: '' }; pzCard();
+    pz = { i, fase: 'aposta', escolha: '' }; pzCard(); vcover(2);
     const box = $('#parada'); if (box && box.getBoundingClientRect().bottom > innerHeight) box.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
   }, 200);
 }
@@ -738,8 +743,35 @@ function renderReview() {
 }
 
 /* ---------- player do YouTube ---------- */
+/* legenda própria (aulas com legenda em data/legendas) e capa que esconde a interface do YouTube */
+const CC_KEY = 'palacio-cc', caps = {};
+const ccOn = () => { try { return localStorage.getItem(CC_KEY) !== '0'; } catch (e) { return true; } };
+function ytCaptionsOff() { try { player.unloadModule('captions'); player.unloadModule('cc'); } catch (e) { /* módulo já fora */ } }
+function loadCaps(l) {
+  if (!l.video.legenda || caps[l.video.id]) return;
+  caps[l.video.id] = [];
+  fetch(`data/legendas/${l.video.id}.json`).then(r => r.ok ? r.json() : []).then(d => { caps[l.video.id] = d; }).catch(() => {});
+}
+let capIdx = 0, capTxt = null;
+function vcaption(l, t) {
+  const box = $('#vcap'); if (!box) return;
+  const c = caps[l.video.id] || [];
+  if (!ccOn() || !c.length) { if (capTxt !== '') { box.textContent = ''; box.hidden = true; capTxt = ''; } return; }
+  if (capIdx >= c.length || c[capIdx][0] > t) capIdx = 0;
+  while (capIdx < c.length - 1 && c[capIdx + 1][0] <= t) capIdx++;
+  const cur = c[capIdx], txt = cur && cur[0] <= t && t < cur[1] + 0.4 ? cur[2] : '';
+  if (txt !== capTxt) { capTxt = txt; box.hidden = !txt; box.innerHTML = txt.split('\n').map(x => `<span>${esc(x)}</span>`).join(''); }
+}
+function vcover(state) {
+  const c = $('#vcover'); if (!c) return;
+  const show = state !== 1 && state !== 3;   // tocando ou carregando: some; parado, pausado ou fim: cobre a interface do YouTube
+  c.classList.toggle('off', !show); c.tabIndex = show ? 0 : -1;
+  const t = $('#vcover-t');
+  if (t) t.textContent = state === 0 ? 'Fim do vídeo · ver de novo' : pz && pz.fase === 'aposta' ? 'Pausa para pergunta ↓' : pz && pz.fase === 'espera' ? 'Continue para ouvir a resposta' : state === 2 ? 'Pausado · toque para continuar' : 'Toque para assistir';
+}
 function mountPlayer(l) {
-  clearInterval(tick); clearInterval(pzTick); pz = null; player = null;
+  clearInterval(tick); clearInterval(pzTick); pz = null; player = null; capIdx = 0; capTxt = null;
+  loadCaps(l);
   if (!$('#yt')) return;
   if (!window.YT || !window.YT.Player) {
     if (!document.getElementById('ytapi')) { const sc = document.createElement('script'); sc.id = 'ytapi'; sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc); }
@@ -748,8 +780,12 @@ function mountPlayer(l) {
   }
   const s = S(l.id);
   player = new YT.Player('yt', {
-    videoId: videoId(l), playerVars: { rel: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, cc_load_policy: 1, cc_lang_pref: 'en', hl: 'pt-BR', playsinline: 1 },
-    events: { onError: () => { const box = $('.video'); if (box) box.outerHTML = `<div class="vlink"><h3>${esc(l.video.nome)}</h3><p>Este vídeo não pode ser incorporado. Assista no YouTube e volte aqui.</p><a class="btn honey" href="https://www.youtube.com/watch?v=${videoId(l)}" target="_blank" rel="noopener">Assistir no YouTube ↗</a></div>`; } }
+    videoId: videoId(l), playerVars: { rel: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, cc_load_policy: l.video.legenda ? 0 : 1, cc_lang_pref: 'en', hl: 'pt-BR', playsinline: 1 },
+    events: {
+      onError: () => { const box = $('.video'); if (box) box.outerHTML = `<div class="vlink"><h3>${esc(l.video.nome)}</h3><p>Este vídeo não pôde ser carregado agora. Recarregue a página para tentar de novo.</p></div>`; },
+      onReady: () => { if (l.video.legenda) ytCaptionsOff(); },
+      onStateChange: e => { if (e.data === 1 && l.video.legenda) ytCaptionsOff(); vcover(e.data); }
+    }
   });
   pzWatch(l);
   const seen = (s.seen || '').padEnd(100, '0').split('');
@@ -785,8 +821,9 @@ document.addEventListener('click', async ev => {
   else if (act === 'pz-go' && player) player.playVideo();
   else if (act === 'vplay' && player && typeof player.getPlayerState === 'function') {
     if (pz && pz.fase === 'aposta') { toast('Escolha uma resposta ou toque em Pular.'); const c = $('#parada'); if (c) c.scrollIntoView({ block: 'nearest' }); }
-    else if (player.getPlayerState() === 1) player.pauseVideo(); else { if (pz && pz.fase === 'resultado') pzClose(); player.playVideo(); }
+    else if (player.getPlayerState() === 1) player.pauseVideo(); else { if (pz && pz.fase === 'resultado') pzClose(); if (player.getPlayerState() === 0) player.seekTo(0, true); player.playVideo(); }
   }
+  else if (act === 'cc') { const on = !ccOn(); try { localStorage.setItem(CC_KEY, on ? '1' : '0'); } catch (e) { /* ok */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); capTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime()); }
   else if (act === 'vfull') { const w = $('#vwrap'); if (document.fullscreenElement) document.exitFullscreen(); else if (w && w.requestFullscreen) w.requestFullscreen().catch(() => {}); }
   else if (act === 'pz-skip' && pz) { (s.apostas ||= {})[pz.i] = ''; s.reveladas = (s.reveladas || []).filter(i => i !== pz.i); pzChips(l); save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; if (player) player.playVideo(); pzCard(); }
   else if (act === 'pz-rever' && pz && player) { const p = l.paradas[pz.i]; pzClose(); player.seekTo(Math.max(0, p.t - 6), true); player.playVideo(); }
