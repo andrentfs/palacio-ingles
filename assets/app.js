@@ -592,7 +592,7 @@ function stepWatch(l, s) {
           <button class="vcover" id="vcover" data-act="vplay" aria-label="Tocar o vídeo"><span class="vcover-in"><span class="vcover-play">${ICON.play}</span><b id="vcover-t">Toque para assistir</b><span class="small" id="vcover-s">${esc(l.titulo)}</span></span></button></div>
         <div class="vctl"><button class="btn small" data-act="vplay" id="vplaybtn">${ICON.play} Assistir</button>
           <span class="small vtime" id="vtime">0:00</span><div class="vbar" aria-hidden="true"><i id="vprog"></i></div>
-          ${l.video.legenda ? `<button class="icon cc ${ccOn() ? 'on' : ''}" data-act="cc" aria-pressed="${ccOn()}" aria-label="Legenda em inglês" title="Legenda em inglês">CC</button>` : ''}
+          ${l.video.legenda ? `<button class="icon cc ${ccMode()}" data-act="cc" aria-label="${CC_TITLE[ccMode()]}" title="${CC_TITLE[ccMode()]}">${CC_LABEL[ccMode()]}</button>` : ''}
           <button class="icon" data-act="vfull" aria-label="Tela cheia" title="Tela cheia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
         ${(l.paradas || []).length ? '<div class="parada" id="parada" hidden></div>' : ''}
       </div>`;
@@ -745,7 +745,21 @@ function renderReview() {
 /* ---------- player do YouTube ---------- */
 /* legenda própria (aulas com legenda em data/legendas) e capa que esconde a interface do YouTube */
 const CC_KEY = 'palacio-cc', caps = {};
-const ccOn = () => { try { return localStorage.getItem(CC_KEY) !== '0'; } catch (e) { return true; } };
+const CC_LEAD = 5;                                     // segundos que a legenda aparece antes da fala
+const ccMode = () => { try { const v = localStorage.getItem(CC_KEY); return v === '0' ? 'off' : v === 'sync' ? 'sync' : 'lead'; } catch (e) { return 'lead'; } };
+const ccOn = () => ccMode() !== 'off';
+const CC_LABEL = { lead: 'CC +5s', sync: 'CC', off: 'CC' };
+const CC_TITLE = { lead: 'Legenda adiantada 5 segundos (toque para sincronizar)', sync: 'Legenda sincronizada (toque para desligar)', off: 'Legenda desligada (toque para ligar adiantada)' };
+// adianta a legenda, mas nunca para além de uma pausa: a resposta só aparece quando o professor fala.
+// Devolve [tempo da legenda, limite]: com limite, só valem falas que terminam antes da pausa.
+function capTime(l, t) {
+  const P = l.paradas || [];
+  if (pz && pz.fase !== 'resultado' && player && player.getPlayerState() !== 1) return [t, P[pz.i].t];   // parado na pergunta
+  const next = P.find(p => t < p.t);
+  if (P.some(p => t >= p.t && t < p.fim)) return [t, null];          // professor respondendo: sincronizada
+  const tc = ccMode() === 'lead' ? t + CC_LEAD : t;
+  return next ? [Math.min(tc, next.t), next.t] : [tc, null];
+}
 function ytCaptionsOff() { try { player.unloadModule('captions'); player.unloadModule('cc'); } catch (e) { /* módulo já fora */ } }
 function loadCaps(l) {
   if (!l.video.legenda || caps[l.video.id]) return;
@@ -757,9 +771,12 @@ function vcaption(l, t) {
   const box = $('#vcap'); if (!box) return;
   const c = caps[l.video.id] || [];
   if (!ccOn() || !c.length) { if (capTxt !== '') { box.textContent = ''; box.hidden = true; capTxt = ''; } return; }
-  if (capIdx >= c.length || c[capIdx][0] > t) capIdx = 0;
-  while (capIdx < c.length - 1 && c[capIdx + 1][0] <= t) capIdx++;
-  const cur = c[capIdx], txt = cur && cur[0] <= t && t < cur[1] + 0.4 ? cur[2] : '';
+  const [tc, lim] = capTime(l, t);
+  if (capIdx >= c.length || c[capIdx][0] > tc) capIdx = 0;
+  while (capIdx < c.length - 1 && c[capIdx + 1][0] <= tc) capIdx++;
+  let k = capIdx;
+  if (lim != null) while (k >= 0 && c[k][1] > lim + 0.3) k--;          // a fala atravessa a pausa: fica a anterior
+  const cur = c[k], txt = cur && cur[0] <= tc && (tc < cur[1] + 0.4 || lim != null && tc >= lim - 0.5 && t - cur[1] < 6) ? cur[2] : '';
   if (txt !== capTxt) { capTxt = txt; box.hidden = !txt; box.innerHTML = txt.split('\n').map(x => `<span>${esc(x)}</span>`).join(''); }
 }
 function vcover(state) {
@@ -823,7 +840,10 @@ document.addEventListener('click', async ev => {
     if (pz && pz.fase === 'aposta') { toast('Escolha uma resposta ou toque em Pular.'); const c = $('#parada'); if (c) c.scrollIntoView({ block: 'nearest' }); }
     else if (player.getPlayerState() === 1) player.pauseVideo(); else { if (pz && pz.fase === 'resultado') pzClose(); if (player.getPlayerState() === 0) player.seekTo(0, true); player.playVideo(); }
   }
-  else if (act === 'cc') { const on = !ccOn(); try { localStorage.setItem(CC_KEY, on ? '1' : '0'); } catch (e) { /* ok */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); capTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime()); }
+  else if (act === 'cc') {
+    const m = { lead: 'sync', sync: 'off', off: 'lead' }[ccMode()];
+    try { localStorage.setItem(CC_KEY, m === 'off' ? '0' : m); } catch (e) { /* ok */ }
+    b.className = `icon cc ${m}`; b.textContent = CC_LABEL[m]; b.title = CC_TITLE[m]; b.setAttribute('aria-label', CC_TITLE[m]); toast(CC_TITLE[m].split(' (')[0]); capTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime()); }
   else if (act === 'vfull') { const w = $('#vwrap'); if (document.fullscreenElement) document.exitFullscreen(); else if (w && w.requestFullscreen) w.requestFullscreen().catch(() => {}); }
   else if (act === 'pz-skip' && pz) { (s.apostas ||= {})[pz.i] = ''; s.reveladas = (s.reveladas || []).filter(i => i !== pz.i); pzChips(l); save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; if (player) player.playVideo(); pzCard(); }
   else if (act === 'pz-rever' && pz && player) { const p = l.paradas[pz.i]; pzClose(); player.seekTo(Math.max(0, p.t - 6), true); player.playVideo(); }
