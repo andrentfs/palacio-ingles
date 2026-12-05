@@ -607,10 +607,11 @@ const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2
 function paradasHTML(l, s) {
   const P = l.paradas || []; if (!P.length) return '';
   if (inArtifact) return `<div class="panel pzlist"><b>${P.length} perguntas do vídeo</b> <span class="muted small">No GitHub Pages o vídeo pausa sozinho nesses momentos. Aqui elas aparecem na prática.</span></div>`;
-  const ap = s.apostas || {};
+  const ap = s.apostas || {}, rev = s.reveladas || Object.keys(ap).map(Number);
   return `<div class="pzlist"><span class="small muted">O vídeo vai pausar ${P.length} vezes para você apostar no que o professor vai dizer:</span>
-      ${P.map((p, i) => { const a = ap[i]; const st = a == null ? '' : a === p.resposta ? 'ok' : a === '' ? 'skip' : 'no';
-        return `<button class="pzchip ${st}" data-act="pz-seek" data-i="${i}" ${a == null ? 'disabled title="Ainda não chegou"' : `title="Rever a pausa de ${mmss(p.t)}"`}>${st === 'ok' ? '✓' : st === 'no' ? '✗' : st === 'skip' ? '–' : '?'} ${mmss(p.t)}</button>`; }).join('')}</div>`;
+      ${P.map((p, i) => { const a = ap[i], open = rev.includes(i);   // ✓/✗ só depois que o professor responde
+        const st = !open ? '' : a === p.resposta ? 'ok' : !a ? 'skip' : 'no';
+        return `<button class="pzchip ${st}" data-act="pz-seek" data-i="${i}" ${open ? `title="Rever a pausa de ${mmss(p.t)}"` : 'disabled title="Ainda não revelada"'}>${st === 'ok' ? '✓' : st === 'no' ? '✗' : st === 'skip' ? '–' : '?'} ${mmss(p.t)}</button>`; }).join('')}</div>`;
 }
 function pzCard() {
   const box = $('#parada'), l = currentLesson(); if (!box || !l || !pz) return;
@@ -639,6 +640,7 @@ function burst() {
   return `<span class="burst">${Array.from({ length: 14 }, (_, i) => { const ang = i / 14 * Math.PI * 2 + (i % 2) * .2, d = 44 + (i * 37 % 30);
     return `<i style="--x:${(Math.cos(ang) * d).toFixed(1)}px;--y:${(Math.sin(ang) * d).toFixed(1)}px;--c:${BURST_C[i % 4]};--r:${i * 47 % 360}deg"></i>`; }).join('')}</span>`;
 }
+function pzReveal(l) { const s = S(l.id); s.reveladas ||= []; if (!s.reveladas.includes(pz.i)) s.reveladas.push(pz.i); save(); pz.fase = 'resultado'; pzCard(); pzChips(l); }
 function pzClose() { pz = null; const box = $('#parada'); if (box) { box.hidden = true; box.innerHTML = ''; } }
 function pzChips(l) { const w = $('.pzlist'); if (w) w.outerHTML = paradasHTML(l, S(l.id)); }
 function vui(t, playing) {
@@ -661,8 +663,8 @@ function pzWatch(l) {
       if (pz && pz.fase !== 'resultado' && t < P[pz.i].t - 1) pzClose();
     }
     last = t;
-    if (pz && pz.fase === 'espera' && t >= P[pz.i].fim) { pz.fase = 'resultado'; pzCard(); pzChips(l); return; }
-    if (pz && pz.fase === 'aposta' && playing && t >= P[pz.i].fim) { const s = S(l.id); (s.apostas ||= {})[pz.i] ??= ''; save(); pz.fase = 'resultado'; pzCard(); pzChips(l); return; }
+    if (pz && pz.fase === 'espera' && t >= P[pz.i].fim) { pzReveal(l); return; }
+    if (pz && pz.fase === 'aposta' && playing && t >= P[pz.i].fim) { (S(l.id).apostas ||= {})[pz.i] ??= ''; pzReveal(l); return; }
     if (!playing || (pz && pz.fase !== 'resultado')) return;
     const i = P.findIndex((p, k) => !fired.has(k) && t >= p.t && t < p.t + 1.5);
     if (i < 0) return;
@@ -779,14 +781,14 @@ document.addEventListener('click', async ev => {
   }
   else if (act === 'viu') { s.viu = true; save(); curStep[l.id] = 2; patchLesson(l, true); toast('Exercícios liberados!'); }
   else if (act === 'theme') toggleTheme();
-  else if (act === 'pz-opt' && pz) { (s.apostas ||= {})[pz.i] = b.dataset.v; save(); pz.escolha = b.dataset.v; pz.fase = 'espera'; pzCard(); }
+  else if (act === 'pz-opt' && pz) { (s.apostas ||= {})[pz.i] = b.dataset.v; s.reveladas = (s.reveladas || Object.keys(s.apostas).map(Number)).filter(i => i !== pz.i); pzChips(l); save(); pz.escolha = b.dataset.v; pz.fase = 'espera'; pzCard(); }
   else if (act === 'pz-go' && player) player.playVideo();
   else if (act === 'vplay' && player && typeof player.getPlayerState === 'function') {
     if (pz && pz.fase === 'aposta') { toast('Escolha uma resposta ou toque em Pular.'); const c = $('#parada'); if (c) c.scrollIntoView({ block: 'nearest' }); }
     else if (player.getPlayerState() === 1) player.pauseVideo(); else { if (pz && pz.fase === 'resultado') pzClose(); player.playVideo(); }
   }
   else if (act === 'vfull') { const w = $('#vwrap'); if (document.fullscreenElement) document.exitFullscreen(); else if (w && w.requestFullscreen) w.requestFullscreen().catch(() => {}); }
-  else if (act === 'pz-skip' && pz) { (s.apostas ||= {})[pz.i] ??= ''; save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; if (player) player.playVideo(); pzCard(); }
+  else if (act === 'pz-skip' && pz) { (s.apostas ||= {})[pz.i] = ''; s.reveladas = (s.reveladas || []).filter(i => i !== pz.i); pzChips(l); save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; if (player) player.playVideo(); pzCard(); }
   else if (act === 'pz-rever' && pz && player) { const p = l.paradas[pz.i]; pzClose(); player.seekTo(Math.max(0, p.t - 6), true); player.playVideo(); }
   else if (act === 'pz-close') pzClose();
   else if (act === 'pz-seek' && player) { const p = l.paradas[+b.dataset.i]; pzClose(); player.seekTo(Math.max(0, p.t - 8), true); player.playVideo(); }
