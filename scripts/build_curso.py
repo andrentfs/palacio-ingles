@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Monta data/curso.json a partir da planilha (CSV) e dos arquivos de conteúdo (conteudo/semana-XX.txt).
 
-Uso: python3 scripts/build_legendas.py && python3 scripts/build_curso.py planilha.csv
+Uso: python3 scripts/build_curso.py planilha.csv   (gera também data/legendas/ a partir de legendas/)
 
 Formato de cada aula em conteudo/semana-XX.txt:
   # <nº da aula>
@@ -19,6 +19,8 @@ Formato de cada aula em conteudo/semana-XX.txt:
 L, M, E, T e Q podem se repetir: as repetições viram exercícios extras.
 """
 import csv, json, re, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import build_legendas
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -169,7 +171,12 @@ def main():
             "exercicios": nucleo + extras, "tarefa": b["F"],
         })
         if paradas: aulas[-1]["paradas"] = paradas
-        if (ROOT / "data" / "legendas" / f"{vid.group(1)}.json").exists(): aulas[-1]["video"]["legenda"] = True
+        src = [f for f in (ROOT / "legendas").glob(f"{vid.group(1)}.*") if f.suffix in (".srt", ".vtt")]
+        if src:
+            leg = build_legendas.convert(src[0], [q["t"] for q in paradas])
+            (ROOT / "data" / "legendas").mkdir(parents=True, exist_ok=True)
+            (ROOT / "data" / "legendas" / f"{vid.group(1)}.json").write_text(json.dumps(leg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            aulas[-1]["video"]["legenda"] = True
     sobra = sorted(set(blocks) - {int(r["Nº Aula"]) for r in rows})
     if sobra: fail(f"conteúdo para aulas que não existem na planilha: {sobra}")
     out = {"ambientes": AMBIENTES, "checkins": CHECKINS, "total": len(rows), "aulas": aulas}

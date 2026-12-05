@@ -1,216 +1,995 @@
 1
-00:00:00,000 --> 00:00:08,040
-Hey guys, I'm Alex, thanks for clicking, and
-welcome to this quick lesson on irregular
+00:00:03,000 --> 00:00:04,990
+ 
+Hey guys, I'm Alex. Thanks for clicking
 
 2
-00:00:08,040 --> 00:00:09,280
-plural nouns.
+00:00:04,990 --> 00:00:05,000
+Hey guys, I'm Alex. Thanks for clicking
+ 
 
 3
-00:00:09,280 --> 00:00:14,960
-Okay, so we know in English, most of the time,
-if we have one of something, you know, we
+00:00:05,000 --> 00:00:07,290
+Hey guys, I'm Alex. Thanks for clicking
+and welcome to this quick lesson on
 
 4
-00:00:14,960 --> 00:00:20,360
-just say the noun, like for example,
-one marker, right?
+00:00:07,290 --> 00:00:07,300
+and welcome to this quick lesson on
+ 
 
 5
-00:00:20,360 --> 00:00:25,760
-If we want to make it plural, if you want
-to say two or more, we just add an S, so for
+00:00:07,300 --> 00:00:09,490
+and welcome to this quick lesson on
+irregular plural nouns.
 
 6
-00:00:25,760 --> 00:00:32,240
-example, two markers, or one hand,
-two hands, one eye, two eyes, right?
+00:00:09,490 --> 00:00:09,500
+irregular plural nouns.
+ 
 
 7
-00:00:32,240 --> 00:00:33,240
-Just S-S-S-S.
+00:00:09,500 --> 00:00:12,090
+irregular plural nouns.
+Okay, so we know in English most of the
 
 8
-00:00:33,240 --> 00:00:40,640
-However, there are some nouns in English that
-do not follow this plural S rule, and today
+00:00:12,090 --> 00:00:12,100
+Okay, so we know in English most of the
+ 
 
 9
-00:00:40,640 --> 00:00:43,120
-we're going to look at some of them,
-okay?
+00:00:12,100 --> 00:00:14,690
+Okay, so we know in English most of the
+time if we have one of something, you
 
 10
-00:00:43,120 --> 00:00:46,960
-So singular,
-and if you know some of these, great.
+00:00:14,690 --> 00:00:14,700
+time if we have one of something, you
+ 
 
 11
-00:00:46,960 --> 00:00:51,560
-If you don't know them, that's what you're
-here for, and even if you do know them, we're
+00:00:14,700 --> 00:00:16,390
+time if we have one of something, you
+know, we just say the noun like for
 
 12
-00:00:51,560 --> 00:00:54,760
-going to practice some
-pronunciation today as well.
+00:00:16,390 --> 00:00:16,400
+know, we just say the noun like for
+ 
 
 13
-00:00:54,760 --> 00:00:56,880
-So we have man, right?
+00:00:16,400 --> 00:00:18,590
+know, we just say the noun like for
+example one
 
 14
-00:00:56,880 --> 00:01:03,500
-One man, two, not mans,
-but two men, with an E sound.
+00:00:18,590 --> 00:00:18,600
+example one
+ 
 
 15
-00:01:03,500 --> 00:01:07,800
-One man, two men, okay?
+00:00:18,600 --> 00:00:20,190
+example one
+marker, right?
 
 16
-00:01:07,800 --> 00:01:15,280
-One woman, two women,
-women, okay?
+00:00:20,190 --> 00:00:20,200
+marker, right?
+ 
 
 17
-00:01:15,280 --> 00:01:20,280
-One child, two children.
+00:00:20,200 --> 00:00:22,190
+marker, right?
+If we want to make it plural, if you
 
 18
-00:01:20,280 --> 00:01:26,620
-We don't say childs, I have heard many
-students say two childs, it's children.
+00:00:22,190 --> 00:00:22,200
+If we want to make it plural, if you
+ 
 
 19
-00:01:26,620 --> 00:01:35,720
-One person, two people,
-not persons, but people.
+00:00:22,200 --> 00:00:24,890
+If we want to make it plural, if you
+want to say two or more, we just add an
 
 20
-00:01:35,720 --> 00:01:37,340
-One foot, right?
+00:00:24,890 --> 00:00:24,900
+want to say two or more, we just add an
+ 
 
 21
-00:01:37,340 --> 00:01:42,040
-You walk with your feet,
-well, there you go, feet.
+00:00:24,900 --> 00:00:28,290
+want to say two or more, we just add an
+S. So for example two markers or one
 
 22
-00:01:42,040 --> 00:01:45,200
-Not two foots, but two feet.
+00:00:28,290 --> 00:00:28,300
+S. So for example two markers or one
+ 
 
 23
-00:01:45,200 --> 00:01:52,540
-One tooth, okay,
-and two teeth, teeth.
+00:00:28,300 --> 00:00:31,690
+S. So for example two markers or one
+hand, two hands. One eye, two eyes,
 
 24
-00:01:52,540 --> 00:01:54,800
-One tooth, two teeth.
+00:00:31,690 --> 00:00:31,700
+hand, two hands. One eye, two eyes,
+ 
 
 25
-00:01:54,800 --> 00:02:01,480
-One fish, two fishes, nope,
-fish is one fish, two fish.
+00:00:31,700 --> 00:00:35,190
+hand, two hands. One eye, two eyes,
+right? Just S S S S. However, there are
 
 26
-00:02:01,480 --> 00:02:09,480
-Now you can say fishes if you're talking
-about different species of fish, okay?
+00:00:35,190 --> 00:00:35,200
+right? Just S S S S. However, there are
+ 
 
 27
-00:02:09,480 --> 00:02:14,240
-But most of the time we just say
-two fish or some fish, et cetera.
+00:00:35,200 --> 00:00:37,590
+right? Just S S S S. However, there are
+some nouns in English that do not follow
 
 28
-00:02:14,240 --> 00:02:20,720
-One leaf, so you can find a leaf on a tree,
-right, like this is a terrible picture of
+00:00:37,590 --> 00:00:37,600
+some nouns in English that do not follow
+ 
 
 29
-00:02:20,720 --> 00:02:21,720
-a leaf.
+00:00:37,600 --> 00:00:40,790
+some nouns in English that do not follow
+this plural S rule and today we're going
 
 30
-00:02:21,720 --> 00:02:28,640
-Okay, so that's a leaf, for those who don't
-know, and we say two, not leafs, but leaves,
+00:00:40,790 --> 00:00:40,800
+this plural S rule and today we're going
+ 
 
 31
-00:02:28,640 --> 00:02:32,600
-with a V sound.
+00:00:40,800 --> 00:00:43,290
+this plural S rule and today we're going
+to look at some of them, okay? So
 
 32
-00:02:32,600 --> 00:02:37,560
-Unless you live in Toronto and you cheer for
-the hockey team, the Maple Leafs, which is
+00:00:43,290 --> 00:00:43,300
+to look at some of them, okay? So
+ 
 
 33
-00:02:37,560 --> 00:02:42,400
-incorrect, okay, on many levels.
+00:00:43,300 --> 00:00:45,490
+to look at some of them, okay? So
+singular and if you know some of these,
 
 34
-00:02:42,400 --> 00:02:50,840
-We have knife, and knife follows the same
-rule as leaf, so for plural we say knives,
+00:00:45,490 --> 00:00:45,500
+singular and if you know some of these,
+ 
 
 35
-00:02:50,840 --> 00:02:56,360
-with a V sound,
-knives, two knives.
+00:00:45,500 --> 00:00:48,190
+singular and if you know some of these,
+great. Um if you don't know them, that's
 
 36
-00:02:56,360 --> 00:02:59,840
-And finally we have a mouse,
-a little creature.
+00:00:48,190 --> 00:00:48,200
+great. Um if you don't know them, that's
+ 
 
 37
-00:02:59,840 --> 00:03:06,480
-We say one mouse,
-two mice, mice.
+00:00:48,200 --> 00:00:50,690
+great. Um if you don't know them, that's
+what you're here for. And even if you do
 
 38
-00:03:06,480 --> 00:03:13,880
-Okay, now that we have all of these on the
-board, let's just do some pronunciation practice,
+00:00:50,690 --> 00:00:50,700
+what you're here for. And even if you do
+ 
 
 39
-00:03:13,880 --> 00:03:14,880
-guys.
+00:00:50,700 --> 00:00:52,590
+what you're here for. And even if you do
+know them, we're going to practice some
 
 40
-00:03:14,880 --> 00:03:19,480
-So just listen and repeat,
-all right?
+00:00:52,590 --> 00:00:52,600
+know them, we're going to practice some
+ 
 
 41
-00:03:19,480 --> 00:03:49,000
-Man, men, woman, women, child, children, person,
-people, foot, feet, tooth, teeth, fish, fish,
+00:00:52,600 --> 00:00:54,590
+know them, we're going to practice some
+pronunciation today as well.
 
 42
-00:03:49,000 --> 00:04:03,960
-fish, leaf, leaves, knife,
-knives, mouse, mice, perfect.
+00:00:54,590 --> 00:00:54,600
+pronunciation today as well.
+ 
 
 43
-00:04:03,960 --> 00:04:10,880
-Okay, guys, there is no quiz for this lesson,
-it's just some pronunciation practice.
+00:00:54,600 --> 00:00:58,890
+pronunciation today as well.
+So we have man, right? One man, two
 
 44
-00:04:10,880 --> 00:04:16,280
-So if you'd like to get more practice, just
-rewind the video, watch it again, and keep
+00:00:58,890 --> 00:00:58,900
+So we have man, right? One man, two
+ 
 
 45
-00:04:16,280 --> 00:04:17,280
-learning.
+00:00:58,900 --> 00:01:03,290
+So we have man, right? One man, two
+not mans, but two men with an E sound.
 
 46
-00:04:17,280 --> 00:04:19,120
-Take care, guys, good luck.
+00:01:03,290 --> 00:01:03,300
+not mans, but two men with an E sound.
+ 
+
+47
+00:01:03,300 --> 00:01:04,790
+not mans, but two men with an E sound.
+One man,
+
+48
+00:01:04,790 --> 00:01:04,800
+One man,
+ 
+
+49
+00:01:04,800 --> 00:01:06,590
+One man,
+two men.
+
+50
+00:01:06,590 --> 00:01:06,600
+two men.
+ 
+
+51
+00:01:06,600 --> 00:01:09,190
+two men.
+Okay? One woman,
+
+52
+00:01:09,190 --> 00:01:09,200
+Okay? One woman,
+ 
+
+53
+00:01:09,200 --> 00:01:11,290
+Okay? One woman,
+two
+
+54
+00:01:11,290 --> 00:01:11,300
+two
+ 
+
+55
+00:01:11,300 --> 00:01:12,590
+two
+women,
+
+56
+00:01:12,590 --> 00:01:12,600
+women,
+ 
+
+57
+00:01:12,600 --> 00:01:14,290
+women,
+women.
+
+58
+00:01:14,290 --> 00:01:14,300
+women.
+ 
+
+59
+00:01:14,300 --> 00:01:18,990
+women.
+Okay? One child, two
+
+60
+00:01:18,990 --> 00:01:19,000
+
+ 
+
+61
+00:01:19,000 --> 00:01:21,990
+ 
+children. We don't say children. I have
+
+62
+00:01:21,990 --> 00:01:22,000
+children. We don't say children. I have
+ 
+
+63
+00:01:22,000 --> 00:01:24,990
+children. We don't say children. I have
+heard many students say two childs. It's
+
+64
+00:01:24,990 --> 00:01:25,000
+heard many students say two childs. It's
+ 
+
+65
+00:01:25,000 --> 00:01:26,390
+heard many students say two childs. It's
+children.
+
+66
+00:01:26,390 --> 00:01:26,400
+children.
+ 
+
+67
+00:01:26,400 --> 00:01:28,790
+children.
+One person, two
+
+68
+00:01:28,790 --> 00:01:28,800
+One person, two
+ 
+
+69
+00:01:28,800 --> 00:01:30,590
+One person, two
+people.
+
+70
+00:01:30,590 --> 00:01:30,600
+people.
+ 
+
+71
+00:01:30,600 --> 00:01:33,990
+people.
+Not persons, but
+
+72
+00:01:33,990 --> 00:01:34,000
+Not persons, but
+ 
+
+73
+00:01:34,000 --> 00:01:35,390
+Not persons, but
+people.
+
+74
+00:01:35,390 --> 00:01:35,400
+people.
+ 
+
+75
+00:01:35,400 --> 00:01:38,090
+people.
+One foot, right? You walk with your
+
+76
+00:01:38,090 --> 00:01:38,100
+One foot, right? You walk with your
+ 
+
+77
+00:01:38,100 --> 00:01:38,990
+One foot, right? You walk with your
+feet.
+
+78
+00:01:38,990 --> 00:01:39,000
+feet.
+ 
+
+79
+00:01:39,000 --> 00:01:41,790
+feet.
+Well, there you go, feet.
+
+80
+00:01:41,790 --> 00:01:41,800
+Well, there you go, feet.
+ 
+
+81
+00:01:41,800 --> 00:01:44,890
+Well, there you go, feet.
+Not two foots, but two feet.
+
+82
+00:01:44,890 --> 00:01:44,900
+Not two foots, but two feet.
+ 
+
+83
+00:01:44,900 --> 00:01:50,290
+Not two foots, but two feet.
+One tooth, okay? And two
+
+84
+00:01:50,290 --> 00:01:50,300
+
+ 
+
+85
+00:01:50,300 --> 00:01:52,290
+ 
+teeth, teeth.
+
+86
+00:01:52,290 --> 00:01:52,300
+teeth, teeth.
+ 
+
+87
+00:01:52,300 --> 00:01:54,490
+teeth, teeth.
+One tooth, two teeth.
+
+88
+00:01:54,490 --> 00:01:54,500
+One tooth, two teeth.
+ 
+
+89
+00:01:54,500 --> 00:01:57,590
+One tooth, two teeth.
+One fish, two fishes?
+
+90
+00:01:57,590 --> 00:01:57,600
+One fish, two fishes?
+ 
+
+91
+00:01:57,600 --> 00:02:02,282
+One fish, two fishes?
+No. Fish is one fish, fish. Now you can
+
+92
+00:02:02,282 --> 00:02:02,292
+No. Fish is one fish, fish. Now you can
+ 
+
+93
+00:02:02,292 --> 00:02:05,382
+No. Fish is one fish, fish. Now you can
+say fishes if you're talking about
+
+94
+00:02:05,382 --> 00:02:05,392
+say fishes if you're talking about
+ 
+
+95
+00:02:05,392 --> 00:02:09,482
+say fishes if you're talking about
+different species of fish, okay? But
+
+96
+00:02:09,482 --> 00:02:09,492
+different species of fish, okay? But
+ 
+
+97
+00:02:09,492 --> 00:02:11,782
+different species of fish, okay? But
+most of the time we just say two fish or
+
+98
+00:02:11,782 --> 00:02:11,792
+most of the time we just say two fish or
+ 
+
+99
+00:02:11,792 --> 00:02:13,882
+most of the time we just say two fish or
+some fish, etc.
+
+100
+00:02:13,882 --> 00:02:13,892
+some fish, etc.
+ 
+
+101
+00:02:13,892 --> 00:02:16,682
+some fish, etc.
+One leaf. So you can find a leaf on a
+
+102
+00:02:16,682 --> 00:02:16,692
+One leaf. So you can find a leaf on a
+ 
+
+103
+00:02:16,692 --> 00:02:18,082
+One leaf. So you can find a leaf on a
+tree,
+
+104
+00:02:18,082 --> 00:02:18,092
+tree,
+ 
+
+105
+00:02:18,092 --> 00:02:20,082
+tree,
+right? Like Oh, this is a terrible
+
+106
+00:02:20,082 --> 00:02:20,092
+right? Like Oh, this is a terrible
+ 
+
+107
+00:02:20,092 --> 00:02:22,182
+right? Like Oh, this is a terrible
+picture of a leaf.
+
+108
+00:02:22,182 --> 00:02:22,192
+picture of a leaf.
+ 
+
+109
+00:02:22,192 --> 00:02:23,482
+picture of a leaf.
+Okay, so that's a leaf for those who
+
+110
+00:02:23,482 --> 00:02:23,492
+Okay, so that's a leaf for those who
+ 
+
+111
+00:02:23,492 --> 00:02:27,082
+Okay, so that's a leaf for those who
+don't know. And we say two, not leafs,
+
+112
+00:02:27,082 --> 00:02:27,092
+don't know. And we say two, not leafs,
+ 
+
+113
+00:02:27,092 --> 00:02:32,482
+don't know. And we say two, not leafs,
+but leaves with a v sound.
+
+114
+00:02:32,482 --> 00:02:32,492
+
+ 
+
+115
+00:02:32,492 --> 00:02:34,482
+ 
+Unless you live in Toronto and you cheer
+
+116
+00:02:34,482 --> 00:02:34,492
+Unless you live in Toronto and you cheer
+ 
+
+117
+00:02:34,492 --> 00:02:37,282
+Unless you live in Toronto and you cheer
+for the hockey team, the Maple Leafs,
+
+118
+00:02:37,282 --> 00:02:37,292
+for the hockey team, the Maple Leafs,
+ 
+
+119
+00:02:37,292 --> 00:02:40,182
+for the hockey team, the Maple Leafs,
+which is incorrect, okay?
+
+120
+00:02:40,182 --> 00:02:40,192
+which is incorrect, okay?
+ 
+
+121
+00:02:40,192 --> 00:02:42,282
+which is incorrect, okay?
+On many levels. Uh,
+
+122
+00:02:42,282 --> 00:02:42,292
+On many levels. Uh,
+ 
+
+123
+00:02:42,292 --> 00:02:45,982
+On many levels. Uh,
+we have knife and knife follows the same
+
+124
+00:02:45,982 --> 00:02:45,992
+we have knife and knife follows the same
+ 
+
+125
+00:02:45,992 --> 00:02:49,482
+we have knife and knife follows the same
+rule as leaf. So for plural we say
+
+126
+00:02:49,482 --> 00:02:49,492
+rule as leaf. So for plural we say
+ 
+
+127
+00:02:49,492 --> 00:02:53,482
+rule as leaf. So for plural we say
+knives with a v sound, knives.
+
+128
+00:02:53,482 --> 00:02:53,492
+knives with a v sound, knives.
+ 
+
+129
+00:02:53,492 --> 00:02:56,082
+knives with a v sound, knives.
+Two knives.
+
+130
+00:02:56,082 --> 00:02:56,092
+Two knives.
+ 
+
+131
+00:02:56,092 --> 00:02:58,382
+Two knives.
+And finally we have a mouse, a little
+
+132
+00:02:58,382 --> 00:02:58,392
+And finally we have a mouse, a little
+ 
+
+133
+00:02:58,392 --> 00:03:01,582
+And finally we have a mouse, a little
+creature. Uh, we say one mouse, two
+
+134
+00:03:01,582 --> 00:03:01,592
+creature. Uh, we say one mouse, two
+ 
+
+135
+00:03:01,592 --> 00:03:07,882
+creature. Uh, we say one mouse, two
+mice, mice.
+
+136
+00:03:07,882 --> 00:03:07,892
+
+ 
+
+137
+00:03:07,892 --> 00:03:10,282
+ 
+Okay, now that we have all of these on
+
+138
+00:03:10,282 --> 00:03:10,292
+Okay, now that we have all of these on
+ 
+
+139
+00:03:10,292 --> 00:03:12,382
+Okay, now that we have all of these on
+the board, um, let's just do some
+
+140
+00:03:12,382 --> 00:03:12,392
+the board, um, let's just do some
+ 
+
+141
+00:03:12,392 --> 00:03:14,582
+the board, um, let's just do some
+pronunciation practice, guys. So just
+
+142
+00:03:14,582 --> 00:03:14,592
+pronunciation practice, guys. So just
+ 
+
+143
+00:03:14,592 --> 00:03:17,882
+pronunciation practice, guys. So just
+listen and repeat, all right?
+
+144
+00:03:17,882 --> 00:03:17,892
+listen and repeat, all right?
+ 
+
+145
+00:03:17,892 --> 00:03:20,482
+listen and repeat, all right?
+Man.
+
+146
+00:03:20,482 --> 00:03:20,492
+Man.
+ 
+
+147
+00:03:20,492 --> 00:03:23,182
+Man.
+Men.
+
+148
+00:03:23,182 --> 00:03:23,192
+
+ 
+
+149
+00:03:23,192 --> 00:03:25,582
+
+Woman.
+
+150
+00:03:25,582 --> 00:03:25,592
+Woman.
+ 
+
+151
+00:03:25,592 --> 00:03:28,082
+Woman.
+Women.
+
+152
+00:03:28,082 --> 00:03:28,092
+Women.
+ 
+
+153
+00:03:28,092 --> 00:03:30,682
+Women.
+Child.
+
+154
+00:03:30,682 --> 00:03:30,692
+Child.
+ 
+
+155
+00:03:30,692 --> 00:03:33,082
+Child.
+Children.
+
+156
+00:03:33,082 --> 00:03:33,092
+Children.
+ 
+
+157
+00:03:33,092 --> 00:03:35,382
+Children.
+Person.
+
+158
+00:03:35,382 --> 00:03:35,392
+Person.
+ 
+
+159
+00:03:35,392 --> 00:03:37,582
+Person.
+People.
+
+160
+00:03:37,582 --> 00:03:37,592
+People.
+ 
+
+161
+00:03:37,592 --> 00:03:39,882
+People.
+Foot.
+
+162
+00:03:39,882 --> 00:03:39,892
+Foot.
+ 
+
+163
+00:03:39,892 --> 00:03:42,082
+Foot.
+Feet.
+
+164
+00:03:42,082 --> 00:03:42,092
+Feet.
+ 
+
+165
+00:03:42,092 --> 00:03:44,282
+Feet.
+Tooth.
+
+166
+00:03:44,282 --> 00:03:44,292
+Tooth.
+ 
+
+167
+00:03:44,292 --> 00:03:46,582
+Tooth.
+Teeth.
+
+168
+00:03:46,582 --> 00:03:46,592
+Teeth.
+ 
+
+169
+00:03:46,592 --> 00:03:48,882
+Teeth.
+Fish.
+
+170
+00:03:48,882 --> 00:03:48,892
+Fish.
+ 
+
+171
+00:03:48,892 --> 00:03:51,082
+Fish.
+Fish.
+
+172
+00:03:51,082 --> 00:03:51,092
+Fish.
+ 
+
+173
+00:03:51,092 --> 00:03:53,082
+Fish.
+Leaf.
+
+174
+00:03:53,082 --> 00:03:53,092
+Leaf.
+ 
+
+175
+00:03:53,092 --> 00:03:55,382
+Leaf.
+Leaves.
+
+176
+00:03:55,382 --> 00:03:55,392
+Leaves.
+ 
+
+177
+00:03:55,392 --> 00:03:57,482
+Leaves.
+Knife.
+
+178
+00:03:57,482 --> 00:03:57,492
+Knife.
+ 
+
+179
+00:03:57,492 --> 00:03:59,482
+Knife.
+Knives.
+
+180
+00:03:59,482 --> 00:03:59,492
+Knives.
+ 
+
+181
+00:03:59,492 --> 00:04:01,882
+Knives.
+Mouse.
+
+182
+00:04:01,882 --> 00:04:01,892
+Mouse.
+ 
+
+183
+00:04:01,892 --> 00:04:03,584
+Mouse.
+Mice.
+
+184
+00:04:03,584 --> 00:04:03,594
+Mice.
+ 
+
+185
+00:04:03,594 --> 00:04:04,684
+Mice.
+Perfect.
+
+186
+00:04:04,684 --> 00:04:04,694
+Perfect.
+ 
+
+187
+00:04:04,694 --> 00:04:07,084
+Perfect.
+Okay, guys. There is no quiz for this
+
+188
+00:04:07,084 --> 00:04:07,094
+Okay, guys. There is no quiz for this
+ 
+
+189
+00:04:07,094 --> 00:04:08,684
+Okay, guys. There is no quiz for this
+lesson. It's just a pronounce some
+
+190
+00:04:08,684 --> 00:04:08,694
+lesson. It's just a pronounce some
+ 
+
+191
+00:04:08,694 --> 00:04:10,684
+lesson. It's just a pronounce some
+pronunciation practice.
+
+192
+00:04:10,684 --> 00:04:10,694
+pronunciation practice.
+ 
+
+193
+00:04:10,694 --> 00:04:11,884
+pronunciation practice.
+Um so if you'd like to get more
+
+194
+00:04:11,884 --> 00:04:11,894
+Um so if you'd like to get more
+ 
+
+195
+00:04:11,894 --> 00:04:14,184
+Um so if you'd like to get more
+practice, just rewind the video, watch
+
+196
+00:04:14,184 --> 00:04:14,194
+practice, just rewind the video, watch
+ 
+
+197
+00:04:14,194 --> 00:04:17,184
+practice, just rewind the video, watch
+it again, and keep learning. Take care,
+
+198
+00:04:17,184 --> 00:04:17,194
+it again, and keep learning. Take care,
+ 
+
+199
+00:04:17,194 --> 00:04:19,894
+it again, and keep learning. Take care,
+guys. Good luck.
 

@@ -1,55 +1,84 @@
 #!/usr/bin/env python3
-"""Converte as legendas do YouTube (legendas/<videoId>.srt|.vtt) em data/legendas/<videoId>.json: [[início, fim, "texto"], ...].
+"""Converte as legendas do YouTube (legendas/<videoId>.srt|.vtt) em frases de uma linha:
+data/legendas/<videoId>.json = [[aparece, começa, termina, "frase"], ...]
 
-As legendas automáticas do YouTube "rolam" (cada linha nova repete a anterior, com blocos de 10 ms).
-Nesse caso guardamos só a linha nova e mostramos as duas últimas juntas, como no YouTube.
-Rode antes de scripts/build_curso.py.
+- Cada frase tem até ~12 palavras e corta no ponto, interrogação ou vírgula.
+- A frase aparece quando a anterior termina de ser falada (ou até LEAD s antes, se houver silêncio)
+  e sai quando o professor termina de falá-la.
+- As frases são cortadas nos tempos das pausas (cuts), para nunca mostrar a resposta antes da hora.
+Usado por scripts/build_curso.py, que passa os tempos das pausas de cada vídeo.
 """
-import json, re, pathlib
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+import re
+
+LEAD, MAXW = 5.0, 12
 TS = r"(\d+):(\d{2}):(\d{2})[.,](\d{3})"
 
-def secs(m): h, mi, s, ms = map(int, m); return h * 3600 + mi * 60 + s + ms / 1000
+def secs(g): h, mi, s, ms = map(int, g); return h * 3600 + mi * 60 + s + ms / 1000
 
 def cues(text):
-    # lê linha a linha: as legendas automáticas têm linhas em branco DENTRO das falas
+    # linha a linha: as legendas automáticas têm linhas em branco DENTRO das falas
     out, lines = [], text.replace("\r", "").split("\n")
     for k, ln in enumerate(lines):
         m = re.match(TS + r"\s*-->\s*" + TS, ln.strip())
         if m:
             g = m.groups(); out.append([secs(g[:4]), secs(g[4:]), []])
         elif out and not (ln.strip().isdigit() and k + 1 < len(lines) and "-->" in lines[k + 1]):
-            out[-1][2].append(re.sub(r"<[^>]+>", "", ln))
+            out[-1][2].append(ln)
     return out
 
-def clean(s): return re.sub(r"\s+", " ", re.sub(r"\[(Music|Música)\]", "", s)).strip()
+def clean(s):
+    s = re.sub(r"<[^>]+>", "", s)
+    s = re.sub(r"\[(Music|Música|Applause)\]", "", s, flags=re.I)
+    return re.sub(r"\s+", " ", s).strip()
 
-def convert(path):
-    cs = cues(path.read_text(encoding="utf-8"))
+def spread(words, a, b):
+    """Distribui palavras sem tempo próprio pelo intervalo, proporcional ao tamanho."""
+    if not words: return []
+    tot = sum(len(w) + 1 for w in words); t, out = a, []
+    for w in words:
+        d = (b - a) * (len(w) + 1) / tot; out.append([t, t + d, w]); t += d
+    return out
+
+def words_of(text):
+    cs = cues(text)
     rolling = sum(1 for a, b, _ in cs if b - a < 0.05) > len(cs) * 0.3
-    res = []
-    if rolling:
-        prev = ""
-        for a, b, body in cs:
-            if b - a < 0.05: continue
-            new = clean(next((x for x in reversed(body) if x.strip()), ""))
-            if not new: continue
-            txt = f"{prev}\n{new}" if prev and res and a - res[-1][1] < 1.5 else new
-            res.append([round(a, 2), round(b, 2), txt]); prev = new
-    else:
-        for a, b, body in cs:
-            txt = clean(" ".join(body))
-            if txt: res.append([round(a, 2), round(b, 2), txt])
-    for i in range(len(res) - 1): res[i][1] = min(res[i][1], res[i + 1][0])
+    W = []
+    for a, b, body in cs:
+        if rolling and b - a < 0.05: continue
+        if rolling:
+            raw = next((x for x in reversed(body) if x.strip()), "")
+            if "<c>" in raw:                                   # vtt automático: tempo de cada palavra
+                parts = re.split(r"<(\d+:\d{2}:\d{2}\.\d{3})>", raw)
+                seq = [(a, parts[0])] + [(secs(re.match(TS, parts[i]).groups()), parts[i + 1]) for i in range(1, len(parts) - 1, 2)]
+                for j, (t, w) in enumerate(seq):
+                    w = clean(w)
+                    if w: W.append([t, seq[j + 1][0] if j + 1 < len(seq) else b, w])
+                continue
+            ws = spread(clean(raw).split(), a, b)
+            if ws: ws[-1].append("fim")                      # sem tempo por palavra: cada linha é uma frase
+            W += ws
+        else:
+            W += spread(clean(" ".join(body)).split(), a, b)
+    W = [w for w in W if w[2]]
+    for i in range(len(W) - 1): W[i][1] = min(W[i][1], W[i + 1][0])
+    return W
+
+def chunks(W, cuts=()):
+    cuts = sorted(cuts); out, cur = [], []
+    def flush():
+        if cur: out.append([cur[0][0], cur[-1][1], " ".join(w[2] for w in cur)]); cur.clear()
+    for w in W:
+        if cur and (any(cur[-1][0] < c <= w[0] + 0.05 for c in cuts) or w[0] - cur[-1][1] > 1.2): flush()
+        cur.append(w)
+        n, txt = len(cur), w[2]
+        if len(w) > 3 or (re.search(r"[.?!…]$", txt) and n >= 3) or n >= MAXW or (re.search(r"[,;:]$", txt) and n >= 7): flush()
+    flush()
+    res, prev_end = [], -1
+    for a, b, t in out:
+        cut_before = max([c for c in cuts if c <= a + 0.05] or [-1])
+        show = max(a - LEAD, prev_end + 0.05, cut_before, 0)       # nunca antes de uma pausa que vem antes dela
+        res.append([round(show, 2), round(a, 2), round(max(b, a + 0.8), 2), t]); prev_end = b
     return res
 
-def main():
-    dst = ROOT / "data" / "legendas"; dst.mkdir(parents=True, exist_ok=True)
-    for f in sorted((ROOT / "legendas").glob("*.*")):
-        if f.suffix not in (".srt", ".vtt"): continue
-        r = convert(f)
-        (dst / f"{f.stem}.json").write_text(json.dumps(r, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        print(f"{f.stem}: {len(r)} falas")
-
-if __name__ == "__main__":
-    main()
+def convert(path, cuts=()):
+    return chunks(words_of(path.read_text(encoding="utf-8")), cuts)

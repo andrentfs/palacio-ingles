@@ -136,7 +136,7 @@ L: The rate is 1.67%: one point six ___ percent. [7] = seven | Depois do ponto, 
 M: How do you say £4.99? {four hundred and ninety-nine/four ninety-nine*/four point ninety-nine} | Preço em libras: four ninety-nine (ou four pounds ninety-nine).
 E: The tax is one point sixty-seven percent. => The tax is one point six seven percent. | Decimais são lidos dígito por dígito: six seven.
 T: Isso custa meio milhão de dólares. => It costs half a million dollars. | Frações: a half, a quarter, three quarters.
-Q: 2:48.5 > 2:56.5 | O vendedor de vinho disse "it's four ninety-nine". Qual é o risco? {Nenhum, é claro/Pode ser £4.99 ou £499*/Pode ser £49.90} | Four ninety-nine pode ser £4.99 ou £499, uma garrafa de safra rara.
+Q: 2:44.5 > 2:56.5 | O vendedor de vinho disse "it's four ninety-nine". Qual é o risco? {Nenhum, é claro/Pode ser £4.99 ou £499*/Pode ser £49.90} | Four ninety-nine pode ser £4.99 ou £499, uma garrafa de safra rara.
 Q: 5:04.0 > 5:21.4 | Você ouviu "ninety p". Como o Rich confirma se é 19 ou 90? {Falando mais alto/Soletrando os dígitos: one-nine ou nine-zero*/Pedindo o preço em libras} | Repita dígito por dígito: is that one-nine or nine-zero?
 Q: 9:13.4 > 9:20.6 | Muita gente diz "zero point forty-five percent". Qual o jeito certo? {zero point forty-five percent/zero point four five percent*/zero forty-five percent} | Depois do ponto, cada dígito é lido separado: point four five.
 F: Diga em inglês o preço de algo que você comprou esta semana.
