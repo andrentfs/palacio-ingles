@@ -647,6 +647,7 @@ function pzReveal(l) { const s = S(l.id); s.reveladas ||= []; if (!s.reveladas.i
 function pzClose() { pz = null; const box = $('#parada'); if (box) { box.hidden = true; box.innerHTML = ''; } }
 function pzChips(l) { const w = $('.pzlist'); if (w) w.outerHTML = paradasHTML(l, S(l.id)); }
 function vui(t, playing) {
+  guardTick();
   const cl = currentLesson(); if (cl) vcaption(cl, t);
   vcover(player.getPlayerState());
   const d = player.getDuration ? player.getDuration() : 0, b = $('#vplaybtn'), tm = $('#vtime'), pr = $('#vprog');
@@ -664,8 +665,8 @@ function pzWatch(l) {
     const t = player.getCurrentTime(), playing = player.getPlayerState() === 1;
     vui(t, playing);
     if (last >= 0 && (t < last - 2 || t > last + 3)) {               // o aluno pulou no vídeo
-      P.forEach((p, i) => { if (t < p.t - 0.5) fired.delete(i); });
-      if (pz && pz.fase !== 'resultado' && t < P[pz.i].t - 1) pzClose();
+      P.forEach((p, i) => { if (t < p.t - 8) fired.delete(i); });
+      if (pz && pz.fase !== 'resultado' && t < P[pz.i].t - 8) pzClose();
     }
     last = t;
     if (pz && pz.fase === 'espera' && t >= P[pz.i].fim) { pzReveal(l); return; }
@@ -769,12 +770,32 @@ function vcaption(l, t) {
   }
   if (txt !== capTxt) { capTxt = txt; box.hidden = !txt; box.innerHTML = txt ? `<span>${esc(txt)}</span>` : ''; }
 }
+// Ao voltar a tocar, o YouTube mostra título, compartilhar e "Mais vídeos" por uns 3 s.
+// Então a capa fica por cima nesse tempo: ao continuar, o vídeo volta 3 s (nada se perde);
+// no primeiro play, ele roda 3 s sem som atrás da capa e recomeça do zero.
+const GUARD_MS = 3200;
+let guard = null;
+function playGuarded() {
+  if (!player) return;
+  const st = player.getPlayerState(), t = player.getCurrentTime() || 0, first = st === -1 || st === 5 || t < 1;
+  if (st === 0) player.seekTo(0, true);
+  if (first || st === 0) { guard = { until: performance.now() + GUARD_MS, first: true }; try { player.mute(); } catch (e) { /* ok */ } }
+  else { guard = { until: performance.now() + GUARD_MS, first: false }; player.seekTo(Math.max(0, t - 3), true); }
+  player.playVideo(); vcover(1);
+}
+function guardTick() {
+  if (!guard || performance.now() < guard.until) return;
+  const g = guard; guard = null;
+  if (g.first && player) { player.seekTo(0, true); try { player.unMute(); } catch (e) { /* ok */ } }
+  vcover(player ? player.getPlayerState() : 1);
+}
 function vcover(state) {
   const c = $('#vcover'); if (!c) return;
-  const show = state !== 1 && state !== 3;   // tocando ou carregando: some; parado, pausado ou fim: cobre a interface do YouTube
+  const guarding = guard && (state === 1 || state === 3);
+  const show = guarding || (state !== 1 && state !== 3);   // tocando ou carregando: some; parado, pausado ou fim: cobre a interface do YouTube
   c.classList.toggle('off', !show); c.tabIndex = show ? 0 : -1;
   const t = $('#vcover-t');
-  if (t) t.textContent = state === 0 ? 'Fim do vídeo · ver de novo' : pz && pz.fase === 'aposta' ? 'Pausa para pergunta ↓' : pz && pz.fase === 'espera' ? 'Continue para ouvir a resposta' : state === 2 ? 'Pausado · toque para continuar' : 'Toque para assistir';
+  if (t) t.textContent = guarding ? (guard.first ? 'Preparando o vídeo…' : 'Voltando 3 s…') : state === 0 ? 'Fim do vídeo · ver de novo' : pz && pz.fase === 'aposta' ? 'Pausa para pergunta ↓' : pz && pz.fase === 'espera' ? 'Continue para ouvir a resposta' : state === 2 ? 'Pausado · toque para continuar' : 'Toque para assistir';
 }
 function mountPlayer(l) {
   clearInterval(tick); clearInterval(pzTick); pz = null; player = null; capTxt = null;
@@ -825,17 +846,17 @@ document.addEventListener('click', async ev => {
   else if (act === 'viu') { s.viu = true; save(); curStep[l.id] = 2; patchLesson(l, true); toast('Exercícios liberados!'); }
   else if (act === 'theme') toggleTheme();
   else if (act === 'pz-opt' && pz) { (s.apostas ||= {})[pz.i] = b.dataset.v; s.reveladas = (s.reveladas || Object.keys(s.apostas).map(Number)).filter(i => i !== pz.i); pzChips(l); save(); pz.escolha = b.dataset.v; pz.fase = 'espera'; pzCard(); }
-  else if (act === 'pz-go' && player) player.playVideo();
+  else if (act === 'pz-go' && player) playGuarded();
   else if (act === 'vplay' && player && typeof player.getPlayerState === 'function') {
     if (pz && pz.fase === 'aposta') { toast('Escolha uma resposta ou toque em Pular.'); const c = $('#parada'); if (c) c.scrollIntoView({ block: 'nearest' }); }
-    else if (player.getPlayerState() === 1) player.pauseVideo(); else { if (pz && pz.fase === 'resultado') pzClose(); if (player.getPlayerState() === 0) player.seekTo(0, true); player.playVideo(); }
+    else if (player.getPlayerState() === 1) { guard = null; player.pauseVideo(); } else { if (pz && pz.fase === 'resultado') pzClose(); playGuarded(); }
   }
   else if (act === 'cc') { const on = !ccOn(); try { localStorage.setItem(CC_KEY, on ? '1' : '0'); } catch (e) { /* ok */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); toast(on ? 'Legenda ligada' : 'Legenda desligada'); capTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime()); }
   else if (act === 'vfull') { const w = $('#vwrap'); if (document.fullscreenElement) document.exitFullscreen(); else if (w && w.requestFullscreen) w.requestFullscreen().catch(() => {}); }
-  else if (act === 'pz-skip' && pz) { (s.apostas ||= {})[pz.i] = ''; s.reveladas = (s.reveladas || []).filter(i => i !== pz.i); pzChips(l); save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; if (player) player.playVideo(); pzCard(); }
-  else if (act === 'pz-rever' && pz && player) { const p = l.paradas[pz.i]; pzClose(); player.seekTo(Math.max(0, p.t - 6), true); player.playVideo(); }
+  else if (act === 'pz-skip' && pz) { (s.apostas ||= {})[pz.i] = ''; s.reveladas = (s.reveladas || []).filter(i => i !== pz.i); pzChips(l); save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; playGuarded(); pzCard(); }
+  else if (act === 'pz-rever' && pz && player) { const p = l.paradas[pz.i]; pzClose(); player.seekTo(Math.max(0, p.t - 3), true); playGuarded(); }
   else if (act === 'pz-close') pzClose();
-  else if (act === 'pz-seek' && player) { const p = l.paradas[+b.dataset.i]; pzClose(); player.seekTo(Math.max(0, p.t - 8), true); player.playVideo(); }
+  else if (act === 'pz-seek' && player) { const p = l.paradas[+b.dataset.i]; pzClose(); player.seekTo(Math.max(0, p.t - 6), true); playGuarded(); }
   else if (act === 'say') speak(b.dataset.text);
   else if (act === 'say-slow') { if (cap.tts) cap.tts.speak(b.dataset.text, { language: 'en', rate: 0.7 }).catch(() => {}); else { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.text); u.lang = 'en-US'; u.rate = 0.65; speechSynthesis.speak(u); } }
   else if (act === 'opt') answer(l, b.dataset.v);
