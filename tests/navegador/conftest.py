@@ -110,12 +110,15 @@ class Pagina:
 
     def estado(self, chave=None):
         """O progresso salvo, lido direto do armazenamento (a chave em uso pela versão do app)."""
+        # espera a gravação pendente da página (a partir da v2 ela é assíncrona)
+        self.page.evaluate("() => window.Palacio && Palacio.ocioso ? Palacio.ocioso() : null")
         ch = chave or self.page.evaluate("(window.Palacio && Palacio.armazem && Palacio.armazem.CHAVE) || 'palacio-ingles-v1'")
         doc = self.page.evaluate(f'JSON.parse(localStorage.getItem({json.dumps(ch)}))')
         # a partir da v2 o progresso fica num envelope {formato, rev, estado}
         return doc['estado'] if isinstance(doc, dict) and 'formato' in doc and 'estado' in doc else doc
 
     def chaves(self):
+        self.page.evaluate("() => window.Palacio && Palacio.ocioso ? Palacio.ocioso() : null")
         return self.page.evaluate('Object.fromEntries(Object.keys(localStorage).map(k => [k, localStorage.getItem(k)]))')
 
     def item(self, chave):

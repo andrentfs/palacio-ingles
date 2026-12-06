@@ -1,21 +1,33 @@
 /* Palácio do Inglês — armazém: persistência do progresso, separada da lógica pedagógica.
-   Recebe o `storage` (localStorage no navegador, um falso nos testes), então trocar por
-   IndexedDB no futuro muda só este arquivo.
+   Recebe o `storage` (localStorage no navegador, um falso nos testes) e uma função de trava
+   (Web Locks no navegador), então trocar por IndexedDB muda só este arquivo (ADR 0009).
 
-   Garantias:
-   - antes de migrar uma v1, o texto original vai para 'palacio-backup-v1' (gravado uma vez só);
-   - antes de importar ou apagar, o estado atual vai para 'palacio-backup-anterior';
-   - um principal ilegível é copiado para 'palacio-corrompido' antes de qualquer outra coisa;
-   - falha de escrita nunca é silenciosa: `gravar` devolve o motivo. */
+   Chaves:
+   - 'palacio-ingles-v2'      documento atual: {formato, rev, gravadoEm, v1Visto, estado}
+   - 'palacio-ingles-v1'      progresso da versão anterior. A versão nova LÊ, mas nunca escreve:
+                              uma aba antiga aberta continua gravando ali sem apagar nada daqui.
+   - 'palacio-backup-v1'      cópia do texto v1 no momento da migração (uma vez só)
+   - 'palacio-backup-anterior' estado antes de importar, restaurar ou apagar
+   - 'palacio-corrompido-*'   cada documento ilegível encontrado, nunca sobrescrito
+   - 'palacio-nao-gravado-*'  o que uma aba tinha e não pôde gravar por conflito
+
+   Gravação: dentro da trava, relê o documento e só escreve se a revisão for a que esta aba
+   conhece (rev + 1). Outra revisão = gravação obsoleta: não escreve e devolve 'obsoleto'.
+   Sem Web Locks, a conferência de revisão continua valendo, com uma janela de corrida mínima. */
 (function (raiz, nome, fabrica) {
   const m = fabrica(raiz);
   if (typeof module === 'object' && module.exports) module.exports = m;
   else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
-})(typeof globalThis !== 'undefined' ? globalThis : this, 'armazem', function (raiz) {
-  const CHAVE = 'palacio-ingles-v1';      // mesma chave da v1: exportações antigas e novas convivem
+})(typeof globalThis !== 'undefined' ? globalThis : this, 'armazem', function () {
+  const CHAVE = 'palacio-ingles-v2';
+  const CHAVE_V1 = 'palacio-ingles-v1';
   const BACKUP_V1 = 'palacio-backup-v1';
   const BACKUP_ANTERIOR = 'palacio-backup-anterior';
-  const CORROMPIDO = 'palacio-corrompido';
+  const PREFIXO_CORROMPIDO = 'palacio-corrompido-';
+  const PREFIXO_NAO_GRAVADO = 'palacio-nao-gravado-';
+  const FORMATO = 'palacio/2';
+  const TRAVA = 'palacio-progresso';
+  const AVISO_TAMANHO = 3_000_000;   // caracteres; o limite comum do localStorage é ~5 milhões
 
   function motivoDe(err) {
     if (!err) return 'desconhecido';
@@ -24,75 +36,173 @@
     return 'desconhecido';
   }
 
-  function criarArmazem(storage) {
-    const disponivel = !!storage;
-    const ler = k => { try { return disponivel ? storage.getItem(k) : null; } catch (e) { return null; } };
-    const escrever = (k, texto) => {
-      if (!disponivel) return { ok: false, motivo: 'indisponivel' };
+  /** FNV-1a 32 bits, para reconhecer um texto sem guardá-lo. */
+  function hashTexto(s) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(16).padStart(8, '0');
+  }
+
+  const parse = t => { try { return JSON.parse(t); } catch (e) { return undefined; } };
+
+  function criarArmazem(storage, opcoes = {}) {
+    const travar = opcoes.travar || ((nome, fn) => Promise.resolve().then(fn));
+    const agora = opcoes.agora || (() => new Date().toISOString());
+    const sufixo = opcoes.sufixo || (() => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
+    let rev = 0, v1Visto = null, ilegivelAceito = null;
+
+    /** {status: 'ausente'|'ok'|'erro', texto?, erro?} — chave inexistente e falha de leitura são casos diferentes. */
+    function ler(k) {
+      if (!storage) return { status: 'erro', erro: 'armazenamento indisponível' };
+      try { const t = storage.getItem(k); return t === null ? { status: 'ausente' } : { status: 'ok', texto: t }; }
+      catch (e) { return { status: 'erro', erro: String(e && e.message || e) }; }
+    }
+    function escrever(k, texto) {
+      if (!storage) return { ok: false, motivo: 'indisponivel' };
       try { storage.setItem(k, texto); return { ok: true, bytes: texto.length }; }
       catch (e) { return { ok: false, motivo: motivoDe(e), erro: String(e && e.message || e) }; }
-    };
+    }
+    const envelope = (estado, r) => ({ formato: FORMATO, rev: r, gravadoEm: agora(), v1Visto, estado });
+
     return {
-      CHAVE, BACKUP_V1, BACKUP_ANTERIOR, CORROMPIDO,
-      lerBruto: () => ler(CHAVE),
-      gravar: estado => escrever(CHAVE, JSON.stringify(estado)),
-      lerBackup: nome => ler(nome),
-      /** Guarda uma cópia. Com `soUmaVez`, não sobrescreve uma cópia existente. */
-      guardarBackup(nome, texto, soUmaVez) {
-        if (soUmaVez && ler(nome) !== null) return { ok: true, jaExistia: true };
-        return escrever(nome, texto);
+      CHAVE, CHAVE_V1, BACKUP_V1, BACKUP_ANTERIOR, PREFIXO_CORROMPIDO, PREFIXO_NAO_GRAVADO, FORMATO, AVISO_TAMANHO,
+      ler, escrever,
+      revisao: () => rev,
+      definirRevisao(r) { rev = r; },
+      v1Visto: () => v1Visto,
+      definirV1Visto(h) { v1Visto = h; },
+      /** O documento principal está ilegível e já foi copiado: pode ser substituído (só este texto). */
+      aceitarIlegivel(texto) { ilegivelAceito = hashTexto(texto); },
+
+      /** Grava se ninguém gravou desde a revisão conhecida. Nunca sobrescreve um documento que não entende. */
+      gravar(estado) {
+        return travar(TRAVA, () => {
+          const atual = ler(CHAVE);
+          if (atual.status === 'erro') return { ok: false, motivo: 'leitura' };
+          let revAtual = 0;
+          if (atual.status === 'ok') {
+            const d = parse(atual.texto);
+            if (d && d.formato === FORMATO && Number.isInteger(d.rev)) revAtual = d.rev;
+            else if (ilegivelAceito && hashTexto(atual.texto) === ilegivelAceito) revAtual = 0;
+            else return { ok: false, motivo: 'ilegivel' };
+          }
+          if (revAtual !== rev) return { ok: false, motivo: 'obsoleto', revAtual };
+          const texto = JSON.stringify(envelope(estado, revAtual + 1));
+          const w = escrever(CHAVE, texto);
+          if (!w.ok) return w;
+          rev = revAtual + 1; ilegivelAceito = null;
+          return { ok: true, rev, bytes: texto.length, grande: texto.length > AVISO_TAMANHO };
+        });
       },
-      apagarBackup(nome) { try { if (disponivel) storage.removeItem(nome); } catch (e) { /* nada a fazer */ } },
+
+      /** Cópia com nome único: nunca sobrescreve outra. */
+      guardarCopia(prefixo, texto) {
+        const k = prefixo + sufixo();
+        const w = escrever(k, texto);
+        return w.ok ? { ok: true, chave: k } : w;
+      },
+      /** Cópia com nome fixo. Com `soUmaVez`, não sobrescreve a existente. */
+      guardarBackup(nomeChave, texto, soUmaVez) {
+        if (soUmaVez && ler(nomeChave).status === 'ok') return { ok: true, jaExistia: true };
+        return escrever(nomeChave, texto);
+      },
+      lerBackup: k => { const r = ler(k); return r.status === 'ok' ? r.texto : null; },
+      listar(prefixo) {
+        const ks = [];
+        try { for (let i = 0; i < storage.length; i++) { const k = storage.key(i); if (k && k.startsWith(prefixo)) ks.push(k); } } catch (e) { /* sem listagem */ }
+        return ks.sort();
+      },
+      apagar(k) { try { storage.removeItem(k); return true; } catch (e) { return false; } },
     };
   }
 
   /**
-   * Lê o progresso, migra se for v1 e devolve o que o app deve usar.
-   * @param armazem criado por criarArmazem
-   * @param estadoMod módulo estado.js
-   * @param legadoMapa curso.legado
-   * @param agoraIso instante atual
-   * @returns {{estado, origem, migrou, avisos: string[], gravarBloqueado: string|null}}
-   *   gravarBloqueado != null: o app NÃO deve gravar por cima do principal (ex.: sem espaço para o backup).
+   * Lê o progresso e decide como o app deve abrir. Não grava nada no documento principal.
+   * @returns {{estado, origem, migrou, modo: 'normal'|'bloqueado', motivo: string|null,
+   *            avisos: string[], brutos: {rotulo, texto}[], v1Alterado: string|null}}
+   *   modo 'bloqueado': o app não pode gravar nem fazer operações destrutivas; `brutos` traz os
+   *   textos originais para o aluno baixar.
    */
   function carregar(armazem, estadoMod, legadoMapa, agoraIso) {
-    const avisos = [];
-    let texto = armazem.lerBruto(), origem = 'principal';
-    if (texto === null) return { estado: estadoMod.vazio(), origem: 'novo', migrou: false, avisos, gravarBloqueado: null };
+    const avisos = [], brutos = [];
+    const bloquear = (motivo, texto, estado) => ({ estado: estado || estadoMod.vazio(), origem: 'bloqueado', migrou: false, modo: 'bloqueado', motivo, avisos: [...avisos, texto], brutos, v1Alterado: null, precisaGravar: false });
+    const r2 = armazem.ler(CHAVE);
+    const r1 = armazem.ler(CHAVE_V1);
 
-    let bruto = null;
-    try { bruto = JSON.parse(texto); } catch (e) { bruto = null; }
-    if (estadoMod.versaoDe(bruto) === 'invalido') {
-      armazem.guardarBackup(CORROMPIDO, texto, false);
-      const anterior = armazem.lerBackup(BACKUP_ANTERIOR);
-      let rec = null;
-      try { rec = anterior !== null ? JSON.parse(anterior) : null; } catch (e) { rec = null; }
-      if (estadoMod.versaoDe(rec) !== 'invalido') {
-        avisos.push('O progresso salvo estava ilegível. Restaurei a cópia anterior; o texto ilegível ficou guardado.');
-        bruto = rec; texto = anterior; origem = 'backup';
-      } else {
-        avisos.push('O progresso salvo estava ilegível e não havia cópia. Comecei do zero; o texto ilegível ficou guardado.');
-        return { estado: estadoMod.vazio(), origem: 'vazio-apos-falha', migrou: false, avisos, gravarBloqueado: null };
+    if (r2.status === 'erro') return bloquear('leitura', 'Não consegui ler o progresso salvo neste navegador. Nada foi alterado. Recarregue a página; se continuar, feche outras abas do site.');
+
+    if (r2.status === 'ok') {
+      const doc = parse(r2.texto);
+      if (doc && doc.formato && doc.formato !== FORMATO) {
+        brutos.push({ rotulo: 'progresso', texto: r2.texto });
+        return bloquear('versao', 'Este progresso foi salvo por uma versão mais nova do site. Para não estragar nada, esta página não vai gravar. Abra a versão mais nova ou baixe o arquivo.');
       }
+      if (!doc || doc.formato !== FORMATO || !doc.estado || typeof doc.estado !== 'object') {
+        // documento inválido: copiar antes de qualquer outra coisa
+        const c = armazem.guardarCopia(PREFIXO_CORROMPIDO, r2.texto);
+        brutos.push({ rotulo: 'progresso-ilegivel', texto: r2.texto });
+        if (!c.ok) return bloquear('copia', 'O progresso salvo está ilegível e não há espaço para guardar uma cópia dele. Nada foi alterado: baixe o arquivo original antes de continuar.');
+        armazem.aceitarIlegivel(r2.texto);
+        avisos.push('O progresso salvo estava ilegível. Uma cópia exata dele foi guardada; dá para baixá-la no aviso.');
+        const anterior = parse(armazem.lerBackup(BACKUP_ANTERIOR));
+        if (anterior && estadoMod.versaoDe(anterior) !== 'invalido' && estadoMod.versaoDe(anterior) !== 'futura') {
+          avisos.push('Abri a cópia anterior do progresso.');
+          return { estado: estadoMod.sanear(estadoMod.migrar(anterior, legadoMapa, agoraIso).estado).estado, origem: 'backup', migrou: false, modo: 'normal', motivo: null, avisos, brutos, v1Alterado: null, precisaGravar: true };
+        }
+        return { estado: estadoMod.vazio(), origem: 'vazio-apos-falha', migrou: false, modo: 'normal', motivo: null, avisos, brutos, v1Alterado: null, precisaGravar: true };
+      }
+      const estado = doc.estado;
+      if (estadoMod.versaoDe(estado) === 'futura') {
+        brutos.push({ rotulo: 'progresso', texto: r2.texto });
+        return bloquear('versao', 'Este progresso foi salvo por uma versão mais nova do site. Para não estragar nada, esta página não vai gravar. Abra a versão mais nova ou baixe o arquivo.');
+      }
+      armazem.definirRevisao(doc.rev);
+      armazem.definirV1Visto(doc.v1Visto || null);
+      const s = estadoMod.sanear(estadoMod.migrar(estado, legadoMapa, agoraIso).estado);
+      if (s.problemas.length) {
+        const c = armazem.guardarCopia(PREFIXO_CORROMPIDO, r2.texto);
+        brutos.push({ rotulo: 'progresso-original', texto: r2.texto });
+        if (!c.ok) return bloquear('copia', 'Parte do progresso salvo está danificada e não há espaço para guardar uma cópia. Nada foi alterado: baixe o arquivo original.', estado);
+        avisos.push(`Parte do progresso estava danificada (${s.problemas.length} ${s.problemas.length === 1 ? 'item' : 'itens'}). Esses itens foram separados e continuam guardados; o resto abriu normalmente.`);
+      }
+      const v1Alterado = r1.status === 'ok' && hashTexto(r1.texto) !== (doc.v1Visto || null) ? r1.texto : null;
+      return { estado: s.estado, origem: 'principal', migrou: false, modo: 'normal', motivo: null, avisos, brutos, v1Alterado, precisaGravar: s.problemas.length > 0 };
     }
 
-    if (estadoMod.versaoDe(bruto) === 'v1') {
-      const b = armazem.guardarBackup(BACKUP_V1, texto, true);
-      let r;
-      try { r = estadoMod.migrar(bruto, legadoMapa, agoraIso); }
-      catch (e) {
-        avisos.push(`Não consegui atualizar o formato do progresso (${e.message}). Ele continua como estava.`);
-        return { estado: bruto, origem, migrou: false, avisos, gravarBloqueado: 'migracao' };
-      }
-      avisos.push(...r.avisos);
-      if (!b.ok) {
-        avisos.push('Sem espaço para guardar a cópia de segurança do progresso antigo. Ele não foi alterado; exporte seu progresso.');
-        return { estado: r.estado, origem, migrou: true, avisos, gravarBloqueado: 'backup' };
-      }
-      return { estado: r.estado, origem, migrou: true, avisos, gravarBloqueado: null };
+    // sem documento v2: primeira vez da versão nova neste navegador
+    if (r1.status === 'erro') return bloquear('leitura', 'Não consegui ler o progresso salvo neste navegador. Nada foi alterado. Recarregue a página.');
+    if (r1.status === 'ausente') return { estado: estadoMod.vazio(), origem: 'novo', migrou: false, modo: 'normal', motivo: null, avisos, brutos, v1Alterado: null, precisaGravar: false };
+
+    const bruto = parse(r1.texto), versao = estadoMod.versaoDe(bruto);
+    if (versao === 'futura') {
+      brutos.push({ rotulo: 'progresso', texto: r1.texto });
+      return bloquear('versao', 'Este progresso foi salvo por uma versão mais nova do site. Para não estragar nada, esta página não vai gravar. Abra a versão mais nova ou baixe o arquivo.');
     }
-    return { estado: estadoMod.migrar(bruto, legadoMapa, agoraIso).estado, origem, migrou: false, avisos, gravarBloqueado: null };
+    armazem.definirV1Visto(hashTexto(r1.texto));
+    if (versao === 'invalido') {
+      // a chave v1 nunca é escrita pela versão nova: o original continua lá
+      brutos.push({ rotulo: 'progresso-antigo-ilegivel', texto: r1.texto });
+      avisos.push('O progresso da versão anterior está ilegível. Ele foi mantido como estava; dá para baixá-lo no aviso. Comecei um progresso novo.');
+      return { estado: estadoMod.vazio(), origem: 'vazio-apos-falha', migrou: false, modo: 'normal', motivo: null, avisos, brutos, v1Alterado: null, precisaGravar: false };
+    }
+    armazem.guardarBackup(BACKUP_V1, r1.texto, true);   // redundante: a chave v1 já fica intacta
+    let r;
+    try { r = estadoMod.migrar(bruto, legadoMapa, agoraIso); }
+    catch (e) {
+      brutos.push({ rotulo: 'progresso-antigo', texto: r1.texto });
+      return bloquear('migracao', `Não consegui atualizar o formato do progresso (${e.message}). Ele continua como estava.`, bruto);
+    }
+    avisos.push(...r.avisos.filter(a => !/sem questão correspondente/.test(a)));
+    const s = estadoMod.sanear(r.estado);
+    if (s.problemas.length) avisos.push(`Parte do progresso antigo estava danificada (${s.problemas.length} ${s.problemas.length === 1 ? 'item' : 'itens'}); esses itens foram separados e continuam guardados.`);
+    return { estado: s.estado, origem: 'v1', migrou: r.migrou, modo: 'normal', motivo: null, avisos, brutos, v1Alterado: null, precisaGravar: true };
   }
 
-  return { criarArmazem, carregar, motivoDe, CHAVE, BACKUP_V1, BACKUP_ANTERIOR, CORROMPIDO };
+  /** Trava entre abas: Web Locks quando existe (Chromium, Firefox, Safari 15.4+). */
+  function travaDoNavegador(nav) {
+    if (nav && nav.locks && typeof nav.locks.request === 'function') return (n, fn) => nav.locks.request(n, { mode: 'exclusive' }, fn);
+    return null;
+  }
+
+  return { criarArmazem, carregar, travaDoNavegador, motivoDe, hashTexto, CHAVE, CHAVE_V1, BACKUP_V1, BACKUP_ANTERIOR, PREFIXO_CORROMPIDO, PREFIXO_NAO_GRAVADO, FORMATO };
 });

@@ -1,4 +1,4 @@
-// Persistência: backup, migração ao carregar, falhas de escrita e recuperação.
+// Persistência: os oito casos de leitura e gravação, concorrência entre abas e preservação.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -11,92 +11,168 @@ const curso = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/curso.json'), 'ut
 const textoV1 = fs.readFileSync(path.join(RAIZ, 'tests/fixtures/progresso-v1.json'), 'utf8');
 const AGORA = '2026-12-06T15:00:00.000Z';
 
-function storageFalso(inicial = {}, { cota = Infinity, falhaEm = null } = {}) {
+function storageFalso(inicial = {}, { cota = Infinity, falhaEscrita = null, falhaLeitura = null } = {}) {
   const m = new Map(Object.entries(inicial));
+  const erro = nome => { const e = new Error(nome); e.name = nome; return e; };
   return {
     m,
-    getItem: k => (m.has(k) ? m.get(k) : null),
+    get length() { return m.size; },
+    key: i => [...m.keys()][i] ?? null,
+    getItem(k) { if (falhaLeitura && falhaLeitura(k)) throw erro('UnknownError'); return m.has(k) ? m.get(k) : null; },
     setItem(k, v) {
-      if (falhaEm && falhaEm(k)) { const e = new Error('cheio'); e.name = 'QuotaExceededError'; throw e; }
+      if (falhaEscrita && falhaEscrita(k)) throw erro('QuotaExceededError');
       const total = [...m.entries()].filter(([x]) => x !== k).reduce((s, [, x]) => s + x.length, 0) + v.length;
-      if (total > cota) { const e = new Error('cheio'); e.name = 'QuotaExceededError'; throw e; }
+      if (total > cota) throw erro('QuotaExceededError');
       m.set(k, String(v));
     },
     removeItem: k => m.delete(k),
   };
 }
+const carregar = (st, mod = E) => A.carregar(A.criarArmazem(st), mod, curso.legado, AGORA);
+const doc = (estado, rev = 1) => JSON.stringify({ formato: A.FORMATO, rev, gravadoEm: AGORA, v1Visto: null, estado });
 
-test('primeiro acesso: estado vazio v2', () => {
-  const r = A.carregar(A.criarArmazem(storageFalso()), E, curso.legado, AGORA);
-  assert.equal(r.origem, 'novo');
-  assert.equal(r.estado.v, 2);
+test('chave inexistente: progresso novo, sem gravar nada', () => {
+  const st = storageFalso();
+  const r = carregar(st);
+  assert.deepEqual([r.origem, r.modo, r.precisaGravar], ['novo', 'normal', false]);
+  assert.equal(st.m.size, 0);
 });
 
-test('v1: guarda o texto original no backup antes de migrar, uma vez só', () => {
-  const st = storageFalso({ [A.CHAVE]: textoV1 });
+test('falha de leitura: modo bloqueado, nada é gravado', async () => {
+  const st = storageFalso({ [A.CHAVE_V1]: textoV1 }, { falhaLeitura: k => k.startsWith('palacio-ingles') });
   const arm = A.criarArmazem(st);
   const r = A.carregar(arm, E, curso.legado, AGORA);
-  assert.equal(r.migrou, true);
-  assert.equal(r.gravarBloqueado, null);
-  assert.equal(st.getItem(A.BACKUP_V1), textoV1);
-  assert.equal(arm.gravar(r.estado).ok, true);
-  // segundo carregamento: já é v2, o backup v1 continua intacto
-  const r2 = A.carregar(arm, E, curso.legado, '2026-12-07T10:00:00.000Z');
-  assert.equal(r2.migrou, false);
-  assert.deepEqual(r2.estado, r.estado);
-  assert.equal(st.getItem(A.BACKUP_V1), textoV1);
+  assert.deepEqual([r.modo, r.motivo], ['bloqueado', 'leitura']);
+  assert.equal((await arm.gravar(E.vazio())).motivo, 'leitura', 'gravar também confere antes');
+  assert.equal(st.m.get(A.CHAVE_V1), textoV1);
+  assert.ok(!st.m.has(A.CHAVE));
 });
 
-test('backup v1 não é sobrescrito se uma v1 diferente aparecer depois (ex.: importada)', () => {
-  const st = storageFalso({ [A.CHAVE]: textoV1, [A.BACKUP_V1]: '{"aulas":{}}' });
-  A.carregar(A.criarArmazem(st), E, curso.legado, AGORA);
-  assert.equal(st.getItem(A.BACKUP_V1), '{"aulas":{}}');
-});
-
-test('sem espaço para o backup v1: migra em memória mas proíbe gravar por cima', () => {
-  const st = storageFalso({ [A.CHAVE]: textoV1 }, { falhaEm: k => k === A.BACKUP_V1 });
-  const r = A.carregar(A.criarArmazem(st), E, curso.legado, AGORA);
-  assert.equal(r.gravarBloqueado, 'backup');
-  assert.equal(st.getItem(A.CHAVE), textoV1, 'o original não pode ter sido tocado');
-  assert.ok(r.avisos.some(a => /exporte/.test(a)));
-});
-
-test('gravar com o armazenamento cheio devolve o motivo, sem lançar erro', () => {
-  const st = storageFalso({}, { cota: 50 });
+test('v1: migra sem nunca escrever na chave v1', async () => {
+  const st = storageFalso({ [A.CHAVE_V1]: textoV1 });
   const arm = A.criarArmazem(st);
-  const r = arm.gravar({ texto: 'x'.repeat(100) });
-  assert.deepEqual([r.ok, r.motivo], [false, 'cota']);
+  const r = A.carregar(arm, E, curso.legado, AGORA);
+  assert.deepEqual([r.origem, r.migrou, r.precisaGravar], ['v1', true, true]);
+  assert.equal((await arm.gravar(r.estado)).ok, true);
+  assert.equal(st.m.get(A.CHAVE_V1), textoV1, 'a chave antiga continua intacta');
+  const salvo = JSON.parse(st.m.get(A.CHAVE));
+  assert.equal(salvo.formato, A.FORMATO);
+  assert.equal(salvo.v1Visto, A.hashTexto(textoV1));
+  const r2 = carregar(st);
+  assert.equal(r2.origem, 'principal');
+  assert.deepEqual(r2.estado, r.estado);
+  assert.equal(r2.v1Alterado, null);
 });
 
-test('armazenamento indisponível (modo privado, bloqueado): gravar informa', () => {
-  assert.equal(A.criarArmazem(null).gravar({}).motivo, 'indisponivel');
-  const arm = A.criarArmazem({ getItem() { throw new Error('x'); }, setItem() { const e = new Error('n'); e.name = 'SecurityError'; throw e; }, removeItem() {} });
-  assert.equal(arm.lerBruto(), null);
-  assert.equal(arm.gravar({}).motivo, 'indisponivel');
+test('aba da versão anterior grava na chave v1 depois da migração: nada aqui muda e o app sabe', async () => {
+  const st = storageFalso({ [A.CHAVE_V1]: textoV1 });
+  const arm = A.criarArmazem(st);
+  const r = A.carregar(arm, E, curso.legado, AGORA);
+  await arm.gravar(r.estado);
+  const v1Novo = JSON.parse(textoV1); v1Novo.aulas['5'].status = 'concluido';
+  st.m.set(A.CHAVE_V1, JSON.stringify(v1Novo));
+  const r2 = carregar(st);
+  assert.deepEqual(r2.estado, r.estado);
+  assert.ok(r2.v1Alterado && r2.v1Alterado.includes('"concluido"'));
 });
 
-test('principal ilegível: guarda o texto e restaura a cópia anterior', () => {
+test('documento inválido: copia antes, abre a cópia anterior e só então permite sobrescrever', async () => {
   const anterior = JSON.stringify({ ...E.vazio(), aulas: { '5': { status: 'concluido' } } });
   const st = storageFalso({ [A.CHAVE]: '{quebrado', [A.BACKUP_ANTERIOR]: anterior });
-  const r = A.carregar(A.criarArmazem(st), E, curso.legado, AGORA);
-  assert.equal(r.origem, 'backup');
+  const arm = A.criarArmazem(st);
+  const r = A.carregar(arm, E, curso.legado, AGORA);
+  assert.deepEqual([r.origem, r.modo], ['backup', 'normal']);
   assert.equal(r.estado.aulas['5'].status, 'concluido');
-  assert.equal(st.getItem(A.CORROMPIDO), '{quebrado');
+  const copias = [...st.m.keys()].filter(k => k.startsWith(A.PREFIXO_CORROMPIDO));
+  assert.equal(copias.length, 1);
+  assert.equal(st.m.get(copias[0]), '{quebrado');
+  assert.equal((await arm.gravar(r.estado)).ok, true);
 });
 
-test('principal ilegível e sem cópia: começa vazio, mas não descarta o texto', () => {
-  const st = storageFalso({ [A.CHAVE]: 'lixo' });
-  const r = A.carregar(A.criarArmazem(st), E, curso.legado, AGORA);
-  assert.equal(r.origem, 'vazio-apos-falha');
-  assert.equal(st.getItem(A.CORROMPIDO), 'lixo');
-  assert.ok(r.avisos.length);
+test('documento inválido e sem espaço para a cópia: bloqueado, original intacto e oferecido para baixar', async () => {
+  const st = storageFalso({ [A.CHAVE]: '{quebrado' }, { falhaEscrita: k => k.startsWith(A.PREFIXO_CORROMPIDO) });
+  const arm = A.criarArmazem(st);
+  const r = A.carregar(arm, E, curso.legado, AGORA);
+  assert.deepEqual([r.modo, r.motivo], ['bloqueado', 'copia']);
+  assert.equal(r.brutos[0].texto, '{quebrado');
+  assert.equal((await arm.gravar(E.vazio())).motivo, 'ilegivel', 'mesmo chamado por engano, gravar não sobrescreve o que não entende');
+  assert.equal(st.m.get(A.CHAVE), '{quebrado');
 });
 
-test('falha na migração: devolve o progresso como estava e bloqueia a gravação', () => {
+test('documento parcialmente recuperável: itens ruins vão para a quarentena, o resto abre', () => {
+  const estado = { ...E.vazio(), aulas: { '1': { status: 'concluido', data: '2026-11-20' }, '2': { status: 'talvez' } },
+    eventos: [{ k: 'tentativa', t: 'ontem', q: 'x', ok: true }] };
+  const st = storageFalso({ [A.CHAVE]: doc(estado, 4) });
+  const r = carregar(st);
+  assert.equal(r.modo, 'normal');
+  assert.equal(r.precisaGravar, true);
+  assert.deepEqual(Object.keys(r.estado.aulas), ['1']);
+  assert.ok(r.estado.quarentena.aulas['2'] && r.estado.quarentena.eventos.length === 1);
+  assert.equal([...st.m.keys()].filter(k => k.startsWith(A.PREFIXO_CORROMPIDO)).length, 1);
+});
+
+test('versão incompatível (mais nova): bloqueado e intocado, nos dois lugares possíveis', () => {
+  const futuroV1 = JSON.stringify({ v: 3, aulas: {} });
+  const st1 = storageFalso({ [A.CHAVE_V1]: futuroV1 });
+  assert.deepEqual([carregar(st1).modo, carregar(st1).motivo], ['bloqueado', 'versao']);
+  const st2 = storageFalso({ [A.CHAVE]: JSON.stringify({ formato: 'palacio/3', rev: 9, estado: {} }) });
+  assert.deepEqual([carregar(st2).modo, carregar(st2).motivo], ['bloqueado', 'versao']);
+});
+
+test('falha de gravação e limite de armazenamento devolvem o motivo', async () => {
+  const arm = A.criarArmazem(storageFalso({}, { cota: 50 }));
+  assert.deepEqual(await arm.gravar({ texto: 'x'.repeat(100) }).then(r => [r.ok, r.motivo]), [false, 'cota']);
+  const arm2 = A.criarArmazem(storageFalso({}, { falhaEscrita: () => true }));
+  assert.equal((await arm2.gravar(E.vazio())).motivo, 'cota');
+  assert.equal((await A.criarArmazem(null).gravar({})).motivo, 'leitura');
+});
+
+test('falha de migração: bloqueado, nada gravado', () => {
   const quebrado = { ...E, migrar() { throw new Error('bug'); } };
-  const st = storageFalso({ [A.CHAVE]: textoV1 });
-  const r = A.carregar(A.criarArmazem(st), quebrado, curso.legado, AGORA);
-  assert.equal(r.gravarBloqueado, 'migracao');
-  assert.deepEqual(r.estado, JSON.parse(textoV1));
-  assert.equal(st.getItem(A.CHAVE), textoV1);
+  const st = storageFalso({ [A.CHAVE_V1]: textoV1 });
+  const r = carregar(st, quebrado);
+  assert.deepEqual([r.modo, r.motivo], ['bloqueado', 'migracao']);
+  assert.ok(!st.m.has(A.CHAVE));
+});
+
+test('duas abas: a segunda gravação sobre uma revisão antiga é recusada e nada se perde', async () => {
+  const st = storageFalso();
+  const a = A.criarArmazem(st), b = A.criarArmazem(st);
+  A.carregar(a, E, curso.legado, AGORA); A.carregar(b, E, curso.legado, AGORA);
+  const ea = E.vazio(); ea.aulas['3'] = { status: 'concluido' };
+  const eb = E.vazio(); eb.aulas['4'] = { status: 'concluido' };
+  assert.equal((await a.gravar(ea)).ok, true);
+  const rb = await b.gravar(eb);
+  assert.deepEqual([rb.ok, rb.motivo, rb.revAtual], [false, 'obsoleto', 1]);
+  assert.ok(JSON.parse(st.m.get(A.CHAVE)).estado.aulas['3']);
+  // a aba B adota o salvo e regrava em cima dele
+  b.definirRevisao(1);
+  const adotado = JSON.parse(st.m.get(A.CHAVE)).estado; adotado.aulas['4'] = { status: 'concluido' };
+  assert.equal((await b.gravar(adotado)).rev, 2);
+});
+
+test('trava entre abas: conferir e gravar acontecem juntos, uma aba de cada vez', async () => {
+  const st = storageFalso();
+  let fila = Promise.resolve();
+  const trava = (n, fn) => { const r = fila.then(fn); fila = r.catch(() => {}); return r; };
+  const a = A.criarArmazem(st, { travar: trava }), b = A.criarArmazem(st, { travar: trava });
+  const [ra, rb] = await Promise.all([a.gravar({ v: 2, aulas: { '1': {} } }), b.gravar({ v: 2, aulas: { '2': {} } })]);
+  assert.deepEqual([ra.ok, rb.ok, rb.motivo], [true, false, 'obsoleto']);
+});
+
+test('cópias nunca se sobrescrevem e podem ser listadas', () => {
+  const st = storageFalso();
+  let n = 0;
+  const arm = A.criarArmazem(st, { sufixo: () => String(++n) });
+  arm.guardarCopia(A.PREFIXO_NAO_GRAVADO, 'um');
+  arm.guardarCopia(A.PREFIXO_NAO_GRAVADO, 'dois');
+  assert.deepEqual(arm.listar(A.PREFIXO_NAO_GRAVADO).map(k => st.m.get(k)), ['um', 'dois']);
+});
+
+test('trava do navegador: usa Web Locks quando existe', async () => {
+  const pedidos = [];
+  const t = A.travaDoNavegador({ locks: { request: (n, o, fn) => { pedidos.push([n, o.mode]); return Promise.resolve(fn()); } } });
+  assert.equal(await t('x', () => 7), 7);
+  assert.deepEqual(pedidos, [['x', 'exclusive']]);
+  assert.equal(A.travaDoNavegador({}), null);
 });

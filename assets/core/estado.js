@@ -2,7 +2,7 @@
    Funções puras: recebem objetos e devolvem objetos novos ou alteram só o que recebem
    explicitamente. Sem DOM e sem localStorage (isso fica em armazem.js).
 
-   Regras da migração v1 -> v2 (ADR 0008):
+   Regras da migração v1 -> v2 (ADR 0006):
    - nada do progresso antigo é apagado; os campos das aulas ficam como estavam;
    - os contadores de erro continuam valendo, com as chaves trocadas pelo ID permanente,
      e o original fica guardado em `legado.erros` como evidência agregada de origem legada;
@@ -22,12 +22,28 @@
     return { v: VERSAO, aulas: {}, videos: {}, erros: {}, eventos: [], fsrs: { cartoes: {}, revlog: [] }, revisaoAtual: null };
   }
 
-  /** 'v2', 'v1' ou 'invalido', sem lançar erro. */
+  /** 'v2', 'v1', 'futura' (salvo por uma versão mais nova do site) ou 'invalido', sem lançar erro. */
   function versaoDe(bruto) {
-    if (!bruto || typeof bruto !== 'object' || !bruto.aulas || typeof bruto.aulas !== 'object' || Array.isArray(bruto.aulas)) return 'invalido';
+    if (!bruto || typeof bruto !== 'object' || Array.isArray(bruto)) return 'invalido';
+    if (typeof bruto.v === 'number' && Number.isInteger(bruto.v) && bruto.v > VERSAO) return 'futura';
+    if (!bruto.aulas || typeof bruto.aulas !== 'object' || Array.isArray(bruto.aulas)) return 'invalido';
     if (bruto.v === undefined) return 'v1';
     if (bruto.v === VERSAO) return 'v2';
     return 'invalido';
+  }
+
+  /** Apostas das pausas do vídeo: guardadas pela posição na v1; passam a valer pelo ID da pausa.
+      O registro original fica como estava. Idempotente. */
+  function ligarApostas(e, mapa) {
+    for (const [k, a] of Object.entries(e.aulas)) {
+      if (!a || typeof a !== 'object' || a.apostasId) continue;
+      if (!a.apostas || typeof a.apostas !== 'object') continue;
+      const porId = {}, revId = [];
+      const reveladas = Array.isArray(a.reveladas) ? a.reveladas : Object.keys(a.apostas).map(Number);
+      for (const [i, v] of Object.entries(a.apostas)) { const id = mapa[`P:${k}:${i}`]; if (id) porId[id] = v; }
+      for (const i of reveladas) { const id = mapa[`P:${k}:${i}`]; if (id && !revId.includes(id)) revId.push(id); }
+      a.apostasId = porId; a.reveladasId = revId;
+    }
   }
 
   /** Preenche campos que faltam num estado v2 (por exemplo, exportado por uma versão futura incompleta). */
@@ -52,10 +68,11 @@
   function migrar(bruto, legadoMapa, agoraIso) {
     const versao = versaoDe(bruto);
     if (versao === 'invalido') throw new Error('progresso inválido: precisa ter "aulas" e uma versão conhecida');
+    if (versao === 'futura') throw new Error(`progresso salvo por uma versão mais nova do site (v${bruto.v})`);
     const e = clonar(bruto);
-    if (versao === 'v2') return { estado: completar(e), migrou: false, avisos: [] };
-
     const mapa = legadoMapa || {};
+    if (versao === 'v2') { completar(e); ligarApostas(e, mapa); return { estado: e, migrou: false, avisos: [] }; }
+
     const avisos = [];
     const trocar = ref => (typeof ref === 'string' && Object.prototype.hasOwnProperty.call(mapa, ref)) ? mapa[ref] : ref;
 
@@ -81,6 +98,7 @@
     }
     e.revisaoAtual = null;
     e.v = VERSAO;
+    ligarApostas(e, mapa);
     return { estado: e, migrou: true, avisos };
   }
 
@@ -96,13 +114,134 @@
     return p;
   }
 
-  const TIPOS_EVENTO = new Set(['tentativa', 'pulou', 'regra', 'interrompida']);
-  /** Acrescenta um evento de evidência (nunca apaga nem resume os anteriores). */
+  const TIPOS_EVENTO = new Set(['tentativa', 'pulou', 'regra', 'traducao', 'interrompida']);
+  /** Acrescenta um evento de evidência (nunca apaga nem resume os anteriores) e devolve-o com `id`. */
   function registrarEvento(e, ev) {
     if (!ev || !TIPOS_EVENTO.has(ev.k)) throw new Error(`evento desconhecido: ${ev && ev.k}`);
-    if (typeof ev.t !== 'string') throw new Error('evento sem instante');
-    e.eventos.push(ev);
-    return ev;
+    if (!ISO(ev.t)) throw new Error('evento sem instante válido');
+    e.seq = (Number.isInteger(e.seq) ? e.seq : e.eventos.length) + 1;
+    const comId = { id: `e${e.seq}`, ...ev };
+    e.eventos.push(comId);
+    return comId;
+  }
+
+  /* ---------- validação completa e saneamento ----------
+     validarCompleto: para importar (qualquer problema recusa a importação inteira).
+     sanear: para abrir o que já está salvo (os itens com problema vão para `quarentena`,
+     continuam guardados e saem do fluxo ativo; nada é descartado). */
+  const ISO = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(x) && !isNaN(Date.parse(x));
+  const DIA = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && !isNaN(Date.parse(x));
+  const INT = (n, min = 0) => Number.isInteger(n) && n >= min;
+  const OBJ = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  const NUM = x => typeof x === 'number' && isFinite(x);
+  const idValido = k => /^[1-9]\d{0,4}$/.test(k);
+
+  function problemasAula(a) {
+    if (!OBJ(a)) return ['não é um objeto'];
+    const p = [], tipo = (c, ok) => { if (a[c] !== undefined && !ok(a[c])) p.push(`campo ${c} inválido`); };
+    for (const c of ['viu', 'pratica']) tipo(c, x => typeof x === 'boolean');
+    for (const c of ['seen', 'frase', 'veredito']) tipo(c, x => typeof x === 'string');
+    tipo('pct', x => NUM(x) && x >= 0); tipo('pos', x => INT(x)); tipo('primeira', x => INT(x));
+    tipo('status', x => x === 'pendente' || x === 'concluido');
+    tipo('data', x => x === '' || DIA(x));
+    tipo('fila', x => x === null || (Array.isArray(x) && x.every(r => typeof r === 'string')));
+    tipo('erradas', x => Array.isArray(x) && x.every(r => typeof r === 'string'));
+    tipo('voz', x => OBJ(x) && Object.values(x).every(NUM));
+    tipo('apostas', x => OBJ(x) && Object.values(x).every(v => typeof v === 'string'));
+    tipo('apostasId', x => OBJ(x) && Object.values(x).every(v => typeof v === 'string'));
+    tipo('reveladas', x => Array.isArray(x) && x.every(i => INT(Number(i))));
+    tipo('reveladasId', x => Array.isArray(x) && x.every(i => typeof i === 'string'));
+    tipo('ai', x => x === null || OBJ(x));
+    return p;
+  }
+  function problemasEvento(ev) {
+    if (!OBJ(ev)) return ['não é um objeto'];
+    const p = [];
+    if (!TIPOS_EVENTO.has(ev.k)) p.push(`tipo ${ev.k} desconhecido`);
+    if (!ISO(ev.t)) p.push('instante inválido');
+    if (ev.aula !== undefined && !INT(ev.aula, 1)) p.push('aula inválida');
+    if ((ev.k === 'tentativa' || ev.k === 'pulou' || ev.k === 'traducao') && typeof ev.q !== 'string') p.push('sem questão');
+    if (ev.k === 'tentativa' && typeof ev.ok !== 'boolean') p.push('sem acerto');
+    return p;
+  }
+  function problemasCartao(c) {
+    if (!OBJ(c)) return ['não é um objeto'];
+    if (c.pendente === true) return c.desde === null || c.desde === undefined || DIA(c.desde) ? [] : ['data de conclusão inválida'];
+    const k = c.cartao, p = [];
+    if (!OBJ(k)) return ['sem cartão'];
+    if (!ISO(k.dueAt)) p.push('vencimento inválido');
+    if (k.lastReviewAt != null && !ISO(k.lastReviewAt)) p.push('última revisão inválida');
+    if (!NUM(k.stability) || k.stability < 0) p.push('estabilidade inválida');
+    if (!NUM(k.difficulty)) p.push('dificuldade inválida');
+    if (!INT(k.state) || k.state > 3) p.push('estado inválido');
+    for (const c2 of ['reps', 'lapses']) if (k[c2] !== undefined && !INT(k[c2])) p.push(`${c2} inválido`);
+    return p;
+  }
+  function problemasRevlog(r) {
+    if (!OBJ(r)) return ['não é um objeto'];
+    const p = [];
+    if (!INT(r.aula, 1)) p.push('aula inválida');
+    if (!ISO(r.t)) p.push('instante inválido');
+    if (![1, 2, 3, 4].includes(r.nota)) p.push('nota inválida');
+    return p;
+  }
+  function problemasSessao(x) {
+    if (x === null || x === undefined) return [];
+    if (!OBJ(x)) return ['não é um objeto'];
+    const p = [];
+    if (!INT(x.aula, 1)) p.push('aula inválida');
+    if (!Array.isArray(x.questoes) || !x.questoes.length || !x.questoes.every(q => typeof q === 'string')) p.push('questões inválidas');
+    else if (!OBJ(x.regs) || !x.questoes.every(q => OBJ(x.regs[q]) && Array.isArray(x.regs[q].tentativas) && x.regs[q].tentativas.every(t => OBJ(t) && typeof t.ok === 'boolean'))) p.push('respostas inválidas');
+    if (!ISO(x.iniciada)) p.push('início inválido');
+    return p;
+  }
+
+  /** Lista de problemas (texto com o caminho). Vazia = pode importar. */
+  function validarCompleto(e) {
+    const p = [];
+    if (!OBJ(e)) return ['o progresso não é um objeto'];
+    if (e.v !== VERSAO) p.push(`versão ${e.v}`);
+    if (!OBJ(e.aulas)) p.push('aulas ausente'); else for (const [k, a] of Object.entries(e.aulas)) {
+      if (!idValido(k)) p.push(`aulas.${k}: número de aula inválido`);
+      for (const x of problemasAula(a)) p.push(`aulas.${k}: ${x}`);
+    }
+    if (!OBJ(e.erros) || !Object.values(e.erros).every(n => INT(n))) p.push('erros: contadores inválidos');
+    if (e.videos !== undefined && !OBJ(e.videos)) p.push('videos inválido');
+    if (!Array.isArray(e.eventos)) p.push('eventos não é lista'); else e.eventos.forEach((ev, i) => problemasEvento(ev).forEach(x => p.push(`eventos[${i}]: ${x}`)));
+    if (!OBJ(e.fsrs) || !OBJ(e.fsrs.cartoes) || !Array.isArray(e.fsrs.revlog)) p.push('fsrs incompleto');
+    else {
+      for (const [k, c] of Object.entries(e.fsrs.cartoes)) { if (!idValido(k)) p.push(`fsrs.cartoes.${k}: aula inválida`); problemasCartao(c).forEach(x => p.push(`fsrs.cartoes.${k}: ${x}`)); }
+      e.fsrs.revlog.forEach((r, i) => problemasRevlog(r).forEach(x => p.push(`fsrs.revlog[${i}]: ${x}`)));
+    }
+    problemasSessao(e.revisaoAtual).forEach(x => p.push(`revisaoAtual: ${x}`));
+    return p;
+  }
+
+  /** Separa em `quarentena` o que não passa na validação; o resto segue. Nada é apagado. */
+  function sanear(e0) {
+    const e = completar(clonar(e0));
+    const q = OBJ(e.quarentena) ? e.quarentena : {};
+    const problemas = [];
+    const guardar = (onde, chave, valor, motivo) => {
+      problemas.push(`${onde}${chave !== null ? '.' + chave : ''}: ${motivo}`);
+      if (chave === null) (q[onde] = Array.isArray(q[onde]) ? q[onde] : []).push(valor);
+      else (q[onde] = OBJ(q[onde]) ? q[onde] : {})[chave] = valor;
+    };
+    for (const [k, a] of Object.entries(e.aulas)) {
+      const x = idValido(k) ? problemasAula(a) : ['número de aula inválido'];
+      if (x.length) { guardar('aulas', k, a, x.join(', ')); delete e.aulas[k]; }
+    }
+    for (const [k, n] of Object.entries(e.erros)) if (!INT(n)) { guardar('erros', k, n, 'contador inválido'); delete e.erros[k]; }
+    e.eventos = e.eventos.filter(ev => { const x = problemasEvento(ev); if (x.length) guardar('eventos', null, ev, x.join(', ')); return !x.length; });
+    for (const [k, c] of Object.entries(e.fsrs.cartoes)) {
+      const x = idValido(k) ? problemasCartao(c) : ['aula inválida'];
+      if (x.length) { guardar('cartoes', k, c, x.join(', ')); delete e.fsrs.cartoes[k]; }
+    }
+    e.fsrs.revlog = e.fsrs.revlog.filter(r => { const x = problemasRevlog(r); if (x.length) guardar('revlog', null, r, x.join(', ')); return !x.length; });
+    const xs = problemasSessao(e.revisaoAtual);
+    if (xs.length) { guardar('sessoes', null, e.revisaoAtual, xs.join(', ')); e.revisaoAtual = null; }
+    if (problemas.length || OBJ(e.quarentena)) e.quarentena = q;
+    return { estado: e, problemas };
   }
 
   /** Ao concluir uma aula: cria o cartão pendente de primeira avaliação, se ainda não existe. */
@@ -112,5 +251,5 @@
     return e.fsrs.cartoes[k];
   }
 
-  return { VERSAO, vazio, versaoDe, completar, migrar, validar, registrarEvento, marcarParaRevisao };
+  return { VERSAO, vazio, versaoDe, completar, migrar, validar, validarCompleto, sanear, registrarEvento, marcarParaRevisao, ISO };
 });

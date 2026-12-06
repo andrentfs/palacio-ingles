@@ -11,8 +11,11 @@ const SUPER_PROMPT = "Torne-se meu professor particular de inglês e arquiteto d
 
 let DATA = null, LESSONS = [], BYID = new Map(), QBYID = new Map(), DAYS = 0;
 const P = window.Palacio;      // núcleo puro: assets/core/*.js
-const ARM = P.armazem.criarArmazem((() => { try { return window.localStorage; } catch (e) { return null; } })());
-let ST = P.estado.vazio(), GRAVAR_BLOQUEADO = null, AVISO_GRAVAR = '';
+const ARM = P.armazem.criarArmazem((() => { try { return window.localStorage; } catch (e) { return null; } })(),
+  { travar: P.armazem.travaDoNavegador(navigator) || undefined });
+// GRAVAR_BLOQUEADO: motivo do modo de recuperação (nada é gravado nem apagado); EPOCA muda a cada troca
+// do progresso inteiro (importar, restaurar, apagar, adotar o de outra aba) e invalida operações pendentes.
+let ST = P.estado.vazio(), GRAVAR_BLOQUEADO = null, BRUTOS = [], EPOCA = 0, V1_PENDENTE = null, RENDER_PENDENTE = false;
 let inArtifact = false;
 const cap = { sample: null, dictation: null, tts: null };
 const curStep = {};           // etapa aberta por aula
@@ -27,29 +30,119 @@ function fresh() { return P.estado.vazio(); }
 const agoraIso = () => new Date().toISOString();
 function carregarProgresso() {
   const r = P.armazem.carregar(ARM, P.estado, DATA.legado, agoraIso());
-  ST = r.estado; GRAVAR_BLOQUEADO = r.gravarBloqueado;
-  if (r.migrou && !GRAVAR_BLOQUEADO) save();
+  ST = r.estado; BRUTOS = r.brutos; GRAVAR_BLOQUEADO = r.modo === 'bloqueado' ? r.motivo : null;
   r.avisos.forEach(a => console.warn('[progresso]', a));
-  const importantes = r.avisos.filter(a => !/sem questão correspondente/.test(a));
-  if (importantes.length) avisoPersistente(importantes.join(' '));
+  if (r.avisos.length) aviso('carga', r.avisos.join(' '), BRUTOS.length ? [['baixar-bruto', 'Baixar o arquivo original']] : []);
+  if (r.v1Alterado) avisoV1(r.v1Alterado);
+  if (!GRAVAR_BLOQUEADO && r.precisaGravar) save();
 }
 const MSG_GRAVAR = {
-  cota: 'O navegador está sem espaço para salvar seu progresso. Nada foi apagado: exporte o progresso na tela Revisão.',
-  indisponivel: 'Este navegador não deixa salvar o progresso (talvez esteja em modo privado). Exporte o progresso na tela Revisão antes de fechar.',
-  desconhecido: 'Não consegui salvar o progresso. Exporte-o na tela Revisão antes de fechar.'
+  cota: 'O navegador está sem espaço para salvar seu progresso. Nada foi apagado: baixe o progresso antes de fechar.',
+  indisponivel: 'Este navegador não deixa salvar o progresso (talvez esteja em modo privado). Baixe o progresso antes de fechar.',
+  leitura: 'Não consegui conferir o progresso salvo antes de gravar. Nada foi gravado; baixe o progresso antes de fechar.',
+  ilegivel: 'O progresso salvo mudou para um formato que esta página não entende. Nada foi gravado; baixe o progresso antes de fechar.',
+  desconhecido: 'Não consegui salvar o progresso. Baixe-o antes de fechar.'
 };
+/* Gravação: uma de cada vez por aba, sempre com o estado mais recente, conferindo a revisão
+   do documento dentro de uma trava entre abas (assets/core/armazem.js). */
+let GRAVANDO = null, DE_NOVO = false;
+P.ocioso = () => (GRAVANDO ? GRAVANDO.then(() => P.ocioso()) : Promise.resolve(true));   // espera gravações pendentes
 function save() {
-  if (GRAVAR_BLOQUEADO) return false;
-  const r = ARM.gravar(ST);
-  if (!r.ok) avisoPersistente(MSG_GRAVAR[r.motivo] || MSG_GRAVAR.desconhecido);
-  else if (AVISO_GRAVAR && Object.values(MSG_GRAVAR).includes(AVISO_GRAVAR)) avisoPersistente('');
-  return r.ok;
+  if (GRAVAR_BLOQUEADO) return Promise.resolve(false);
+  if (GRAVANDO) { DE_NOVO = true; return GRAVANDO; }
+  GRAVANDO = (async () => {
+    let ok = false;
+    try { do { DE_NOVO = false; ok = await gravarAgora(); } while (DE_NOVO && ok && !GRAVAR_BLOQUEADO); }
+    finally { GRAVANDO = null; }
+    return ok;
+  })();
+  return GRAVANDO;
 }
-function avisoPersistente(msg) {
-  AVISO_GRAVAR = msg;
+async function gravarAgora() {
+  const r = await ARM.gravar(ST);
+  if (r.ok) {
+    aviso('gravar', '');
+    if (r.grande) aviso('tamanho', 'O progresso já ocupa boa parte do espaço deste navegador. Baixe uma cópia de vez em quando.', [['download', 'Baixar o progresso']]);
+    return true;
+  }
+  if (r.motivo === 'obsoleto') { conflito(); return false; }
+  aviso('gravar', MSG_GRAVAR[r.motivo] || MSG_GRAVAR.desconhecido, [['download', 'Baixar o progresso']]);
+  return false;
+}
+/* Outra aba gravou antes: esta aba para de gravar, guarda à parte o que só ela tinha e oferece recarregar. */
+function conflito() {
+  GRAVAR_BLOQUEADO = 'conflito';
+  const c = ARM.guardarCopia(ARM.PREFIXO_NAO_GRAVADO, JSON.stringify({ salvoEm: agoraIso(), estado: ST }));
+  aviso('conflito', `Outra aba do site salvou progresso ao mesmo tempo que esta. Para não apagar nada, esta aba parou de salvar.${c.ok ? ' O que só esta aba tinha ficou guardado à parte e aparece na tela Revisão.' : ''} Recarregue para continuar com o progresso salvo.`,
+    [['recarregar', 'Recarregar'], ['download', 'Baixar o que esta aba tem']]);
+}
+/* Outra aba gravou e esta não tem nada pendente: passa a usar o progresso salvo. */
+function adotarDeOutraAba(texto) {
+  if (!DATA || GRAVAR_BLOQUEADO || GRAVANDO || texto === null) return;
+  let d = null; try { d = JSON.parse(texto); } catch (e) { return; }
+  if (!d || d.formato !== ARM.FORMATO || !(d.rev > ARM.revisao())) return;
+  ST = P.estado.sanear(P.estado.migrar(d.estado, DATA.legado, agoraIso()).estado).estado;
+  ARM.definirRevisao(d.rev); ARM.definirV1Visto(d.v1Visto || null);
+  EPOCA++; reiniciarRevisaoEmMemoria();
+  const l = currentLesson(), a = document.activeElement;
+  const assistindo = l && (curStep[l.id] || firstOpenStep(l)) === 1;
+  const digitando = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.value;
+  if (assistindo || digitando) { RENDER_PENDENTE = true; toast('Seu progresso foi atualizado em outra aba.'); }
+  else render();
+}
+window.addEventListener('storage', ev => {
+  if (ev.key === ARM.CHAVE) adotarDeOutraAba(ev.newValue);
+  else if (ev.key === ARM.CHAVE_V1 && ev.newValue !== null && DATA) avisoV1(ev.newValue);
+});
+/* Uma aba da versão anterior gravou na chave antiga: nada daqui mudou; o aluno decide o que fazer. */
+function avisoV1(texto) {
+  if (P.armazem.hashTexto(texto) === ARM.v1Visto()) return;
+  V1_PENDENTE = texto;
+  aviso('v1', 'Uma aba da versão anterior do site salvou progresso depois da atualização. Esse progresso ficou guardado à parte e não mudou nada aqui.',
+    [['v1-baixar', 'Baixar esse progresso'], ['v1-usar', 'Usar esse progresso'], ['v1-ignorar', 'Ignorar']]);
+}
+/* Avisos fixos no topo, um por assunto, com ações. Nunca uma falha silenciosa. */
+const AVISOS = {};
+function aviso(chave, msg, acoes = []) {
+  if (msg) AVISOS[chave] = { msg, acoes }; else delete AVISOS[chave];
   let el = document.getElementById('aviso');
   if (!el) { el = document.createElement('div'); el.id = 'aviso'; el.className = 'aviso'; el.setAttribute('role', 'alert'); document.body.insertBefore(el, document.getElementById('app')); }
-  el.textContent = msg; el.hidden = !msg;
+  const itens = Object.entries(AVISOS);
+  el.innerHTML = itens.map(([k, a]) => `<p data-aviso="${k}">${esc(a.msg)} ${a.acoes.map(([act, rot]) => `<button class="btn ghost small" data-act="av-${act}">${esc(rot)}</button>`).join(' ')}</p>`).join('');
+  el.hidden = !itens.length;
+}
+function baixar(nome, texto) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
+  a.download = nome; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+const baixarProgresso = () => baixar(`palacio-ingles-progresso-${today()}.json`, JSON.stringify(ST, null, 1));
+/* Troca o progresso inteiro (importar, restaurar, apagar) só depois de validar, guardar a cópia
+   do atual e gravar o novo. Se qualquer passo falhar, nada muda na tela nem no armazenamento. */
+async function substituirProgresso(novo, mensagemOk) {
+  if (GRAVAR_BLOQUEADO) { toast('Modo de recuperação: esta página não troca nem apaga progresso. Baixe o arquivo pelo aviso no topo.'); return false; }
+  const problemas = P.estado.validarCompleto(novo);
+  if (problemas.length) { toast(`Esse progresso tem problemas e não foi usado: ${problemas.slice(0, 2).join('; ')}${problemas.length > 2 ? '…' : ''}`); return false; }
+  if (GRAVANDO) await GRAVANDO;
+  if (GRAVAR_BLOQUEADO) return false;
+  if (!ARM.guardarBackup(ARM.BACKUP_ANTERIOR, JSON.stringify(ST), false).ok) { toast('Sem espaço para guardar uma cópia do progresso atual. Nada foi trocado.'); return false; }
+  const r = await ARM.gravar(novo);
+  if (!r.ok) {
+    if (r.motivo === 'obsoleto') conflito();
+    else toast('Não consegui gravar. Nada foi trocado.');
+    return false;
+  }
+  ST = novo; EPOCA++; reiniciarRevisaoEmMemoria(); render(); toast(mensagemOk);
+  return true;
+}
+function progressoDeTexto(texto) {
+  let v = null; try { v = JSON.parse(texto); } catch (e) { v = null; }
+  const ver = P.estado.versaoDe(v);
+  if (ver === 'futura') return { erro: 'Esse progresso é de uma versão mais nova do site.' };
+  if (ver === 'invalido') return { erro: 'Esse texto não é um progresso válido.' };
+  try { return { estado: P.estado.migrar(v, DATA.legado, agoraIso()).estado }; }
+  catch (e) { return { erro: 'Esse texto não é um progresso válido.' }; }
 }
 /* evidência de aprendizagem: cada resposta vira um evento (nunca apagado nem resumido) */
 function evidencia(ev) { try { P.estado.registrarEvento(ST, { t: agoraIso(), ...ev }); } catch (e) { console.warn('[evidência]', e); } }
@@ -84,9 +177,10 @@ async function copy(text, btn) {
   try { await navigator.clipboard.writeText(text); toast('Copiado! Agora é só colar.'); }
   catch (e) {
     toast('Não deu para copiar direto: selecione o texto abaixo.');
-    if (btn && !(btn.nextElementSibling && btn.nextElementSibling.classList.contains('copybox'))) {
-      const ta = document.createElement('textarea'); ta.className = 'copybox'; ta.readOnly = true; ta.value = text;
-      btn.insertAdjacentElement('afterend', ta); ta.select();
+    if (btn) {
+      let ta = btn.nextElementSibling && btn.nextElementSibling.classList.contains('copybox') ? btn.nextElementSibling : null;
+      if (!ta) { ta = document.createElement('textarea'); ta.className = 'copybox'; ta.readOnly = true; btn.insertAdjacentElement('afterend', ta); }
+      ta.value = text; ta.select();   // sempre o texto atual, nunca o de um clique anterior
     }
   }
 }
@@ -779,11 +873,20 @@ function renderReview() {
         <div class="row"><button class="btn ghost" data-act="copy-mentor" data-id="${(nextLesson() || LESSONS[0]).id}">Copiar Mentor de Áudio</button></div></div>
       <div class="panel"><h3>Seu progresso</h3>
         <p class="muted small">Fica salvo neste navegador. Copie para levar a outro aparelho.</p>
-        <div class="row"><button class="btn ghost" data-act="export">Copiar progresso</button><button class="btn ghost" data-act="reset">Apagar progresso</button></div>
+        <div class="row"><button class="btn ghost" data-act="export">Copiar progresso</button><button class="btn ghost" data-act="download">Baixar arquivo</button><button class="btn ghost" data-act="reset">Apagar progresso</button></div>
+        ${copiasGuardadasHTML()}
         <textarea id="importbox" placeholder="Cole aqui um progresso copiado e toque em Importar" style="margin-top:10px;min-height:70px"></textarea>
         <div class="row"><button class="btn ghost" data-act="import">Importar</button>${ARM.lerBackup(ARM.BACKUP_ANTERIOR) !== null ? '<button class="btn ghost" data-act="restore-prev">Restaurar a cópia anterior</button>' : ''}</div></div>
     </div>
   </div></section>`;
+}
+
+/* cópias que o app guardou para não perder nada: progresso não gravado por conflito e documentos ilegíveis */
+function copiasGuardadasHTML() {
+  const ks = [...ARM.listar(ARM.PREFIXO_NAO_GRAVADO), ...ARM.listar(ARM.PREFIXO_CORROMPIDO)];
+  if (!ks.length) return '';
+  return `<div class="small" style="margin-top:10px"><b>Cópias guardadas para não perder nada</b>${ks.map(k => `<div class="row" style="margin-top:6px"><span class="muted">${k.startsWith(ARM.PREFIXO_NAO_GRAVADO) ? 'Progresso de outra aba que não chegou a ser gravado' : 'Progresso ilegível encontrado'}</span>
+    <button class="btn ghost small" data-act="ng-baixar" data-k="${esc(k)}">Baixar</button><button class="btn ghost small" data-act="ng-descartar" data-k="${esc(k)}">Descartar</button></div>`).join('')}</div>`;
 }
 
 /* ---------- revisão espaçada (FSRS) ----------
@@ -792,6 +895,7 @@ function renderReview() {
    A regra da aula só aparece depois das perguntas, ou se o aluno pedir (e então conta como ajuda). */
 const RV = () => P.revisao;
 const REV = { fb: null, pick: [], tentadas: [], tr: null, resultado: null, ocupado: false, erro: null, feitas: 0 };
+function reiniciarRevisaoEmMemoria() { Object.assign(REV, { fb: null, pick: [], tentadas: [], tr: null, resultado: null, erro: null }); }
 let AGENDADOR = null;
 function agendador() {
   if (!AGENDADOR) AGENDADOR = P.fsrs.carregarNoNavegador(document).then(lib => P.fsrs.criarAgendador(lib)).catch(e => { AGENDADOR = null; throw e; });
@@ -1114,6 +1218,20 @@ document.addEventListener('click', async ev => {
   const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
   const act = b.dataset.act, l = currentLesson(), s = l ? S(l.id) : null;
   if (act.startsWith('rv-')) { revAcao(act, b); return; }
+  if (act === 'av-recarregar') return location.reload();
+  if (act === 'av-baixar-bruto') { BRUTOS.forEach((x, i) => baixar(`palacio-ingles-${x.rotulo}-${today()}${i ? '-' + i : ''}.json`, x.texto)); return; }
+  if (act === 'av-v1-baixar' && V1_PENDENTE) return baixar(`palacio-ingles-versao-anterior-${today()}.json`, V1_PENDENTE);
+  if (act === 'av-v1-ignorar' && V1_PENDENTE) { ARM.definirV1Visto(P.armazem.hashTexto(V1_PENDENTE)); V1_PENDENTE = null; aviso('v1', ''); save(); return; }
+  if (act === 'av-v1-usar' && V1_PENDENTE) {
+    const txt = V1_PENDENTE, r = progressoDeTexto(txt);
+    if (r.erro) return toast(r.erro);
+    if (await substituirProgresso(r.estado, 'Agora você está usando o progresso da aba antiga. O que estava aqui virou a cópia anterior.')) {
+      ARM.definirV1Visto(P.armazem.hashTexto(txt)); V1_PENDENTE = null; aviso('v1', ''); save();
+    }
+    return;
+  }
+  if (act === 'ng-baixar') { const t = ARM.lerBackup(b.dataset.k); if (t) baixar(`${b.dataset.k}.json`, t); return; }
+  if (act === 'ng-descartar') { ARM.apagar(b.dataset.k); render(); toast('Cópia descartada.'); return; }
   if (act === 'step') {
     curStep[l.id] = +b.dataset.n; patchLesson(l, true);
     const st = $('.steps'); if (st && st.getBoundingClientRect().top < 0) st.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
@@ -1201,24 +1319,18 @@ document.addEventListener('click', async ev => {
   else if (act === 'copy-mentor') copy(mentorPrompt(BYID.get(+b.dataset.id)), b);
   else if (act === 'flip') { const c = $(`#flash-${b.dataset.id}`); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? 'Esconder' : 'Revelar'; }
   else if (act === 'export') copy(JSON.stringify(ST), b);
+  else if (act === 'download' || act === 'av-download') baixarProgresso();
   else if (act === 'import') {
     // aceita exportações antigas (v1) e novas (v2); o progresso atual vira a cópia anterior
-    let v = null; try { v = JSON.parse($('#importbox').value); } catch (e) { v = null; }
-    let r = null; try { r = P.estado.versaoDe(v) !== 'invalido' ? P.estado.migrar(v, DATA.legado, agoraIso()) : null; } catch (e) { r = null; }
-    if (!r) return toast('Esse texto não é um progresso válido.');
-    if (!ARM.guardarBackup(ARM.BACKUP_ANTERIOR, JSON.stringify(ST), false).ok) return toast('Sem espaço para guardar uma cópia do progresso atual. Nada foi importado.');
-    ST = r.estado; GRAVAR_BLOQUEADO = null; save(); render(); toast('Progresso importado. O anterior ficou guardado como cópia.');
+    const r = progressoDeTexto($('#importbox').value);
+    if (r.erro) return toast(r.erro);
+    await substituirProgresso(r.estado, 'Progresso importado. O anterior ficou guardado como cópia.');
   } else if (act === 'restore-prev') {
-    let v = null; try { v = JSON.parse(ARM.lerBackup(ARM.BACKUP_ANTERIOR)); } catch (e) { v = null; }
-    let r = null; try { r = P.estado.versaoDe(v) !== 'invalido' ? P.estado.migrar(v, DATA.legado, agoraIso()) : null; } catch (e) { r = null; }
-    if (!r) return toast('A cópia anterior não pôde ser lida.');
-    if (!ARM.guardarBackup(ARM.BACKUP_ANTERIOR, JSON.stringify(ST), false).ok) return toast('Sem espaço para guardar o progresso atual como cópia. Nada foi trocado.');
-    ST = r.estado; GRAVAR_BLOQUEADO = null; save(); render(); toast('Cópia anterior restaurada. O progresso que estava em uso virou a cópia.');
+    const r = progressoDeTexto(ARM.lerBackup(ARM.BACKUP_ANTERIOR));
+    if (r.erro) return toast('A cópia anterior não pôde ser lida.');
+    await substituirProgresso(r.estado, 'Cópia anterior restaurada. O progresso que estava em uso virou a cópia.');
   } else if (act === 'reset') {
-    if (b.dataset.armed) {
-      if (!ARM.guardarBackup(ARM.BACKUP_ANTERIOR, JSON.stringify(ST), false).ok) return toast('Sem espaço para guardar uma cópia. Exporte o progresso antes de apagar.');
-      ST = fresh(); GRAVAR_BLOQUEADO = null; save(); render(); toast('Progresso apagado. Dá para restaurar a cópia anterior aqui na Revisão.');
-    }
+    if (b.dataset.armed) await substituirProgresso(fresh(), 'Progresso apagado. Dá para restaurar a cópia anterior aqui na Revisão.');
     else { b.dataset.armed = '1'; b.textContent = 'Toque de novo para apagar tudo'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Apagar progresso'; } }, 4000); }
   }
 });

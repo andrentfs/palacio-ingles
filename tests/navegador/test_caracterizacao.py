@@ -85,7 +85,8 @@ def test_exportar_e_importar_progresso_v1(pagina):
     novo = {'aulas': {'1': concluida(), '2': concluida()}, 'videos': {}, 'erros': {'2:1': 1}}
     p.fill('#importbox', json.dumps(novo))
     p.click('[data-act=import]')
-    p.wait_for_selector('.flash')
+    # a importação só troca a tela depois de confirmar a gravação (auditoria A3): esperar o resultado
+    p.wait_for_function("document.querySelectorAll('.flash').length === 2")
     assert p.locator('.flash').count() == 2
     assert pg.estado()['aulas']['2']['status'] == 'concluido'
 

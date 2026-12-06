@@ -15,7 +15,7 @@ V1_KEY = 'palacio-ingles-v1'
 
 # Problemas reproduzidos e ainda não corrigidos neste ponto do histórico (falha esperada estrita).
 # Cada commit de correção tira o seu identificador daqui.
-PENDENTES = {'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A8', 'A9', 'P2'}
+PENDENTES = {'A4', 'A5', 'A6', 'A8', 'A9', 'P2'}
 
 
 def aula_pronta_para_concluir(**kw):
@@ -118,7 +118,7 @@ def test_A1_aba_da_versao_anterior_nao_apaga_o_progresso_novo(pagina, servidor_d
         velha.locator('.opts button').first.click()
     esperar(velha)
     pg.abrir('revisao', aba=nova, base=f'{base}/novo')
-    st = pg.estado()
+    st = pg.estado('palacio-ingles-v2')
     assert st and st.get('v') == 2 and any(r['aula'] == 1 for r in st['fsrs']['revlog']), 'a revisão feita na versão nova foi apagada'
     assert nova.locator('#aviso:not([hidden])').count(), 'o aluno precisa saber que a aba antiga gravou progresso à parte'
 
@@ -134,11 +134,16 @@ Storage.prototype.setItem = function (k, v) {
 
 
 def test_A2_documento_ilegivel_sem_espaco_para_copia_nao_e_sobrescrito(pagina):
-    pg = pagina(texto_bruto='{"aulas": {"1": {"status": "concluido"  <<texto cortado', init=FALHA_CORROMPIDO)
-    p = pg.abrir('aula-3')
-    if p.locator('[data-act=step][data-n="2"]').count():
-        p.click('[data-act=step][data-n="2"]')
+    ilegivel = '{"aulas": {"1": {"status": "concluido"  <<texto cortado'
+    # o documento principal ilegível, na chave antiga (código auditado) e na nova (código corrigido)
+    semente = f"if (!localStorage.getItem('__v2')) {{ localStorage.setItem('palacio-ingles-v2', {json.dumps(ilegivel)}); localStorage.setItem('__v2', '1'); }}"
+    pg = pagina(texto_bruto=ilegivel, init=semente + FALHA_CORROMPIDO)
+    p = pg.abrir('revisao')
+    p.click('[data-act=reset]')
+    p.click('[data-act=reset]')          # operação destrutiva: precisa ser recusada
     esperar(p)
+    p.reload()
+    p.wait_for_selector('#app section')
     textos = pg.chaves().values()
     assert any('texto cortado' in (t or '') for t in textos), 'o único original foi sobrescrito'
     assert p.locator('#aviso:not([hidden])').count()
@@ -158,15 +163,19 @@ def test_A2_falha_de_leitura_nao_vira_progresso_vazio(pagina):
     falha = """
     const _get = Storage.prototype.getItem;
     Storage.prototype.getItem = function (k) {
-      if (sessionStorage.getItem('__falhar') !== '0' && String(k).startsWith('palacio-ingles')) { throw new DOMException('falha de leitura', 'UnknownError'); }
+      if (_get.call(sessionStorage, '__falhar') !== '0' && String(k).startsWith('palacio-ingles')) { throw new DOMException('falha de leitura', 'UnknownError'); }
       return _get.call(this, k);
     };"""
     estado = {'aulas': {'1': {'viu': True, 'pratica': True, 'veredito': 'correta', 'status': 'concluido', 'data': '2026-11-20', 'voz': {}}}, 'videos': {}, 'erros': {}}
     pg = pagina(estado=estado, init=falha)
-    p = pg.abrir('aula-3')
+    p = pg.abrir('revisao')
+    # o aluno vê um progresso vazio (a leitura falhou) e resolve recomeçar
+    p.click('[data-act=reset]')
+    p.click('[data-act=reset]')
     esperar(p)
     p.evaluate("sessionStorage.setItem('__falhar', '0')")
     p.goto(pg.base + '/#revisao')
+    p.reload()
     p.wait_for_selector('.flash')
     assert p.locator('.flash').count() == 1, 'o progresso foi trocado por um vazio depois de uma falha de leitura'
 
@@ -402,7 +411,7 @@ def test_R_exportacao_de_contingencia_fica_atualizada(pagina):
     assert p.input_value('.copybox') != primeiro and '"2"' in p.input_value('.copybox')
 
 
-def test_P2_baixar_progresso_como_arquivo(pagina):
+def test_A2_baixar_progresso_como_arquivo(pagina):
     pg = pagina(estado={'aulas': {'1': {'status': 'concluido', 'data': '2026-11-20', 'voz': {}}}, 'videos': {}, 'erros': {}})
     p = pg.abrir('revisao')
     with p.expect_download() as d:
