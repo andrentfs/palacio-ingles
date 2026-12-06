@@ -64,23 +64,24 @@ def navegador():
         b.close()
 
 
+LER_AREA = """() => Promise.race([navigator.clipboard.readText(),
+    new Promise((_, no) => setTimeout(() => no(new Error('leitura da área de transferência indisponível')), 3000))])"""
+
+
 def texto_exportado(p, botao='[data-act=export]'):
-    """Clica em exportar e devolve o texto exportado. Se o navegador permite ler a área de
-    transferência (Chromium), lê de lá. Senão (WebKit nega a leitura), usa o mecanismo real de
-    contingência do app: com a escrita recusada, ele mostra o texto numa caixa (.copybox)."""
-    try:
-        p.evaluate('navigator.clipboard.readText()')
-        leitura = True
-    except Exception:
-        leitura = False
-    if not leitura:
-        p.evaluate("() => { navigator.clipboard.writeText = () => Promise.reject(new Error('sem leitura/escrita')); }")
+    """Clica em exportar e devolve o texto exportado. Se o navegador deixa ler o que o app acabou de
+    copiar (Chromium; no Firefox a leitura espera um clique em "Colar" e no WebKit é negada, por isso
+    há limite de tempo), lê da área de transferência. Senão usa o mecanismo real de contingência do
+    app: com a escrita recusada, ele mostra o texto numa caixa (.copybox)."""
     p.click(botao)
-    if leitura:
-        p.wait_for_function("(document.querySelector('#toast')||{textContent:''}).textContent.length > 0")
-        return p.evaluate('navigator.clipboard.readText()')
-    p.wait_for_selector('.copybox')
-    return p.evaluate("document.querySelector('.copybox').value")
+    p.wait_for_function("(document.querySelector('#toast')||{textContent:''}).textContent.length > 0")
+    try:
+        return p.evaluate(LER_AREA)
+    except Exception:
+        p.evaluate("() => { navigator.clipboard.writeText = () => Promise.reject(new Error('sem leitura da área de transferência')); }")
+        p.click(botao)
+        p.wait_for_selector('.copybox')
+        return p.evaluate("document.querySelector('.copybox').value")
 
 
 class Pagina:
