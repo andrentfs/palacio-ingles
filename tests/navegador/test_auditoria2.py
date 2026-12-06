@@ -463,3 +463,39 @@ def test_B20_lacuna_errada_pode_ser_contestada_na_pratica_como_na_revisao(pagina
     p.click('[data-act=check]')
     p.wait_for_selector('.fb.no')
     assert p.locator('[data-act=mine-ok]').count(), 'a revisão aceita contestar lacuna; a prática não'
+
+
+# ---------------------------------------------------------------- migração com aba v2 aberta e nova tentativa
+
+def test_B3_aba_v2_aberta_depois_da_migracao_nao_sobrescreve_e_pode_ser_usada(pagina, servidor_v2_antigo):
+    base = servidor_v2_antigo
+    estado = {'aulas': {'3': aula_pronta_para_concluir(), '4': aula_pronta_para_concluir()}, 'videos': {}, 'erros': {}}
+    pg = pagina(servidor_base=base, estado=estado)
+    velha = pg.abrir('revisao', base=f'{base}/antigo')        # versão 2 (localStorage), aberta antes da atualização
+    nova = pg.abrir('revisao', aba=pg.nova_aba(), base=f'{base}/novo')
+    concluir(nova, f'{base}/novo', 3)                          # na versão nova: aula 3
+    concluir(velha, f'{base}/antigo', 4)                       # a aba v2 continua sendo usada: aula 4
+    nova.wait_for_selector('[data-aviso=v1]', timeout=5000)
+    st = pg.estado(aba=nova)
+    assert CONCLUIDAS(st) == {'3'}, 'o progresso da aba antiga entrou sem o aluno decidir'
+    nova.click('[data-act=av-v1-usar]')
+    nova.wait_for_function("document.querySelector('#toast').textContent.includes('aba antiga')")
+    assert CONCLUIDAS(pg.estado(aba=nova)) == {'4'}
+    nova.goto(f'{base}/novo/#revisao')
+    nova.click('[data-act=restore-prev]')                    # o progresso novo virou a cópia anterior
+    nova.wait_for_function("document.querySelector('#toast').textContent.includes('restaurada')")
+    assert CONCLUIDAS(pg.estado(aba=nova)) == {'3'}
+
+
+def test_B21_falha_de_gravacao_pode_ser_tentada_de_novo(pagina):
+    pg = pagina(estado={'aulas': {'3': aula_pronta_para_concluir()}, 'videos': {}, 'erros': {}})
+    p = pg.abrir('aula-3')
+    p.evaluate(falha_gravacao('QuotaExceededError', 'principal'))
+    p.click('[data-act=step][data-n="4"]')
+    p.click('[data-act=done]')
+    p.wait_for_selector('[data-act=av-gravar-de-novo]')
+    assert 'não consegui salvar' in p.inner_text('#toast').lower()
+    p.evaluate("window.__semFalha = true")
+    p.click('[data-act=av-gravar-de-novo]')
+    p.wait_for_selector('#aviso[hidden]', state='attached')
+    assert CONCLUIDAS(pg.estado()) == {'3'}

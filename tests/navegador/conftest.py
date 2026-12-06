@@ -174,6 +174,26 @@ def servidor_duas_versoes(tmp_path_factory):
     subprocess.run(['git', '-C', str(RAIZ), 'worktree', 'remove', '--force', str(antigo)], capture_output=True)
 
 
+@pytest.fixture(scope='session')
+def servidor_v2_antigo(tmp_path_factory):
+    """Mesma origem servindo a versão nova (/novo/) e a versão 2 em localStorage (/antigo/,
+    commit 0972053, a auditada), para testar uma aba v2 que continua aberta depois da migração
+    para o IndexedDB."""
+    import subprocess
+    raiz = tmp_path_factory.mktemp('v2')
+    antigo = raiz / 'antigo-worktree'
+    subprocess.run(['git', '-C', str(RAIZ), 'worktree', 'add', '-f', '--detach', str(antigo), '0972053'], check=True, capture_output=True)
+    (raiz / 'novo').symlink_to(RAIZ, target_is_directory=True)
+    (raiz / 'antigo').symlink_to(antigo, target_is_directory=True)
+    handler = functools.partial(_Silencioso, directory=str(raiz))
+    srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), handler)
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield f'http://127.0.0.1:{srv.server_address[1]}'
+    srv.shutdown()
+    subprocess.run(['git', '-C', str(RAIZ), 'worktree', 'remove', '--force', str(antigo)], capture_output=True)
+
+
 @pytest.fixture
 def pagina(navegador, servidor):
     criadas = []
