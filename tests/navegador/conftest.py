@@ -95,6 +95,8 @@ class Pagina:
         if init:
             self.ctx.add_init_script(init)
         self.relogio = relogio
+        if relogio:   # no contexto, uma vez: vale para todas as abas (no WebKit, instalar por aba falha na segunda)
+            self.ctx.clock.install(time=relogio)
         self.erros_js = []
         self.page = self.nova_aba()
 
@@ -103,8 +105,6 @@ class Pagina:
         pg = self.ctx.new_page()
         if init:
             pg.add_init_script(init)
-        if self.relogio:
-            pg.clock.install(time=self.relogio)
         pg.on('pageerror', lambda e: self.erros_js.append(str(e)))
         return pg
 
