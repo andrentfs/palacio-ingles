@@ -637,6 +637,7 @@ function answer(l, given) {
   const firstTime = !s.erradas.includes(ref) && s.fila.indexOf(ref) === s.pos;
   // n: 1 = primeira vez na rodada; 2 = a questão voltou depois de um erro
   evidencia({ k: 'tentativa', q: ref, aula: getEx(ref).src.id, ctx: 'aula', n: firstTime ? 1 : 2, ok, assist: ptVisto.has(ref), v: e.v || null });
+  ptVisto.delete(ref);   // a ajuda vale para esta tentativa; se a questão voltar, a nova tentativa começa sem ajuda
   if (ok) { if (firstTime) s.primeira++; if (ST.erros[ref]) { ST.erros[ref]--; if (!ST.erros[ref]) delete ST.erros[ref]; } }
   else { ST.erros[ref] = (ST.erros[ref] || 0) + 1; if (!s.erradas.includes(ref)) s.erradas.push(ref); s.fila.push(ref); }
   save(); rerenderStep(l);
@@ -849,7 +850,18 @@ function stepSpeak(l, s) {
 }
 
 /* ---------- revisão ---------- */
+/* O painel "Revisar hoje" se atualiza sozinho enquanto a página está aberta (cartões vencem com o
+   tempo, e uma aula concluída ontem entra à meia-noite). Só troca o painel, nada mais. */
+let painelTimer = null;
+function atualizarPainelRevisar() {
+  if (location.hash !== '#revisao') { clearInterval(painelTimer); painelTimer = null; return; }
+  const atual = $('#revhoje'); if (!atual) return;
+  const novo = revisarHojeHTML();
+  if (atual.outerHTML !== novo) atual.outerHTML = novo;
+}
+
 function renderReview() {
+  clearInterval(painelTimer); painelTimer = setInterval(atualizarPainelRevisar, 30000);
   const feitas = LESSONS.filter(l => done(l.id)).sort((a, b) => (S(b.id).data || '').localeCompare(S(a.id).data || '') || b.id - a.id);
   const erros = Object.entries(ST.erros).filter(([ref]) => getEx(ref)).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([ref, n]) => { const { src, ex } = getEx(ref); return { src, ex, n }; });
   app.innerHTML = `
@@ -949,6 +961,7 @@ function renderRevisar() {
     const h = $('#rvres h2'); if (h && REV.anunciado !== 'res' + REV.feitas) { REV.anunciado = 'res' + REV.feitas; anunciar(h.textContent); }
     return;
   }
+  if (!sx && REV.feitas >= RV().LIMITE_POR_SESSAO) { app.innerHTML = pausaRevisaoHTML(); return; }
   if (!sx) {
     const f = RV().fila(ST, agora, RV().LIMITE_POR_SESSAO, aulaExiste);
     if (!f.length) { app.innerHTML = fimRevisaoHTML(); return; }
@@ -1083,6 +1096,7 @@ function rvResponder(given) {
 function revAcao(act, b) {
   const sx = ST.revisaoAtual;
   if (act === 'rv-seguir') { REV.resultado = null; render(); window.scrollTo(0, 0); return; }
+  if (act === 'rv-mais') { REV.feitas = 0; render(); window.scrollTo(0, 0); return; }
   if (act === 'rv-retry') { REV.erro = null; render(); return; }
   if (!sx) return;
   if (act === 'rv-next') { REV.fb = null; REV.tentadas = []; REV.pick = []; REV.tr = null; render(); window.scrollTo(0, 0); return; }
@@ -1155,6 +1169,17 @@ function resultadoHTML(r) {
       ${r.questoes.map(q => { const { ex: e } = getEx(q); return e.explica ? `<p class="small muted">${esc(e.explica)}</p>` : ''; }).join('')}
     </div>
   </div></div></section>`;
+}
+
+/* Limite por sessão: depois de 10 aulas, uma pausa. Continuar é escolha explícita do aluno. */
+function pausaRevisaoHTML() {
+  const resto = RV().fila(ST, new Date(), RV().LIMITE_POR_SESSAO, aulaExiste).length;
+  return `<section class="band hero"><div class="wrap"><div class="kicker">Revisão espaçada</div>
+    <h1>Boa pausa</h1>
+    <p class="lead">Você revisou ${REV.feitas} aulas agora. Revisar demais de uma vez cansa e piora a memória das últimas.
+    ${resto ? `Ainda ${resto === 1 ? 'há 1 aula' : `há ${resto}${resto >= RV().LIMITE_POR_SESSAO ? ' ou mais' : ''} aulas`} na fila; ela continua amanhã ou quando você voltar.` : ''}</p>
+    <div class="row"><a class="btn honey" href="#palacio" id="nextbtn">Ir para o palácio</a>${resto ? '<button class="btn ghost" data-act="rv-mais">Revisar mais 10</button>' : ''}</div>
+  </div></section>`;
 }
 
 function fimRevisaoHTML() {

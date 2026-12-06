@@ -15,7 +15,7 @@ V1_KEY = 'palacio-ingles-v1'
 
 # Problemas reproduzidos e ainda não corrigidos neste ponto do histórico (falha esperada estrita).
 # Cada commit de correção tira o seu identificador daqui.
-PENDENTES = {'P2'}
+PENDENTES = set()
 
 
 def aula_pronta_para_concluir(**kw):
@@ -438,7 +438,8 @@ def test_P2_limite_de_dez_cartoes_por_sessao(pagina):
 
 def test_P2_revisar_hoje_atualiza_sem_recarregar(pagina):
     estado = {'v': 2, 'aulas': {'3': {'status': 'concluido', 'data': '2026-12-01'}}, 'videos': {}, 'erros': {}, 'eventos': [],
-              'fsrs': {'cartoes': {'3': {'cartao': {'dueAt': '2026-12-06T13:05:00.000Z'}}}, 'revlog': []}, 'revisaoAtual': None}
+              'fsrs': {'cartoes': {'3': {'cartao': {'dueAt': '2026-12-06T13:05:00.000Z', 'lastReviewAt': '2026-12-03T13:00:00.000Z',
+                                                    'stability': 3.1, 'difficulty': 5.2, 'state': 2, 'reps': 1, 'lapses': 0}}}, 'revlog': []}, 'revisaoAtual': None}
     pg = pagina(estado=estado, relogio=MANHA)
     p = pg.abrir('revisao')
     assert 'Nada para revisar agora' in p.inner_text('#revhoje')
