@@ -14,3 +14,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0006](0006-migracao-v1-v2.md) | Migração do progresso v1 para v2 | Aceito |
 | [0007](0007-nota-fsrs-a-partir-das-respostas.md) | Da resposta para a nota FSRS | Aceito, a avaliar com dados |
 | [0008](0008-ia-externa-nao-altera-fsrs.md) | Avaliação de IA externa não altera o FSRS | Aceito (vale a partir da F3) |
+| [0009](0009-persistencia-localstorage-com-revisao.md) | localStorage com revisão, autor e conflito entre abas; critérios para IndexedDB | Aceito |
+
+Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da auditoria independente de F0/F1;
+cada trecho revisto diz qual achado o motivou.

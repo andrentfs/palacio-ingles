@@ -23,7 +23,8 @@ Antes, o app guardava só um contador de erros que diminuía a cada acerto e a �
   removida ou com versão nova), a sessão é interrompida (`interrompida`, motivo `catalogo`):
   a evidência fica, mas não vira nota para o conteúdo novo.
 - A persistência fica em `assets/core/armazem.js`, que recebe o `storage`. Hoje é o
-  `localStorage`; trocar por IndexedDB muda só esse arquivo.
+  `localStorage`, com revisão e autor em cada gravação; detalhes, conflito entre abas e
+  critérios para ir para IndexedDB no ADR 0009.
 - Falha de escrita nunca é silenciosa: o app mostra um aviso fixo e pede para exportar.
   Antes de importar ou apagar, o estado atual vai para uma cópia (`palacio-backup-anterior`).
 
