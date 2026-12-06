@@ -7,7 +7,7 @@ import pathlib
 
 import pytest
 
-from conftest import falha_gravacao, RAIZ
+from conftest import falha_gravacao, RAIZ, texto_exportado
 
 CURSO = json.loads((RAIZ / 'data' / 'curso.json').read_text(encoding='utf-8'))
 ITENS = {}
@@ -252,8 +252,7 @@ def test_exportar_v2_importar_v1_e_restaurar(pagina):
     responder(p, certo=True)
     p.goto(pg.base + '/#revisao')
     p.wait_for_selector('[data-act=export]')
-    p.click('[data-act=export]')
-    exportado = json.loads(p.evaluate('navigator.clipboard.readText()'))
+    exportado = json.loads(texto_exportado(p))
     assert exportado['v'] == 2 and len(exportado['eventos']) == 1
     so_aula1 = {'aulas': {'1': V1['aulas']['1']}, 'videos': {}, 'erros': {'1:0': 1}}
     p.fill('#importbox', json.dumps(so_aula1))

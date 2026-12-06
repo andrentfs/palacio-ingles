@@ -5,6 +5,7 @@ valendo depois: qualquer quebra aqui é regressão de um recurso existente.
 Os testes olham para o que o aluno vê, não para o formato interno do estado.
 """
 import json
+from conftest import texto_exportado
 
 
 def aula(**kw):
@@ -78,8 +79,7 @@ def test_concluir_aula_marca_e_vai_para_a_proxima_pendente(pagina):
 def test_exportar_e_importar_progresso_v1(pagina):
     pg = pagina(estado={'aulas': {'1': concluida()}, 'videos': {}, 'erros': {}})
     p = pg.abrir('revisao')
-    p.click('[data-act=export]')
-    exportado = json.loads(p.evaluate('navigator.clipboard.readText()'))
+    exportado = json.loads(texto_exportado(p))
     assert exportado['aulas']['1']['status'] == 'concluido'
 
     novo = {'aulas': {'1': concluida(), '2': concluida()}, 'videos': {}, 'erros': {'2:1': 1}}

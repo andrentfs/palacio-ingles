@@ -64,6 +64,18 @@ def navegador():
         b.close()
 
 
+def texto_exportado(p, botao='[data-act=export]'):
+    """Clica em exportar e devolve o texto exportado: lê a área de transferência quando o navegador
+    permite; senão usa a caixa de texto de contingência (.copybox) que o próprio app mostra."""
+    p.click(botao)
+    p.wait_for_function("(document.querySelector('#toast')||{textContent:''}).textContent.length > 0")
+    try:
+        return p.evaluate('navigator.clipboard.readText()')
+    except Exception:
+        p.wait_for_selector('.copybox')
+        return p.evaluate("document.querySelector('.copybox').value")
+
+
 class Pagina:
     """Uma aba com estado inicial controlado e registro de requisições externas."""
 
