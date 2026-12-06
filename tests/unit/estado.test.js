@@ -105,3 +105,10 @@ test('apostas da v1 passam a valer pelo ID da pausa; o registro original fica', 
   const de_novo = E.migrar(estado, curso.legado, AGORA).estado;
   assert.deepEqual(de_novo.aulas['1'], a1, 'idempotente');
 });
+
+test('migração guarda os erros legados já com IDs como linha de base (P2)', () => {
+  const v1 = { aulas: {}, videos: {}, erros: { '3:1': 2 } };
+  const { estado } = E.migrar(v1, curso.legado, AGORA);
+  assert.deepEqual(estado.legado.errosId, estado.erros);
+  assert.equal(estado.legado.errosId[curso.legado['3:1']], 2);
+});

@@ -89,7 +89,9 @@
       if (Array.isArray(a.fila)) a.fila = a.fila.map(trocar);
       if (Array.isArray(a.erradas)) a.erradas = a.erradas.map(trocar);
     }
-    e.legado = { origem: 'v1', migradoEm: agoraIso, erros: clonar(errosOriginais) };
+    // errosId: os erros legados já com IDs, a linha de base que não tem eventos (a revisão soma
+    // esta base aos eventos; `e.erros` continua sendo o contador vivo da prática)
+    e.legado = { origem: 'v1', migradoEm: agoraIso, erros: clonar(errosOriginais), errosId: clonar(erros) };
     e.videos = e.videos && typeof e.videos === 'object' ? e.videos : {};
     e.eventos = [];
     e.fsrs = { cartoes: {}, revlog: [] };

@@ -69,19 +69,26 @@
 
   /**
    * Escolhe as questões da revisão, de forma determinística:
-   * mais erros (legado + eventos) primeiro, depois as vistas há mais tempo (ou nunca),
-   * depois as de produção, depois o ID.
+   * mais erros primeiro, depois as vistas há mais tempo (ou nunca), depois as de produção,
+   * depois o ID. Erros = linha de base legada (legado.errosId, de antes dos eventos) + eventos
+   * de erro da versão atual da questão. `estado.erros` não entra: ele é o contador vivo da
+   * prática e já está nos eventos (somar os dois contava o mesmo erro duas vezes).
    */
   function escolherQuestoes(aula, estado, opcoes = {}) {
     const n = opcoes.n || QUESTOES_POR_CARTAO;
+    const itens = itensDa(aula, opcoes);
+    const versao = {};
+    for (const x of itens) versao[x.id] = x.item && Number.isInteger(x.item.v) ? x.item.v : null;
     const visto = {}, errosEv = {};
     for (const ev of estado.eventos) {
       if (ev.k !== 'tentativa' && ev.k !== 'pulou') continue;
       if (!visto[ev.q] || ev.t > visto[ev.q]) visto[ev.q] = ev.t;
-      if (ev.k === 'pulou' || ev.ok === false) errosEv[ev.q] = (errosEv[ev.q] || 0) + 1;
+      const outraVersao = ev.v != null && versao[ev.q] != null && ev.v !== versao[ev.q];
+      if ((ev.k === 'pulou' || ev.ok === false) && !ev.contestada && !outraVersao) errosEv[ev.q] = (errosEv[ev.q] || 0) + 1;
     }
-    const erros = id => (estado.erros[id] || 0) + (errosEv[id] || 0);
-    const ordenados = itensDa(aula, opcoes)
+    const base = (estado.legado && estado.legado.errosId) || {};
+    const erros = id => (Number(base[id]) || 0) + (errosEv[id] || 0);
+    const ordenados = itens
       .sort((a, b) => erros(b.id) - erros(a.id)
         || (visto[a.id] || '').localeCompare(visto[b.id] || '')
         || PRIORIDADE[a.tipo] - PRIORIDADE[b.tipo]

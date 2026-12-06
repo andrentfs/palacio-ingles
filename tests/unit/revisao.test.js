@@ -50,8 +50,12 @@ test('questões escolhidas: determinístico, sem repetir, erros primeiro, depois
   assert.equal(new Set(q1).size, 3);
   const tipo = id => R.itensDa(a).find(x => x.id === id).tipo;
   assert.deepEqual(q1.map(tipo), ['traduzir', 'erro', 'lacuna']);
-  e.erros['a003-x2'] = 2;                           // a múltipla escolha que ele errou na aula
+  // a múltipla escolha que ele errou na aula: a prática grava o evento e soma em e.erros
+  E.registrarEvento(e, { k: 'tentativa', t: '2026-12-05T10:00:00.000Z', q: 'a003-x2', aula: 3, ctx: 'aula', n: 1, ok: false, assist: false, v: 1 });
+  e.erros['a003-x2'] = 1;
   assert.equal(R.escolherQuestoes(a, e)[0], 'a003-x2');
+  const so = E.vazio(); so.legado = { origem: 'v1', errosId: { 'a003-x2': 2 } };   // erro legado, sem evento
+  assert.equal(R.escolherQuestoes(a, so)[0], 'a003-x2');
 });
 
 test('questões vistas recentemente vão para o fim', () => {
@@ -199,4 +203,25 @@ test('A8: sessão com questão que mudou de versão ou sumiu do catálogo é int
   const antiga = R.iniciarCartao(3, ['a'], '2026-12-06T13:00:00.000Z', 'sy');
   delete antiga.versoes;                               // sessão salva antes desta versão
   assert.equal(R.versoesMudaram(antiga, () => 5), false);
+});
+
+test('P2: erro da prática conta uma vez na escolha (contador vivo não soma aos eventos)', () => {
+  const aula = AULA(3), ids = R.itensDa(aula).map(x => x.id);
+  const [a, b] = [ids[ids.length - 1], ids[ids.length - 2]];
+  const e = E.vazio();
+  // a prática registra o evento E incrementa estado.erros: é o mesmo erro
+  for (let i = 0; i < 2; i++) { E.registrarEvento(e, { k: 'tentativa', t: '2026-12-01T10:00:00.000Z', q: a, aula: 3, ctx: 'aula', ok: false, v: 1 }); e.erros[a] = (e.erros[a] || 0) + 1; }
+  // b tem 3 erros legados (de antes dos eventos) e nenhum evento
+  e.legado = { origem: 'v1', errosId: { [b]: 3 } };
+  const escolha = R.escolherQuestoes(aula, e, { n: 2 });
+  assert.equal(escolha[0], b, 'base legada 3 > 2 eventos; com a soma dupla a ficaria com 4');
+});
+
+test('P2: erros de outra versão da questão não puxam a versão nova para a revisão', () => {
+  const aula = AULA(3), ids = R.itensDa(aula).map(x => x.id);
+  const a = ids[ids.length - 1];
+  const e = E.vazio();
+  for (let i = 0; i < 5; i++) E.registrarEvento(e, { k: 'tentativa', t: '2026-12-01T10:00:00.000Z', q: a, aula: 3, ctx: 'aula', ok: false, v: 99 });
+  const sem = R.escolherQuestoes(aula, E.vazio(), { n: 1 });
+  assert.deepEqual(R.escolherQuestoes(aula, e, { n: 1 }), sem);
 });
