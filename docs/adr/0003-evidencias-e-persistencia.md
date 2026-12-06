@@ -19,6 +19,12 @@ Antes, o app guardava só um contador de erros que diminuía a cada acerto e a �
   `cartaoAntes`, `antes` (log da biblioteca) e `depois`; e `agendador`
   `{lib, versao, modelo, fuzz, configHash}`. A configuração completa fica uma vez só em
   `fsrs.configs[configHash]`.
+- **Reconstrução** (`fsrs.reconstruir`, revisto depois da segunda auditoria): cada linha é
+  refeita com a configuração que ela registrou, não com a atual. Teste com duas
+  configurações no mesmo histórico. Configuração ausente ou com hash que não confere: a
+  reconstrução para, nada é refeito em silêncio. Linha registrada com outra versão da
+  biblioteca é refeita com a atual e avisada. Linhas antigas, sem configuração, usam a
+  padrão e também são avisadas.
 - A sessão guarda a versão de cada questão ao começar. Se o catálogo mudar no meio (questão
   removida ou com versão nova), a sessão é interrompida (`interrompida`, motivo `catalogo`):
   a evidência fica, mas não vira nota para o conteúdo novo.

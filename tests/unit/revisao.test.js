@@ -225,3 +225,34 @@ test('P2: erros de outra versão da questão não puxam a versão nova para a re
   const sem = R.escolherQuestoes(aula, E.vazio(), { n: 1 });
   assert.deepEqual(R.escolherQuestoes(aula, e, { n: 1 }), sem);
 });
+
+test('reconstrução usa a configuração registrada em cada revisão, com duas configurações e troca de versão', async () => {
+  const e = E.vazio();
+  const padrao = await F.criarAgendador(lib);
+  const outra = await F.criarAgendador(lib, { ...padrao.descricao.config, maximumInterval: 2 });   // intervalo máximo de 2 dias
+  assert.notEqual(outra.descricao.configHash, padrao.descricao.configHash);
+  let t = new Date('2026-12-06T13:00:00Z');
+  const plano = [[padrao, 3], [padrao, 3], [outra, 3], [padrao, 2], [outra, 3]];
+  for (const [i, [ag, nota]] of plano.entries()) {
+    const q = 'a003-x1', s = R.iniciarCartao(3, [q], t.toISOString(), `s${i}`, { [q]: 1 });
+    R.tentar(s, q, true);
+    const ent = e.fsrs.cartoes['3'], antes = ent && ent.cartao ? ent.cartao : null;
+    R.aplicarRevisao(e, s, nota, await ag.revisar(antes, nota, t, 3), ag.descricao, t.toISOString(), antes);
+    t = new Date(t.getTime() + (i + 2) * 86400e3);
+  }
+  assert.equal(Object.keys(e.fsrs.configs).length, 2, 'as duas configurações ficam guardadas');
+  const r = await F.reconstruir(lib, e.fsrs.revlog, e.fsrs.configs);
+  assert.deepEqual(r.cartoes['3'], e.fsrs.cartoes['3'].cartao);
+  assert.deepEqual(r.avisos, []);
+  // refazer tudo com a configuração padrão daria outro cartão: a configuração registrada importa
+  const so = JSON.parse(JSON.stringify(e.fsrs.revlog)).map(x => ({ ...x, agendador: { ...x.agendador, configHash: padrao.descricao.configHash } }));
+  const errado = await F.reconstruir(lib, so, e.fsrs.configs);
+  assert.notDeepEqual(errado.cartoes['3'], e.fsrs.cartoes['3'].cartao);
+  // linha registrada com outra versão da biblioteca: refeita com esta e avisada
+  const velha = JSON.parse(JSON.stringify(e.fsrs.revlog)); velha[0].agendador.versao = '5.2.0';
+  assert.match((await F.reconstruir(lib, velha, e.fsrs.configs)).avisos.join(), /registrada com ts-fsrs 5\.2\.0/);
+  // configuração ausente ou adulterada: não reconstrói em silêncio
+  await assert.rejects(F.reconstruir(lib, e.fsrs.revlog, {}), /não guardada/);
+  const adulterada = JSON.parse(JSON.stringify(e.fsrs.configs)); adulterada[outra.descricao.configHash].maximumInterval = 7;
+  await assert.rejects(F.reconstruir(lib, e.fsrs.revlog, adulterada), /não confere/);
+});

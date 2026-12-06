@@ -47,9 +47,14 @@
    *          `descricao` {lib, versao, modelo, fuzz, configHash, config}: o suficiente para refazer
    *          cada revisão com a mesma biblioteca e a mesma configuração.
    */
-  async function criarAgendador(lib) {
+  async function criarAgendador(lib, configGuardada = null) {
     if (!lib || typeof lib.DefaultScheduler !== 'function') throw new Error('biblioteca FSRS ausente ou incompatível');
-    const sch = await lib.DefaultScheduler({ enableFuzz: false });
+    // com uma configuração guardada no histórico, o agendador é recriado exatamente com ela
+    if (configGuardada && configGuardada.enableFuzz) throw new Error('configuração com fuzz não é reproduzível');
+    const sch = await lib.DefaultScheduler(configGuardada ? JSON.parse(JSON.stringify(configGuardada)) : { enableFuzz: false });
+    if (configGuardada && jsonEstavel(JSON.parse(JSON.stringify(sch.config || {}))) !== jsonEstavel(configGuardada)) {
+      throw new Error('esta versão da biblioteca não reproduz a configuração guardada');
+    }
     const NOTAS = { 1: lib.Rating.Again, 2: lib.Rating.Hard, 3: lib.Rating.Good, 4: lib.Rating.Easy };
     const versao = String(lib.FSRSVersion || '').replace(/^v/, '');
     const modelo = `ts-fsrs ${versao}; parâmetros padrão; sem fuzz`;
@@ -89,5 +94,32 @@
     return carregando;
   }
 
-  return { CAMINHO_LIB, paraJson, paraLib, criarAgendador, carregarNoNavegador, hashTexto, jsonEstavel };
+  /**
+   * Refaz os cartões a partir do revlog, cada linha com a configuração que ela registrou
+   * (fsrs.configs[agendador.configHash]). Linhas antigas sem configuração usam a padrão, com
+   * aviso; linha registrada com outra versão da biblioteca é refeita com esta, com aviso.
+   * @returns {{cartoes: {[aula]: cartao}, avisos: string[]}}
+   */
+  async function reconstruir(lib, revlog, configs) {
+    const versao = String(lib.FSRSVersion || '').replace(/^v/, '');
+    const agendadores = {}, cartoes = {}, avisos = [];
+    for (const r of revlog) {
+      const a = r.agendador, nome = r.sessao || r.t;
+      let ag;
+      if (a && a.configHash) {
+        const cfg = configs && configs[a.configHash];
+        if (!cfg) throw new Error(`${nome}: configuração ${a.configHash} não guardada`);
+        if (hashTexto(jsonEstavel(cfg)) !== a.configHash) throw new Error(`${nome}: configuração ${a.configHash} não confere com o hash`);
+        if (a.versao && a.versao !== versao) avisos.push(`${nome}: registrada com ts-fsrs ${a.versao}, refeita com ${versao}`);
+        ag = agendadores[a.configHash] || (agendadores[a.configHash] = await criarAgendador(lib, cfg));
+      } else {
+        avisos.push(`${nome}: sem configuração registrada; refeita com a configuração padrão`);
+        ag = agendadores._padrao || (agendadores._padrao = await criarAgendador(lib));
+      }
+      cartoes[r.aula] = (await ag.revisar(cartoes[r.aula] || null, r.nota, new Date(r.t), r.aula)).cartao;
+    }
+    return { cartoes, avisos };
+  }
+
+  return { CAMINHO_LIB, paraJson, paraLib, criarAgendador, reconstruir, carregarNoNavegador, hashTexto, jsonEstavel };
 });
