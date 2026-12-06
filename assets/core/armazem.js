@@ -171,7 +171,9 @@
         brutos.push({ rotulo: 'progresso', texto: r2.texto });
         return bloquear('versao', 'Este progresso foi salvo por uma versão mais nova do site. Para não estragar nada, esta página não vai gravar. Abra a versão mais nova ou baixe o arquivo.');
       }
-      if (!doc || doc.formato !== FORMATO || !doc.estado || typeof doc.estado !== 'object') {
+      // corpo que não é um progresso (ex.: estado {}) é tratado como documento ilegível: o original
+      // é preservado e oferecido inteiro, nunca trocado por um estado vazio ou parcial
+      if (!doc || doc.formato !== FORMATO || !doc.estado || typeof doc.estado !== 'object' || estadoMod.versaoDe(doc.estado) === 'invalido') {
         // documento inválido: copiar antes de qualquer outra coisa
         const c = armazem.guardarCopia(PREFIXO_CORROMPIDO, r2.texto);
         brutos.push({ rotulo: 'progresso-ilegivel', texto: r2.texto });
@@ -192,7 +194,12 @@
       }
       armazem.definirRevisao(doc.rev);
       armazem.definirV1Visto(doc.v1Visto || null);
-      const s = estadoMod.sanear(estadoMod.migrar(estado, legadoMapa, agoraIso).estado);
+      let s;
+      try { s = estadoMod.sanear(estadoMod.migrar(estado, legadoMapa, agoraIso).estado); }
+      catch (e) {
+        brutos.push({ rotulo: 'progresso', texto: r2.texto });
+        return bloquear('migracao', `O progresso salvo não pôde ser convertido (${e.message}). Nada foi alterado: baixe o arquivo original.`, estado);
+      }
       if (s.problemas.length) {
         const c = armazem.guardarCopia(PREFIXO_CORROMPIDO, r2.texto);
         brutos.push({ rotulo: 'progresso-original', texto: r2.texto });

@@ -37,6 +37,17 @@ let COPIAS = [], TEM_BACKUP = false, LEGADO_PENDENTE = null, META_LEGADO = {};
 const CANAL = (() => { try { return new BroadcastChannel('palacio-ingles'); } catch (e) { return null; } })();
 const LS = (() => { try { return window.localStorage; } catch (e) { return null; } })();
 const lerLS = k => { try { return LS ? LS.getItem(k) : null; } catch (e) { return null; } };
+/* Leitura que distingue 'não existe' de 'não consegui ler' (para o inventário da migração). */
+const lerLSComErro = k => { if (!LS) return { ok: true, texto: null }; try { return { ok: true, texto: LS.getItem(k) }; } catch (e) { return { ok: false }; } };
+/* Tudo o que as versões anteriores podem ter deixado no localStorage. */
+function inventarioLegado() {
+  const chaves = [LEGADO.v1, LEGADO.v2, 'palacio-backup-v1', 'palacio-backup-anterior'];
+  try { for (let i = 0; i < LS.length; i++) { const k = LS.key(i); if (k && /^palacio-(corrompido|nao-gravado)-/.test(k)) chaves.push(k); } }
+  catch (e) { return { ok: false, falhou: '(lista de chaves)' }; }
+  const textos = {};
+  for (const k of chaves) { const r = lerLSComErro(k); if (!r.ok) return { ok: false, falhou: k }; if (r.texto !== null) textos[k] = r.texto; }
+  return { ok: true, textos };
+}
 const LEGADO = { v1: 'palacio-ingles-v1', v2: 'palacio-ingles-v2' };
 
 /* Uma fila por aba: gravações, trocas e restaurações acontecem uma de cada vez, na ordem. */
@@ -107,12 +118,17 @@ async function abrirDocumento(lidos) {
    migra e grava no banco numa transação junto com uma cópia exata de cada texto original.
    Os originais no localStorage ficam como estão. Idempotente: se outra aba já migrou, não faz nada. */
 async function migrarDoLegado() {
+  // 1) inventário antes de qualquer decisão: uma leitura que falha não vira "não existe"
+  const inv = LS ? inventarioLegado() : { ok: true, textos: {} };
+  if (!inv.ok) { bloquear('leitura', `Não consegui ler o progresso das versões anteriores deste site (${inv.falhou}). Nada foi alterado. Recarregue a página; se continuar, feche as outras abas.`, []); return { parar: true }; }
+  // os textos brutos ficam disponíveis para download desde já, antes de qualquer conversão
+  BRUTOS = Object.entries(inv.textos).map(([k, t]) => ({ rotulo: k, texto: t }));
   const ro = LS ? storageSoLeitura(LS) : null;
   const ARM = P.armazem.criarArmazem(ro);
   const r = P.armazem.carregar(ARM, P.estado, DATA.legado, agoraIso());
-  BRUTOS = r.brutos;
+  if (r.brutos.length) BRUTOS = r.brutos;
   if (r.modo === 'bloqueado') { bloquear(r.motivo, r.avisos.join(' '), BRUTOS.length ? [['baixar-bruto', 'Baixar o arquivo original']] : []); return { parar: true }; }
-  if (r.origem === 'novo') return { migrou: false };
+  if (r.origem === 'novo' && !Object.keys(inv.textos).length) return { migrou: false };
   const textos = { v1: lerLS(LEGADO.v1), v2: lerLS(LEGADO.v2) };
   const originais = [];
   if (textos.v2 !== null) originais.push({ tipo: 'legado-v2', texto: textos.v2 });
@@ -132,6 +148,7 @@ async function migrarDoLegado() {
     return { parar: true };
   }
   const avisos = r.avisos.filter(a => !/sem questão correspondente/.test(a));
+  if (r.origem === 'novo') avisos.push('Encontrei cópias de segurança de uma versão anterior deste site. Elas estão na tela Revisão para restaurar ou baixar.');
   if (avisos.length) aviso('carga', avisos.join(' '), BRUTOS.length ? [['baixar-bruto', 'Baixar o arquivo original']] : []);
   return { migrou: !w.resultado.jaMigrado };
 }
@@ -1809,7 +1826,8 @@ fetch('data/curso.json').then(r => { if (!r.ok) throw new Error(r.status); retur
   if (!ok) return;
   return carregarProgresso().catch(e => {
     console.error(e);
-    bloquear('erro', `Erro inesperado ao abrir o progresso (${e && e.message || e}). Nada foi alterado nem apagado. Recarregue a página; se continuar, baixe o progresso desta aba.`, [['recarregar', 'Recarregar'], ['download', 'Baixar o progresso desta aba']]);
+    bloquear('erro', `Erro inesperado ao abrir o progresso (${e && e.message || e}). Nada foi alterado nem apagado. Recarregue a página; se continuar, baixe os arquivos originais.`,
+      [['recarregar', 'Recarregar'], ...(BRUTOS.length ? [['baixar-bruto', 'Baixar os arquivos originais']] : []), ['download', 'Baixar o progresso desta aba']]);
   }).then(() => render());
 });
 initArtifact();

@@ -12,7 +12,7 @@ from test_revisao import TEXTO_V1, MANHA, responder, questao_atual, proxima
 from test_auditoria import esperar
 from test_auditoria2 import ESTADO_A, ESTADO_B, CONCLUIDAS
 
-PENDENTES = {'C3', 'C4', 'C5', 'C6'}
+PENDENTES = {'C4', 'C5', 'C6'}
 
 # outra conexão ao mesmo banco confirma uma gravação: a próxima gravação desta aba é um conflito
 OUTRA_ABA_GRAVA = """async () => {
@@ -404,3 +404,33 @@ def test_R_C2_troca_legada_abortada_nao_marca_nada_como_visto(pagina):
     p.click('[data-act=av-v1-usar]')
     p.wait_for_function("document.querySelector('#toast').textContent.includes('aba antiga')")
     assert CONCLUIDAS(pg.estado()) == {'7'}
+
+
+def test_C3_falha_seletiva_de_leitura_do_legado_nao_migra_pela_metade(pagina):
+    semente = ("if (!localStorage.getItem('__b')) { localStorage.setItem('palacio-backup-anterior', %s); localStorage.setItem('__b', '1'); }"
+               % json.dumps(json.dumps(ESTADO_B)))
+    falha = """const _get = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (k) {
+      if (k === 'palacio-backup-anterior' && sessionStorage.getItem('__ler') !== '1') throw new DOMException('falha simulada', 'UnknownError');
+      return _get.call(this, k);
+    };"""
+    pg = pagina(estado=ESTADO_A, init=semente + falha)
+    p = pg.abrir('revisao')
+    assert 'Não consegui ler' in p.inner_text('#aviso')
+    assert pg.estado() is None, 'migrou sem o backup que não pôde ser lido'
+    p.evaluate("sessionStorage.setItem('__ler', '1')")
+    p.reload()
+    p.wait_for_selector('[data-act=restore-prev]')
+    assert CONCLUIDAS(pg.estado()) == {'1'}
+    p.click('[data-act=restore-prev]')
+    p.wait_for_function("document.querySelector('#toast').textContent.includes('restaurada')")
+    assert CONCLUIDAS(pg.estado()) == {'5'}
+
+
+def test_R_C3_versao_futura_no_envelope_v2_bloqueia_e_oferece_o_original(pagina):
+    bruto = json.dumps({'formato': 'palacio/9', 'rev': 3, 'estado': {'v': 9}})
+    pg = pagina(texto_bruto=bruto, chave='palacio-ingles-v2')
+    p = pg.abrir('revisao')
+    assert 'versão mais nova' in p.inner_text('#aviso')
+    assert baixado(p, '[data-act=av-baixar-bruto] >> nth=0') == bruto
+    assert pg.estado() is None
