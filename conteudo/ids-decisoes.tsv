@@ -1,0 +1,4 @@
+aula	tipo	hash	decisao
+# Decisões editoriais de identidade das questões (scripts/ids_questoes.py).
+# Use quando o build disser que a identidade de uma questão é ambígua:
+# aula, tipo (x = exercício, p = pausa), hash da questão nova (o build mostra) e o ID existente ou "novo".

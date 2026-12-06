@@ -37,7 +37,7 @@ def test_primeiro_build_numera_e_guarda_o_legado(tmp_path):
     assert ids_de(a) == ["a007-x1", "a007-x2", "a007-x3", "a007-x4"]
     assert a[0]["paradas"][0]["id"] == "a007-p1"
     assert legado["7:0"] == "a007-x1" and legado["P:7:0"] == "a007-p1"
-    assert all(e["v"] == 1 and len(e["h"]) == 12 for e in a[0]["exercicios"])
+    assert all(e["v"] == 1 and e["h"].startswith("h2:") and len(e["h"]) == 15 for e in a[0]["exercicios"])
 
 
 def test_reordenar_nao_muda_ids(tmp_path):
@@ -119,3 +119,59 @@ def test_build_repetido_e_identico(tmp_path):
     build(tmp_path, b)
     assert (tmp_path / "ids.tsv").read_text() == t1
     assert a == b
+
+
+# ---------------------------------------------------------------- auditoria A7
+
+def gemeas():
+    return [
+        {"tipo": "escolha", "frase": "Choose the article: ___ apple", "opcoes": ["a", "an", "the"], "resposta": "an", "explica": ""},
+        {"tipo": "escolha", "frase": "Choose the article: ___ apple", "opcoes": ["a", "an", "the"], "resposta": "the", "explica": ""},
+    ]
+
+
+def test_A7_mesmo_enunciado_respostas_diferentes_nao_trocam_de_id_ao_reordenar(tmp_path):
+    a = [aula(gemeas())]
+    build(tmp_path, a)
+    ids = {e["resposta"]: e["id"] for e in a[0]["exercicios"]}
+    b = [aula(list(reversed(gemeas())))]
+    build(tmp_path, b)
+    assert {e["resposta"]: e["id"] for e in b[0]["exercicios"]} == ids
+    assert all(e["v"] == 1 for e in b[0]["exercicios"])
+
+
+def test_A7_identidade_ambigua_exige_decisao_editorial(tmp_path):
+    import pytest
+    a = [aula(gemeas())]
+    build(tmp_path, a)
+    reg_antes = (tmp_path / "ids.tsv").read_text()
+    ex = gemeas()
+    ex[0]["resposta"] = "a"                                   # as duas mudam ao mesmo tempo:
+    ex[1]["resposta"], ex[1]["opcoes"] = "a", ["a", "an", "some"]   # não dá para saber quem é quem
+    with pytest.raises(SystemExit) as erro:
+        build(tmp_path, [aula(ex)])
+    assert "ids-decisoes.tsv" in str(erro.value)
+    assert (tmp_path / "ids.tsv").read_text() == reg_antes, "o registro não muda enquanto houver ambiguidade"
+    h = [iq.impressao(e) for e in ex]
+    dec = tmp_path / "ids-decisoes.tsv"
+    dec.write_text(f"aula\ttipo\thash\tdecisao\n7\tx\t{h[0]}\ta007-x2\n")
+    b1 = [aula(ex)]
+    build(tmp_path, b1)                                      # a outra se resolve por eliminação
+    assert [e["id"] for e in b1[0]["exercicios"]] == ["a007-x2", "a007-x1"]
+    (tmp_path / "ids.tsv").write_text(reg_antes)             # volta ao registro anterior e decide diferente
+    dec.write_text(f"aula\ttipo\thash\tdecisao\n7\tx\t{h[0]}\ta007-x2\n7\tx\t{h[1]}\tnovo\n")
+    b = [aula(ex)]
+    build(tmp_path, b)
+    assert [e["id"] for e in b[0]["exercicios"]] == ["a007-x2", "a007-x3"]
+    assert b[0]["exercicios"][0]["v"] == 2
+    reg = {r["id"]: r for r in iq.ler(tmp_path / "ids.tsv")}
+    assert reg["a007-x1"]["estado"] == "removida"
+
+
+def test_A7_hash_distingue_maiuscula_e_pontuacao(tmp_path):
+    a = [aula([{"tipo": "erro", "frase": "i live in brazil", "resposta": ["I live in Brazil."], "explica": ""}])]
+    build(tmp_path, a)
+    b = [aula([{"tipo": "erro", "frase": "i live in brazil", "resposta": ["I live in Brazil"], "explica": ""}])]
+    build(tmp_path, b)
+    assert b[0]["exercicios"][0]["id"] == "a007-x1"
+    assert b[0]["exercicios"][0]["v"] == 2, "trocar a pontuação da resposta muda a questão e precisa subir a versão"
