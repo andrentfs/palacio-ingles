@@ -527,8 +527,8 @@ function buildQueue(l) {
     review.push(...[...wrong, ...shuffled].slice(0, REVISAO - 1));
   }
   // perguntas das paradas: as que você errou ou pulou no vídeo voltam primeiro (2 por aula, no lugar de 2 revisões)
-  const ap = S(l.id).apostas || {};
-  const pzq = pzPool(l).map((r, i) => [r, ap[i] === l.paradas[i].resposta ? 1 : 0]).sort((a, b) => a[1] - b[1]).map(x => x[0]).slice(0, 2);
+  const ap = S(l.id).apostasId || {};   // apostas ligadas ao ID da pausa (sobrevive a reordenação)
+  const pzq = pzPool(l).map((r, i) => [r, ap[r] === l.paradas[i].resposta ? 1 : 0]).sort((a, b) => a[1] - b[1]).map(x => x[0]).slice(0, 2);
   if (pzq.length) review.splice(pzq.length > 1 ? 2 : 3);
   const extras = poolOf(l).slice(NUCLEO).slice(0, Math.max(0, META_EX - own.length - review.length - pzq.length));
   const q = pzq.length
@@ -536,22 +536,33 @@ function buildQueue(l) {
     : [own[0], own[1], own[2], review[0], own[3], own[4], review[1], own[5], review[2], review[3], ...extras];
   return q.filter(Boolean);
 }
+/* Resolve uma referência de questão. Referência desconhecida (questão removida, aula que não
+   existe, posição antiga sem correspondente) devolve null: o histórico dela continua guardado,
+   mas ela sai das filas ativas (auditoria A5). */
 function getEx(ref) {
+  if (typeof ref !== 'string') return null;
   if (ref.startsWith('C:')) {
-    const alvo = BYID.get(+ref.slice(2)); const dl = LESSONS.filter(x => x.semana === alvo.semana && x.id !== alvo.id);
+    const alvo = BYID.get(+ref.slice(2)); if (!alvo) return null;
+    const dl = LESSONS.filter(x => x.semana === alvo.semana && x.id !== alvo.id);
     const seed = hash(ref), outros = perm(dl.length, seed).slice(0, 2).map(i => dl[i].titulo).filter(t => t !== alvo.titulo);
     const opcoes = perm(outros.length + 1, seed + 7).map(i => [alvo.titulo, ...outros][i]);
     return { src: alvo, ex: { tipo: 'cena', frase: `No palácio, o que está ancorado no ponto ${alvo.ponto} (${alvo.movel}) do Dia ${alvo.dia}?`, opcoes, resposta: alvo.titulo, explica: alvo.cena } };
   }
   // ID permanente (a003-x1); uma referência posicional antiga ("3:0") ainda resolve pelo mapa do curso
   const id = QBYID.has(ref) ? ref : (DATA.legado || {})[ref];
-  if (id && QBYID.has(id)) return QBYID.get(id);
-  if (ref.startsWith('P:')) {
-    const [, lid, i] = ref.split(':').map(Number), src = BYID.get(lid), p = src.paradas && src.paradas[i];
-    return { src, ex: p && { tipo: 'parada', frase: p.frase, opcoes: p.opcoes, resposta: p.resposta, explica: p.explica, t: p.t } };
-  }
-  const [lid, i] = ref.split(':').map(Number); const src = BYID.get(lid);
-  return { src, ex: src.exercicios[i] };
+  return id && QBYID.has(id) ? QBYID.get(id) : null;
+}
+/* Tira da fila ativa da aula as referências que não existem mais; guarda-as em `foraDaFila`. */
+function limparFila(s) {
+  if (!Array.isArray(s.fila)) return;
+  const fora = [];
+  let pos = s.pos || 0;
+  const nova = s.fila.filter((r, i) => { const ok = !!getEx(r); if (!ok) { fora.push(r); if (i < pos) pos--; } return ok; });
+  if (!fora.length) return;
+  s.foraDaFila = [...(s.foraDaFila || []), ...fora];
+  s.fila = nova; s.pos = Math.max(0, Math.min(pos, nova.length));
+  s.erradas = (s.erradas || []).filter(r => !!getEx(r));
+  save();
 }
 function expected(e) {
   if (e.tipo === 'lacuna') return e.frase.replace('___', e.resposta[0]);
@@ -571,6 +582,7 @@ const TIPO = { lacuna: 'Complete', escolha: 'Escolha', ordem: 'Monte a frase', e
 function stepPractice(l, s) {
   if (!s.fila) { s.fila = buildQueue(l); s.pos = 0; s.primeira = 0; s.erradas = []; save(); }
   s.erradas ||= [];
+  limparFila(s);
   if (s.pratica || s.pos >= s.fila.length) {
     s.pratica = true;
     const base = new Set(s.fila).size;
@@ -732,9 +744,9 @@ const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2
 function paradasHTML(l, s) {
   const P = l.paradas || []; if (!P.length) return '';
   if (inArtifact) return `<div class="panel pzlist"><b>${P.length} perguntas do vídeo</b> <span class="muted small">No GitHub Pages o vídeo pausa sozinho nesses momentos. Aqui elas aparecem na prática.</span></div>`;
-  const ap = s.apostas || {}, rev = s.reveladas || Object.keys(ap).map(Number);
+  const ap = s.apostasId || {}, rev = s.reveladasId || Object.keys(ap);
   return `<div class="pzlist"><span class="small muted">O vídeo vai pausar ${P.length} vezes para você apostar no que o professor vai dizer:</span>
-      ${P.map((p, i) => { const a = ap[i], open = rev.includes(i);   // ✓/✗ só depois que o professor responde
+      ${P.map((p, i) => { const a = ap[p.id], open = rev.includes(p.id);   // ✓/✗ só depois que o professor responde
         const st = !open ? '' : a === p.resposta ? 'ok' : !a ? 'skip' : 'no';
         return `<button class="pzchip ${st}" data-act="pz-seek" data-i="${i}" ${open ? `title="Rever a pausa de ${mmss(p.t)}"` : 'disabled title="Ainda não revelada"'}>${st === 'ok' ? '✓' : st === 'no' ? '✗' : st === 'skip' ? '–' : '?'} ${mmss(p.t)}</button>`; }).join('')}</div>`;
 }
@@ -752,7 +764,7 @@ function pzCard() {
       <p>Sua aposta: <b>${esc(pz.escolha)}</b>. Continue o vídeo: a resposta vem nos próximos segundos.</p>
       <div class="row"><button class="btn honey" data-act="pz-go">${ICON.play} Continuar o vídeo</button></div>`;
   } else {
-    const a = (s.apostas || {})[pz.i], ok = a === p.resposta;
+    const a = (s.apostasId || {})[p.id], ok = a === p.resposta;
     html = `<div class="kicker">Pausa ${n} · resultado</div>
       ${ok ? `<div class="yay"><span class="yaycheck" aria-hidden="true">✓${burst()}</span><div><b>Parabéns!</b><span>Você acertou antes de o professor dizer.</span></div></div>` : ''}
       <div class="fb ${ok ? 'ok' : 'no'}">${ok ? '' : a ? `<b>Não foi dessa vez.</b> Você apostou em “${esc(a)}”. Resposta: <b>${esc(p.resposta)}</b>.` : `Resposta: <b>${esc(p.resposta)}</b>.`} ${esc(p.explica)}</div>
@@ -765,7 +777,7 @@ function burst() {
   return `<span class="burst">${Array.from({ length: 14 }, (_, i) => { const ang = i / 14 * Math.PI * 2 + (i % 2) * .2, d = 44 + (i * 37 % 30);
     return `<i style="--x:${(Math.cos(ang) * d).toFixed(1)}px;--y:${(Math.sin(ang) * d).toFixed(1)}px;--c:${BURST_C[i % 4]};--r:${i * 47 % 360}deg"></i>`; }).join('')}</span>`;
 }
-function pzReveal(l) { const s = S(l.id); s.reveladas ||= []; if (!s.reveladas.includes(pz.i)) s.reveladas.push(pz.i); save(); pz.fase = 'resultado'; pzCard(); pzChips(l); }
+function pzReveal(l) { const s = S(l.id), id = l.paradas[pz.i].id; s.reveladasId ||= []; if (!s.reveladasId.includes(id)) s.reveladasId.push(id); save(); pz.fase = 'resultado'; pzCard(); pzChips(l); }
 function pzClose() { pz = null; const box = $('#parada'); if (box) { box.hidden = true; box.innerHTML = ''; } }
 function pzChips(l) { const w = $('.pzlist'); if (w) w.outerHTML = paradasHTML(l, S(l.id)); }
 function vui(t, playing) {
@@ -794,7 +806,7 @@ function pzWatch(l) {
     }
     last = t;
     if (pz && pz.fase === 'espera' && t >= P[pz.i].fim) { pzReveal(l); return; }
-    if (pz && pz.fase === 'aposta' && playing && t >= P[pz.i].fim) { (S(l.id).apostas ||= {})[pz.i] ??= ''; pzReveal(l); return; }
+    if (pz && pz.fase === 'aposta' && playing && t >= P[pz.i].fim) { (S(l.id).apostasId ||= {})[P[pz.i].id] ??= ''; pzReveal(l); return; }
     if (!playing || (pz && pz.fase !== 'resultado')) return;
     const i = P.findIndex((p, k) => !fired.has(k) && t >= p.t && t < p.t + 1.5);
     if (i < 0) return;
@@ -838,7 +850,7 @@ function stepSpeak(l, s) {
 /* ---------- revisão ---------- */
 function renderReview() {
   const feitas = LESSONS.filter(l => done(l.id)).sort((a, b) => (S(b.id).data || '').localeCompare(S(a.id).data || '') || b.id - a.id);
-  const erros = Object.entries(ST.erros).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([ref, n]) => { const { src, ex } = getEx(ref); return { src, ex, n }; }).filter(x => x.ex);
+  const erros = Object.entries(ST.erros).filter(([ref]) => getEx(ref)).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([ref, n]) => { const { src, ex } = getEx(ref); return { src, ex, n }; });
   app.innerHTML = `
   <section class="band hero"><div class="wrap">
     <div class="kicker">Revisão espaçada</div>
@@ -882,6 +894,7 @@ function copiasGuardadasHTML() {
    e classificar.js; o agendamento, do adaptador assets/core/fsrs.js (ts-fsrs local).
    A regra da aula só aparece depois das perguntas, ou se o aluno pedir (e então conta como ajuda). */
 const RV = () => P.revisao;
+const aulaExiste = id => BYID.has(+id);
 const REV = { fb: null, pick: [], tentadas: [], tr: null, resultado: null, ocupado: false, erro: null, feitas: 0 };
 function reiniciarRevisaoEmMemoria() { Object.assign(REV, { fb: null, pick: [], tentadas: [], tr: null, resultado: null, erro: null }); }
 let AGENDADOR = null;
@@ -902,7 +915,7 @@ const NOME_RES = { independente: 'Certo de primeira', autocorrigida: 'Certo na s
 const regraHTML = a => `<ul class="regra">${a.regra.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>`;
 
 function revisarHojeHTML() {
-  const r = RV().resumo(ST, new Date());
+  const r = RV().resumo(ST, new Date(), aulaExiste);
   let corpo;
   if (r.disponiveis) corpo = `<p><b>${r.disponiveis} ${r.disponiveis === 1 ? 'aula' : 'aulas'}</b> para lembrar agora. Cada uma tem até ${RV().QUESTOES_POR_CARTAO} perguntas, e a regra só aparece no fim.</p>
     <div class="row"><a class="btn honey" href="#revisar" data-revisar>Começar${r.disponiveis > RV().LIMITE_POR_SESSAO ? ` (${RV().LIMITE_POR_SESSAO} por vez)` : ''}</a></div>`;
@@ -920,12 +933,16 @@ function renderRevisar() {
   const agora = new Date();
   let sx = ST.revisaoAtual;
   if (sx && RV().expirou(sx, agora)) {   // começou em outro dia: as tentativas ficam, a nota não sai
-    evidencia({ k: 'interrompida', aula: sx.aula, ctx: 'revisao', questoes: sx.questoes });
+    evidencia({ k: 'interrompida', aula: sx.aula, ctx: 'revisao', questoes: sx.questoes, sessao: sx.id, motivo: 'dia' });
+    ST.revisaoAtual = sx = null; REV.fb = null; save();
+  }
+  if (sx && (!BYID.has(sx.aula) || !sx.questoes.every(q => getEx(q)))) {   // o catálogo mudou durante a sessão
+    evidencia({ k: 'interrompida', aula: sx.aula, ctx: 'revisao', questoes: sx.questoes, sessao: sx.id, motivo: 'catalogo' });
     ST.revisaoAtual = sx = null; REV.fb = null; save();
   }
   if (REV.resultado) { app.innerHTML = resultadoHTML(REV.resultado); return; }
   if (!sx) {
-    const f = RV().fila(ST, agora);
+    const f = RV().fila(ST, agora, RV().LIMITE_POR_SESSAO, aulaExiste);
     if (!f.length) { app.innerHTML = fimRevisaoHTML(); return; }
     const aula = BYID.get(f[0].aula);
     const qs = RV().escolherQuestoes(aula, ST, { semAudio: !temAudio() });
@@ -943,7 +960,7 @@ function renderRevisar() {
 }
 
 function cartaoHTML(sx, q) {
-  const aula = BYID.get(sx.aula), naFila = RV().fila(ST, new Date()).length;
+  const aula = BYID.get(sx.aula), naFila = RV().fila(ST, new Date(), RV().LIMITE_POR_SESSAO, aulaExiste).length;
   const topo = `<section class="band hero"><div class="wrap">
     <div class="kicker">Revisão espaçada${naFila ? ` · ${naFila} ${naFila === 1 ? 'aula' : 'aulas'} na fila` : ''}</div>
     <h1>Dia ${aula.dia} · ${esc(aula.movel)}</h1>
@@ -1078,7 +1095,7 @@ async function finalizarCartao() {
 }
 
 function resultadoHTML(r) {
-  const aula = BYID.get(r.aula), maisFila = RV().fila(ST, new Date()).length;
+  const aula = BYID.get(r.aula), maisFila = RV().fila(ST, new Date(), RV().LIMITE_POR_SESSAO, aulaExiste).length;
   const tag = { 1: 'incorreta', 2: 'pouco_natural', 3: 'correta', 4: 'correta' }[r.nota];
   return `<section class="band hero"><div class="wrap">
     <div class="kicker">Revisão espaçada</div><h1>${esc(aula.titulo)}</h1>
@@ -1099,7 +1116,7 @@ function resultadoHTML(r) {
 }
 
 function fimRevisaoHTML() {
-  const r = RV().resumo(ST, new Date());
+  const r = RV().resumo(ST, new Date(), aulaExiste);
   return `<section class="band hero"><div class="wrap"><div class="kicker">Revisão espaçada</div>
     <h1>${REV.feitas ? 'Revisão em dia' : 'Nada para revisar agora'}</h1>
     <p class="lead">${REV.feitas ? `Você revisou ${REV.feitas} ${REV.feitas === 1 ? 'aula' : 'aulas'} agora.` : 'Volte quando uma revisão vencer.'}
@@ -1231,7 +1248,7 @@ document.addEventListener('click', async ev => {
   }
   else if (act === 'viu') { s.viu = true; save(); curStep[l.id] = 2; patchLesson(l, true); toast('Exercícios liberados!'); }
   else if (act === 'theme') toggleTheme();
-  else if (act === 'pz-opt' && pz) { (s.apostas ||= {})[pz.i] = b.dataset.v; s.reveladas = (s.reveladas || Object.keys(s.apostas).map(Number)).filter(i => i !== pz.i); pzChips(l); save(); pz.escolha = b.dataset.v; pz.fase = 'espera'; pzCard(); }
+  else if (act === 'pz-opt' && pz) { const id = l.paradas[pz.i].id; (s.apostasId ||= {})[id] = b.dataset.v; s.reveladasId = (s.reveladasId || Object.keys(s.apostasId)).filter(x => x !== id); pzChips(l); save(); pz.escolha = b.dataset.v; pz.fase = 'espera'; pzCard(); }
   else if (act === 'pz-go' && player) playGuarded();
   else if (act === 'vplay' && player && typeof player.getPlayerState === 'function') {
     if (pz && pz.fase === 'aposta') { toast('Escolha uma resposta ou toque em Pular.'); const c = $('#parada'); if (c) c.scrollIntoView({ block: 'nearest' }); }
@@ -1250,7 +1267,7 @@ document.addEventListener('click', async ev => {
     toast(on ? 'Tradução em português ligada' : 'Tradução desligada'); ptTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime());
   }
   else if (act === 'vfull') { const w = $('#vwrap'); if (document.fullscreenElement) document.exitFullscreen(); else if (w && w.requestFullscreen) w.requestFullscreen().catch(() => {}); }
-  else if (act === 'pz-skip' && pz) { (s.apostas ||= {})[pz.i] = ''; s.reveladas = (s.reveladas || []).filter(i => i !== pz.i); pzChips(l); save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; playGuarded(); pzCard(); }
+  else if (act === 'pz-skip' && pz) { const id = l.paradas[pz.i].id; (s.apostasId ||= {})[id] = ''; s.reveladasId = (s.reveladasId || []).filter(x => x !== id); pzChips(l); save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; playGuarded(); pzCard(); }
   else if (act === 'pz-rever' && pz && player) { const p = l.paradas[pz.i]; pzClose(); player.seekTo(Math.max(0, p.t - 3), true); playGuarded(); }
   else if (act === 'pz-close') pzClose();
   else if (act === 'pz-seek' && player) { const p = l.paradas[+b.dataset.i]; pzClose(); player.seekTo(Math.max(0, p.t - 6), true); playGuarded(); }

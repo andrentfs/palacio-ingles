@@ -15,7 +15,7 @@ V1_KEY = 'palacio-ingles-v1'
 
 # Problemas reproduzidos e ainda não corrigidos neste ponto do histórico (falha esperada estrita).
 # Cada commit de correção tira o seu identificador daqui.
-PENDENTES = {'A5', 'A6', 'A8', 'A9', 'P2'}
+PENDENTES = {'A6', 'A8', 'A9', 'P2'}
 
 
 def aula_pronta_para_concluir(**kw):

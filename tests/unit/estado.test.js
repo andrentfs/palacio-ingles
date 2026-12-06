@@ -95,3 +95,13 @@ test('v2 com campos faltando é completado sem perder o resto', () => {
   assert.deepEqual(E.validar(estado), []);
   assert.equal(estado.aulas['1'].status, 'concluido');
 });
+
+test('apostas da v1 passam a valer pelo ID da pausa; o registro original fica', () => {
+  const { estado } = E.migrar(v1(), curso.legado, AGORA);
+  const a1 = estado.aulas['1'];
+  assert.deepEqual(a1.apostas, v1().aulas['1'].apostas);
+  assert.deepEqual(a1.apostasId, { 'a001-p1': 'ganha um S', 'a001-p2': '', 'a001-p3': 'has' });
+  assert.deepEqual(a1.reveladasId, ['a001-p1', 'a001-p2', 'a001-p3']);
+  const de_novo = E.migrar(estado, curso.legado, AGORA).estado;
+  assert.deepEqual(de_novo.aulas['1'], a1, 'idempotente');
+});

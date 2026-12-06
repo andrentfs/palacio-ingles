@@ -34,11 +34,12 @@
     return !!entrada.cartao && new Date(entrada.cartao.dueAt).getTime() <= agora.getTime();
   }
 
-  /** Cartões disponíveis agora, na ordem em que entram: vencidos (mais antigo primeiro), depois pendentes. */
-  function fila(estado, agora, limite = LIMITE_POR_SESSAO) {
+  /** Cartões disponíveis agora, na ordem em que entram: vencidos (mais antigo primeiro), depois pendentes.
+      `existe(aula)` filtra aulas que não estão mais no curso (o cartão fica guardado, fora da fila). */
+  function fila(estado, agora, limite = LIMITE_POR_SESSAO, existe = () => true) {
     const vencidos = [], pendentes = [];
     for (const [aula, ent] of Object.entries(estado.fsrs.cartoes)) {
-      if (!disponivel(ent, agora)) continue;
+      if (!existe(aula) || !disponivel(ent, agora)) continue;
       if (ent.pendente) pendentes.push({ aula: +aula, motivo: 'primeira', chave: ent.desde || '' });
       else vencidos.push({ aula: +aula, motivo: 'vencida', chave: ent.cartao.dueAt });
     }
@@ -47,14 +48,15 @@
   }
 
   /** Números para a tela: quantos agora, quantos só amanhã e o próximo horário marcado. */
-  function resumo(estado, agora) {
+  function resumo(estado, agora, existe = () => true) {
     let disponiveis = 0, aguardandoDia = 0, proxima = null;
-    for (const ent of Object.values(estado.fsrs.cartoes)) {
+    for (const [aula, ent] of Object.entries(estado.fsrs.cartoes)) {
+      if (!existe(aula)) continue;
       if (disponivel(ent, agora)) { disponiveis++; continue; }
       if (ent.pendente) { aguardandoDia++; continue; }
       if (ent.cartao && (!proxima || ent.cartao.dueAt < proxima)) proxima = ent.cartao.dueAt;
     }
-    return { disponiveis, aguardandoDia, proxima, total: Object.keys(estado.fsrs.cartoes).length };
+    return { disponiveis, aguardandoDia, proxima, total: Object.keys(estado.fsrs.cartoes).filter(existe).length };
   }
 
   /** Itens da aula que podem virar questão de revisão, com o tipo usado na prioridade. */

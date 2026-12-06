@@ -137,3 +137,13 @@ test('uma sessão vira no máximo uma linha do revlog', async () => {
   assert.equal(e.fsrs.revlog.length, 1);
   assert.equal(e.fsrs.revlog[0].sessao, 'sx1');
 });
+
+test('aula que não existe mais no curso fica fora da fila, mas o cartão continua guardado', () => {
+  const e = E.vazio();
+  E.marcarParaRevisao(e, 3, '2026-12-01'); E.marcarParaRevisao(e, 999, '2026-12-01');
+  const existe = id => +id !== 999;
+  const agora = new Date('2026-12-06T12:00:00Z');
+  assert.deepEqual(R.fila(e, agora, 10, existe), [{ aula: 3, motivo: 'primeira' }]);
+  assert.equal(R.resumo(e, agora, existe).total, 1);
+  assert.ok(e.fsrs.cartoes['999']);
+});
