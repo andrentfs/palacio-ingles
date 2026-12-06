@@ -112,3 +112,36 @@ test('migração guarda os erros legados já com IDs como linha de base (P2)', (
   assert.deepEqual(estado.legado.errosId, estado.erros);
   assert.equal(estado.legado.errosId[curso.legado['3:1']], 2);
 });
+
+test('B19: vínculos do histórico — ids, sessões, eventos citados, configuração e cartão', async () => {
+  const F = require('../../assets/core/fsrs.js'), R = require('../../assets/core/revisao.js');
+  const lib = require('../../' + F.CAMINHO_LIB);
+  const ag = await F.criarAgendador(lib);
+  assert.equal(E.hashConfig(ag.descricao.config), ag.descricao.configHash, 'o mesmo hash de fsrs.js');
+  // um progresso produzido pelo próprio fluxo é válido
+  const e = E.vazio(), t = '2026-12-06T13:00:00.000Z';
+  const s = R.iniciarCartao(1, ['a001-x1'], t, 's1', { 'a001-x1': 1 });
+  E.registrarEvento(e, { k: 'tentativa', t, q: 'a001-x1', aula: 1, ctx: 'revisao', sessao: 's1', ok: true, v: 1 });
+  R.tentar(s, 'a001-x1', true);
+  const saida = await ag.revisar(null, 3, new Date(t), 1);
+  R.aplicarRevisao(e, s, 3, saida, ag.descricao, t, null);
+  assert.deepEqual(E.validarCompleto(e), []);
+  const ruim = f => { const x = JSON.parse(JSON.stringify(e)); f(x); return E.validarCompleto(x); };
+  assert.match(ruim(x => x.eventos.push({ ...x.eventos[0] })).join(), /repetido/);
+  assert.match(ruim(x => x.fsrs.revlog.push(x.fsrs.revlog[0])).join(), /aplicada duas vezes/);
+  assert.match(ruim(x => { x.fsrs.revlog[0].eventos = ['e9']; }).join(), /não existe/);
+  assert.match(ruim(x => { x.eventos[0].sessao = 'outra'; }).join(), /outra sessão/);
+  assert.match(ruim(x => { x.fsrs.configs = {}; }).join(), /não guardada/);
+  assert.match(ruim(x => { const h = Object.keys(x.fsrs.configs)[0]; x.fsrs.configs[h].desiredRetention = 0.5; }).join(), /não confere/);
+  assert.match(ruim(x => { x.fsrs.revlog[0].questoes = [{ id: 'a001-x1', v: 'um' }]; }).join(), /versão inválida/);
+  assert.match(ruim(x => { x.fsrs.cartoes['1'].cartao.stability = 99; }).join(), /diferente do resultado/);
+  assert.match(ruim(x => { x.revisaoAtual = { ...s, id: 's1' }; }).join(), /já aplicada/);
+});
+
+test('B19: registrarEvento nunca repete id, nem quando o evento traz um id ou falta seq', () => {
+  const e = E.vazio(), t = '2026-12-06T13:00:00.000Z';
+  e.eventos = [{ id: 'e5', k: 'regra', t, aula: 1 }];       // progresso importado sem seq
+  const a = E.registrarEvento(e, { k: 'regra', t, aula: 1, id: 'e5' });
+  assert.equal(a.id, 'e6');
+  assert.deepEqual(E.validarCompleto({ ...e, aulas: {}, videos: {}, erros: {} }).filter(x => /eventos/.test(x)), []);
+});

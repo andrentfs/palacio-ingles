@@ -121,8 +121,10 @@
   function registrarEvento(e, ev) {
     if (!ev || !TIPOS_EVENTO.has(ev.k)) throw new Error(`evento desconhecido: ${ev && ev.k}`);
     if (!ISO(ev.t)) throw new Error('evento sem instante válido');
-    e.seq = (Number.isInteger(e.seq) ? e.seq : e.eventos.length) + 1;
-    const comId = { id: `e${e.seq}`, ...ev };
+    // o id nunca repete: parte do maior já usado (um progresso importado pode não ter `seq`)
+    const maior = e.eventos.reduce((m, x) => { const n = x && /^e(\d+)$/.exec(x.id); return n ? Math.max(m, +n[1]) : m; }, 0);
+    e.seq = Math.max(Number.isInteger(e.seq) ? e.seq : e.eventos.length, maior) + 1;
+    const comId = { ...ev, id: `e${e.seq}` };
     e.eventos.push(comId);
     return comId;
   }
@@ -187,6 +189,80 @@
     if (![1, 2, 3, 4].includes(r.nota)) p.push('nota inválida');
     return p;
   }
+  /* Hash do JSON com chaves ordenadas (o mesmo de fsrs.js), para conferir a configuração. */
+  function hashConfig(v) {
+    const est = x => Array.isArray(x) ? `[${x.map(est).join(',')}]` : (x && typeof x === 'object' ? `{${Object.keys(x).sort().map(k => `${JSON.stringify(k)}:${est(x[k])}`).join(',')}}` : JSON.stringify(x));
+    const t = est(v); let h = 0x811c9dc5;
+    for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(16).padStart(8, '0');
+  }
+
+  /** Vínculos entre eventos, sessões, revlog, configurações e cartões (segunda auditoria, B19). */
+  function problemasVinculos(e) {
+    const p = [], eventos = Array.isArray(e.eventos) ? e.eventos.filter(OBJ) : [];
+    const porId = new Map();
+    const comId = eventos.filter(ev => ev.id !== undefined);
+    if (comId.length && comId.length !== eventos.length) p.push('eventos: alguns têm id e outros não');
+    let anterior = 0;
+    for (const ev of comId) {
+      const m = typeof ev.id === 'string' && /^e(\d+)$/.exec(ev.id);
+      if (!m) { p.push(`eventos: id ${String(ev.id).slice(0, 20)} inválido`); continue; }
+      if (porId.has(ev.id)) p.push(`eventos: id ${ev.id} repetido`);
+      else if (+m[1] <= anterior) p.push(`eventos: ${ev.id} fora de ordem`);
+      porId.set(ev.id, ev); anterior = Math.max(anterior, +m[1]);
+      if (ev.v !== undefined && ev.v !== null && !INT(ev.v, 1)) p.push(`eventos: ${ev.id} com versão inválida`);
+      if (ev.sessao !== undefined && typeof ev.sessao !== 'string') p.push(`eventos: ${ev.id} com sessão inválida`);
+    }
+    if (Number.isInteger(e.seq) && e.seq < anterior) p.push('seq menor que o maior id de evento');
+    const fs = OBJ(e.fsrs) ? e.fsrs : {}, revlog = Array.isArray(fs.revlog) ? fs.revlog.filter(OBJ) : [];
+    const sessoes = new Set(), ultimo = {};
+    revlog.forEach((r, i) => {
+      const onde = `fsrs.revlog[${i}]`;
+      if (r.sessao !== undefined) {
+        if (typeof r.sessao !== 'string' || !r.sessao) p.push(`${onde}: sessão inválida`);
+        else if (sessoes.has(r.sessao)) p.push(`${onde}: sessão ${r.sessao} aplicada duas vezes`);
+        else sessoes.add(r.sessao);
+      }
+      if (r.eventos !== undefined) {
+        if (!Array.isArray(r.eventos)) p.push(`${onde}: eventos não é lista`);
+        else for (const id of r.eventos) {
+          const ev = porId.get(id);
+          if (!ev) p.push(`${onde}: cita o evento ${String(id).slice(0, 20)}, que não existe`);
+          else if (ev.sessao !== undefined && ev.sessao !== r.sessao) p.push(`${onde}: o evento ${id} é de outra sessão`);
+          else if (ev.aula !== undefined && ev.aula !== r.aula) p.push(`${onde}: o evento ${id} é de outra aula`);
+        }
+      }
+      if (r.questoes !== undefined) {
+        if (!Array.isArray(r.questoes)) p.push(`${onde}: questões não é lista`);
+        else for (const q of r.questoes) {
+          const id = OBJ(q) ? q.id : q, v = OBJ(q) ? q.v : null;
+          if (typeof id !== 'string') p.push(`${onde}: questão sem id`);
+          if (v !== null && v !== undefined && !INT(v, 1)) p.push(`${onde}: questão ${id} com versão inválida`);
+        }
+      }
+      if (r.agendador !== undefined && r.agendador !== null) {
+        const a = r.agendador;
+        if (!OBJ(a) || typeof a.versao !== 'string' || typeof a.configHash !== 'string') p.push(`${onde}: agendador incompleto`);
+        else {
+          const cfg = OBJ(fs.configs) ? fs.configs[a.configHash] : undefined;
+          if (!OBJ(cfg)) p.push(`${onde}: configuração ${a.configHash} não guardada`);
+          else if (hashConfig(cfg) !== a.configHash) p.push(`${onde}: configuração ${a.configHash} não confere com o hash`);
+        }
+      }
+      if (INT(r.aula, 1) && OBJ(r.depois) && ISO(r.t) && (!ultimo[r.aula] || r.t >= ultimo[r.aula].t)) ultimo[r.aula] = r;
+    });
+    if (OBJ(fs.configs)) for (const [h, c] of Object.entries(fs.configs)) if (!OBJ(c) || hashConfig(c) !== h) p.push(`fsrs.configs.${h}: não confere com o hash`);
+    // o cartão é um cache do revlog: precisa ser o resultado da última revisão daquela aula
+    const cartoes = OBJ(fs.cartoes) ? fs.cartoes : {};
+    for (const [aula, r] of Object.entries(ultimo)) {
+      const c = cartoes[aula];
+      if (!OBJ(c) || !OBJ(c.cartao)) p.push(`fsrs.cartoes.${aula}: falta o cartão da última revisão`);
+      else if (JSON.stringify(c.cartao) !== JSON.stringify(r.depois)) p.push(`fsrs.cartoes.${aula}: diferente do resultado da última revisão`);
+    }
+    if (OBJ(e.revisaoAtual) && e.revisaoAtual.id && sessoes.has(e.revisaoAtual.id)) p.push('revisaoAtual: sessão já aplicada no revlog');
+    return p;
+  }
+
   function problemasSessao(x) {
     if (x === null || x === undefined) return [];
     if (!OBJ(x)) return ['não é um objeto'];
@@ -217,6 +293,7 @@
       if (e.fsrs.configs !== undefined && !OBJ(e.fsrs.configs)) p.push('fsrs.configs inválido');
     }
     problemasSessao(e.revisaoAtual).forEach(x => p.push(`revisaoAtual: ${x}`));
+    if (!p.length) p.push(...problemasVinculos(e));
     return p;
   }
 
@@ -254,5 +331,5 @@
     return e.fsrs.cartoes[k];
   }
 
-  return { VERSAO, vazio, versaoDe, completar, migrar, validar, validarCompleto, sanear, registrarEvento, marcarParaRevisao, ISO };
+  return { VERSAO, vazio, versaoDe, completar, migrar, validar, validarCompleto, problemasVinculos, hashConfig, sanear, registrarEvento, marcarParaRevisao, ISO };
 });
