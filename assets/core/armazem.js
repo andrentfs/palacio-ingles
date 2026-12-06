@@ -1,6 +1,6 @@
 /* Palácio do Inglês — armazém: persistência do progresso, separada da lógica pedagógica.
-   Recebe o `storage` (localStorage no navegador, um falso nos testes), então trocar por
-   IndexedDB muda só este arquivo (ADR 0009).
+   Recebe o `storage` (localStorage no navegador, um falso nos testes). A API é síncrona de
+   propósito; trocar por IndexedDB (assíncrono) muda este arquivo e o `save()` do app (ADR 0009).
 
    Chaves:
    - 'palacio-ingles-v2'      documento atual: {formato, rev, gravadoEm, v1Visto, estado}
@@ -31,7 +31,11 @@
   const PREFIXO_CORROMPIDO = 'palacio-corrompido-';
   const PREFIXO_NAO_GRAVADO = 'palacio-nao-gravado-';
   const FORMATO = 'palacio/2';
-  const AVISO_TAMANHO = 3_000_000;   // caracteres; o limite comum do localStorage é ~5 milhões
+  // Aviso de crescimento. O limite comum do localStorage é ~5 milhões de caracteres por site, e
+  // as cópias de segurança (backup anterior, backup v1, cópias guardadas) ocupam o mesmo espaço:
+  // o aviso vem cedo o bastante para ainda caber um backup do tamanho do documento (ADR 0009).
+  const AVISO_TAMANHO = 1_500_000;   // só o documento principal
+  const AVISO_TOTAL = 3_000_000;     // tudo o que é do Palácio neste navegador
 
   function motivoDe(err) {
     if (!err) return 'desconhecido';
@@ -61,6 +65,16 @@
       try { const t = storage.getItem(k); return t === null ? { status: 'ausente' } : { status: 'ok', texto: t }; }
       catch (e) { return { status: 'erro', erro: String(e && e.message || e) }; }
     }
+    function ocupado() {
+      let n = 0;
+      try {
+        for (let i = 0; i < storage.length; i++) {
+          const k = storage.key(i);
+          if (k && k.startsWith('palacio-')) { const t = storage.getItem(k); n += k.length + (t ? t.length : 0); }
+        }
+      } catch (e) { /* sem listagem: conta só o que dá */ }
+      return n;
+    }
     function escrever(k, texto) {
       if (!storage) return { ok: false, motivo: 'indisponivel' };
       try { storage.setItem(k, texto); return { ok: true, bytes: texto.length }; }
@@ -69,7 +83,7 @@
     const envelope = (estado, r) => ({ formato: FORMATO, rev: r, autor: id, gravadoEm: agora(), v1Visto, estado });
 
     return {
-      CHAVE, CHAVE_V1, BACKUP_V1, BACKUP_ANTERIOR, PREFIXO_CORROMPIDO, PREFIXO_NAO_GRAVADO, FORMATO, AVISO_TAMANHO,
+      CHAVE, CHAVE_V1, BACKUP_V1, BACKUP_ANTERIOR, PREFIXO_CORROMPIDO, PREFIXO_NAO_GRAVADO, FORMATO, AVISO_TAMANHO, AVISO_TOTAL,
       ler, escrever, id,
       revisao: () => rev,
       definirRevisao(r) { rev = r; },
@@ -77,6 +91,9 @@
       definirV1Visto(h) { v1Visto = h; },
       /** O documento principal está ilegível e já foi copiado: pode ser substituído (só este texto). */
       aceitarIlegivel(texto) { ilegivelAceito = hashTexto(texto); },
+
+      /** Caracteres ocupados por todas as chaves do Palácio (documento, backups e cópias). */
+      ocupado,
 
       /** Grava se ninguém gravou desde a revisão conhecida. Nunca sobrescreve um documento que não entende. */
       gravar(estado) {
@@ -94,7 +111,8 @@
         const w = escrever(CHAVE, texto);
         if (!w.ok) return w;
         rev = revAtual + 1; ilegivelAceito = null;
-        return { ok: true, rev, bytes: texto.length, grande: texto.length > AVISO_TAMANHO };
+        const total = texto.length > AVISO_TAMANHO / 3 ? ocupado() : texto.length;   // só soma as cópias quando já é grande
+        return { ok: true, rev, bytes: texto.length, total, grande: texto.length > AVISO_TAMANHO || total > AVISO_TOTAL };
       },
 
       /** O que fazer com uma mudança feita por outra aba na chave principal:
@@ -211,5 +229,5 @@
     return { estado: s.estado, origem: 'v1', migrou: r.migrou, modo: 'normal', motivo: null, avisos, brutos, v1Alterado: null, precisaGravar: true };
   }
 
-  return { criarArmazem, carregar, motivoDe, hashTexto, CHAVE, CHAVE_V1, BACKUP_V1, BACKUP_ANTERIOR, PREFIXO_CORROMPIDO, PREFIXO_NAO_GRAVADO, FORMATO };
+  return { criarArmazem, carregar, motivoDe, hashTexto, CHAVE, CHAVE_V1, BACKUP_V1, BACKUP_ANTERIOR, PREFIXO_CORROMPIDO, PREFIXO_NAO_GRAVADO, FORMATO, AVISO_TAMANHO, AVISO_TOTAL };
 });

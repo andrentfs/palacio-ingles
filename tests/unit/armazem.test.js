@@ -189,3 +189,20 @@ test('cópias nunca se sobrescrevem e podem ser listadas', () => {
   assert.deepEqual(arm.listar(A.PREFIXO_NAO_GRAVADO).map(k => st.m.get(k)), ['um', 'dois']);
 });
 
+
+test('aviso de crescimento vem cedo o bastante para caber um backup do mesmo tamanho (P2/ADR 0009)', () => {
+  assert.ok(A.AVISO_TAMANHO * 2 + 500_000 < 5_000_000, 'documento + backup anterior + margem cabem no limite comum');
+  const pequeno = A.criarArmazem(storageFalso());
+  const e = E.vazio();
+  assert.equal(pequeno.gravar(e).grande, false);
+  // documento pequeno, mas cópias guardadas já ocupam muito: o total também avisa
+  const cheio = storageFalso({ 'palacio-backup-anterior': 'x'.repeat(A.AVISO_TOTAL) });
+  const arm = A.criarArmazem(cheio);
+  e.eventos = Array.from({ length: 5000 }, (_, i) => ({ id: `e${i + 1}`, k: 'tentativa', t: AGORA, q: 'a001-x1', aula: 1, ctx: 'aula', ok: true }));
+  const r = arm.gravar(e);
+  assert.ok(r.ok && r.bytes > A.AVISO_TAMANHO / 3 && r.bytes < A.AVISO_TAMANHO);
+  assert.equal(r.grande, true);
+  e.eventos = Array.from({ length: 16000 }, (_, i) => ({ id: `e${i + 1}`, k: 'tentativa', t: AGORA, q: 'a001-x1', aula: 1, ctx: 'aula', ok: true }));
+  const r2 = A.criarArmazem(storageFalso()).gravar(e);
+  assert.ok(r2.bytes > A.AVISO_TAMANHO && r2.grande, 'só o documento já passou do aviso');
+});
