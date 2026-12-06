@@ -77,6 +77,7 @@ def chunks(W, cuts=()):
     for a, b, t in out:
         cut_before = max([c for c in cuts if c <= a + 0.05] or [-1])
         show = max(a - LEAD, prev_end + 0.05, cut_before, 0)       # nunca antes de uma pausa que vem antes dela
+        b = min(b, a + 0.6 * len(t.split()) + 1.5)              # não fica parada na tela durante música ou silêncio
         res.append([round(show, 2), round(a, 2), round(max(b, a + 0.8), 2), t]); prev_end = b
     return res
 
