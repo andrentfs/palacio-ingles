@@ -13,7 +13,7 @@ from conftest import falha_gravacao
 from test_revisao import ITENS, TEXTO_V1, V1, MANHA, responder, questao_atual, proxima
 from test_auditoria import aula_pronta_para_concluir, concluir, esperar
 
-PENDENTES = {'B9', 'B11', 'B12', 'B13', 'B15', 'B19'}
+PENDENTES = {'B11', 'B12', 'B13', 'B15', 'B19'}
 
 # A aba "atrasada" não recebe nenhum aviso de outra aba (eventos de storage e BroadcastChannel
 # bloqueados) e, no código em localStorage, lê o documento principal como estava quando abriu

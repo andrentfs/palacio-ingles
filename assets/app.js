@@ -1113,8 +1113,8 @@ function copiasGuardadasHTML() {
    A regra da aula só aparece depois das perguntas, ou se o aluno pedir (e então conta como ajuda). */
 const RV = () => P.revisao;
 const aulaExiste = id => BYID.has(+id);
-const REV = { fb: null, pick: [], tentadas: [], tr: null, resultado: null, naoSalvo: null, ocupado: false, erro: null, feitas: 0, foco: null, anunciado: null };
-function reiniciarRevisaoEmMemoria() { Object.assign(REV, { fb: null, pick: [], tentadas: [], tr: null, resultado: null, naoSalvo: null, erro: null }); }
+const REV = { fb: null, pick: [], tentadas: [], tr: null, rascunho: null, resultado: null, naoSalvo: null, ocupado: false, erro: null, feitas: 0, foco: null, anunciado: null };
+function reiniciarRevisaoEmMemoria() { Object.assign(REV, { fb: null, pick: [], tentadas: [], tr: null, rascunho: null, resultado: null, naoSalvo: null, erro: null }); }
 let AGENDADOR = null;
 function agendador() {
   if (!AGENDADOR) AGENDADOR = P.fsrs.carregarNoNavegador(document).then(lib => P.fsrs.criarAgendador(lib)).catch(e => { AGENDADOR = null; throw e; });
@@ -1190,6 +1190,9 @@ function renderRevisar() {
     if (!REV.erro) finalizarCartao();
     return;
   }
+  // rascunho: o que está no campo continua lá depois de abrir ajuda, regra ou de uma atualização da tela
+  const campo = $('#ans'), atual = $('#rvcard');
+  if (campo && !campo.disabled && atual && atual.dataset.sessao === String(sx.id) && atual.dataset.q === q) REV.rascunho = { sessao: sx.id, q, texto: campo.value };
   app.innerHTML = cartaoHTML(sx, q);
   focarRevisao();
   const fb = $('#rvfb'), chave = fb ? `${sx.id}|${q}|${sx.regs[q].tentativas.length}|${REV.fb && REV.fb.res}` : null;
@@ -1236,7 +1239,8 @@ function cartaoHTML(sx, q) {
   const { ex: e } = getEx(q), reg = sx.regs[q], pos = sx.questoes.indexOf(q), fb = REV.fb, final = !!(fb && fb.final);
   const dis = final ? 'disabled' : '';
   // depois de uma tentativa errada o campo mantém o que o aluno escreveu, para ele corrigir
-  const digitado = final ? fb.given : (fb && REV.tentadas.length ? REV.tentadas[REV.tentadas.length - 1] : null);
+  const rascunho = REV.rascunho && REV.rascunho.sessao === sx.id && REV.rascunho.q === q ? REV.rascunho.texto : null;
+  const digitado = final ? fb.given : (rascunho != null ? rascunho : (fb && REV.tentadas.length ? REV.tentadas[REV.tentadas.length - 1] : null));
   let body = '';
   if (e.tipo === 'lacuna') {
     const [x, y] = e.frase.split('___');
@@ -1272,7 +1276,7 @@ function cartaoHTML(sx, q) {
        <button class="btn ghost" data-act="rv-skip">Pular</button>
        ${sx.regraVista ? '' : '<button class="btn ghost" data-act="rv-regra">Não lembro: mostrar a regra</button>'}`;
   return `${topo}<section class="band"><div class="wrap">
-    <div class="panel" id="rvcard" data-q="${esc(q)}">
+    <div class="panel" id="rvcard" data-q="${esc(q)}" data-sessao="${esc(sx.id)}" data-v="${esc(e.v || '')}">
       <div class="pbar"><span><b>Pergunta ${pos + 1} de ${sx.questoes.length}</b></span><span class="small muted">${reg.tentativas.length ? `${reg.tentativas.length}ª tentativa feita` : 'primeira tentativa'}</span></div>
       <div class="meter"><i style="width:${(pos + (final ? 1 : 0)) / sx.questoes.length * 100}%"></i></div>
       <div class="ex">
@@ -1313,7 +1317,7 @@ async function revAcao(act, b) {
   if (act === 'rv-retry') { REV.erro = null; render(); return; }
   if (act === 'rv-salvar') { if (await save()) { REV.resultado = REV.naoSalvo; REV.naoSalvo = null; REV.feitas++; } render(); return; }
   if (!sx) return;
-  if (act === 'rv-next') { REV.fb = null; REV.tentadas = []; REV.pick = []; REV.tr = null; render(); window.scrollTo(0, 0); return; }
+  if (act === 'rv-next') { REV.fb = null; REV.tentadas = []; REV.pick = []; REV.tr = null; REV.rascunho = null; render(); window.scrollTo(0, 0); return; }
   if (act === 'rv-contest' && REV.fb) {
     const q = REV.fb.q, res = RV().contestar(sx, q);
     const ev = [...ST.eventos].reverse().find(x => x.k === 'tentativa' && x.q === q && x.ctx === 'revisao'); if (ev) { ev.ok = true; ev.contestada = true; }
@@ -1321,6 +1325,12 @@ async function revAcao(act, b) {
   }
   const q = RV().atual(sx); if (!q || (REV.fb && REV.fb.final)) return;
   const { ex: e } = getEx(q);
+  // a ação vale só para a tela da sessão, questão e versão atuais (a tela pode ter ficado para trás
+  // depois de uma atualização vinda de outra aba ou de uma troca do progresso)
+  const card = $('#rvcard');
+  if (!card || card.dataset.sessao !== String(sx.id) || card.dataset.q !== q || card.dataset.v !== String(e.v || '')) {
+    toast('A tela estava desatualizada e foi recarregada. Nada foi registrado.'); render(); return;
+  }
   if (act === 'rv-opt') { REV.foco = { tipo: 'opt' }; rvResponder(b.dataset.v); }
   else if (act === 'rv-check') {
     if (e.tipo === 'ordem') { if (REV.pick.length < e.palavras.length) return toast('Use todas as palavras.'); rvResponder(REV.pick.map(k => e.palavras[k]).join(' ')); }
