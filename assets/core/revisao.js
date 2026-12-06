@@ -1,0 +1,146 @@
+/* Palácio do Inglês — revisão: o que revisar hoje, quais questões usar e o andamento
+   de um cartão. Funções puras; quem grava é o app.
+
+   Fluxo de um cartão (uma aula):
+   1. o aluno vê só o ponto do palácio (dia, móvel, título) — a regra NÃO aparece;
+   2. responde N questões da aula; cada uma tem até 2 tentativas, pode pular, e pode
+      pedir para ver a regra (o que marca as respostas seguintes como assistidas);
+   3. com todas resolvidas, a nota sai de classificar.js e vai uma vez para o FSRS;
+   4. só então a cena e a regra são mostradas.
+   Um cartão é atualizado no máximo uma vez por revisão. Ele volta no mesmo dia só se o
+   próprio FSRS marcar (reaprendizagem após "Errei").
+
+   Disponível para revisão:
+   - cartão revisado antes: quando o horário calculado pelo FSRS chegou (sem arredondar);
+   - cartão pendente (aula concluída, nunca avaliada): a partir do dia local seguinte ao
+     da conclusão. Revisar minutos depois de estudar não mede retenção (ADR 0009). */
+(function (raiz, nome, fabrica) {
+  const m = fabrica(raiz);
+  if (typeof module === 'object' && module.exports) module.exports = m;
+  else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
+})(typeof globalThis !== 'undefined' ? globalThis : this, 'revisao', function (raiz) {
+  const dep = n => (typeof module === 'object' && module.exports) ? require(`./${n}.js`) : raiz.Palacio[n];
+  const tempo = dep('tempo');
+  const classificar = dep('classificar');
+
+  const QUESTOES_POR_CARTAO = 3;
+  const LIMITE_POR_SESSAO = 10;
+  // questões que exigem produzir a resposta vêm primeiro
+  const PRIORIDADE = { traduzir: 0, erro: 1, lacuna: 2, ditado: 3, escolha: 4, pausa: 5, ordem: 6 };
+
+  function disponivel(entrada, agora) {
+    if (!entrada) return false;
+    if (entrada.pendente) return !entrada.desde || entrada.desde < tempo.diaLocal(agora);
+    return !!entrada.cartao && new Date(entrada.cartao.dueAt).getTime() <= agora.getTime();
+  }
+
+  /** Cartões disponíveis agora, na ordem em que entram: vencidos (mais antigo primeiro), depois pendentes. */
+  function fila(estado, agora, limite = LIMITE_POR_SESSAO) {
+    const vencidos = [], pendentes = [];
+    for (const [aula, ent] of Object.entries(estado.fsrs.cartoes)) {
+      if (!disponivel(ent, agora)) continue;
+      if (ent.pendente) pendentes.push({ aula: +aula, motivo: 'primeira', chave: ent.desde || '' });
+      else vencidos.push({ aula: +aula, motivo: 'vencida', chave: ent.cartao.dueAt });
+    }
+    const ord = (a, b) => (a.chave < b.chave ? -1 : a.chave > b.chave ? 1 : a.aula - b.aula);
+    return [...vencidos.sort(ord), ...pendentes.sort(ord)].slice(0, limite).map(({ aula, motivo }) => ({ aula, motivo }));
+  }
+
+  /** Números para a tela: quantos agora, quantos só amanhã e o próximo horário marcado. */
+  function resumo(estado, agora) {
+    let disponiveis = 0, aguardandoDia = 0, proxima = null;
+    for (const ent of Object.values(estado.fsrs.cartoes)) {
+      if (disponivel(ent, agora)) { disponiveis++; continue; }
+      if (ent.pendente) { aguardandoDia++; continue; }
+      if (ent.cartao && (!proxima || ent.cartao.dueAt < proxima)) proxima = ent.cartao.dueAt;
+    }
+    return { disponiveis, aguardandoDia, proxima, total: Object.keys(estado.fsrs.cartoes).length };
+  }
+
+  /** Itens da aula que podem virar questão de revisão, com o tipo usado na prioridade. */
+  function itensDa(aula, { semAudio } = {}) {
+    const ex = (aula.exercicios || []).map(e => ({ id: e.id, tipo: e.tipo, item: e }));
+    const pz = (aula.paradas || []).map(p => ({ id: p.id, tipo: 'pausa', item: p }));
+    return [...ex, ...pz].filter(x => x.id && !(semAudio && x.tipo === 'ditado'));
+  }
+
+  /**
+   * Escolhe as questões da revisão, de forma determinística:
+   * mais erros (legado + eventos) primeiro, depois as vistas há mais tempo (ou nunca),
+   * depois as de produção, depois o ID.
+   */
+  function escolherQuestoes(aula, estado, opcoes = {}) {
+    const n = opcoes.n || QUESTOES_POR_CARTAO;
+    const visto = {}, errosEv = {};
+    for (const ev of estado.eventos) {
+      if (ev.k !== 'tentativa' && ev.k !== 'pulou') continue;
+      if (!visto[ev.q] || ev.t > visto[ev.q]) visto[ev.q] = ev.t;
+      if (ev.k === 'pulou' || ev.ok === false) errosEv[ev.q] = (errosEv[ev.q] || 0) + 1;
+    }
+    const erros = id => (estado.erros[id] || 0) + (errosEv[id] || 0);
+    return itensDa(aula, opcoes)
+      .sort((a, b) => erros(b.id) - erros(a.id)
+        || (visto[a.id] || '').localeCompare(visto[b.id] || '')
+        || PRIORIDADE[a.tipo] - PRIORIDADE[b.tipo]
+        || a.id.localeCompare(b.id))
+      .slice(0, n)
+      .map(x => x.id);
+  }
+
+  /** Sessão de um cartão, guardada em estado.revisaoAtual para sobreviver a recarregamentos. */
+  function iniciarCartao(aulaId, questoes, agoraIso) {
+    const regs = {};
+    for (const q of questoes) regs[q] = { tentativas: [], pulou: false, ajuda: false };
+    return { aula: aulaId, questoes: [...questoes], regs, regraVista: false, iniciada: agoraIso };
+  }
+
+  /** Ajuda numa questão (tradução aberta): as tentativas seguintes dela contam como assistidas. */
+  function marcarAjuda(sessao, q) { sessao.regs[q].ajuda = true; }
+  /** "Não lembro: mostrar a regra": vale para todas as questões ainda não resolvidas. */
+  function marcarRegra(sessao) { sessao.regraVista = true; }
+
+  function tentar(sessao, q, ok) {
+    const r = sessao.regs[q];
+    if (!r || classificar.resolvida(r)) throw new Error(`questão já resolvida ou desconhecida: ${q}`);
+    r.tentativas.push({ ok: !!ok, assistida: !!(r.ajuda || sessao.regraVista) });
+    return classificar.resultadoQuestao(r);
+  }
+
+  /** "Minha resposta também estava certa": vale só para a última tentativa registrada. */
+  function contestar(sessao, q) {
+    const r = sessao.regs[q], t = r && r.tentativas[r.tentativas.length - 1];
+    if (!t || t.ok) return classificar.resultadoQuestao(r);
+    t.ok = true;
+    return classificar.resultadoQuestao(r);
+  }
+
+  function pular(sessao, q) {
+    const r = sessao.regs[q];
+    if (!r || classificar.resolvida(r)) throw new Error(`questão já resolvida ou desconhecida: ${q}`);
+    r.pulou = true;
+  }
+
+  const atual = sessao => sessao.questoes.find(q => !classificar.resolvida(sessao.regs[q])) || null;
+  const resultados = sessao => sessao.questoes.map(q => classificar.resultadoQuestao(sessao.regs[q]));
+  const nota = sessao => classificar.notaCartao(resultados(sessao));
+
+  /** Uma sessão de cartão começada num dia local anterior não é retomada: as tentativas ficam
+      como evidência, mas o cartão não recebe nota. */
+  const expirou = (sessao, agora) => tempo.diaLocal(sessao.iniciada) !== tempo.diaLocal(agora);
+
+  /** Guarda o resultado de uma revisão no estado: cartão novo e linha completa no revlog. */
+  function aplicarRevisao(estado, sessao, notaFsrs, saida, modelo, agoraIso) {
+    estado.fsrs.cartoes[String(sessao.aula)] = { cartao: saida.cartao, atualizadoEm: agoraIso };
+    estado.fsrs.revlog.push({
+      aula: sessao.aula, t: agoraIso, nota: notaFsrs, modelo,
+      questoes: sessao.questoes, resultados: resultados(sessao), regraVista: sessao.regraVista,
+      antes: saida.log, depois: saida.cartao,
+    });
+  }
+
+  return {
+    QUESTOES_POR_CARTAO, LIMITE_POR_SESSAO, PRIORIDADE,
+    disponivel, fila, resumo, itensDa, escolherQuestoes,
+    iniciarCartao, marcarAjuda, marcarRegra, tentar, contestar, pular, atual, resultados, nota, expirou, aplicarRevisao,
+  };
+});
