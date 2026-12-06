@@ -450,3 +450,16 @@ def test_B19_importacao_rejeita_historico_incoerente(pagina, defeito):
     p.wait_for_function("document.querySelector('#toast').textContent.length > 0")
     assert 'importado' not in p.inner_text('#toast'), defeito
     assert CONCLUIDAS(pg.estado()) == {'1'}
+
+
+# ---------------------------------------------------------------- B20 — mesmo corretor na prática e na revisão (P2)
+
+def test_B20_lacuna_errada_pode_ser_contestada_na_pratica_como_na_revisao(pagina):
+    pg = pagina(estado={'aulas': {'3': {'viu': True, 'status': 'pendente', 'voz': {}}}, 'videos': {}, 'erros': {}})
+    p = pg.abrir('aula-3')
+    p.wait_for_selector('.ex')
+    assert 'Complete' in p.inner_text('.ex'), 'a primeira questão da aula 3 é uma lacuna'
+    p.fill('#ans', 'one')                    # sinônimo plausível que o gabarito não lista
+    p.click('[data-act=check]')
+    p.wait_for_selector('.fb.no')
+    assert p.locator('[data-act=mine-ok]').count(), 'a revisão aceita contestar lacuna; a prática não'

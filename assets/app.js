@@ -774,11 +774,13 @@ function expected(e) {
   if (e.tipo === 'ditado') return e.en;
   return e.resposta[0];
 }
+/* Um corretor só para a prática e a revisão (segunda auditoria): mesma resposta, mesmo veredito,
+   e os mesmos tipos podem ser contestados ('minha resposta também estava certa'). */
+const CONTESTAVEIS = ['traduzir', 'erro', 'ditado', 'lacuna'];
+const COMPARA_PALAVRAS = ['erro', 'traduzir', 'ditado'];
 function checkAnswer(ref, e, given) {
-  if (e.tipo === 'escolha' || e.tipo === 'cena' || e.tipo === 'parada') return given === e.resposta;
-  if (e.tipo === 'ordem') { const p = orderPick[ref] || []; return p.length === e.palavras.length && p.every((k, n) => e.palavras[k] === e.palavras[n]); }
-  if (e.tipo === 'ditado') return sameText(given, e.en);
-  return e.resposta.some(r => sameText(given, r));
+  if (e.tipo === 'ordem') { const p = orderPick[ref] || []; return p.length === e.palavras.length && confere(e, p.map(k => e.palavras[k]).join(' ')); }
+  return confere(e, given);
 }
 const TIPO = { lacuna: 'Complete', escolha: 'Escolha', ordem: 'Monte a frase', erro: 'Ache o erro', traduzir: 'Traduza', ditado: 'Ouça e escreva', cena: 'Revisão do palácio', parada: 'Pergunta do vídeo' };
 
@@ -820,10 +822,10 @@ function stepPractice(l, s) {
   }
   let fb = '';
   if (a) {
-    const diff = !a.ok && ['erro', 'traduzir', 'ditado'].includes(e.tipo) && a.given ? `<div class="small" style="margin-top:4px">${compareWords(expected(e), a.given).html}</div>` : '';
+    const diff = !a.ok && COMPARA_PALAVRAS.includes(e.tipo) && a.given ? `<div class="small" style="margin-top:4px">${compareWords(expected(e), a.given).html}</div>` : '';
     fb = `<div class="fb ${a.ok ? 'ok' : 'no'}">${a.ok ? '<b>Correto!</b>' : `<b>Ainda não.</b> Resposta: <b>${esc(expected(e))}</b>${/[.?!]$/.test(expected(e)) ? '' : '.'}`} ${esc(e.explica)}${diff}
       ${!a.ok ? '<div class="small" style="margin-top:6px">Esse exercício volta no fim da rodada.</div>' : ''}</div>
-      ${!a.ok && ['traduzir', 'erro', 'ditado'].includes(e.tipo) ? '<button class="btn ghost small" data-act="mine-ok" style="margin-top:8px">Minha resposta também estava certa</button>' : ''}`;
+      ${!a.ok && CONTESTAVEIS.includes(e.tipo) ? '<button class="btn ghost small" data-act="mine-ok" style="margin-top:8px">Minha resposta também estava certa</button>' : ''}`;
   }
   return `<div class="panel">
     <div class="pbar"><span><b>Exercício ${Math.min(s.pos + 1, total)} de ${total}</b>${total > META_EX ? ' (com repetições)' : ''}</span><span class="small muted">${s.primeira} acertos de primeira</span></div>
@@ -1278,7 +1280,7 @@ function cartaoHTML(sx, q) {
   let fbHTML = '';
   if (fb && !fb.final) fbHTML = '<div class="fb no" id="rvfb"><b>Ainda não.</b> Tente de novo: a resposta só aparece depois.</div>';
   if (fb && fb.final) {
-    const diff = !fb.ok && fb.given && ['erro', 'traduzir', 'ditado'].includes(e.tipo) ? `<div class="small" style="margin-top:4px">${compareWords(expected(e), fb.given).html}</div>` : '';
+    const diff = !fb.ok && fb.given && COMPARA_PALAVRAS.includes(e.tipo) ? `<div class="small" style="margin-top:4px">${compareWords(expected(e), fb.given).html}</div>` : '';
     fbHTML = `<div class="fb ${fb.ok ? 'ok' : 'no'}" id="rvfb"><b>${NOME_RES[fb.res] || ''}.</b> ${fb.ok ? '' : `Resposta: <b>${esc(expected(e))}</b>`}${diff}</div>
       ${fb.contestavel ? '<button class="btn ghost small" data-act="rv-contest" style="margin-top:8px">Minha resposta também estava certa</button>' : ''}`;
   }
@@ -1319,7 +1321,7 @@ function rvResponder(given) {
   const res = RV().tentar(sx, q, ok);
   evidencia({ k: 'tentativa', q, aula: src.id, ctx: 'revisao', sessao: sx.id, n: sx.regs[q].tentativas.length, ok, assist: !!ajuda, ajuda, v: e.v || null });
   if (res === 'pendente') { REV.tentadas.push(given); REV.pick = []; REV.fb = { q, final: false }; }
-  else REV.fb = { q, final: true, ok, res, given, contestavel: !ok && ['traduzir', 'erro', 'ditado', 'lacuna'].includes(e.tipo) };
+  else REV.fb = { q, final: true, ok, res, given, contestavel: !ok && CONTESTAVEIS.includes(e.tipo) };
   save(); render();
 }
 
