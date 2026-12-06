@@ -12,7 +12,7 @@ from test_revisao import TEXTO_V1, MANHA, responder, questao_atual, proxima
 from test_auditoria import esperar
 from test_auditoria2 import ESTADO_A, ESTADO_B, CONCLUIDAS
 
-PENDENTES = {'C2', 'C3', 'C4', 'C5', 'C6'}
+PENDENTES = {'C3', 'C4', 'C5', 'C6'}
 
 # outra conexão ao mesmo banco confirma uma gravação: a próxima gravação desta aba é um conflito
 OUTRA_ABA_GRAVA = """async () => {
@@ -388,3 +388,19 @@ def test_R_invariantes_do_banco_em_sequencias_aleatorias_com_falhas(pagina):
     }""")
     assert r['erros'] == [], r['erros']
     assert r['modelo']['principal'] and r['modelo']['principal']['rev'] > 20
+
+
+def test_R_C2_troca_legada_abortada_nao_marca_nada_como_visto(pagina):
+    pg = pagina(estado=ESTADO_A)
+    p = pg.abrir('revisao')
+    p.evaluate(ABA_ANTIGA_GRAVA, V1_AULA(7))
+    p.wait_for_selector('[data-aviso=v1]')
+    p.evaluate(falha_gravacao('AbortError', 'principal'))      # o commit da troca aborta
+    p.click('[data-act=av-v1-usar]')
+    p.wait_for_function("document.querySelector('#toast').textContent.includes('Nada foi trocado')")
+    assert CONCLUIDAS(pg.estado()) == {'1'}, 'o principal mudou mesmo com a transação abortada'
+    p.reload()
+    p.wait_for_selector('[data-aviso=v1]')                     # continua pendente depois da recarga
+    p.click('[data-act=av-v1-usar]')
+    p.wait_for_function("document.querySelector('#toast').textContent.includes('aba antiga')")
+    assert CONCLUIDAS(pg.estado()) == {'7'}

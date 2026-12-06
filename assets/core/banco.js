@@ -160,11 +160,14 @@
 
       /** Troca o estado inteiro (importar, apagar): o atual vira o backup e o novo vira o
           principal, na MESMA transação. Ou as duas coisas ficam, ou nenhuma. */
-      substituir(novo, revEsperada, motivo) {
-        return transacao([PRINCIPAL], l => {
+      substituir(novo, revEsperada, motivo, opcoes = {}) {
+        return transacao([PRINCIPAL, META], l => {
           const revAtual = confere(l[PRINCIPAL], revEsperada);
           const g = { [PRINCIPAL]: envelope(novo, revAtual + 1) };
           if (l[PRINCIPAL]) g[BACKUP] = { salvoEm: agora(), motivo, rev: revAtual, estado: l[PRINCIPAL].estado };
+          // o hash do texto legado efetivamente aplicado é registrado junto com a troca: ou os dois
+          // ficam, ou nenhum (um texto legado que chegou depois continua não visto)
+          if (opcoes.legado) g[META] = { ...(l[META] || {}), legado: { ...((l[META] || {}).legado || {}), ...opcoes.legado } };
           return { gravar: g, resultado: { rev: revAtual + 1 } };
         });
       },

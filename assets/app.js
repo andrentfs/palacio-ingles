@@ -249,12 +249,18 @@ function verificarLegado() {
     return;
   }
 }
-async function marcarLegadoVisto() {
-  if (!LEGADO_PENDENTE) return;
-  const h = { [LEGADO_PENDENTE.ver]: P.armazem.hashTexto(LEGADO_PENDENTE.texto) };
+/* `escolhido` é capturado no clique ({ver, texto, hash}): só ESSE hash é marcado como visto. Se
+   outra versão do legado chegou depois, ela continua pendente e volta a ser apresentada. */
+async function marcarLegadoVisto(escolhido) {
+  const h = { [escolhido.ver]: escolhido.hash };
   const r = await BANCO.marcarLegado(h);
-  if (r.ok) { Object.assign(META_LEGADO, h); LEGADO_PENDENTE = null; aviso('v1', ''); verificarLegado(); }
+  if (r.ok) legadoAplicado(h);
   else toast('Não consegui registrar a escolha agora. Tente de novo.');
+}
+function legadoAplicado(h) {
+  Object.assign(META_LEGADO, h);
+  LEGADO_PENDENTE = null; aviso('v1', '');
+  verificarLegado();                     // reapresenta qualquer versão posterior à escolhida
 }
 
 async function atualizarCopias() { COPIAS = BANCO ? await BANCO.listarCopias() : []; }
@@ -279,18 +285,19 @@ const baixarProgresso = () => baixar(`palacio-ingles-progresso-${today()}.json`,
 
 /* Troca o progresso inteiro. Valida antes; o atual vira o backup e o novo vira o principal na
    mesma transação. Só depois do commit a tela muda e o sucesso é anunciado. */
-function substituirProgresso(novo, mensagemOk, motivo = 'importar') {
+function substituirProgresso(novo, mensagemOk, motivo = 'importar', opcoes = {}) {
   return enfileirar(async () => {
     if (GRAVAR_BLOQUEADO) { toast(GRAVAR_BLOQUEADO === 'conflito' ? 'Outra aba salvou antes desta: recarregue antes de trocar o progresso.' : 'Modo de recuperação: esta página não troca nem apaga progresso. Baixe o arquivo pelo aviso no topo.'); return false; }
     const problemas = P.estado.validarCompleto(novo);
     if (problemas.length) { toast(`Esse progresso tem problemas e não foi usado: ${problemas.slice(0, 2).join('; ')}${problemas.length > 2 ? '…' : ''}`); return false; }
-    const r = await BANCO.substituir(novo, REV_CONF, motivo);
+    const r = await BANCO.substituir(novo, REV_CONF, motivo, opcoes);
     if (!r.ok) {
       if (r.motivo === 'conflito') await conflito();
       else toast(`${MSG_GRAVAR[r.motivo] || MSG_GRAVAR.erro} Nada foi trocado.`);
       return false;
     }
     REV_CONF = r.resultado.rev; TEM_BACKUP = true; SUJO = false;
+    if (opcoes.legado) legadoAplicado(opcoes.legado);
     ST = novo; EPOCA++; reiniciarRevisaoEmMemoria();
     if (CANAL) CANAL.postMessage({ rev: REV_CONF, autor: BANCO.id });
     render(); toast(mensagemOk);
@@ -1574,11 +1581,14 @@ document.addEventListener('click', async ev => {
   if (act === 'av-gravar-de-novo') { save(); return; }
   if (act === 'av-guardar-copia') { if (!(await guardarCopiaDoConflito())) toast('Ainda não consegui guardar a cópia. Baixe o progresso.'); if (location.hash === '#revisar') render(); return; }
   if (act === 'av-v1-baixar' && LEGADO_PENDENTE) return baixar(`palacio-ingles-versao-anterior-${today()}.json`, LEGADO_PENDENTE.texto);
-  if (act === 'av-v1-ignorar' && LEGADO_PENDENTE) { await marcarLegadoVisto(); return; }
-  if (act === 'av-v1-usar' && LEGADO_PENDENTE) {
-    const r = progressoDeTexto(LEGADO_PENDENTE.texto);
+  // o legado escolhido é capturado no clique: versão, texto e hash exatos
+  const escolhido = LEGADO_PENDENTE && { ...LEGADO_PENDENTE, hash: P.armazem.hashTexto(LEGADO_PENDENTE.texto) };
+  if (act === 'av-v1-ignorar' && escolhido) { await marcarLegadoVisto(escolhido); return; }
+  if (act === 'av-v1-usar' && escolhido) {
+    const r = progressoDeTexto(escolhido.texto);
     if (r.erro) return toast(r.erro);
-    if (await substituirProgresso(r.estado, 'Agora você está usando o progresso da aba antiga. O que estava aqui virou a cópia anterior.', 'legado')) await marcarLegadoVisto();
+    await substituirProgresso(r.estado, 'Agora você está usando o progresso da aba antiga. O que estava aqui virou a cópia anterior.', 'legado',
+      { legado: { [escolhido.ver]: escolhido.hash } });
     return;
   }
   const copiaSel = act.startsWith('ng-') ? COPIAS.find(c => c.nome === b.dataset.k) : null;
