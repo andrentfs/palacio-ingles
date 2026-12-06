@@ -13,6 +13,8 @@ São 5 aulas por dia (264 aulas em 53 dias), e cada uma fica ancorada em um pont
 
 Cada aula tem 4 etapas: **Assistir** (vídeo + cena do palácio) → **Praticar** (10 exercícios) → **Sua frase** (veredito: correta, pouco natural ou incorreta) → **Falar** (ouvir, repetir no microfone e comparar).
 
+Depois de concluída, a aula entra na **revisão espaçada** a partir do dia seguinte. Na tela Revisão, a seção **Revisar hoje** mostra as aulas que venceram: para cada uma, até 3 perguntas sem ver a regra antes, e a nota vai para o algoritmo [FSRS](https://github.com/open-spaced-repetition/ts-fsrs), que marca a próxima data. Tudo roda no navegador, sem IA e sem servidor.
+
 ## Rodar localmente (Docker)
 
 ```bash
@@ -28,7 +30,12 @@ Não abra o `index.html` direto do disco: o navegador bloqueia a leitura do JSON
 ```
 index.html                    casca da página
 assets/style.css              visual (claro e escuro)
-assets/app.js                 app: palácio por dia, aulas, exercícios, voz, revisão
+assets/app.js                 app: telas e eventos (palácio, aulas, exercícios, voz, revisão)
+assets/core/*.js              núcleo sem DOM: estado e migração, armazém, classificação, revisão, adaptador FSRS
+assets/vendor/ts-fsrs-6.0.1/  biblioteca FSRS copiada (MIT), com licenças e origem
+conteudo/ids-questoes.tsv     IDs permanentes de exercícios e pausas (gerado e mantido pelo build)
+docs/adr/                     decisões de arquitetura
+tests/                        testes: unit (Node), conteudo (Python), navegador (Playwright)
 data/curso.json               curso completo gerado (264 aulas) — não edite à mão
 conteudo/semana-01..08.txt    conteúdo das aulas, uma semana por arquivo
 planilha/                     planilha original das 264 aulas (links, ambientes, transcrições)
@@ -73,7 +80,15 @@ Para deixar os exercícios fiéis aos vídeos, rode `./scripts/baixar-legendas.s
 - **No GitHub Pages:** o vídeo toca embutido e o progresso (80% assistido) libera os exercícios. A frase é corrigida pelo prompt copiado para o Claude ou para o ChatGPT. Voz pelo próprio navegador (Chrome recomendado).
 - **Como artefato do Claude:** o vídeo abre no YouTube, e a correção da frase, as dúvidas, o ditado e a leitura em voz alta usam o Claude direto na página.
 
-O progresso fica no `localStorage` do navegador e pode ser copiado e importado na tela **Revisão**. (Login com conta própria para cada aluno está planejado com Firebase.)
+O progresso fica no `localStorage` do navegador e pode ser copiado e importado na tela **Revisão** (aceita exportações antigas e novas). Antes de importar ou apagar, o progresso atual vira uma cópia que dá para restaurar. Não há login nem servidor: veja as restrições em [docs/adr/0001](docs/adr/0001-restricoes-arquiteturais.md).
+
+## Testes
+
+```bash
+./scripts/testar.sh
+```
+
+Roda os testes unitários do núcleo (`node --test`), os do build e os de navegador (Playwright, Chromium, sem rede). Precisa de Node 18+ e de Python 3 com `pytest` e `playwright` instalados; nenhuma dessas ferramentas vai para o site.
 
 ## Publicar no GitHub Pages
 
