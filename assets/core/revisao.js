@@ -3,8 +3,9 @@
 
    Fluxo de um cartão (uma aula):
    1. o aluno vê só o ponto do palácio (dia, móvel, título) — a regra NÃO aparece;
-   2. responde N questões da aula; cada uma tem até 2 tentativas, pode pular, e pode
-      pedir para ver a regra (o que marca as respostas seguintes como assistidas);
+   2. responde N questões da aula; cada uma tem até 2 tentativas, pode pular, pode abrir a
+      tradução da frase (ajuda 'traducao' naquela questão) e pode pedir para ver a regra
+      (ajuda 'regra' em todas as respostas seguintes);
    3. com todas resolvidas, a nota sai de classificar.js e vai uma vez para o FSRS;
    4. só então a cena e a regra são mostradas.
    Um cartão é atualizado no máximo uma vez por revisão. Ele volta no mesmo dia só se o
@@ -13,7 +14,7 @@
    Disponível para revisão:
    - cartão revisado antes: quando o horário calculado pelo FSRS chegou (sem arredondar);
    - cartão pendente (aula concluída, nunca avaliada): a partir do dia local seguinte ao
-     da conclusão. Revisar minutos depois de estudar não mede retenção (ADR 0009). */
+     da conclusão. Revisar minutos depois de estudar não mede retenção (ADR 0007). */
 (function (raiz, nome, fabrica) {
   const m = fabrica(raiz);
   if (typeof module === 'object' && module.exports) module.exports = m;
@@ -103,15 +104,18 @@
     return { id: id || novoId(), aula: aulaId, questoes: [...questoes], regs, regraVista: false, iniciada: agoraIso };
   }
 
-  /** Ajuda numa questão (tradução aberta): as tentativas seguintes dela contam como assistidas. */
+  /** Ajuda numa questão (tradução aberta): as tentativas seguintes dela levam ajuda 'traducao'. */
   function marcarAjuda(sessao, q) { sessao.regs[q].ajuda = true; }
   /** "Não lembro: mostrar a regra": vale para todas as questões ainda não resolvidas. */
   function marcarRegra(sessao) { sessao.regraVista = true; }
 
+  /** Ajuda mais forte em vigor para a próxima tentativa desta questão. */
+  const ajudaAtual = (sessao, q) => (sessao.regraVista ? 'regra' : sessao.regs[q].ajuda ? 'traducao' : null);
+
   function tentar(sessao, q, ok) {
     const r = sessao.regs[q];
     if (!r || classificar.resolvida(r)) throw new Error(`questão já resolvida ou desconhecida: ${q}`);
-    r.tentativas.push({ ok: !!ok, assistida: !!(r.ajuda || sessao.regraVista) });
+    r.tentativas.push({ ok: !!ok, ajuda: ajudaAtual(sessao, q) });
     return classificar.resultadoQuestao(r);
   }
 
@@ -151,6 +155,6 @@
   return {
     QUESTOES_POR_CARTAO, LIMITE_POR_SESSAO, PRIORIDADE,
     disponivel, fila, resumo, itensDa, escolherQuestoes,
-    novoId, iniciarCartao, marcarAjuda, marcarRegra, tentar, contestar, pular, atual, resultados, nota, expirou, aplicarRevisao,
+    novoId, iniciarCartao, marcarAjuda, marcarRegra, ajudaAtual, tentar, contestar, pular, atual, resultados, nota, expirou, aplicarRevisao,
   };
 });

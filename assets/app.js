@@ -911,7 +911,8 @@ function quando(isoTxt) {
   if (n === 1) return `amanhã às ${hora}`;
   return `em ${n} dias (${fmtDate(P.tempo.diaLocal(d))})`;
 }
-const NOME_RES = { independente: 'Certo de primeira', autocorrigida: 'Certo na segunda tentativa', assistida: 'Certo, com ajuda', corrigida_apos_ajuda: 'Certo depois de ajuda', errada: 'Não foi desta vez', pulada: 'Pulada' };
+const NOME_RES = { independente: 'Certo de primeira', autocorrecao: 'Certo na segunda tentativa', com_traducao: 'Certo, com a tradução aberta',
+  regra_revelada: 'Certo, mas depois de ver a regra', corrigida_com_ajuda: 'Certo, mas depois de errar e pedir ajuda', errada: 'Não foi desta vez', pulada: 'Pulada' };
 const regraHTML = a => `<ul class="regra">${a.regra.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>`;
 
 function revisarHojeHTML() {
@@ -1035,9 +1036,9 @@ function confere(e, given) {
 function rvResponder(given) {
   const sx = ST.revisaoAtual, q = sx && RV().atual(sx); if (!q) return;
   const { ex: e, src } = getEx(q);
-  const ok = confere(e, given), assist = !!(sx.regs[q].ajuda || sx.regraVista);
+  const ok = confere(e, given), ajuda = RV().ajudaAtual(sx, q);
   const res = RV().tentar(sx, q, ok);
-  evidencia({ k: 'tentativa', q, aula: src.id, ctx: 'revisao', n: sx.regs[q].tentativas.length, ok, assist, v: e.v || null });
+  evidencia({ k: 'tentativa', q, aula: src.id, ctx: 'revisao', n: sx.regs[q].tentativas.length, ok, assist: !!ajuda, ajuda, v: e.v || null });
   if (res === 'pendente') { REV.tentadas.push(given); REV.pick = []; REV.fb = { q, final: false }; }
   else REV.fb = { q, final: true, ok, res, given, contestavel: !ok && ['traduzir', 'erro', 'ditado', 'lacuna'].includes(e.tipo) };
   save(); render();
@@ -1106,7 +1107,7 @@ function resultadoHTML(r) {
       <h2>Resultado: <span class="tag ${tag}">${P.classificar.NOME_NOTA[r.nota]}</span></h2>
       <ul class="regra">${r.questoes.map((q, i) => { const { ex: e } = getEx(q); return `<li>${TIPO[e.tipo]}: <b>${NOME_RES[r.resultados[i]]}</b></li>`; }).join('')}</ul>
       <p>Próxima revisão desta aula: <b>${quando(r.dueAt)}</b>.</p>
-      <p class="muted small">A nota sai das respostas: tudo certo de primeira e sem ajuda é Bom; respostas com ajuda não contam como lembrança. Essa regra é uma decisão de engenharia e será revista com o histórico real.</p>
+      <p class="muted small">A nota sai das respostas: tudo certo de primeira e sem ajuda é Bom; acertar na segunda tentativa ou com a tradução aberta é Difícil; errar, pular ou precisar ver a regra é Errei. Essa regra é uma decisão de engenharia e será revista com o histórico real.</p>
       <div class="row"><button class="btn honey" data-act="rv-seguir" id="nextbtn">${maisFila ? 'Próxima aula →' : 'Concluir'}</button><a class="btn ghost" href="#aula-${aula.id}">Abrir a aula</a></div>
     </div>
     <div class="panel"><h3>A cena e a regra</h3><p>${esc(aula.cena)}</p>${regraHTML(aula)}

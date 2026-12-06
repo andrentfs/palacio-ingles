@@ -78,9 +78,9 @@ test('andamento de um cartão até a nota, e a nota vai uma vez para o FSRS', as
   assert.equal(R.atual(s), 'a003-x5');
   assert.equal(R.tentar(s, 'a003-x5', true), 'independente');
   assert.equal(R.tentar(s, 'a003-x4', false), 'pendente');
-  assert.equal(R.tentar(s, 'a003-x4', true), 'autocorrigida');
-  R.marcarAjuda(s, 'a003-x1');
-  assert.equal(R.tentar(s, 'a003-x1', true), 'assistida');
+  assert.equal(R.tentar(s, 'a003-x4', true), 'autocorrecao');
+  R.marcarAjuda(s, 'a003-x1');                       // tradução aberta nesta questão
+  assert.equal(R.tentar(s, 'a003-x1', true), 'com_traducao');
   assert.throws(() => R.tentar(s, 'a003-x1', true), /resolvida/);
   assert.equal(R.atual(s), null);
   assert.equal(R.nota(s), 2);
@@ -88,24 +88,25 @@ test('andamento de um cartão até a nota, e a nota vai uma vez para o FSRS', as
   const saida = await ag.revisar(null, R.nota(s), agora, 3);
   R.aplicarRevisao(e, s, 2, saida, ag.modelo, agora.toISOString());
   assert.equal(e.fsrs.revlog.length, 1);
-  assert.deepEqual(e.fsrs.revlog[0].resultados, ['independente', 'autocorrigida', 'assistida']);
+  assert.deepEqual(e.fsrs.revlog[0].resultados, ['independente', 'autocorrecao', 'com_traducao']);
   assert.ok(!e.fsrs.cartoes['3'].pendente);
   assert.equal(R.fila(e, agora).length, 0, 'o cartão não volta na mesma sessão sem o FSRS marcar');
 });
 
-test('ver a regra torna assistidas as respostas seguintes; pular e contestar', () => {
+test('ver a regra vale para as respostas seguintes; pular e contestar (ADR 0007)', () => {
   const s = R.iniciarCartao(4, ['a', 'b', 'c'], '2026-12-06T13:00:00.000Z');
   R.tentar(s, 'a', true);
   R.marcarRegra(s);
-  assert.equal(R.tentar(s, 'b', true), 'assistida');
+  assert.equal(R.tentar(s, 'b', true), 'regra_revelada');
   R.tentar(s, 'c', false);
-  assert.equal(R.contestar(s, 'c'), 'assistida', 'contestar não apaga a ajuda já usada');
+  assert.equal(R.contestar(s, 'c'), 'regra_revelada', 'contestar não apaga a ajuda já usada');
+  assert.equal(R.nota(s), 1, 'regra revelada é falha de recuperação');
   const s2 = R.iniciarCartao(4, ['a', 'b'], '2026-12-06T13:00:00.000Z');
   R.pular(s2, 'a');
   R.tentar(s2, 'b', false);
   assert.equal(R.contestar(s2, 'b'), 'independente', 'a 1ª tentativa estava certa');
   assert.deepEqual(R.resultados(s2), ['pulada', 'independente']);
-  assert.equal(R.nota(s2), 2);
+  assert.equal(R.nota(s2), 1, 'uma questão pulada é falha material: Errei, não Difícil');
 });
 
 test('sessão interrompida: sem nota enquanto houver questão pendente; expira no dia seguinte', () => {

@@ -129,7 +129,7 @@ def test_erro_autocorrecao_pulo_e_regra_dao_errei(pagina):
     p.wait_for_selector('#rvres')
     st = pg.estado()
     log = st['fsrs']['revlog'][0]
-    assert log['resultados'] == ['autocorrigida', 'pulada', 'assistida']
+    assert log['resultados'] == ['autocorrecao', 'pulada', 'regra_revelada']   # nomes do ADR 0007
     assert log['nota'] == 1 and log['regraVista'] is True
     ks = [e['k'] for e in st['eventos']]
     assert ks.count('pulou') == 1 and ks.count('regra') == 1
@@ -147,9 +147,9 @@ def test_traducao_aberta_conta_como_ajuda(pagina):
             p.wait_for_selector('.expt')
             responder(p, certo=True)
             p.wait_for_selector('#rvfb')
-            assert 'com ajuda' in p.inner_text('#rvfb')
+            assert 'com a tradução aberta' in p.inner_text('#rvfb')   # rótulo do ADR 0007
             ev = [e for e in pg.estado()['eventos'] if e['k'] == 'tentativa'][-1]
-            assert ev['assist'] is True and ev['q'] == q
+            assert ev['assist'] is True and ev['ajuda'] == 'traducao' and ev['q'] == q
             return
         responder(p, certo=True)
         p.wait_for_selector('.fb.ok')
