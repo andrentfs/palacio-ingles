@@ -169,7 +169,7 @@ textarea{width:100%;min-height:96px;padding:12px;border-radius:12px;border:2px s
 .extag{display:inline-block;margin-top:14px;padding:4px 10px;border-radius:999px;background:var(--bg2);font-size:13px;font-weight:700}
 .extag.rev{background:var(--honey2)}
 .wrongs{font-size:18px;text-decoration:line-through;text-decoration-color:var(--coral);color:var(--muted);margin:4px 0 8px}
-input.wide{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-size:17px}
+input.wide,textarea.wide{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-size:17px}
 .opts button.right{border-color:var(--teal);background:var(--teal-bg)}
 .opts button:disabled,.words button:disabled,.build button:disabled{cursor:default}
 .crumbs a{color:inherit}
@@ -287,3 +287,4 @@ input.wide{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;borde
 .exhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .extr{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--bg2);font-style:normal}
 .extr[hidden]{display:none}
+textarea.wide.grow{display:block;resize:none;overflow:hidden;line-height:1.45;font-family:inherit;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere}

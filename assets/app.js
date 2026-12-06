@@ -479,9 +479,9 @@ function stepPractice(l, s) {
     body = `<div class="build" aria-label="Sua frase">${pick.map((k, pos) => `<button data-act="unpick" data-pos="${pos}" ${dis}>${esc(e.palavras[k])}</button>`).join('') || '<span class="muted small" style="padding:8px">Toque nas palavras abaixo, na ordem certa.</span>'}</div>
       <div class="words">${order.filter(k => !pick.includes(k)).map(k => `<button data-act="pick" data-k="${k}" ${dis}>${esc(e.palavras[k])}</button>`).join('')}</div>`;
   } else if (e.tipo === 'erro') {
-    body = `<div class="q">Corrija a frase:</div><p class="wrongs">${esc(e.frase)}</p><input type="text" id="ans" class="wide" aria-label="Frase corrigida" autocomplete="off" spellcheck="false" ${dis} value="${a ? esc(a.given) : esc(e.frase)}">`;
+    body = `<div class="q">Corrija a frase:</div><p class="wrongs">${esc(e.frase)}</p><textarea id="ans" class="wide grow" rows="1" aria-label="Frase corrigida" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${a ? esc(a.given) : esc(e.frase)}</textarea>`;
   } else if (e.tipo === 'traduzir') {
-    body = `<div class="q">“${esc(e.pt)}”</div><input type="text" id="ans" class="wide" aria-label="Tradução em inglês" placeholder="Escreva em inglês…" autocomplete="off" spellcheck="false" ${dis} value="${a ? esc(a.given) : ''}">`;
+    body = `<div class="q">“${esc(e.pt)}”</div><textarea id="ans" class="wide grow" rows="1" aria-label="Tradução em inglês" placeholder="Escreva em inglês…" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${a ? esc(a.given) : ''}</textarea>`;
   } else if (e.tipo === 'ditado') {
     body = `<div class="row" style="margin-top:0"><button class="btn ghost" data-act="say" data-text="${esc(e.en)}">${ICON.play} Ouvir a frase</button><button class="btn ghost" data-act="say-slow" data-text="${esc(e.en)}">Ouvir devagar</button></div>
       <input type="text" id="ans" class="wide" aria-label="O que você ouviu" placeholder="Escreva o que ouviu…" autocomplete="off" spellcheck="false" ${dis} value="${a ? esc(a.given) : ''}" style="margin-top:10px">`;
@@ -948,9 +948,15 @@ document.addEventListener('click', async ev => {
     else { b.dataset.armed = '1'; b.textContent = 'Toque de novo para apagar tudo'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Apagar progresso'; } }, 4000); }
   }
 });
+// caixas de resposta que crescem com o texto: a frase fica sempre inteira à vista
+function growBox(t) { if (!t) return; t.style.height = 'auto'; t.style.height = (t.scrollHeight + t.offsetHeight - t.clientHeight) + 'px'; }
+function growAll() { document.querySelectorAll('textarea.grow').forEach(growBox); }
+new MutationObserver(() => growAll()).observe(document.getElementById('app'), { childList: true, subtree: true });
+addEventListener('resize', growAll);
+document.addEventListener('input', ev => { if (ev.target.classList && ev.target.classList.contains('grow')) growBox(ev.target); });
 document.addEventListener('input', ev => { if (ev.target.id === 'frase') { const l = currentLesson(); if (l) { S(l.id).frase = ev.target.value; save(); } } });
 document.addEventListener('keydown', ev => {
-  if (ev.key !== 'Enter' || ev.target.id !== 'ans') return;
+  if (ev.key !== 'Enter' || ev.shiftKey || ev.target.id !== 'ans') return;
   ev.preventDefault(); const btn = $('[data-act=check]'); if (btn) btn.click();
 });
 function rerenderStep(l) { patchLesson(l, false); }
