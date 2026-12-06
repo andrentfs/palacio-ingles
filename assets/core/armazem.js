@@ -1,6 +1,9 @@
-/* Palácio do Inglês — armazém: persistência do progresso, separada da lógica pedagógica.
-   Recebe o `storage` (localStorage no navegador, um falso nos testes). A API é síncrona de
-   propósito; trocar por IndexedDB (assíncrono) muda este arquivo e o `save()` do app (ADR 0009).
+/* Palácio do Inglês — armazém: LEITOR do formato das versões anteriores no localStorage.
+   Desde o ADR 0010 o progresso fica no IndexedDB (banco.js). Este módulo continua lendo e
+   interpretando o localStorage antigo para a migração e para avisar quando uma aba de versão
+   anterior continua gravando; o app o usa sobre uma camada que nunca escreve no localStorage.
+   As funções de gravação abaixo são do desenho anterior (ADR 0009) e seguem testadas porque o
+   leitor de migração passa por elas.
 
    Chaves:
    - 'palacio-ingles-v2'      documento atual: {formato, rev, gravadoEm, v1Visto, estado}

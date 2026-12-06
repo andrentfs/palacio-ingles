@@ -13,7 +13,7 @@ from conftest import falha_gravacao
 from test_revisao import ITENS, TEXTO_V1, V1, MANHA, responder, questao_atual, proxima
 from test_auditoria import aula_pronta_para_concluir, concluir, esperar
 
-PENDENTES = {'B1', 'B2', 'B3', 'B6', 'B8', 'B9', 'B10', 'B11', 'B12', 'B13', 'B15', 'B19'}
+PENDENTES = {'B6', 'B8', 'B9', 'B11', 'B12', 'B13', 'B15', 'B19'}
 
 # A aba "atrasada" não recebe nenhum aviso de outra aba (eventos de storage e BroadcastChannel
 # bloqueados) e, no código em localStorage, lê o documento principal como estava quando abriu
@@ -193,6 +193,19 @@ def test_R_B3_migracao_interrompida_nao_perde_o_original_e_completa_depois(pagin
     st = pg.estado()
     assert st['v'] == 2 and sorted(st['fsrs']['cartoes']) == ['1', '2', '3']
     assert pg.item('palacio-ingles-v1') == TEXTO_V1
+
+
+def test_R_B3_duas_abas_migrando_ao_mesmo_tempo_geram_um_progresso_so(pagina):
+    pg = pagina(texto_bruto=TEXTO_V1, relogio=MANHA)
+    a, b = pg.page, pg.nova_aba()
+    a.goto(pg.base + '/#revisao')
+    b.goto(pg.base + '/#revisao')
+    for x in (a, b):
+        x.wait_for_selector('#revhoje')
+    st_a, st_b = pg.estado(aba=a), pg.estado(aba=b)
+    assert st_a == st_b and st_a['v'] == 2
+    copias_v1 = [k for k, v in pg.chaves().items() if v == TEXTO_V1 and k != 'palacio-ingles-v1']
+    assert len(copias_v1) == 1, copias_v1
 
 
 def test_R_B3_versao_futura_no_banco_bloqueia_sem_sobrescrever(pagina):

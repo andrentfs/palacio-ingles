@@ -22,9 +22,9 @@ Antes, o app guardava só um contador de erros que diminuía a cada acerto e a �
 - A sessão guarda a versão de cada questão ao começar. Se o catálogo mudar no meio (questão
   removida ou com versão nova), a sessão é interrompida (`interrompida`, motivo `catalogo`):
   a evidência fica, mas não vira nota para o conteúdo novo.
-- A persistência fica em `assets/core/armazem.js`, que recebe o `storage`. Hoje é o
-  `localStorage`, com revisão e autor em cada gravação; detalhes, conflito entre abas e
-  critérios para ir para IndexedDB no ADR 0009.
+- A persistência fica no IndexedDB (`assets/core/banco.js`), com transações e controle de
+  concorrência (ADR 0010). `assets/core/armazem.js` passou a ser só o leitor do formato
+  antigo no localStorage, usado na migração.
 - Falha de escrita nunca é silenciosa: o app mostra um aviso fixo e pede para exportar.
   Antes de importar ou apagar, o estado atual vai para uma cópia (`palacio-backup-anterior`).
 

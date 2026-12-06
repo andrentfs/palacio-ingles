@@ -1,6 +1,10 @@
 # 0009 — Persistência no localStorage com revisão, autor e detecção de conflito
 
-**Status:** Aceito em 06/12/2026, depois da auditoria independente de F0/F1 (achados A1, A2, A3).
+**Status:** Substituído pelo [ADR 0010](0010-persistencia-indexeddb-transacional.md) em 06/12/2026. A segunda
+auditoria reproduziu a perda de dados que este desenho só detectava depois do fato.
+Mantido como registro histórico.
+
+~~Aceito em 06/12/2026, depois da auditoria independente de F0/F1 (achados A1, A2, A3).~~
 Complementa o ADR 0003 e revisa a parte de chaves do ADR 0006.
 
 ## Contexto
