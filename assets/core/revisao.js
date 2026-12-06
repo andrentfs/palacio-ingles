@@ -90,11 +90,15 @@
     return escolhidos.map(x => x.id);
   }
 
-  /** Sessão de um cartão, guardada em estado.revisaoAtual para sobreviver a recarregamentos. */
-  function iniciarCartao(aulaId, questoes, agoraIso) {
+  /** Identificador de sessão: único por aparelho e instante. */
+  const novoId = (prefixo = 's') => `${prefixo}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+
+  /** Sessão de um cartão, guardada em estado.revisaoAtual para sobreviver a recarregamentos.
+      `id` liga a sessão às evidências e à linha do revlog; uma sessão vira no máximo uma revisão. */
+  function iniciarCartao(aulaId, questoes, agoraIso, id) {
     const regs = {};
     for (const q of questoes) regs[q] = { tentativas: [], pulou: false, ajuda: false };
-    return { aula: aulaId, questoes: [...questoes], regs, regraVista: false, iniciada: agoraIso };
+    return { id: id || novoId(), aula: aulaId, questoes: [...questoes], regs, regraVista: false, iniciada: agoraIso };
   }
 
   /** Ajuda numa questão (tradução aberta): as tentativas seguintes dela contam como assistidas. */
@@ -134,8 +138,9 @@
   /** Guarda o resultado de uma revisão no estado: cartão novo e linha completa no revlog. */
   function aplicarRevisao(estado, sessao, notaFsrs, saida, modelo, agoraIso) {
     estado.fsrs.cartoes[String(sessao.aula)] = { cartao: saida.cartao, atualizadoEm: agoraIso };
+    if (sessao.id && estado.fsrs.revlog.some(r => r.sessao === sessao.id)) throw new Error(`sessão ${sessao.id} já aplicada`);
     estado.fsrs.revlog.push({
-      aula: sessao.aula, t: agoraIso, nota: notaFsrs, modelo,
+      sessao: sessao.id, aula: sessao.aula, t: agoraIso, nota: notaFsrs, modelo,
       questoes: sessao.questoes, resultados: resultados(sessao), regraVista: sessao.regraVista,
       antes: saida.log, depois: saida.cartao,
     });
@@ -144,6 +149,6 @@
   return {
     QUESTOES_POR_CARTAO, LIMITE_POR_SESSAO, PRIORIDADE,
     disponivel, fila, resumo, itensDa, escolherQuestoes,
-    iniciarCartao, marcarAjuda, marcarRegra, tentar, contestar, pular, atual, resultados, nota, expirou, aplicarRevisao,
+    novoId, iniciarCartao, marcarAjuda, marcarRegra, tentar, contestar, pular, atual, resultados, nota, expirou, aplicarRevisao,
   };
 });

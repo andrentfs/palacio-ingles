@@ -125,3 +125,15 @@ test('tipos diferentes têm preferência dentro do mesmo cartão', () => {
     assert.equal(new Set(tipos).size, Math.min(ids.length, distintos), `aula ${a.id}: ${tipos}`);
   }
 });
+
+test('uma sessão vira no máximo uma linha do revlog', async () => {
+  const e = E.vazio();
+  const s = R.iniciarCartao(3, ['a003-x1'], '2026-12-06T13:00:00.000Z', 'sx1');
+  R.tentar(s, 'a003-x1', true);
+  const ag = await F.criarAgendador(lib);
+  const saida = await ag.revisar(null, 3, new Date('2026-12-06T13:00:00Z'), 3);
+  R.aplicarRevisao(e, s, 3, saida, ag.modelo, '2026-12-06T13:00:00.000Z');
+  assert.throws(() => R.aplicarRevisao(e, s, 3, saida, ag.modelo, '2026-12-06T13:00:00.000Z'), /já aplicada/);
+  assert.equal(e.fsrs.revlog.length, 1);
+  assert.equal(e.fsrs.revlog[0].sessao, 'sx1');
+});

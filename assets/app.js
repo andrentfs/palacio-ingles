@@ -929,7 +929,7 @@ function renderRevisar() {
     if (!f.length) { app.innerHTML = fimRevisaoHTML(); return; }
     const aula = BYID.get(f[0].aula);
     const qs = RV().escolherQuestoes(aula, ST, { semAudio: !temAudio() });
-    ST.revisaoAtual = sx = RV().iniciarCartao(aula.id, qs, agora.toISOString());
+    ST.revisaoAtual = sx = RV().iniciarCartao(aula.id, qs, agora.toISOString(), RV().novoId());
     REV.fb = null; REV.pick = []; REV.tentadas = []; REV.tr = null; save();
   }
   const q = REV.fb ? REV.fb.q : RV().atual(sx);
@@ -1058,9 +1058,14 @@ function revAcao(act, b) {
 async function finalizarCartao() {
   if (REV.ocupado) return; REV.ocupado = true;
   const sx = ST.revisaoAtual;
+  if (!sx.id) sx.id = RV().novoId();
+  // a operação pertence a este progresso e a esta sessão; se um deles mudar durante a espera, é descartada
+  const epoca = EPOCA, sessao = sx.id;
+  const valida = () => EPOCA === epoca && ST.revisaoAtual && ST.revisaoAtual.id === sessao && !ST.fsrs.revlog.some(r => r.sessao === sessao);
   try {
     const nota = RV().nota(sx); if (nota == null) throw new Error('há perguntas sem resposta');
     const ag = await agendador();
+    if (!valida()) { REV.ocupado = false; if (location.hash === '#revisar') render(); return; }
     const ent = ST.fsrs.cartoes[String(sx.aula)], agora = new Date();
     const saida = await ag.revisar(ent && ent.cartao ? ent.cartao : null, nota, agora, sx.aula);
     RV().aplicarRevisao(ST, sx, nota, saida, ag.modelo, agora.toISOString());
