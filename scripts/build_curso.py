@@ -21,6 +21,7 @@ L, M, E, T e Q podem se repetir: as repetições viram exercícios extras.
 import csv, json, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_legendas
+import ids_questoes
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -216,7 +217,9 @@ def main():
         if sem_ex: print(f"aviso: {sem_ex} exercícios sem tradução")
     sobra = sorted(set(blocks) - {int(r["Nº Aula"]) for r in rows})
     if sobra: fail(f"conteúdo para aulas que não existem na planilha: {sobra}")
-    out = {"ambientes": AMBIENTES, "checkins": CHECKINS, "total": len(rows), "aulas": aulas}
+    # identidade permanente das questões (conteudo/ids-questoes.tsv): veja scripts/ids_questoes.py
+    legado = ids_questoes.aplicar(aulas, ROOT / "conteudo" / "ids-questoes.tsv")
+    out = {"ambientes": AMBIENTES, "checkins": CHECKINS, "total": len(rows), "aulas": aulas, "legado": legado}
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "curso.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"ok: {len(aulas)} aulas com conteúdo; faltando: {len(faltando)}" + (f" (ex.: {faltando[:8]})" if faltando else ""))
