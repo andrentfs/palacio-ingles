@@ -1180,7 +1180,7 @@ function renderRevisar() {
     const h = $('#rvres h2'); if (h && REV.anunciado !== 'res' + REV.feitas) { REV.anunciado = 'res' + REV.feitas; anunciar(h.textContent); }
     return;
   }
-  if (!sx && REV.feitas >= RV().LIMITE_POR_SESSAO) { app.innerHTML = pausaRevisaoHTML(); return; }
+  if (!sx && revisadasNaSessao() >= RV().LIMITE_POR_SESSAO) { app.innerHTML = pausaRevisaoHTML(); return; }
   if (!sx) {
     const f = RV().fila(ST, agora, RV().LIMITE_POR_SESSAO, aulaExiste);
     if (!f.length) { app.innerHTML = fimRevisaoHTML(); return; }
@@ -1319,7 +1319,7 @@ function rvResponder(given) {
 async function revAcao(act, b) {
   const sx = ST.revisaoAtual;
   if (act === 'rv-seguir') { REV.resultado = null; render(); window.scrollTo(0, 0); return; }
-  if (act === 'rv-mais') { REV.feitas = 0; render(); window.scrollTo(0, 0); return; }
+  if (act === 'rv-mais') { ST.pausaRevisao = { dia: today(), base: revisadasHoje() }; save(); render(); window.scrollTo(0, 0); return; }
   if (act === 'rv-retry') { REV.erro = null; render(); return; }
   if (act === 'rv-salvar') { if (await save()) { REV.resultado = REV.naoSalvo; REV.naoSalvo = null; REV.feitas++; } render(); return; }
   if (!sx) return;
@@ -1403,12 +1403,19 @@ function resultadoHTML(r) {
   </div></div></section>`;
 }
 
-/* Limite por sessão: depois de 10 aulas, uma pausa. Continuar é escolha explícita do aluno. */
+/* Limite por sessão: depois de 10 aulas, uma pausa. Continuar é escolha explícita do aluno.
+   A contagem vem do revlog (revisões de hoje), não da memória da página: recarregar não pula a
+   pausa. 'Revisar mais 10' guarda no progresso a partir de onde contar. */
+const revisadasHoje = () => ST.fsrs.revlog.filter(r => P.tempo.diaLocal(r.t) === today()).length;
+function revisadasNaSessao() {
+  const p = ST.pausaRevisao, base = p && p.dia === today() ? p.base : 0;
+  return revisadasHoje() - base;
+}
 function pausaRevisaoHTML() {
   const resto = RV().fila(ST, new Date(), RV().LIMITE_POR_SESSAO, aulaExiste).length;
   return `<section class="band hero"><div class="wrap"><div class="kicker">Revisão espaçada</div>
     <h1>Boa pausa</h1>
-    <p class="lead">Você revisou ${REV.feitas} aulas agora. Revisar demais de uma vez cansa e piora a memória das últimas.
+    <p class="lead">Você revisou ${revisadasNaSessao()} aulas agora. Revisar demais de uma vez cansa e piora a memória das últimas.
     ${resto ? `Ainda ${resto === 1 ? 'há 1 aula' : `há ${resto}${resto >= RV().LIMITE_POR_SESSAO ? ' ou mais' : ''} aulas`} na fila; ela continua amanhã ou quando você voltar.` : ''}</p>
     <div class="row"><a class="btn honey" href="#palacio" id="nextbtn">Ir para o palácio</a>${resto ? '<button class="btn ghost" data-act="rv-mais">Revisar mais 10</button>' : ''}</div>
   </div></section>`;

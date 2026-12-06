@@ -294,6 +294,7 @@
       if (e.fsrs.configs !== undefined && !OBJ(e.fsrs.configs)) p.push('fsrs.configs inválido');
     }
     problemasSessao(e.revisaoAtual).forEach(x => p.push(`revisaoAtual: ${x}`));
+    if (e.pausaRevisao !== undefined && e.pausaRevisao !== null && !(OBJ(e.pausaRevisao) && DIA(e.pausaRevisao.dia) && INT(e.pausaRevisao.base))) p.push('pausaRevisao inválida');
     if (!p.length) p.push(...problemasVinculos(e));
     return p;
   }
