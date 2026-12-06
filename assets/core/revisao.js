@@ -84,7 +84,7 @@
       if (ev.k !== 'tentativa' && ev.k !== 'pulou') continue;
       if (!visto[ev.q] || ev.t > visto[ev.q]) visto[ev.q] = ev.t;
       const outraVersao = ev.v != null && versao[ev.q] != null && ev.v !== versao[ev.q];
-      if ((ev.k === 'pulou' || ev.ok === false) && !ev.contestada && !outraVersao) errosEv[ev.q] = (errosEv[ev.q] || 0) + 1;
+      if ((ev.k === 'pulou' || ev.ok === false) && !ev.contestada && ev.motivo !== 'sem-voz' && !outraVersao) errosEv[ev.q] = (errosEv[ev.q] || 0) + 1;
     }
     const base = (estado.legado && estado.legado.errosId) || {};
     const erros = id => (Number(base[id]) || 0) + (errosEv[id] || 0);

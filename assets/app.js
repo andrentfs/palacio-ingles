@@ -810,6 +810,10 @@ function stepPractice(l, s) {
     body = `<div class="q">Corrija a frase:</div><p class="wrongs">${esc(e.frase)}</p><textarea id="ans" class="wide grow" rows="1" aria-label="Frase corrigida" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${a ? esc(a.given) : esc(e.frase)}</textarea>`;
   } else if (e.tipo === 'traduzir') {
     body = `<div class="q">“${esc(e.pt)}”</div><textarea id="ans" class="wide grow" rows="1" aria-label="Tradução em inglês" placeholder="Escreva em inglês…" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${a ? esc(a.given) : ''}</textarea>`;
+  } else if (e.tipo === 'ditado' && !temAudio() && !a) {
+    // sem voz em inglês, o ditado não pode ser feito: pular não conta como erro nem como acerto
+    body = `<div class="q">Ouça e escreva</div><p class="muted">Este navegador não tem voz em inglês instalada, então não dá para ouvir a frase. Este exercício pode ser pulado sem contar erro.</p>
+      <div class="row"><button class="btn ghost" data-act="ditado-sem-voz">Pular este ditado</button></div>`;
   } else if (e.tipo === 'ditado') {
     body = `<div class="row" style="margin-top:0"><button class="btn ghost" data-act="say" data-text="${esc(e.en)}">${ICON.play} Ouvir a frase</button><button class="btn ghost" data-act="say-slow" data-text="${esc(e.en)}">Ouvir devagar</button></div>
       <input type="text" id="ans" class="wide" aria-label="O que você ouviu" placeholder="Escreva o que ouviu…" autocomplete="off" spellcheck="false" ${dis} value="${a ? esc(a.given) : ''}" style="margin-top:10px">`;
@@ -1126,7 +1130,10 @@ function agendador() {
   if (!AGENDADOR) AGENDADOR = P.fsrs.carregarNoNavegador(document).then(lib => P.fsrs.criarAgendador(lib)).catch(e => { AGENDADOR = null; throw e; });
   return AGENDADOR;
 }
-const temAudio = () => !!cap.tts || 'speechSynthesis' in window;
+/* Ditado só quando há voz em inglês de verdade: ter speechSynthesis não basta (há navegadores sem
+   nenhuma voz em inglês instalada). Consultado a cada sessão, então vozes que chegam depois valem. */
+const vozIngles = () => { try { return 'speechSynthesis' in window && speechSynthesis.getVoices().some(v => /^en([-_]|$)/i.test(v.lang || '')); } catch (e) { return false; } };
+const temAudio = () => !!cap.tts || vozIngles();
 /* a tela agrupa por dia; o horário exato calculado pelo FSRS fica guardado sem arredondar */
 function quando(isoTxt) {
   const d = new Date(isoTxt), n = P.tempo.diasDeCalendario(new Date(), d);
@@ -1610,6 +1617,12 @@ document.addEventListener('click', async ev => {
     const ref = s.fila[s.pos], { ex: e } = getEx(ref);
     if (e.tipo === 'ordem') { const p = orderPick[ref] || []; if (p.length < e.palavras.length) return toast('Use todas as palavras.'); answer(l, p.map(k => e.palavras[k]).join(' ')); }
     else { const v = ($('#ans') || {}).value || ''; if (!v.trim()) return toast('Escreva sua resposta.'); answer(l, v); }
+  } else if (act === 'ditado-sem-voz') {
+    // sem evidência de desempenho: só avança (o ditado volta numa revisão quando houver voz)
+    const ref = s.fila[s.pos]; delete answered[l.id];
+    s.pos++; if (s.pos >= s.fila.length) s.pratica = true;
+    evidencia({ k: 'pulou', q: ref, aula: getEx(ref).src.id, ctx: 'aula', motivo: 'sem-voz', v: getEx(ref).ex.v || null });
+    save(); rerenderStep(l);
   } else if (act === 'next') {
     const ref = s.fila[s.pos]; delete orderPick[ref]; delete answered[l.id];
     s.pos++; if (s.pos >= s.fila.length) { s.pratica = true; toast('Prática concluída!'); }

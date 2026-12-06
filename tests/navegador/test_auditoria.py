@@ -498,11 +498,16 @@ def test_P2_ajuda_na_pratica_vale_so_para_aquela_tentativa(pagina):
     p.fill('#ans', 'a')
     p.click('[data-act=check]')
     p.wait_for_selector('.fb.no')
-    for _ in range(12):
-        p.click('#nextbtn')
-        p.wait_for_timeout(80)
+    for _ in range(14):
+        if p.locator('#nextbtn').count():
+            p.click('#nextbtn')
+            p.wait_for_timeout(80)
         if p.locator('#ans').count() and 'hour' in p.inner_text('.ex'):
             break
+        if p.locator('[data-act=ditado-sem-voz]').count():      # navegador sem voz em inglês: pula sem contar
+            p.click('[data-act=ditado-sem-voz]')
+            p.wait_for_timeout(80)
+            continue
         if p.locator('.opts button').count():
             p.locator('.opts button').first.click()
         elif p.locator('[data-act=pick]').count():
