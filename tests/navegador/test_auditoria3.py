@@ -12,7 +12,7 @@ from test_revisao import TEXTO_V1, MANHA, responder, questao_atual, proxima
 from test_auditoria import esperar
 from test_auditoria2 import ESTADO_A, ESTADO_B, CONCLUIDAS
 
-PENDENTES = {'C6'}
+PENDENTES = set()
 
 # outra conexão ao mesmo banco confirma uma gravação: a próxima gravação desta aba é um conflito
 OUTRA_ABA_GRAVA = """async () => {

@@ -871,7 +871,7 @@ function stepPractice(l, s) {
   return `<div class="panel">
     <div class="pbar"><span><b>Exercício ${Math.min(s.pos + 1, total)} de ${total}</b>${total > META_EX ? ' (com repetições)' : ''}</span><span class="small muted">${s.primeira} acertos de primeira</span></div>
     <div class="meter"><i style="width:${s.pos / total * 100}%"></i></div>
-    <div class="ex">
+    <div class="ex" data-ref="${esc(ref)}" data-pos="${s.pos}" data-v="${esc(e.v || '')}">
       <div class="exhead"><div class="extag${isRev ? ' rev' : ''}">${TIPO[e.tipo]}${e.tipo === 'parada' && !isRev ? ` · aos ${mmss(e.t)}` : ''}${isRev && e.tipo !== 'cena' ? ` · revisão da aula ${src.id}: ${esc(short(src.titulo, 40))}` : ''}</div>
         ${e.trad ? `<button class="icon flagbtn" data-act="extr" aria-pressed="false" aria-label="Ver a frase em português" title="Ver a frase em português">${FLAG_BR}</button>` : ''}</div>
       ${body}
@@ -1593,6 +1593,10 @@ document.addEventListener('click', async ev => {
   const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
   const act = b.dataset.act, l = currentLesson(), s = l ? S(l.id) : null;
   if (act.startsWith('rv-')) { revAcao(act, b); return; }
+  // prática da aula: a ação vale só para a questão, a posição e a versão que a tela mostra
+  if (PRATICA_ACOES.has(act) && l && s && s.fila && !telaDaPraticaAtual(s)) {
+    toast('A tela estava desatualizada e foi recarregada. Nada foi registrado.'); rerenderStep(l); return;
+  }
   if (act === 'av-recarregar') return location.reload();
   if (act === 'av-baixar-bruto') { BRUTOS.forEach((x, i) => baixar(`palacio-ingles-${x.rotulo}-${today()}${i ? '-' + i : ''}.json`, x.texto)); return; }
   if (act === 'av-gravar-de-novo') { save(); return; }
@@ -1753,6 +1757,11 @@ document.addEventListener('keydown', ev => {
   ev.preventDefault(); const btn = $('[data-act=check]') || $('[data-act=rv-check]'); if (btn) btn.click();
 });
 function rerenderStep(l) { patchLesson(l, false); }
+const PRATICA_ACOES = new Set(['opt', 'pick', 'unpick', 'check', 'mine-ok', 'extr', 'ditado-sem-voz']);
+function telaDaPraticaAtual(s) {
+  const ex = $('.ex'), ref = s.fila[s.pos], g = ref && getEx(ref);
+  return !!(ex && g && ex.dataset.ref === ref && ex.dataset.pos === String(s.pos) && ex.dataset.v === String(g.ex.v || ''));
+}
 
 /* ---------- roteador ---------- */
 function render() {
