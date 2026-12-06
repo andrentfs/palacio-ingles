@@ -331,7 +331,13 @@ P.depuracao = {
 
 /* evidência de aprendizagem: cada resposta vira um evento (nunca apagado nem resumido) */
 function evidencia(ev) { try { P.estado.registrarEvento(ST, { t: agoraIso(), ...ev }); } catch (e) { console.warn('[evidência]', e); } }
-const ptVisto = new Set();     // questões da aula em que o aluno abriu a tradução antes de responder
+/* Tradução vista na prática antes de responder: fica no progresso (S(aula).ajudaVista), para a
+   evidência continuar contando a ajuda depois de recarregar a página. */
+const ptVisto = {
+  has: ref => { const g = getEx(ref); return !!(g && (S(g.src.id).ajudaVista || []).includes(ref)); },
+  add: ref => { const g = getEx(ref); if (!g) return; const s = S(g.src.id); s.ajudaVista ||= []; if (!s.ajudaVista.includes(ref)) { s.ajudaVista.push(ref); save(); } },
+  delete: ref => { const g = getEx(ref); if (!g) return; const s = S(g.src.id); if (s.ajudaVista) s.ajudaVista = s.ajudaVista.filter(x => x !== ref); },
+};
 function S(id) {
   return ST.aulas[id] || (ST.aulas[id] = { viu: false, pct: 0, seen: '', fila: null, pos: 0, primeira: 0, pratica: false, frase: '', veredito: '', ai: null, voz: {}, status: 'pendente', data: '' });
 }

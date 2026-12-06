@@ -149,6 +149,7 @@
     tipo('status', x => x === 'pendente' || x === 'concluido');
     tipo('data', x => x === '' || DIA(x));
     tipo('fila', x => x === null || (Array.isArray(x) && x.every(r => typeof r === 'string')));
+    tipo('ajudaVista', x => Array.isArray(x) && x.every(r => typeof r === 'string'));
     tipo('erradas', x => Array.isArray(x) && x.every(r => typeof r === 'string'));
     tipo('voz', x => OBJ(x) && Object.values(x).every(NUM));
     tipo('apostas', x => OBJ(x) && Object.values(x).every(v => typeof v === 'string'));
