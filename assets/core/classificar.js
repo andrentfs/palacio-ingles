@@ -18,8 +18,9 @@
         independente           acertou na 1ª, sem ajuda                         sucesso
         autocorrecao           errou a 1ª e acertou a 2ª sem ajuda              sucesso com esforço
                                (só soube que errou, sem ver a resposta)
-        com_traducao           acertou com a tradução da frase aberta, sem      sucesso com esforço
-                               erro antes e sem a regra
+        com_traducao           acertou com a tradução da frase aberta           falha (Again)
+                               (a tradução revela o sentido que o aluno deveria
+                               recuperar: é desempenho assistido, não recuperação)
         regra_revelada         acertou depois de ver a regra                     falha
         corrigida_com_ajuda    errou, abriu ajuda, depois acertou                falha
         errada                 errou as 2 tentativas                             falha
@@ -28,7 +29,7 @@
    2) Nota do cartão:
         alguma pendente                          -> sem nota (o cartão não é atualizado)
         alguma falha                             -> Again (1)
-        alguma autocorrecao ou com_traducao      -> Hard (2)
+        alguma autocorrecao                      -> Hard (2)
         todas independentes                      -> Good (3)
         Easy (4)                                 -> nunca atribuída automaticamente
    "Recuperação com esforço" medida pelo tempo de resposta não entra na nota: o tempo é guardado
@@ -41,8 +42,9 @@
   const NOTA = Object.freeze({ ERREI: 1, DIFICIL: 2, BOM: 3, FACIL: 4 });
   const NOME_NOTA = Object.freeze({ 1: 'Errei', 2: 'Difícil', 3: 'Bom', 4: 'Fácil' });
   const MAX_TENTATIVAS = 2;
-  const SUCESSO = Object.freeze({ independente: 'pleno', autocorrecao: 'esforco', com_traducao: 'esforco' });
-  const FALHA = Object.freeze(['regra_revelada', 'corrigida_com_ajuda', 'errada', 'pulada']);
+  const SUCESSO = Object.freeze({ independente: 'pleno', autocorrecao: 'esforco' });
+  // com_traducao é falha (segunda auditoria, B6): a tradução da frase revela o alvo da recuperação
+  const FALHA = Object.freeze(['com_traducao', 'regra_revelada', 'corrigida_com_ajuda', 'errada', 'pulada']);
   const RESULTADOS = Object.freeze([...Object.keys(SUCESSO), ...FALHA, 'pendente']);
 
   /** Ajuda registrada numa tentativa. Tentativas antigas só tinham `assistida` (sem dizer qual):

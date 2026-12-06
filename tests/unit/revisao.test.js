@@ -87,10 +87,10 @@ test('andamento de um cartão até a nota, e a nota vai uma vez para o FSRS', as
   assert.equal(R.tentar(s, 'a003-x1', true), 'com_traducao');
   assert.throws(() => R.tentar(s, 'a003-x1', true), /resolvida/);
   assert.equal(R.atual(s), null);
-  assert.equal(R.nota(s), 2);
+  assert.equal(R.nota(s), 1, 'acerto com a tradução aberta é falha (B6); antes dava 2');
   const ag = await F.criarAgendador(lib);
   const saida = await ag.revisar(null, R.nota(s), agora, 3);
-  R.aplicarRevisao(e, s, 2, saida, ag.modelo, agora.toISOString());
+  R.aplicarRevisao(e, s, 1, saida, ag.modelo, agora.toISOString());
   assert.equal(e.fsrs.revlog.length, 1);
   assert.deepEqual(e.fsrs.revlog[0].resultados, ['independente', 'autocorrecao', 'com_traducao']);
   assert.ok(!e.fsrs.cartoes['3'].pendente);

@@ -1378,7 +1378,7 @@ function resultadoHTML(r) {
       <h2>Resultado: <span class="tag ${tag}">${P.classificar.NOME_NOTA[r.nota]}</span></h2>
       <ul class="regra">${r.questoes.map((q, i) => { const { ex: e } = getEx(q); return `<li>${TIPO[e.tipo]}: <b>${NOME_RES[r.resultados[i]]}</b></li>`; }).join('')}</ul>
       <p>Próxima revisão desta aula: <b>${quando(r.dueAt)}</b>.</p>
-      <p class="muted small">A nota sai das respostas: tudo certo de primeira e sem ajuda é Bom; acertar na segunda tentativa ou com a tradução aberta é Difícil; errar, pular ou precisar ver a regra é Errei. Essa regra é uma decisão de engenharia e será revista com o histórico real.</p>
+      <p class="muted small">A nota sai das respostas: tudo certo de primeira e sem ajuda é Bom; acertar na segunda tentativa, sem ajuda, é Difícil; errar, pular, precisar ver a regra ou responder com a tradução aberta é Errei (a tradução entrega o que você deveria lembrar). Essa regra é uma decisão de engenharia e será revista com o histórico real.</p>
       <div class="row"><button class="btn honey" data-act="rv-seguir" id="nextbtn">${maisFila ? 'Próxima aula →' : 'Concluir'}</button><a class="btn ghost" href="#aula-${aula.id}">Abrir a aula</a></div>
     </div>
     <div class="panel"><h3>A cena e a regra</h3><p>${esc(aula.cena)}</p>${regraHTML(aula)}

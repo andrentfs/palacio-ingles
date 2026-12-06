@@ -30,8 +30,9 @@ test('nota do cartão: falha material nunca vira Difícil', () => {
   const casos = [
     ['3 independentes', ['independente', 'independente', 'independente'], 3],
     ['1 autocorreção', ['independente', 'autocorrecao', 'independente'], 2],
-    ['1 com tradução', ['com_traducao', 'independente', 'independente'], 2],
-    ['autocorreção e tradução', ['autocorrecao', 'com_traducao', 'independente'], 2],
+    // B6 (segunda auditoria): acerto com a tradução aberta não é recuperação; antes dava 2
+    ['1 com tradução', ['com_traducao', 'independente', 'independente'], 1],
+    ['autocorreção e tradução', ['autocorrecao', 'com_traducao', 'independente'], 1],
     ['1 errada entre 2 independentes', ['independente', 'independente', 'errada'], 1],
     ['1 pulada', ['independente', 'independente', 'pulada'], 1],
     ['regra revelada', ['independente', 'regra_revelada', 'independente'], 1],

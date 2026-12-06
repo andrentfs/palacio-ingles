@@ -1,7 +1,8 @@
 # 0007 — Da resposta para a nota FSRS
 
-**Status:** Aceito em 06/12/2026, revisto no mesmo dia depois da auditoria independente (A6),
-como **decisão de engenharia, a avaliar com dados reais**. Não é resultado científico.
+**Status:** Aceito em 06/12/2026, revisto no mesmo dia depois da primeira auditoria (A6) e da
+segunda (B6), como **decisão de engenharia, a avaliar com dados reais**. Não é resultado
+científico.
 
 ## Contexto
 A primeira versão dava **Difícil** a um cartão com uma questão errada ou pulada (bastava somar
@@ -26,15 +27,26 @@ explicações aparecem no fim.
 | --- | --- | --- |
 | Acertou de primeira, sem ajuda | independente | sucesso |
 | Errou, soube só que errou, acertou na 2ª sem ajuda | autocorrecao | sucesso com esforço |
-| Acertou de primeira com a tradução da frase aberta | com_traducao | sucesso com esforço |
+| Acertou com a tradução da frase aberta | com_traducao | **falha** (revisto, B6) |
 | Acertou depois de ver a regra | regra_revelada | falha |
 | Errou, abriu ajuda, acertou | corrigida_com_ajuda | falha |
 | Errou as 2 | errada | falha |
 | Pulou | pulada | falha |
 | Sem resolução (saiu no meio) | pendente | sem nota |
 
-**Por cartão:** alguma pendente → sem nota; alguma falha → **Errei (1)**; alguma autocorreção ou
-tradução → **Difícil (2)**; todas independentes → **Bom (3)**. **Fácil (4)** nunca é dada
+**Por cartão:** alguma pendente → sem nota; alguma falha → **Errei (1)**; alguma autocorreção →
+**Difícil (2)**; todas independentes → **Bom (3)**.
+
+**Ajuda que revela o alvo (revisto depois da segunda auditoria, B6).** A tradução da frase
+entrega o sentido que o aluno deveria recuperar. Acertar com ela aberta é desempenho assistido,
+não recuperação, e não pode virar Difícil. Avaliei duas políticas:
+- **Again** (adotada): simples, conservadora e sem estado novo. O cartão volta logo, e a
+  evidência da tentativa assistida fica registrada (`ajuda: 'traducao'`).
+- **Reapresentar sem ajuda no fim da sessão:** mede recuperação de verdade, mas logo depois de
+  ver a resposta. Isso também não é recuperação espaçada, e exige mais estado na sessão.
+
+A regra revelada já era falha. A autocorreção continua sendo Difícil, porque o aluno só soube
+que errou: nenhuma informação do alvo foi mostrada. **Fácil (4)** nunca é dada
 automaticamente: falta uma medida de facilidade.
 
 "Recuperação com esforço" medida por tempo de resposta não entra na nota: não há limite
