@@ -5,6 +5,7 @@ e bloqueia toda requisição para fora dele: os testes rodam sem rede e
 registram quais domínios externos a página tentou acessar.
 """
 import functools
+import os
 import http.server
 import json
 import pathlib
@@ -50,10 +51,15 @@ def servidor():
     srv.shutdown()
 
 
+# Motor do navegador: PALACIO_NAVEGADOR=chromium (padrão), firefox ou webkit. O workflow
+# .github/workflows/testes.yml roda a suíte nos três; localmente só o Chromium está instalado.
+MOTOR = os.environ.get('PALACIO_NAVEGADOR', 'chromium')
+
+
 @pytest.fixture(scope='session')
 def navegador():
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = getattr(p, MOTOR).launch()
         yield b
         b.close()
 
@@ -65,7 +71,10 @@ class Pagina:
         opts = {'viewport': {'width': 390, 'height': 844}, 'is_mobile': True, 'has_touch': True} if mobile else {}
         opts['timezone_id'] = fuso
         self.ctx = navegador.new_context(**opts)
-        self.ctx.grant_permissions(['clipboard-read', 'clipboard-write'], origin=servidor)
+        try:
+            self.ctx.grant_permissions(['clipboard-read', 'clipboard-write'], origin=servidor)
+        except Exception:   # Firefox e WebKit não têm essas permissões: os testes de área de transferência usam a caixa de texto
+            pass
         self.externos = set()
         self.base = servidor + caminho
         self.locais = []
