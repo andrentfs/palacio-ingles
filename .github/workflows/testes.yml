@@ -19,13 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0          # os testes de aba antiga usam commits anteriores (git worktree)
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: pip install pytest==9.1.1 playwright==1.63.0
@@ -36,26 +36,26 @@ jobs:
 
   navegador:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         navegador: [chromium, firefox, webkit]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: pip install pytest==9.1.1 playwright==1.63.0
+      - run: pip install pytest==9.1.1 playwright==1.63.0 pytest-timeout==2.4.0
       - run: python -m playwright install --with-deps ${{ matrix.navegador }}
       - name: Navegador (${{ matrix.navegador }}), inclusive o subcaminho /palacio-ingles/
         env:
           PALACIO_NAVEGADOR: ${{ matrix.navegador }}
-        run: python -m pytest -q -p no:cacheprovider tests/navegador --junitxml=resultado-${{ matrix.navegador }}.xml
+        run: python -m pytest -vv --durations=15 --timeout=180 -o faulthandler_timeout=60 -p no:cacheprovider tests/navegador --junitxml=resultado-${{ matrix.navegador }}.xml
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: resultado-${{ matrix.navegador }}
           path: resultado-${{ matrix.navegador }}.xml
