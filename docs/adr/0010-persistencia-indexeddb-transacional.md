@@ -1,7 +1,8 @@
 # 0010 — Progresso no IndexedDB, com transações e controle de concorrência
 
 **Status:** Aceito em 06/12/2026, depois da segunda auditoria independente (SHA auditado
-`0972053`). **Substitui o ADR 0009** (localStorage com revisão e detecção de conflito
+`0972053`); confirmado pela terceira (`519b1fa`), que aprovou o object store único para o MVP
+e pediu as correções de recuperação registradas abaixo. **Substitui o ADR 0009** (localStorage com revisão e detecção de conflito
 depois do fato).
 
 ## Contexto
@@ -104,6 +105,32 @@ Tipos de cópia: `nao-gravado` (conflito), `corrompido`, `legado-v1`, `legado-v2
   agregada (`legado`).
 - Falha na migração (cota, aborto): modo bloqueado, nada gravado, originais intactos. A
   próxima abertura tenta de novo.
+
+### Revisto depois da terceira auditoria (SHA auditado `519b1fa`)
+- **Inventário antes de decidir:** a migração lê todas as fontes legadas antes de concluir
+  que não há progresso:
+  - v1 e envelope v2;
+  - `palacio-backup-v1` e `palacio-backup-anterior`;
+  - `palacio-corrompido-*` e `palacio-nao-gravado-*`.
+
+  Uma leitura que falha bloqueia a migração sem gravar nada. Ela não é tratada como
+  "não existe".
+- **Só backup ou cópias, sem principal:** a migração grava um principal vazio junto com o
+  backup e as cópias, e avisa que há algo para restaurar.
+- **Originais disponíveis antes de qualquer conversão:** os textos brutos podem ser baixados
+  byte a byte em todos os caminhos de erro. Um envelope cujo corpo não é progresso é tratado
+  como documento ilegível.
+- **Legado aplicado:** versão, texto e hash do legado escolhido são capturados no clique. O
+  hash aplicado é gravado em `meta` na mesma transação da troca, e só esse hash. Uma versão
+  que chega durante o commit continua pendente e volta a ser apresentada. Troca abortada não
+  marca nada.
+- **Conflito:** a tela distingue três situações:
+  - cópia guardada;
+  - cópia que falhou (os dados estão só nesta aba);
+  - download solicitado (o app não tem como confirmar se o arquivo foi salvo).
+
+  Com a cópia falhada, o foco vai para o download, e a aba oferece nova tentativa de guardar
+  a cópia. Recarregar só aparece como ação principal quando a cópia existe.
 
 ### Banco indisponível
 Sem IndexedDB (navegador antigo, política do navegador, banco travado por outra aba), o app

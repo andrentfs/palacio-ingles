@@ -25,6 +25,16 @@ Antes, o app guardava só um contador de erros que diminuía a cada acerto e a �
   reconstrução para, nada é refeito em silêncio. Linha registrada com outra versão da
   biblioteca é refeita com a atual e avisada. Linhas antigas, sem configuração, usam a
   padrão e também são avisadas.
+- **Validação antes da normalização (terceira auditoria):** campo presente com tipo errado
+  recusa o documento com o motivo (por exemplo, `eventos` como objeto). Campo ausente de um
+  formato histórico é aceito e completado. Nada é trocado por uma lista ou objeto vazio em
+  silêncio.
+- **Eventos antigos sem `id`** recebem um na migração: determinístico, na ordem da lista, a
+  partir do maior id existente. Os ids existentes, os vínculos do revlog e o conteúdo dos
+  eventos não mudam, e rodar de novo não muda nada. Todo progresso aceito continua
+  exportável, reimportável e restaurável (testes de ida e volta para v1, v2 antigo, eventos
+  com e sem id, cópias, backup e progresso da versão IndexedDB).
+- Cartão e revlog são comparados pelo valor (JSON canônico), não pela ordem das chaves.
 - A sessão guarda a versão de cada questão ao começar. Se o catálogo mudar no meio (questão
   removida ou com versão nova), a sessão é interrompida (`interrompida`, motivo `catalogo`):
   a evidência fica, mas não vira nota para o conteúdo novo.

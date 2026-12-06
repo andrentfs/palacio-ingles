@@ -19,4 +19,5 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);
+os ADRs 0003 e 0010 foram revistos outra vez depois da terceira;
 cada trecho revisto diz qual achado o motivou.
