@@ -233,10 +233,11 @@
     if (![1, 2, 3, 4].includes(r.nota)) p.push('nota inválida');
     return p;
   }
-  /* Hash do JSON com chaves ordenadas (o mesmo de fsrs.js), para conferir a configuração. */
+  /* JSON com as chaves ordenadas: compara objetos pelos valores, não pela ordem das chaves. */
+  const canonico = x => Array.isArray(x) ? `[${x.map(canonico).join(',')}]` : (x && typeof x === 'object' ? `{${Object.keys(x).sort().map(k => `${JSON.stringify(k)}:${canonico(x[k])}`).join(',')}}` : JSON.stringify(x));
+  /* Hash do JSON canônico (o mesmo de fsrs.js), para conferir a configuração. */
   function hashConfig(v) {
-    const est = x => Array.isArray(x) ? `[${x.map(est).join(',')}]` : (x && typeof x === 'object' ? `{${Object.keys(x).sort().map(k => `${JSON.stringify(k)}:${est(x[k])}`).join(',')}}` : JSON.stringify(x));
-    const t = est(v); let h = 0x811c9dc5;
+    const t = canonico(v); let h = 0x811c9dc5;
     for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
     return h.toString(16).padStart(8, '0');
   }
@@ -302,7 +303,7 @@
     for (const [aula, r] of Object.entries(ultimo)) {
       const c = cartoes[aula];
       if (!OBJ(c) || !OBJ(c.cartao)) p.push(`fsrs.cartoes.${aula}: falta o cartão da última revisão`);
-      else if (JSON.stringify(c.cartao) !== JSON.stringify(r.depois)) p.push(`fsrs.cartoes.${aula}: diferente do resultado da última revisão`);
+      else if (canonico(c.cartao) !== canonico(r.depois)) p.push(`fsrs.cartoes.${aula}: diferente do resultado da última revisão`);
     }
     if (OBJ(e.revisaoAtual) && e.revisaoAtual.id && sessoes.has(e.revisaoAtual.id)) p.push('revisaoAtual: sessão já aplicada no revlog');
     return p;

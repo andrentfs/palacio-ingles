@@ -200,3 +200,13 @@ test('P1-05 (invariante): ids para eventos antigos são estáveis, únicos, idem
     assert.deepEqual(E.validarCompleto(a), [], 'o progresso continua exportável e reimportável');
   }
 });
+
+test('C7: cartão igual ao do revlog com as chaves em outra ordem é aceito', () => {
+  const t = '2026-12-01T10:00:00.000Z';
+  const depois = { dueAt: '2026-12-08T10:00:00.000Z', lastReviewAt: t, stability: 3.1, difficulty: 5.2, state: 2, reps: 1, lapses: 0 };
+  const invertido = Object.fromEntries(Object.entries(depois).reverse());
+  const e = { ...E.vazio(), fsrs: { cartoes: { '1': { cartao: invertido } }, revlog: [{ aula: 1, t, nota: 3, depois }] } };
+  assert.deepEqual(E.validarCompleto(e), []);
+  e.fsrs.cartoes['1'].cartao = { ...invertido, stability: 3.2 };
+  assert.match(E.validarCompleto(e).join(), /diferente do resultado/);
+});
