@@ -13,7 +13,7 @@ from conftest import falha_gravacao
 from test_revisao import ITENS, TEXTO_V1, V1, MANHA, responder, questao_atual, proxima
 from test_auditoria import aula_pronta_para_concluir, concluir, esperar
 
-PENDENTES = {'B8', 'B9', 'B11', 'B12', 'B13', 'B15', 'B19'}
+PENDENTES = {'B9', 'B11', 'B12', 'B13', 'B15', 'B19'}
 
 # A aba "atrasada" não recebe nenhum aviso de outra aba (eventos de storage e BroadcastChannel
 # bloqueados) e, no código em localStorage, lê o documento principal como estava quando abriu
@@ -245,8 +245,10 @@ def test_B8_texto_do_aluno_nunca_vai_no_endereco_da_ia(pagina):
     p = pg.abrir('aula-3')
     p.click('[data-act=step][data-n="3"]')
     p.fill('#frase', 'My secret sentence about my family')
+    p.evaluate("() => { navigator.clipboard.writeText = () => Promise.reject(new Error('sem área de transferência')); }")
     p.click('[data-act=eval-copy]')
-    p.wait_for_timeout(200)
+    p.wait_for_selector('.copybox')                   # sem clipboard: o texto aparece para copiar à mão
+    assert 'My secret sentence' in p.input_value('.copybox')
     hrefs = p.evaluate("[...document.querySelectorAll('a[href]')].map(a => a.href)")
     assert not [h for h in hrefs if 'secret' in h or '?q=' in h or 'q=' in h.split('?', 1)[-1]], hrefs
     if p.locator('#ask').count():

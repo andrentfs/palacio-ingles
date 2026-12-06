@@ -905,7 +905,7 @@ function askHTML(l) {
   return `<div class="panel" style="margin-top:14px"><h3>Dúvida sobre o vídeo?</h3>
     <p class="muted small">Pergunte o que ficou confuso. ${cap.sample ? 'O Claude responde aqui mesmo.' : 'O prompt já vai com a aula e a cena.'}</p>
     <textarea id="ask" placeholder="Escreva sua dúvida em português…"></textarea>
-    <div class="row">${cap.sample ? `<button class="btn" data-act="ask">Perguntar ao Claude</button>` : `<button class="btn ghost" data-act="ask-copy">Copiar pergunta</button><a class="btn ghost" id="ask-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir no Claude</a>`}</div>
+    <div class="row">${cap.sample ? `<button class="btn" data-act="ask">Perguntar ao Claude</button>` : `<button class="btn ghost" data-act="ask-copy">Copiar pergunta</button><a class="btn ghost" id="ask-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a>`}</div><p class="muted small">Copie, abra o Claude (ou outra IA) e cole a pergunta você mesmo. Nada é enviado automaticamente.</p>
     <div class="ai" id="ask-out" hidden></div></div>`;
 }
 function stepWatch(l, s) {
@@ -1025,7 +1025,7 @@ function stepSentence(l, s) {
     ${cap.sample
       ? `<div class="row"><button class="btn" data-act="eval">Avaliar com o Claude</button></div><div id="evalout">${ai}</div>`
       : `<p class="muted small" style="margin-top:10px">Copie o prompt, cole no Claude ou no ChatGPT e marque abaixo o veredito que recebeu.</p>
-         <div class="row"><button class="btn ghost" data-act="eval-copy">Copiar prompt de correção</button><a class="btn ghost" id="eval-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir no Claude</a></div>
+         <div class="row"><button class="btn ghost" data-act="eval-copy">Copiar prompt de correção</button><a class="btn ghost" id="eval-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a></div><p class="muted small">Copie, abra o Claude (ou outra IA) e cole o prompt você mesmo. Nada é enviado automaticamente.</p>
          <div class="verdict">${Object.entries(labels).map(([k, t]) => `<button data-act="verdict" data-v="${k}" class="${v === k ? 'sel' : ''}">${t}</button>`).join('')}</div>`}
     ${v === 'incorreta' ? '<div class="fb no">Reescreva usando a versão do nativo como modelo e avalie de novo. Só avança quando dominar.</div>' : ''}
     ${v === 'correta' || v === 'pouco_natural' ? `<div class="row"><button class="btn honey" data-act="step" data-n="4">Próximo: falar →</button></div>` : ''}
@@ -1599,7 +1599,7 @@ document.addEventListener('click', async ev => {
     s.primeira++; answered[l.id].ok = true; save(); rerenderStep(l);
   } else if (act === 'redo') { s.fila = null; s.pratica = false; delete answered[l.id]; save(); rerenderStep(l); }
   else if (act === 'verdict') { s.veredito = b.dataset.v; save(); rerenderStep(l); }
-  else if (act === 'eval-copy') { s.frase = $('#frase').value; save(); if (!s.frase.trim()) return toast('Escreva sua frase primeiro.'); const p = evalPrompt(l, s.frase); copy(p, b); const a = $('#eval-open'); if (a) a.href = 'https://claude.ai/new?q=' + encodeURIComponent(p); }
+  else if (act === 'eval-copy') { s.frase = $('#frase').value; save(); if (!s.frase.trim()) return toast('Escreva sua frase primeiro.'); copy(evalPrompt(l, s.frase), b); }   // o prompt vai só para a área de transferência: nada do aluno no endereço da IA
   else if (act === 'eval') {
     s.frase = $('#frase').value; save(); if (!s.frase.trim()) return toast('Escreva sua frase primeiro.');
     b.disabled = true; b.textContent = 'Avaliando…';
@@ -1614,7 +1614,7 @@ document.addEventListener('click', async ev => {
       if (e && e.code === 'not_granted') { cap.sample = null; render(); toast('Sem permissão para usar o Claude aqui. Use o prompt copiado.'); }
       else toast(e && e.code === 'rate_limited' ? 'Muitas avaliações seguidas. Espere um pouco.' : 'Não consegui avaliar agora. Tente de novo.');
     }
-  } else if (act === 'ask-copy') { const q = $('#ask').value.trim(); if (!q) return toast('Escreva sua dúvida primeiro.'); const p = askPrompt(l, q); copy(p, b); const a = $('#ask-open'); if (a) a.href = 'https://claude.ai/new?q=' + encodeURIComponent(p); }
+  } else if (act === 'ask-copy') { const q = $('#ask').value.trim(); if (!q) return toast('Escreva sua dúvida primeiro.'); copy(askPrompt(l, q), b); }
   else if (act === 'ask') {
     const q = $('#ask').value.trim(); if (!q) return toast('Escreva sua dúvida primeiro.');
     const out = $('#ask-out'); out.hidden = false; out.textContent = 'Pensando…'; b.disabled = true;
