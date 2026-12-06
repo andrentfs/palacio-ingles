@@ -937,7 +937,8 @@ function renderRevisar() {
     evidencia({ k: 'interrompida', aula: sx.aula, ctx: 'revisao', questoes: sx.questoes, sessao: sx.id, motivo: 'dia' });
     ST.revisaoAtual = sx = null; REV.fb = null; save();
   }
-  if (sx && (!BYID.has(sx.aula) || !sx.questoes.every(q => getEx(q)))) {   // o catálogo mudou durante a sessão
+  if (sx && (!BYID.has(sx.aula) || RV().versoesMudaram(sx, q => { const g = getEx(q); return g ? (g.ex.v || null) : undefined; }))) {
+    // o catálogo mudou durante a sessão (questão sumiu ou mudou de versão): a evidência não vale para o conteúdo novo
     evidencia({ k: 'interrompida', aula: sx.aula, ctx: 'revisao', questoes: sx.questoes, sessao: sx.id, motivo: 'catalogo' });
     ST.revisaoAtual = sx = null; REV.fb = null; save();
   }
@@ -947,7 +948,8 @@ function renderRevisar() {
     if (!f.length) { app.innerHTML = fimRevisaoHTML(); return; }
     const aula = BYID.get(f[0].aula);
     const qs = RV().escolherQuestoes(aula, ST, { semAudio: !temAudio() });
-    ST.revisaoAtual = sx = RV().iniciarCartao(aula.id, qs, agora.toISOString(), RV().novoId());
+    const versoes = {}; for (const q of qs) versoes[q] = getEx(q).ex.v || null;
+    ST.revisaoAtual = sx = RV().iniciarCartao(aula.id, qs, agora.toISOString(), RV().novoId(), versoes);
     REV.fb = null; REV.pick = []; REV.tentadas = []; REV.tr = null; save();
   }
   const q = REV.fb ? REV.fb.q : RV().atual(sx);
@@ -1038,7 +1040,7 @@ function rvResponder(given) {
   const { ex: e, src } = getEx(q);
   const ok = confere(e, given), ajuda = RV().ajudaAtual(sx, q);
   const res = RV().tentar(sx, q, ok);
-  evidencia({ k: 'tentativa', q, aula: src.id, ctx: 'revisao', n: sx.regs[q].tentativas.length, ok, assist: !!ajuda, ajuda, v: e.v || null });
+  evidencia({ k: 'tentativa', q, aula: src.id, ctx: 'revisao', sessao: sx.id, n: sx.regs[q].tentativas.length, ok, assist: !!ajuda, ajuda, v: e.v || null });
   if (res === 'pendente') { REV.tentadas.push(given); REV.pick = []; REV.fb = { q, final: false }; }
   else REV.fb = { q, final: true, ok, res, given, contestavel: !ok && ['traduzir', 'erro', 'ditado', 'lacuna'].includes(e.tipo) };
   save(); render();
@@ -1065,10 +1067,10 @@ function revAcao(act, b) {
   else if (act === 'rv-pick') { REV.pick.push(+b.dataset.k); render(); }
   else if (act === 'rv-unpick') { REV.pick.splice(+b.dataset.pos, 1); render(); }
   else if (act === 'rv-skip') {
-    RV().pular(sx, q); evidencia({ k: 'pulou', q, aula: sx.aula, ctx: 'revisao' });
+    RV().pular(sx, q); evidencia({ k: 'pulou', q, aula: sx.aula, ctx: 'revisao', sessao: sx.id, v: (getEx(q).ex.v || null) });
     REV.fb = { q, final: true, ok: false, res: 'pulada' }; save(); render();
   }
-  else if (act === 'rv-regra') { RV().marcarRegra(sx); evidencia({ k: 'regra', aula: sx.aula, ctx: 'revisao' }); save(); render(); }
+  else if (act === 'rv-regra') { RV().marcarRegra(sx); evidencia({ k: 'regra', aula: sx.aula, ctx: 'revisao', sessao: sx.id }); save(); render(); }
   else if (act === 'rv-tr') { RV().marcarAjuda(sx, q); REV.tr = q; save(); render(); }
 }
 
@@ -1085,8 +1087,10 @@ async function finalizarCartao() {
     const ag = await agendador();
     if (!valida()) { REV.ocupado = false; if (location.hash === '#revisar') render(); return; }
     const ent = ST.fsrs.cartoes[String(sx.aula)], agora = new Date();
-    const saida = await ag.revisar(ent && ent.cartao ? ent.cartao : null, nota, agora, sx.aula);
-    RV().aplicarRevisao(ST, sx, nota, saida, ag.modelo, agora.toISOString());
+    const antes = ent && ent.cartao ? ent.cartao : null;
+    const saida = await ag.revisar(antes, nota, agora, sx.aula);
+    if (!valida()) { REV.ocupado = false; if (location.hash === '#revisar') render(); return; }
+    RV().aplicarRevisao(ST, sx, nota, saida, ag.descricao, agora.toISOString(), antes);
     REV.resultado = { aula: sx.aula, nota, dueAt: saida.cartao.dueAt, resultados: RV().resultados(sx), questoes: sx.questoes };
     ST.revisaoAtual = null; REV.feitas++; REV.fb = null;
     save();

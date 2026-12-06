@@ -27,15 +27,35 @@
     return r;
   }
 
+  /** Hash curto e estável (FNV-1a) de um texto, para identificar uma configuração. */
+  function hashTexto(t) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(16).padStart(8, '0');
+  }
+
+  /** JSON estável (chaves ordenadas), para o hash da configuração não depender da ordem. */
+  function jsonEstavel(v) {
+    if (Array.isArray(v)) return `[${v.map(jsonEstavel).join(',')}]`;
+    if (v && typeof v === 'object') return `{${Object.keys(v).sort().map(k => `${JSON.stringify(k)}:${jsonEstavel(v[k])}`).join(',')}}`;
+    return JSON.stringify(v);
+  }
+
   /**
    * @param lib o global FSRS da ts-fsrs
-   * @returns agendador com `revisar(cartao|null, nota, agora, aulaId)` e `modelo`
+   * @returns agendador com `revisar(cartao|null, nota, agora, aulaId)`, `modelo` (texto) e
+   *          `descricao` {lib, versao, modelo, fuzz, configHash, config}: o suficiente para refazer
+   *          cada revisão com a mesma biblioteca e a mesma configuração.
    */
   async function criarAgendador(lib) {
     if (!lib || typeof lib.DefaultScheduler !== 'function') throw new Error('biblioteca FSRS ausente ou incompatível');
     const sch = await lib.DefaultScheduler({ enableFuzz: false });
     const NOTAS = { 1: lib.Rating.Again, 2: lib.Rating.Hard, 3: lib.Rating.Good, 4: lib.Rating.Easy };
-    const modelo = `ts-fsrs ${String(lib.FSRSVersion || '').replace(/^v/, '')}; parâmetros padrão; sem fuzz`;
+    const versao = String(lib.FSRSVersion || '').replace(/^v/, '');
+    const modelo = `ts-fsrs ${versao}; parâmetros padrão; sem fuzz`;
+    const config = JSON.parse(JSON.stringify(sch.config || {}));
+    const nomeModelo = (sch.schedulerDefinition && sch.schedulerDefinition.model && sch.schedulerDefinition.model.name) || '';
+    const descricao = { lib: 'ts-fsrs', versao, modelo: nomeModelo, fuzz: false, configHash: hashTexto(jsonEstavel(config)), config };
 
     /**
      * Aplica uma revisão real. `cartao` null = primeira avaliação (cria o cartão neste instante).
@@ -49,7 +69,7 @@
       return { cartao: paraJson(r.card), log: paraJson(r.revlog) };
     }
 
-    return { revisar, modelo };
+    return { revisar, modelo, descricao };
   }
 
   /** Carrega a cópia local da biblioteca no navegador (uma vez). Nada de CDN. */
@@ -67,5 +87,5 @@
     return carregando;
   }
 
-  return { CAMINHO_LIB, paraJson, paraLib, criarAgendador, carregarNoNavegador };
+  return { CAMINHO_LIB, paraJson, paraLib, criarAgendador, carregarNoNavegador, hashTexto, jsonEstavel };
 });

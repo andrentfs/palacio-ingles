@@ -212,6 +212,7 @@
     else {
       for (const [k, c] of Object.entries(e.fsrs.cartoes)) { if (!idValido(k)) p.push(`fsrs.cartoes.${k}: aula inválida`); problemasCartao(c).forEach(x => p.push(`fsrs.cartoes.${k}: ${x}`)); }
       e.fsrs.revlog.forEach((r, i) => problemasRevlog(r).forEach(x => p.push(`fsrs.revlog[${i}]: ${x}`)));
+      if (e.fsrs.configs !== undefined && !OBJ(e.fsrs.configs)) p.push('fsrs.configs inválido');
     }
     problemasSessao(e.revisaoAtual).forEach(x => p.push(`revisaoAtual: ${x}`));
     return p;

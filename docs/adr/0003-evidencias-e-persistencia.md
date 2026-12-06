@@ -11,7 +11,17 @@ Antes, o app guardava só um contador de erros que diminuía a cada acerto e a �
   (cada revisão, com o cartão antes e depois) só recebem novas linhas. Nada é apagado nem
   resumido sem o aluno pedir. A única alteração permitida é marcar uma tentativa como
   `contestada` quando o aluno diz que a resposta dele também estava certa.
-- Os cartões FSRS em `fsrs.cartoes` são um cache: podem ser refeitos reaplicando o `revlog`.
+- Os cartões FSRS em `fsrs.cartoes` são um cache: podem ser refeitos reaplicando o `revlog`
+  (há teste que faz isso). Cada linha do `revlog` leva (revisto depois da auditoria, A8):
+  `sessao`; `eventos` (IDs das evidências daquela sessão, que também levam `sessao`);
+  `questoes` com a versão respondida (`{id, v}`); `tentativas`, `pulos`, `resultados` e
+  `regraVista`; `nota`; `inicio` e `t` (início da sessão e instante real da revisão);
+  `cartaoAntes`, `antes` (log da biblioteca) e `depois`; e `agendador`
+  `{lib, versao, modelo, fuzz, configHash}`. A configuração completa fica uma vez só em
+  `fsrs.configs[configHash]`.
+- A sessão guarda a versão de cada questão ao começar. Se o catálogo mudar no meio (questão
+  removida ou com versão nova), a sessão é interrompida (`interrompida`, motivo `catalogo`):
+  a evidência fica, mas não vira nota para o conteúdo novo.
 - A persistência fica em `assets/core/armazem.js`, que recebe o `storage`. Hoje é o
   `localStorage`; trocar por IndexedDB muda só esse arquivo.
 - Falha de escrita nunca é silenciosa: o app mostra um aviso fixo e pede para exportar.
@@ -21,6 +31,6 @@ Antes, o app guardava só um contador de erros que diminuía a cada acerto e a �
 Guardar um "perfil" consolidado (duas verdades); cortar eventos antigos ao chegar num limite.
 
 ## Consequências
-O tamanho cresce com o uso: cerca de 125 bytes por evento e 700 por linha do `revlog`. Ao chegar perto do limite do
+O tamanho cresce com o uso: cerca de 130 bytes por evento e 1,5 kB por linha do `revlog`. Ao chegar perto do limite do
 navegador (5 MB em geral), o aviso aparece e o aluno exporta; a migração para IndexedDB
 é a saída planejada, não o descarte.

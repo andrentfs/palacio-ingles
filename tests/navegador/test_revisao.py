@@ -99,7 +99,7 @@ def test_revisao_completa_tudo_certo_vira_bom(pagina, mobile):
     assert 'cartao' in card and card['cartao']['cardId'] == 'aula-1'
     log = st['fsrs']['revlog']
     assert len(log) == 1 and log[0]['nota'] == 3 and log[0]['resultados'] == ['independente'] * 3
-    assert log[0]['questoes'] == vistas
+    assert [q['id'] for q in log[0]['questoes']] == vistas            # formato A8: {id, v}
     assert log[0]['modelo'].startswith('ts-fsrs 6.0.1')
     assert log[0]['t'].startswith('2026-12-06T13:0')
     assert log[0]['depois']['dueAt'] > log[0]['t']

@@ -148,3 +148,55 @@ test('aula que não existe mais no curso fica fora da fila, mas o cartão contin
   assert.equal(R.resumo(e, agora, existe).total, 1);
   assert.ok(e.fsrs.cartoes['999']);
 });
+
+test('A8: o revlog basta para refazer cada revisão e chegar aos mesmos cartões', async () => {
+  const e = E.vazio();
+  const ag = await F.criarAgendador(lib);
+  const notas = [[3, 3], [7, 2], [3, 1], [7, 3], [3, 2], [3, 3]];
+  let t = new Date('2026-12-06T13:00:00Z');
+  for (const [i, [aula, alvo]] of notas.entries()) {
+    const q = `a00${aula}-x1`;
+    const s = R.iniciarCartao(aula, [q], t.toISOString(), `s${i}`, { [q]: 2 });
+    const resposta = ok => { E.registrarEvento(e, { k: 'tentativa', t: t.toISOString(), q, aula, ctx: 'revisao', sessao: s.id, ok, v: 2 }); R.tentar(s, q, ok); };
+    if (alvo === 1) { E.registrarEvento(e, { k: 'pulou', t: t.toISOString(), q, aula, ctx: 'revisao', sessao: s.id, v: 2 }); R.pular(s, q); }
+    else if (alvo === 2) { resposta(false); resposta(true); }
+    else resposta(true);
+    const nota = R.nota(s);
+    assert.equal(nota, alvo);
+    const ent = e.fsrs.cartoes[String(aula)], antes = ent ? ent.cartao : null;
+    const saida = await ag.revisar(antes, nota, t, aula);
+    R.aplicarRevisao(e, s, nota, saida, ag.descricao, t.toISOString(), antes);
+    t = new Date(t.getTime() + (i + 1) * 26 * 3600e3);
+  }
+  // tudo o que a auditoria pede numa linha
+  const r0 = e.fsrs.revlog[0];
+  assert.equal(r0.sessao, 's0');
+  assert.deepEqual(r0.eventos, ['e1']);
+  assert.deepEqual(r0.questoes, [{ id: 'a003-x1', v: 2 }]);
+  assert.deepEqual(r0.tentativas, [[{ ok: true, ajuda: null }]]);
+  assert.equal(r0.agendador.versao, '6.0.1');
+  assert.equal(r0.agendador.modelo, 'fsrs-7');
+  assert.deepEqual(e.fsrs.configs[r0.agendador.configHash].learningSteps, ['1m', '10m']);
+  assert.equal(Object.keys(e.fsrs.configs).length, 1, 'a configuração é guardada uma vez só');
+  // refaz do zero, só com o revlog e a configuração guardada
+  const cfg = e.fsrs.configs[r0.agendador.configHash];
+  assert.equal(F.hashTexto(F.jsonEstavel(cfg)), r0.agendador.configHash);
+  const refeitos = {};
+  for (const r of e.fsrs.revlog) {
+    assert.deepEqual(r.cartaoAntes, refeitos[r.aula] || null, `cartão antes da sessão ${r.sessao}`);
+    const s = await ag.revisar(refeitos[r.aula] || null, r.nota, new Date(r.t), r.aula);
+    assert.deepEqual(s.cartao, r.depois);
+    refeitos[r.aula] = s.cartao;
+  }
+  for (const [aula, c] of Object.entries(refeitos)) assert.deepEqual(e.fsrs.cartoes[aula].cartao, c);
+});
+
+test('A8: sessão com questão que mudou de versão ou sumiu do catálogo é interrompida', () => {
+  const s = R.iniciarCartao(3, ['a', 'b'], '2026-12-06T13:00:00.000Z', 'sx', { a: 1, b: 2 });
+  assert.equal(R.versoesMudaram(s, q => ({ a: 1, b: 2 })[q]), false);
+  assert.equal(R.versoesMudaram(s, q => ({ a: 1, b: 3 })[q]), true, 'versão nova');
+  assert.equal(R.versoesMudaram(s, q => ({ a: 1 })[q]), true, 'questão removida');
+  const antiga = R.iniciarCartao(3, ['a'], '2026-12-06T13:00:00.000Z', 'sy');
+  delete antiga.versoes;                               // sessão salva antes desta versão
+  assert.equal(R.versoesMudaram(antiga, () => 5), false);
+});

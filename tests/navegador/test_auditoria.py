@@ -15,7 +15,7 @@ V1_KEY = 'palacio-ingles-v1'
 
 # Problemas reproduzidos e ainda não corrigidos neste ponto do histórico (falha esperada estrita).
 # Cada commit de correção tira o seu identificador daqui.
-PENDENTES = {'A8', 'A9', 'P2'}
+PENDENTES = {'A9', 'P2'}
 
 
 def aula_pronta_para_concluir(**kw):
@@ -325,6 +325,28 @@ def test_A8_revlog_liga_a_revisao_as_evidencias(pagina):
     assert r.get('agendador', {}).get('versao') == '6.0.1'
     assert 'cartaoAntes' in r
 
+
+
+def test_A8_questao_que_muda_de_versao_no_meio_interrompe_a_sessao(pagina):
+    pg = pagina(texto_bruto=TEXTO_V1, relogio=MANHA)
+    p = pg.abrir('revisar')
+    q1 = responder(p, certo=True)
+    p.wait_for_selector('.fb.ok')
+    sx = pg.estado()['revisaoAtual']
+    assert sx['versoes'][q1] == ITENS[q1]['v']
+    curso = json.loads(json.dumps(CURSO))
+    for a in curso['aulas']:
+        for e in a['exercicios'] + a.get('paradas', []):
+            if e['id'] in sx['questoes']:
+                e['v'] += 1                                # a equipe corrigiu o conteúdo
+    p.route('**/data/curso.json', lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps(curso)))
+    p.reload()
+    questao_atual(p)
+    st = pg.estado()
+    ev = [e for e in st['eventos'] if e['k'] == 'interrompida' and e.get('sessao') == sx['id']]
+    assert ev and ev[0]['motivo'] == 'catalogo'
+    assert st['revisaoAtual']['id'] != sx['id'] and st['fsrs']['revlog'] == []
+    assert all(v == ITENS[q]['v'] + 1 for q, v in st['revisaoAtual']['versoes'].items() if q in sx['questoes'])
 
 # ---------------------------------------------------------------- A9 — acessibilidade (P1)
 

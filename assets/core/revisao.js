@@ -97,11 +97,25 @@
   const novoId = (prefixo = 's') => `${prefixo}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
   /** Sessão de um cartão, guardada em estado.revisaoAtual para sobreviver a recarregamentos.
-      `id` liga a sessão às evidências e à linha do revlog; uma sessão vira no máximo uma revisão. */
-  function iniciarCartao(aulaId, questoes, agoraIso, id) {
+      `id` liga a sessão às evidências e à linha do revlog; uma sessão vira no máximo uma revisão.
+      `versoes` {id: versão} guarda a versão de cada questão no início: se o conteúdo mudar no meio,
+      a sessão é interrompida em vez de juntar evidências de versões diferentes. */
+  function iniciarCartao(aulaId, questoes, agoraIso, id, versoes) {
     const regs = {};
     for (const q of questoes) regs[q] = { tentativas: [], pulou: false, ajuda: false };
-    return { id: id || novoId(), aula: aulaId, questoes: [...questoes], regs, regraVista: false, iniciada: agoraIso };
+    const v = {};
+    for (const q of questoes) v[q] = versoes && Number.isInteger(versoes[q]) ? versoes[q] : null;
+    return { id: id || novoId(), aula: aulaId, questoes: [...questoes], versoes: v, regs, regraVista: false, iniciada: agoraIso };
+  }
+
+  /** A sessão ainda corresponde ao catálogo? `versaoDe(q)` devolve a versão atual ou undefined. */
+  function versoesMudaram(sessao, versaoDe) {
+    return sessao.questoes.some(q => {
+      const atual = versaoDe(q);
+      if (atual === undefined) return true;
+      const v = sessao.versoes ? sessao.versoes[q] : null;
+      return v != null && atual != null && v !== atual;
+    });
   }
 
   /** Ajuda numa questão (tradução aberta): as tentativas seguintes dela levam ajuda 'traducao'. */
@@ -141,20 +155,36 @@
       como evidência, mas o cartão não recebe nota. */
   const expirou = (sessao, agora) => tempo.diaLocal(sessao.iniciada) !== tempo.diaLocal(agora);
 
-  /** Guarda o resultado de uma revisão no estado: cartão novo e linha completa no revlog. */
-  function aplicarRevisao(estado, sessao, notaFsrs, saida, modelo, agoraIso) {
-    estado.fsrs.cartoes[String(sessao.aula)] = { cartao: saida.cartao, atualizadoEm: agoraIso };
+  /** Guarda o resultado de uma revisão no estado: cartão novo e linha completa no revlog.
+      A linha leva tudo o que é preciso para auditar e refazer a revisão: sessão, eventos de
+      evidência, questões com versão, tentativas, nota, cartão antes e depois, biblioteca e
+      configuração (a configuração completa fica uma vez em estado.fsrs.configs[hash]). */
+  function aplicarRevisao(estado, sessao, notaFsrs, saida, agendador, agoraIso, cartaoAntes) {
     if (sessao.id && estado.fsrs.revlog.some(r => r.sessao === sessao.id)) throw new Error(`sessão ${sessao.id} já aplicada`);
+    const desc = agendador && typeof agendador === 'object' ? agendador : null;
+    let ag = null;
+    if (desc) {
+      ag = { lib: desc.lib, versao: desc.versao, modelo: desc.modelo, fuzz: desc.fuzz, configHash: desc.configHash };
+      estado.fsrs.configs = estado.fsrs.configs || {};
+      if (desc.config && desc.configHash && !estado.fsrs.configs[desc.configHash]) estado.fsrs.configs[desc.configHash] = desc.config;
+    }
+    estado.fsrs.cartoes[String(sessao.aula)] = { cartao: saida.cartao, atualizadoEm: agoraIso };
     estado.fsrs.revlog.push({
-      sessao: sessao.id, aula: sessao.aula, t: agoraIso, nota: notaFsrs, modelo,
-      questoes: sessao.questoes, resultados: resultados(sessao), regraVista: sessao.regraVista,
-      antes: saida.log, depois: saida.cartao,
+      sessao: sessao.id, aula: sessao.aula, inicio: sessao.iniciada, t: agoraIso, nota: notaFsrs,
+      modelo: desc ? `${desc.lib} ${desc.versao}; ${desc.modelo}; sem fuzz` : agendador,
+      agendador: ag,
+      eventos: (estado.eventos || []).filter(e => e.sessao && e.sessao === sessao.id).map(e => e.id),
+      questoes: sessao.questoes.map(q => ({ id: q, v: sessao.versoes ? sessao.versoes[q] : null })),
+      tentativas: sessao.questoes.map(q => sessao.regs[q].tentativas.map(t => ({ ...t }))),
+      pulos: sessao.questoes.map(q => !!sessao.regs[q].pulou),
+      resultados: resultados(sessao), regraVista: sessao.regraVista,
+      cartaoAntes: cartaoAntes || null, antes: saida.log, depois: saida.cartao,
     });
   }
 
   return {
     QUESTOES_POR_CARTAO, LIMITE_POR_SESSAO, PRIORIDADE,
     disponivel, fila, resumo, itensDa, escolherQuestoes,
-    novoId, iniciarCartao, marcarAjuda, marcarRegra, ajudaAtual, tentar, contestar, pular, atual, resultados, nota, expirou, aplicarRevisao,
+    novoId, iniciarCartao, versoesMudaram, marcarAjuda, marcarRegra, ajudaAtual, tentar, contestar, pular, atual, resultados, nota, expirou, aplicarRevisao,
   };
 });
