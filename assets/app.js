@@ -640,7 +640,8 @@ function answer(l, given) {
   if (ok) { if (firstTime) s.primeira++; if (ST.erros[ref]) { ST.erros[ref]--; if (!ST.erros[ref]) delete ST.erros[ref]; } }
   else { ST.erros[ref] = (ST.erros[ref] || 0) + 1; if (!s.erradas.includes(ref)) s.erradas.push(ref); s.fila.push(ref); }
   save(); rerenderStep(l);
-  setTimeout(() => { const n = $('#nextbtn'); if (n) n.focus({ preventScroll: true }); }, 30);
+  const n = $('#nextbtn'); if (n) n.focus({ preventScroll: true });
+  const fb = $('#app .fb'); if (fb) anunciar(fb.textContent);
 }
 
 /* ---------- aula ---------- */
@@ -895,7 +896,7 @@ function copiasGuardadasHTML() {
    A regra da aula só aparece depois das perguntas, ou se o aluno pedir (e então conta como ajuda). */
 const RV = () => P.revisao;
 const aulaExiste = id => BYID.has(+id);
-const REV = { fb: null, pick: [], tentadas: [], tr: null, resultado: null, ocupado: false, erro: null, feitas: 0 };
+const REV = { fb: null, pick: [], tentadas: [], tr: null, resultado: null, ocupado: false, erro: null, feitas: 0, foco: null, anunciado: null };
 function reiniciarRevisaoEmMemoria() { Object.assign(REV, { fb: null, pick: [], tentadas: [], tr: null, resultado: null, erro: null }); }
 let AGENDADOR = null;
 function agendador() {
@@ -942,7 +943,12 @@ function renderRevisar() {
     evidencia({ k: 'interrompida', aula: sx.aula, ctx: 'revisao', questoes: sx.questoes, sessao: sx.id, motivo: 'catalogo' });
     ST.revisaoAtual = sx = null; REV.fb = null; save();
   }
-  if (REV.resultado) { app.innerHTML = resultadoHTML(REV.resultado); return; }
+  if (REV.resultado) {
+    app.innerHTML = resultadoHTML(REV.resultado);
+    const n = $('#nextbtn'); if (n) n.focus({ preventScroll: true });
+    const h = $('#rvres h2'); if (h && REV.anunciado !== 'res' + REV.feitas) { REV.anunciado = 'res' + REV.feitas; anunciar(h.textContent); }
+    return;
+  }
   if (!sx) {
     const f = RV().fila(ST, agora, RV().LIMITE_POR_SESSAO, aulaExiste);
     if (!f.length) { app.innerHTML = fimRevisaoHTML(); return; }
@@ -959,7 +965,33 @@ function renderRevisar() {
     return;
   }
   app.innerHTML = cartaoHTML(sx, q);
-  setTimeout(() => { const i = $('#ans'); if (i && !i.disabled) i.focus({ preventScroll: true }); else { const n = $('#nextbtn'); if (n) n.focus({ preventScroll: true }); } }, 30);
+  focarRevisao();
+  const fb = $('#rvfb'), chave = fb ? `${sx.id}|${q}|${sx.regs[q].tentativas.length}|${REV.fb && REV.fb.res}` : null;
+  if (fb && chave !== REV.anunciado) { REV.anunciado = chave; anunciar(fb.textContent); }
+}
+
+/* Leitor de tela: texto curto numa região viva própria (o <main> é redesenhado a cada ação). */
+function anunciar(txt) {
+  const r = $('#anuncio'); if (!r) return;
+  r.textContent = '';
+  setTimeout(() => { r.textContent = String(txt).replace(/\s+/g, ' ').trim(); }, 50);
+}
+
+/* Depois de redesenhar o cartão, o foco vai para onde o aluno continua: mesma opção ou palavra
+   (ou a vizinha), o campo de resposta com o que ele escreveu, ou o botão de seguir. */
+function focarRevisao() {
+  const alvo = REV.foco; REV.foco = null;
+  const ir = el => { if (el && !el.disabled) { el.focus({ preventScroll: true }); return true; } return false; };
+  const lista = s => [...document.querySelectorAll(s)].filter(b => !b.disabled);
+  if (ir($('#nextbtn'))) return;
+  if (alvo) {
+    if (alvo.tipo === 'opt' && ir(lista('[data-act=rv-opt]')[0])) return;
+    if (alvo.tipo === 'pick') { const ps = lista('[data-act=rv-pick]'); if (ir(ps[Math.min(alvo.i, ps.length - 1)]) || ir($('[data-act=rv-check]'))) return; }
+    if (alvo.tipo === 'unpick') { const us = lista('[data-act=rv-unpick]'); if (ir(us[Math.min(alvo.i, us.length - 1)]) || ir(lista('[data-act=rv-pick]')[0])) return; }
+  }
+  const ans = $('#ans');
+  if (ans && !ans.disabled) { ans.focus({ preventScroll: true }); const n = ans.value.length; try { ans.setSelectionRange(n, n); } catch (e) { /* campo sem seleção */ } return; }
+  ir(lista('[data-act=rv-opt]')[0]) || ir(lista('[data-act=rv-pick]')[0]);
 }
 
 function cartaoHTML(sx, q) {
@@ -977,10 +1009,12 @@ function cartaoHTML(sx, q) {
   }
   const { ex: e } = getEx(q), reg = sx.regs[q], pos = sx.questoes.indexOf(q), fb = REV.fb, final = !!(fb && fb.final);
   const dis = final ? 'disabled' : '';
+  // depois de uma tentativa errada o campo mantém o que o aluno escreveu, para ele corrigir
+  const digitado = final ? fb.given : (fb && REV.tentadas.length ? REV.tentadas[REV.tentadas.length - 1] : null);
   let body = '';
   if (e.tipo === 'lacuna') {
     const [x, y] = e.frase.split('___');
-    body = `<div class="q">${esc(x)}<input type="text" id="ans" aria-label="Resposta" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis} value="${final && fb.given ? esc(fb.given) : ''}" style="width:170px;margin:0 6px">${esc(y)} <span class="muted small">(${esc(e.dica)})</span></div>`;
+    body = `<div class="q">${esc(x)}<input type="text" id="ans" aria-label="Resposta" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis} value="${esc(digitado || '')}" style="width:170px;margin:0 6px">${esc(y)} <span class="muted small">(${esc(e.dica)})</span></div>`;
   } else if (e.tipo === 'escolha' || e.tipo === 'parada') {
     body = `<div class="q">${esc(e.frase)}</div><div class="opts">${e.opcoes.map(o => {
       const errada = REV.tentadas.includes(o), certa = final && o === e.resposta;
@@ -991,12 +1025,12 @@ function cartaoHTML(sx, q) {
     body = `<div class="build" aria-label="Sua frase">${REV.pick.map((k, i) => `<button data-act="rv-unpick" data-pos="${i}" ${dis}>${esc(e.palavras[k])}</button>`).join('') || '<span class="muted small" style="padding:8px">Toque nas palavras abaixo, na ordem certa.</span>'}</div>
       <div class="words">${order.filter(k => !REV.pick.includes(k)).map(k => `<button data-act="rv-pick" data-k="${k}" ${dis}>${esc(e.palavras[k])}</button>`).join('')}</div>`;
   } else if (e.tipo === 'erro') {
-    body = `<div class="q">Corrija a frase:</div><p class="wrongs">${esc(e.frase)}</p><textarea id="ans" class="wide grow" rows="1" aria-label="Frase corrigida" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${final && fb.given ? esc(fb.given) : esc(e.frase)}</textarea>`;
+    body = `<div class="q">Corrija a frase:</div><p class="wrongs">${esc(e.frase)}</p><textarea id="ans" class="wide grow" rows="1" aria-label="Frase corrigida" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${esc(digitado || e.frase)}</textarea>`;
   } else if (e.tipo === 'traduzir') {
-    body = `<div class="q">“${esc(e.pt)}”</div><textarea id="ans" class="wide grow" rows="1" aria-label="Tradução em inglês" placeholder="Escreva em inglês…" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${final && fb.given ? esc(fb.given) : ''}</textarea>`;
+    body = `<div class="q">“${esc(e.pt)}”</div><textarea id="ans" class="wide grow" rows="1" aria-label="Tradução em inglês" placeholder="Escreva em inglês…" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${esc(digitado || '')}</textarea>`;
   } else if (e.tipo === 'ditado') {
     body = `<div class="row" style="margin-top:0"><button class="btn ghost" data-act="say" data-text="${esc(e.en)}">${ICON.play} Ouvir a frase</button><button class="btn ghost" data-act="say-slow" data-text="${esc(e.en)}">Ouvir devagar</button></div>
-      <input type="text" id="ans" class="wide" aria-label="O que você ouviu" placeholder="Escreva o que ouviu…" autocomplete="off" spellcheck="false" ${dis} value="${final && fb.given ? esc(fb.given) : ''}" style="margin-top:10px">`;
+      <input type="text" id="ans" class="wide" aria-label="O que você ouviu" placeholder="Escreva o que ouviu…" autocomplete="off" spellcheck="false" ${dis} value="${esc(digitado || '')}" style="margin-top:10px">`;
   }
   let fbHTML = '';
   if (fb && !fb.final) fbHTML = '<div class="fb no" id="rvfb"><b>Ainda não.</b> Tente de novo: a resposta só aparece depois.</div>';
@@ -1059,13 +1093,16 @@ function revAcao(act, b) {
   }
   const q = RV().atual(sx); if (!q || (REV.fb && REV.fb.final)) return;
   const { ex: e } = getEx(q);
-  if (act === 'rv-opt') rvResponder(b.dataset.v);
+  if (act === 'rv-opt') { REV.foco = { tipo: 'opt' }; rvResponder(b.dataset.v); }
   else if (act === 'rv-check') {
     if (e.tipo === 'ordem') { if (REV.pick.length < e.palavras.length) return toast('Use todas as palavras.'); rvResponder(REV.pick.map(k => e.palavras[k]).join(' ')); }
     else { const v = ($('#ans') || {}).value || ''; if (!v.trim()) return toast('Escreva sua resposta.'); rvResponder(v); }
   }
-  else if (act === 'rv-pick') { REV.pick.push(+b.dataset.k); render(); }
-  else if (act === 'rv-unpick') { REV.pick.splice(+b.dataset.pos, 1); render(); }
+  else if (act === 'rv-pick') {
+    const i = [...document.querySelectorAll('[data-act=rv-pick]')].indexOf(b);
+    REV.pick.push(+b.dataset.k); REV.foco = { tipo: 'pick', i: Math.max(0, i) }; render();
+  }
+  else if (act === 'rv-unpick') { REV.pick.splice(+b.dataset.pos, 1); REV.foco = { tipo: 'unpick', i: +b.dataset.pos }; render(); }
   else if (act === 'rv-skip') {
     RV().pular(sx, q); evidencia({ k: 'pulou', q, aula: sx.aula, ctx: 'revisao', sessao: sx.id, v: (getEx(q).ex.v || null) });
     REV.fb = { q, final: true, ok: false, res: 'pulada' }; save(); render();
@@ -1281,8 +1318,13 @@ document.addEventListener('click', async ev => {
   else if (act === 'opt') answer(l, b.dataset.v);
   else if (act === 'pick' || act === 'unpick') {
     const ref = s.fila[s.pos], p = orderPick[ref] || (orderPick[ref] = []);
+    const i = act === 'pick' ? [...document.querySelectorAll('[data-act=pick]')].indexOf(b) : +b.dataset.pos;
     if (act === 'pick') p.push(+b.dataset.k); else p.splice(+b.dataset.pos, 1);
     rerenderStep(l);
+    // o foco fica na palavra vizinha (ou no Verificar), em vez de cair no início da página
+    const mesmas = [...document.querySelectorAll(`[data-act=${act}]`)], outras = [...document.querySelectorAll(`[data-act=${act === 'pick' ? 'unpick' : 'pick'}]`)];
+    const alvo = mesmas[Math.min(Math.max(i, 0), mesmas.length - 1)] || $('[data-act=check]') || outras[0];
+    if (alvo) alvo.focus({ preventScroll: true });
   } else if (act === 'check') {
     const ref = s.fila[s.pos], { ex: e } = getEx(ref);
     if (e.tipo === 'ordem') { const p = orderPick[ref] || []; if (p.length < e.palavras.length) return toast('Use todas as palavras.'); answer(l, p.map(k => e.palavras[k]).join(' ')); }

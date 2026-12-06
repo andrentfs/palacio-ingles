@@ -15,7 +15,7 @@ V1_KEY = 'palacio-ingles-v1'
 
 # Problemas reproduzidos e ainda não corrigidos neste ponto do histórico (falha esperada estrita).
 # Cada commit de correção tira o seu identificador daqui.
-PENDENTES = {'A9', 'P2'}
+PENDENTES = {'P2'}
 
 
 def aula_pronta_para_concluir(**kw):
@@ -374,10 +374,12 @@ def test_A9_foco_continua_util_depois_de_cada_acao(pagina):
             p.click('[data-act=rv-check]')
         else:
             p.focus('#ans')
+            digitado = p.input_value('#ans') + 'zzz'           # no tipo "erro" o campo já vem com a frase
+            p.keyboard.press('End')
             p.keyboard.type('zzz')
             p.keyboard.press('Enter')
             p.wait_for_selector('#rvfb')
-            vistos.append(p.evaluate("[document.activeElement.id, document.activeElement.value]"))
+            vistos.append(p.evaluate("[document.activeElement.id, document.activeElement.value]") + [digitado])
             resp = e['en'] if e['tipo'] == 'ditado' else e['resposta'][0]
             p.fill('#ans', resp)
             p.keyboard.press('Enter')
@@ -386,8 +388,34 @@ def test_A9_foco_continua_util_depois_de_cada_acao(pagina):
         p.keyboard.press('Enter')
         p.wait_for_timeout(150)
     for v in vistos:
-        assert v in ('rv-opt', 'rv-pick', 'rv-unpick') or (isinstance(v, list) and v[0] == 'ans' and v[1] == 'zzz'), f'foco perdido: {v}'
+        assert v in ('rv-opt', 'rv-pick', 'rv-unpick') or (isinstance(v, list) and v[0] == 'ans' and v[1] == v[2]), f'foco perdido: {v}'
     assert p.locator('[aria-live]').count(), 'o resultado de cada resposta precisa ser anunciado'
+
+
+
+def test_A9_anuncio_proprio_e_foco_depois_de_pedir_ajuda(pagina):
+    pg = pagina(texto_bruto=TEXTO_V1, relogio=MANHA)
+    p = pg.abrir('revisar')
+    assert p.get_attribute('#app', 'aria-live') is None, 'o <main> inteiro não deve ser anunciado a cada clique'
+    for _ in range(3):
+        q = questao_atual(p)
+        e = ITENS[q]
+        if p.locator('[data-act=rv-tr]').count():
+            p.focus('[data-act=rv-tr]')
+            p.keyboard.press('Enter')
+            p.wait_for_selector('.expt')
+            foco = p.evaluate("document.activeElement.id || document.activeElement.dataset.act")
+            assert foco in ('ans', 'rv-opt', 'rv-pick'), f'foco perdido depois da ajuda: {foco}'
+        responder(p, certo=False)
+        p.wait_for_selector('#rvfb')
+        p.wait_for_function("document.querySelector('#anuncio').textContent.length > 0")
+        assert p.inner_text('#rvfb').split('.')[0] in p.text_content('#anuncio')
+        while not p.locator('#nextbtn').count():
+            if p.locator('[data-act=rv-skip]').count():
+                p.click('[data-act=rv-skip]')
+        p.click('#nextbtn')
+        if p.locator('#rvres').count():
+            break
 
 
 # ---------------------------------------------------------------- P2 — melhorias de baixo risco
