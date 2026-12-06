@@ -8,7 +8,7 @@ import json
 
 import pytest
 
-from conftest import RAIZ
+from conftest import RAIZ, falha_gravacao
 from test_revisao import CURSO, ITENS, TEXTO_V1, V1, MANHA, SO_FONTES, responder, questao_atual, proxima
 
 V1_KEY = 'palacio-ingles-v1'
@@ -118,19 +118,15 @@ def test_A1_aba_da_versao_anterior_nao_apaga_o_progresso_novo(pagina, servidor_d
         velha.locator('.opts button').first.click()
     esperar(velha)
     pg.abrir('revisao', aba=nova, base=f'{base}/novo')
-    st = pg.estado('palacio-ingles-v2')
+    st = pg.estado(aba=nova)              # o progresso confirmado da versão nova (no código auditado, a chave v2)
     assert st and st.get('v') == 2 and any(r['aula'] == 1 for r in st['fsrs']['revlog']), 'a revisão feita na versão nova foi apagada'
     assert nova.locator('#aviso:not([hidden])').count(), 'o aluno precisa saber que a aba antiga gravou progresso à parte'
 
 
 # ---------------------------------------------------------------- A2 — recuperação e preservação (P0)
 
-FALHA_CORROMPIDO = """
-const _set = Storage.prototype.setItem;
-Storage.prototype.setItem = function (k, v) {
-  if (String(k).startsWith('palacio-corrompido')) { const e = new Error('cheio'); e.name = 'QuotaExceededError'; throw e; }
-  return _set.call(this, k, v);
-};"""
+# sem espaço para guardar a cópia do documento ilegível (simulação, nos dois meios)
+FALHA_CORROMPIDO = falha_gravacao('QuotaExceededError', 'copia:corrompido', ls_prefixos=('palacio-corrompido',))
 
 
 def test_A2_documento_ilegivel_sem_espaco_para_copia_nao_e_sobrescrito(pagina):
@@ -155,7 +151,7 @@ def test_A2_versao_mais_nova_nao_e_tratada_como_corrompida_nem_sobrescrita(pagin
     p = pg.abrir('revisao')
     esperar(p)
     assert pg.chaves()[V1_KEY] == futuro
-    assert not any(k.startswith('palacio-ingles-v2') for k in pg.chaves()) or pg.estado() is None or pg.estado().get('v') != 2 or True
+    assert pg.estado() is None, 'nada pode ser gravado como progresso por cima de uma versão mais nova'
     assert 'versão mais nova' in p.inner_text('#aviso')
 
 
@@ -185,9 +181,7 @@ def test_A2_falha_de_leitura_nao_vira_progresso_vazio(pagina):
 def test_A3_importacao_que_nao_consegue_gravar_nao_troca_o_progresso(pagina):
     pg = pagina(estado={'aulas': {'1': {'status': 'concluido', 'data': '2026-11-20', 'voz': {}}}, 'videos': {}, 'erros': {}})
     p = pg.abrir('revisao')
-    p.evaluate("""() => { const _set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) {
-      if (String(k).startsWith('palacio-ingles')) { const e = new Error('cheio'); e.name = 'QuotaExceededError'; throw e; }
-      return _set.call(this, k, v); }; }""")
+    p.evaluate(falha_gravacao('QuotaExceededError', '*'))      # simulação de falta de espaço
     novo = {'aulas': {str(i): {'status': 'concluido', 'data': '2026-11-21', 'voz': {}} for i in (1, 2, 3)}, 'videos': {}, 'erros': {}}
     p.fill('#importbox', json.dumps(novo))
     p.click('[data-act=import]')

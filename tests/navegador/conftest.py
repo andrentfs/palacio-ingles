@@ -108,18 +108,32 @@ class Pagina:
         pg.wait_for_function("document.querySelector('#meta') && !/Carregando/.test(document.querySelector('#meta').textContent)")
         return pg
 
-    def estado(self, chave=None):
-        """O progresso salvo, lido direto do armazenamento (a chave em uso pela versão do app)."""
-        # espera a gravação pendente da página (a partir da v2 ela é assíncrona)
-        self.page.evaluate("() => window.Palacio && Palacio.ocioso ? Palacio.ocioso() : null")
-        ch = chave or self.page.evaluate("(window.Palacio && Palacio.armazem && Palacio.armazem.CHAVE) || 'palacio-ingles-v1'")
-        doc = self.page.evaluate(f'JSON.parse(localStorage.getItem({json.dumps(ch)}))')
-        # a partir da v2 o progresso fica num envelope {formato, rev, estado}
+    def estado(self, chave=None, aba=None):
+        """O progresso confirmado. Na versão com IndexedDB, lido do banco pela própria página
+        (Palacio.depuracao.salvo); nas versões em localStorage, da chave em uso. Com `chave`,
+        lê aquela chave do localStorage (progresso legado)."""
+        pg = aba or self.page
+        pg.evaluate("() => window.Palacio && Palacio.ocioso ? Palacio.ocioso() : null")
+        if chave is None and pg.evaluate("!!(window.Palacio && Palacio.depuracao)"):
+            return pg.evaluate("Palacio.depuracao.salvo()")
+        ch = chave or pg.evaluate("(window.Palacio && Palacio.armazem && Palacio.armazem.CHAVE) || 'palacio-ingles-v1'")
+        doc = pg.evaluate(f'JSON.parse(localStorage.getItem({json.dumps(ch)}))')
+        # nas versões em localStorage o progresso fica num envelope {formato, rev, estado}
         return doc['estado'] if isinstance(doc, dict) and 'formato' in doc and 'estado' in doc else doc
 
     def chaves(self):
+        """Tudo o que o app guardou: chaves do localStorage e, na versão com IndexedDB, os
+        registros do banco (principal, backup-anterior, meta e cópias 'copia:<tipo>:<id>')."""
         self.page.evaluate("() => window.Palacio && Palacio.ocioso ? Palacio.ocioso() : null")
-        return self.page.evaluate('Object.fromEntries(Object.keys(localStorage).map(k => [k, localStorage.getItem(k)]))')
+        out = self.page.evaluate('Object.fromEntries(Object.keys(localStorage).map(k => [k, localStorage.getItem(k)]))')
+        if self.page.evaluate("!!(window.Palacio && Palacio.depuracao)"):
+            out.update(self.page.evaluate("Palacio.depuracao.registros()"))
+        return out
+
+    def copias(self, tipo):
+        """Cópias preservadas de um tipo ('nao-gravado', 'corrompido'...), nas duas versões."""
+        prefixos = {'nao-gravado': ('palacio-nao-gravado', 'copia:nao-gravado:'), 'corrompido': ('palacio-corrompido', 'copia:corrompido:')}[tipo]
+        return {k: v for k, v in self.chaves().items() if k.startswith(prefixos)}
 
     def item(self, chave):
         return self.page.evaluate(f'localStorage.getItem({json.dumps(chave)})')
@@ -185,3 +199,32 @@ def pytest_collection_modifyitems(config, items):
         partes = item.name.split('_')
         if len(partes) > 1 and partes[1] in pendentes:
             item.add_marker(pytest.mark.xfail(strict=True, reason=f'{partes[1]}: reproduzido; correção em commit posterior'))
+
+
+def falha_gravacao(erro='QuotaExceededError', alvo='principal', ls_prefixos=('palacio-ingles', 'palacio-backup')):
+    """JS que faz a gravação do progresso falhar (simulação: o navegador real não foi levado ao
+    limite de espaço). Vale para os dois meios, para o mesmo teste rodar no código auditado
+    (localStorage) e no atual (IndexedDB):
+    - localStorage: setItem das chaves com `ls_prefixos` lança `erro`;
+    - IndexedDB: put da chave `alvo` ('*' = qualquer uma) lança `erro`; com erro 'AbortError',
+      o put acontece e a transação é abortada logo em seguida (aborto real do IndexedDB).
+    Só age enquanto window.__semFalha não for true."""
+    return f"""(() => {{
+      const nome = {json.dumps(erro)}, alvo = {json.dumps(alvo)}, prefixos = {json.dumps(list(ls_prefixos))};
+      const ativa = () => !window.__semFalha;
+      const _set = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) {{
+        if (ativa() && prefixos.some(p => String(k).startsWith(p))) throw new DOMException('falha simulada', nome);
+        return _set.call(this, k, v);
+      }};
+      if (window.IDBObjectStore) {{
+        const _put = IDBObjectStore.prototype.put;
+        IDBObjectStore.prototype.put = function (v, k) {{
+          if (ativa() && (alvo === '*' || String(k) === alvo || String(k).startsWith(alvo))) {{
+            if (nome === 'AbortError') {{ const r = _put.call(this, v, k); this.transaction.abort(); return r; }}
+            throw new DOMException('falha simulada', nome);
+          }}
+          return _put.call(this, v, k);
+        }};
+      }}
+    }})();"""

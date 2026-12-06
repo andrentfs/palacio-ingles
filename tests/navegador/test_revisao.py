@@ -7,7 +7,7 @@ import pathlib
 
 import pytest
 
-from conftest import RAIZ
+from conftest import falha_gravacao, RAIZ
 
 CURSO = json.loads((RAIZ / 'data' / 'curso.json').read_text(encoding='utf-8'))
 ITENS = {}
@@ -61,7 +61,9 @@ def test_migracao_v1_no_navegador_com_backup_e_idempotente(pagina):
     p = pg.abrir('revisao')
     st = pg.estado()
     assert st['v'] == 2
-    assert pg.item('palacio-backup-v1') == TEXTO_V1
+    copias_v1 = lambda: [k for k, v in pg.chaves().items() if v == TEXTO_V1 and k != 'palacio-ingles-v1']
+    assert pg.item('palacio-ingles-v1') == TEXTO_V1, 'o original v1 não pode mudar'
+    assert len(copias_v1()) == 1, 'uma cópia exata do v1 guardada à parte'
     for k, a in V1['aulas'].items():
         for campo, valor in a.items():
             if campo not in ('fila', 'erradas'):
@@ -72,7 +74,7 @@ def test_migracao_v1_no_navegador_com_backup_e_idempotente(pagina):
     p.reload()
     p.wait_for_selector('#revhoje')
     assert pg.estado() == st
-    assert pg.item('palacio-backup-v1') == TEXTO_V1
+    assert pg.item('palacio-ingles-v1') == TEXTO_V1 and len(copias_v1()) == 1, 'migrar de novo não duplica nem altera'
 
 
 @pytest.mark.parametrize('mobile', [False, True], ids=['desktop', 'celular'])
@@ -232,7 +234,7 @@ def test_falha_de_gravacao_avisa_e_nao_perde_o_que_esta_na_tela(pagina):
     p = pg.abrir('aula-3')
     p.wait_for_selector('#ans')
     antes = pg.estado()
-    p.evaluate("""() => { Storage.prototype.setItem = function () { const e = new Error('cheio'); e.name = 'QuotaExceededError'; throw e; }; }""")
+    p.evaluate(falha_gravacao('QuotaExceededError', '*'))      # simulação de falta de espaço
     p.fill('#ans', 'an')
     p.click('[data-act=check]')
     p.wait_for_selector('#aviso:not([hidden])')
