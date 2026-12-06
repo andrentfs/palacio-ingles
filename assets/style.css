@@ -284,3 +284,6 @@ input.wide{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;borde
 @media (prefers-reduced-motion:reduce){.expt{transition:none}}
 
 .vpt[hidden],.vcap[hidden],.expt[hidden]{display:none}
+.exhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.extr{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--bg2);font-style:normal}
+.extr[hidden]{display:none}

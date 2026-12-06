@@ -192,13 +192,28 @@ def main():
         for a in grupo:
             a["video"]["legenda"] = True
             if trad: a["video"]["traducao"] = True
-    # tradução dos exemplos-chave (conteudo/exemplos-pt.tsv: inglês<TAB>português)
-    tsv_ex = ROOT / "conteudo" / "exemplos-pt.tsv"
+    # tradução dos exemplos-chave (conteudo/traducoes-pt.tsv: inglês<TAB>português — exemplos e frases dos exercícios)
+    tsv_ex = ROOT / "conteudo" / "traducoes-pt.tsv"
     if tsv_ex.exists():
         tr = dict(ln.split("\t", 1) for ln in tsv_ex.read_text(encoding="utf-8").splitlines() if "\t" in ln)
         sem = [e for a in aulas for e in a["exemplos"] if e not in tr]
         if sem: print(f"aviso: {len(sem)} exemplos sem tradução (ex.: {sem[0][:50]})")
         for a in aulas: a["exemplos_pt"] = [tr.get(e, "") for e in a["exemplos"]]
+        def chave(e):                                          # a frase em inglês que o exercício mostra
+            t = e["tipo"]
+            if t in ("lacuna", "escolha"): return e["frase"]
+            if t == "erro": return e["resposta"][0]
+            if t == "ordem": return " ".join(e["palavras"])
+            if t == "ditado": return e["en"]
+            return None                                        # traduzir já está em português
+        sem_ex = 0
+        for a in aulas:
+            for e in a["exercicios"]:
+                k = chave(e)
+                if k is None: continue
+                if k in tr: e["trad"] = tr[k]
+                else: sem_ex += 1
+        if sem_ex: print(f"aviso: {sem_ex} exercícios sem tradução")
     sobra = sorted(set(blocks) - {int(r["Nº Aula"]) for r in rows})
     if sobra: fail(f"conteúdo para aulas que não existem na planilha: {sobra}")
     out = {"ambientes": AMBIENTES, "checkins": CHECKINS, "total": len(rows), "aulas": aulas}
