@@ -65,15 +65,22 @@ def navegador():
 
 
 def texto_exportado(p, botao='[data-act=export]'):
-    """Clica em exportar e devolve o texto exportado: lê a área de transferência quando o navegador
-    permite; senão usa a caixa de texto de contingência (.copybox) que o próprio app mostra."""
-    p.click(botao)
-    p.wait_for_function("(document.querySelector('#toast')||{textContent:''}).textContent.length > 0")
+    """Clica em exportar e devolve o texto exportado. Se o navegador permite ler a área de
+    transferência (Chromium), lê de lá. Senão (WebKit nega a leitura), usa o mecanismo real de
+    contingência do app: com a escrita recusada, ele mostra o texto numa caixa (.copybox)."""
     try:
-        return p.evaluate('navigator.clipboard.readText()')
+        p.evaluate('navigator.clipboard.readText()')
+        leitura = True
     except Exception:
-        p.wait_for_selector('.copybox')
-        return p.evaluate("document.querySelector('.copybox').value")
+        leitura = False
+    if not leitura:
+        p.evaluate("() => { navigator.clipboard.writeText = () => Promise.reject(new Error('sem leitura/escrita')); }")
+    p.click(botao)
+    if leitura:
+        p.wait_for_function("(document.querySelector('#toast')||{textContent:''}).textContent.length > 0")
+        return p.evaluate('navigator.clipboard.readText()')
+    p.wait_for_selector('.copybox')
+    return p.evaluate("document.querySelector('.copybox').value")
 
 
 class Pagina:
