@@ -288,3 +288,9 @@ input.wide,textarea.wide{width:100%;min-height:48px;padding:10px 12px;border-rad
 .extr{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--bg2);font-style:normal}
 .extr[hidden]{display:none}
 textarea.wide.grow{display:block;resize:none;overflow:hidden;line-height:1.45;font-family:inherit;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* aviso persistente de persistência (sem espaço, modo privado, migração) */
+.aviso{position:sticky;top:0;z-index:30;margin:0;padding:12px 16px;background:var(--coral-bg);color:var(--coral);font-weight:700;text-align:center;border-bottom:1px solid var(--line)}
+.aviso[hidden]{display:none}
+/* revisão espaçada */
+.regra{margin:8px 0 10px;padding-left:20px;display:grid;gap:4px}

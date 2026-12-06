@@ -2,7 +2,6 @@
    No GitHub Pages: vídeo embutido (YouTube IFrame API), voz pelo navegador, correção via prompt copiado.
    No artefato: vídeo abre no YouTube, correção e dúvidas pelo Claude (sample), ditado e voz (dictation/tts). */
 {
-const KEY = 'palacio-ingles-v1';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = $('#app');
@@ -10,8 +9,10 @@ const NUCLEO = 6, META_EX = 10, REVISAO = 4;
 
 const SUPER_PROMPT = "Torne-se meu professor particular de inglês e arquiteto do meu Palácio da Memória. Minha meta é estudar 5 aulas por dia seguindo a lista abaixo. Conduza uma aula por vez: (1) Envie o link da aula, pronúncia escrita e a Cena Visual do Palácio da Memória no móvel do cômodo; (2) Aguarde eu assistir e dizer 'pronto'; (3) Aplique 3 exercícios baseados nos exemplos reais do vídeo + criação de 1 frase minha; (4) Avalie minha frase como Correta, Compreensível mas pouco natural, ou Incorreta (dando a versão de um nativo) e só avance quando eu dominar o tema.";
 
-let DATA = null, LESSONS = [], BYID = new Map(), DAYS = 0;
-let ST = load();
+let DATA = null, LESSONS = [], BYID = new Map(), QBYID = new Map(), DAYS = 0;
+const P = window.Palacio;      // núcleo puro: assets/core/*.js
+const ARM = P.armazem.criarArmazem((() => { try { return window.localStorage; } catch (e) { return null; } })());
+let ST = P.estado.vazio(), GRAVAR_BLOQUEADO = null, AVISO_GRAVAR = '';
 let inArtifact = false;
 const cap = { sample: null, dictation: null, tts: null };
 const curStep = {};           // etapa aberta por aula
@@ -20,12 +21,39 @@ const answered = {};          // resposta do exercício atual por aula: {ok, giv
 let player = null, tick = null, pzTick = null, pz = null, recRow = null, recText = '', browserRec = null;
 
 /* ---------- estado ---------- */
-function fresh() { return { aulas: {}, videos: {}, erros: {} }; }
-function load() {
-  try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.aulas) { v.videos ||= {}; v.erros ||= {}; return v; } } catch (e) { /* sem armazenamento */ }
-  return fresh();
+/* O formato do progresso, a migração e a persistência ficam no núcleo (assets/core/estado.js e
+   armazem.js). Aqui só ligamos isso à tela: avisos visíveis e nunca uma falha silenciosa. */
+function fresh() { return P.estado.vazio(); }
+const agoraIso = () => new Date().toISOString();
+function carregarProgresso() {
+  const r = P.armazem.carregar(ARM, P.estado, DATA.legado, agoraIso());
+  ST = r.estado; GRAVAR_BLOQUEADO = r.gravarBloqueado;
+  if (r.migrou && !GRAVAR_BLOQUEADO) save();
+  r.avisos.forEach(a => console.warn('[progresso]', a));
+  const importantes = r.avisos.filter(a => !/sem questão correspondente/.test(a));
+  if (importantes.length) avisoPersistente(importantes.join(' '));
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { /* segue em memória */ } }
+const MSG_GRAVAR = {
+  cota: 'O navegador está sem espaço para salvar seu progresso. Nada foi apagado: exporte o progresso na tela Revisão.',
+  indisponivel: 'Este navegador não deixa salvar o progresso (talvez esteja em modo privado). Exporte o progresso na tela Revisão antes de fechar.',
+  desconhecido: 'Não consegui salvar o progresso. Exporte-o na tela Revisão antes de fechar.'
+};
+function save() {
+  if (GRAVAR_BLOQUEADO) return false;
+  const r = ARM.gravar(ST);
+  if (!r.ok) avisoPersistente(MSG_GRAVAR[r.motivo] || MSG_GRAVAR.desconhecido);
+  else if (AVISO_GRAVAR && Object.values(MSG_GRAVAR).includes(AVISO_GRAVAR)) avisoPersistente('');
+  return r.ok;
+}
+function avisoPersistente(msg) {
+  AVISO_GRAVAR = msg;
+  let el = document.getElementById('aviso');
+  if (!el) { el = document.createElement('div'); el.id = 'aviso'; el.className = 'aviso'; el.setAttribute('role', 'alert'); document.body.insertBefore(el, document.getElementById('app')); }
+  el.textContent = msg; el.hidden = !msg;
+}
+/* evidência de aprendizagem: cada resposta vira um evento (nunca apagado nem resumido) */
+function evidencia(ev) { try { P.estado.registrarEvento(ST, { t: agoraIso(), ...ev }); } catch (e) { console.warn('[evidência]', e); } }
+const ptVisto = new Set();     // questões da aula em que o aluno abriu a tradução antes de responder
 function S(id) {
   return ST.aulas[id] || (ST.aulas[id] = { viu: false, pct: 0, seen: '', fila: null, pos: 0, primeira: 0, pratica: false, frase: '', veredito: '', ai: null, voz: {}, status: 'pendente', data: '' });
 }
@@ -344,7 +372,7 @@ function renderMeta() {
   const d = currentDay(), env = envOfDay(d), feitas = dayLessons(d).filter(l => done(l.id)).length;
   $('#meta').innerHTML = `<span>Dia <b>${d}</b> de ${DAYS} · ${esc(env.nome)}</span><span>Hoje: <b>${feitas}/${dayLessons(d).length}</b></span><span>Total: <b>${doneCount()}/${DATA.total}</b></span><span>Sequência: <b>${streak()}</b> ${streak() === 1 ? 'dia' : 'dias'}</span>`;
   const h = location.hash.replace('#', '') || 'palacio';
-  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === (h.startsWith('dia-') ? 'palacio' : h)));
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === (h.startsWith('dia-') ? 'palacio' : h === 'revisar' ? 'revisao' : h)));
 }
 function checkinsHTML() {
   const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
@@ -401,8 +429,8 @@ function renderPalace(dia) {
 }
 
 /* ---------- fila de exercícios ---------- */
-function poolOf(l) { return l.exercicios.map((e, i) => `${l.id}:${i}`); }
-function pzPool(l) { return (l.paradas || []).map((p, i) => `P:${l.id}:${i}`); }
+function poolOf(l) { return l.exercicios.map(e => e.id); }
+function pzPool(l) { return (l.paradas || []).map(p => p.id); }
 function buildQueue(l) {
   const own = poolOf(l).slice(0, NUCLEO);
   const prev = LESSONS.filter(x => x.id < l.id);
@@ -433,6 +461,9 @@ function getEx(ref) {
     const opcoes = perm(outros.length + 1, seed + 7).map(i => [alvo.titulo, ...outros][i]);
     return { src: alvo, ex: { tipo: 'cena', frase: `No palácio, o que está ancorado no ponto ${alvo.ponto} (${alvo.movel}) do Dia ${alvo.dia}?`, opcoes, resposta: alvo.titulo, explica: alvo.cena } };
   }
+  // ID permanente (a003-x1); uma referência posicional antiga ("3:0") ainda resolve pelo mapa do curso
+  const id = QBYID.has(ref) ? ref : (DATA.legado || {})[ref];
+  if (id && QBYID.has(id)) return QBYID.get(id);
   if (ref.startsWith('P:')) {
     const [, lid, i] = ref.split(':').map(Number), src = BYID.get(lid), p = src.paradas && src.paradas[i];
     return { src, ex: p && { tipo: 'parada', frase: p.frase, opcoes: p.opcoes, resposta: p.resposta, explica: p.explica, t: p.t } };
@@ -510,6 +541,8 @@ function answer(l, given) {
   const ok = checkAnswer(ref, e, given);
   answered[l.id] = { ok, given };
   const firstTime = !s.erradas.includes(ref) && s.fila.indexOf(ref) === s.pos;
+  // n: 1 = primeira vez na rodada; 2 = a questão voltou depois de um erro
+  evidencia({ k: 'tentativa', q: ref, aula: getEx(ref).src.id, ctx: 'aula', n: firstTime ? 1 : 2, ok, assist: ptVisto.has(ref), v: e.v || null });
   if (ok) { if (firstTime) s.primeira++; if (ST.erros[ref]) { ST.erros[ref]--; if (!ST.erros[ref]) delete ST.erros[ref]; } }
   else { ST.erros[ref] = (ST.erros[ref] || 0) + 1; if (!s.erradas.includes(ref)) s.erradas.push(ref); s.fila.push(ref); }
   save(); rerenderStep(l);
@@ -731,6 +764,7 @@ function renderReview() {
     <p class="lead">Olhe o ponto, tente lembrar a cena e a regra, depois revele. Os exercícios que você errou voltam sozinhos nas próximas aulas.</p>
   </div></section>
   <section class="band"><div class="wrap">
+    ${revisarHojeHTML()}
     ${feitas.length ? `<div class="cards">${feitas.slice(0, 40).map(l => `
       <div class="panel flash" id="flash-${l.id}">
         <div class="muted small"><b>Dia ${l.dia} · ponto ${l.ponto} · ${esc(l.movel)}</b></div>
@@ -747,8 +781,233 @@ function renderReview() {
         <p class="muted small">Fica salvo neste navegador. Copie para levar a outro aparelho.</p>
         <div class="row"><button class="btn ghost" data-act="export">Copiar progresso</button><button class="btn ghost" data-act="reset">Apagar progresso</button></div>
         <textarea id="importbox" placeholder="Cole aqui um progresso copiado e toque em Importar" style="margin-top:10px;min-height:70px"></textarea>
-        <div class="row"><button class="btn ghost" data-act="import">Importar</button></div></div>
+        <div class="row"><button class="btn ghost" data-act="import">Importar</button>${ARM.lerBackup(ARM.BACKUP_ANTERIOR) !== null ? '<button class="btn ghost" data-act="restore-prev">Restaurar a cópia anterior</button>' : ''}</div></div>
     </div>
+  </div></section>`;
+}
+
+/* ---------- revisão espaçada (FSRS) ----------
+   Fluxo principal sem IA: a fila, a escolha das questões e a nota vêm de assets/core/revisao.js
+   e classificar.js; o agendamento, do adaptador assets/core/fsrs.js (ts-fsrs local).
+   A regra da aula só aparece depois das perguntas, ou se o aluno pedir (e então conta como ajuda). */
+const RV = () => P.revisao;
+const REV = { fb: null, pick: [], tentadas: [], tr: null, resultado: null, ocupado: false, erro: null, feitas: 0 };
+let AGENDADOR = null;
+function agendador() {
+  if (!AGENDADOR) AGENDADOR = P.fsrs.carregarNoNavegador(document).then(lib => P.fsrs.criarAgendador(lib)).catch(e => { AGENDADOR = null; throw e; });
+  return AGENDADOR;
+}
+const temAudio = () => !!cap.tts || 'speechSynthesis' in window;
+/* a tela agrupa por dia; o horário exato calculado pelo FSRS fica guardado sem arredondar */
+function quando(isoTxt) {
+  const d = new Date(isoTxt), n = P.tempo.diasDeCalendario(new Date(), d);
+  const hora = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  if (n <= 0) return `hoje às ${hora}`;
+  if (n === 1) return `amanhã às ${hora}`;
+  return `em ${n} dias (${fmtDate(P.tempo.diaLocal(d))})`;
+}
+const NOME_RES = { independente: 'Certo de primeira', autocorrigida: 'Certo na segunda tentativa', assistida: 'Certo, com ajuda', corrigida_apos_ajuda: 'Certo depois de ajuda', errada: 'Não foi desta vez', pulada: 'Pulada' };
+const regraHTML = a => `<ul class="regra">${a.regra.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>`;
+
+function revisarHojeHTML() {
+  const r = RV().resumo(ST, new Date());
+  let corpo;
+  if (r.disponiveis) corpo = `<p><b>${r.disponiveis} ${r.disponiveis === 1 ? 'aula' : 'aulas'}</b> para lembrar agora. Cada uma tem até ${RV().QUESTOES_POR_CARTAO} perguntas, e a regra só aparece no fim.</p>
+    <div class="row"><a class="btn honey" href="#revisar" data-revisar>Começar${r.disponiveis > RV().LIMITE_POR_SESSAO ? ` (${RV().LIMITE_POR_SESSAO} por vez)` : ''}</a></div>`;
+  else if (!r.total) corpo = '<p>Conclua uma aula: ela entra aqui a partir do dia seguinte.</p>';
+  else corpo = '<p>Nada para revisar agora.</p>';
+  const extra = [
+    r.aguardandoDia ? `${r.aguardandoDia} ${r.aguardandoDia === 1 ? 'aula concluída hoje entra' : 'aulas concluídas hoje entram'} amanhã.` : '',
+    r.proxima && !r.disponiveis ? `Próxima revisão marcada: ${quando(r.proxima)}.` : '',
+    ST.fsrs.revlog.length ? `Revisões feitas: ${ST.fsrs.revlog.length}.` : ''
+  ].filter(Boolean);
+  return `<div class="panel revhoje" id="revhoje" style="margin-bottom:18px"><h2>Revisar hoje</h2>${corpo}${extra.length ? `<p class="muted small">${extra.join(' ')}</p>` : ''}</div>`;
+}
+
+function renderRevisar() {
+  const agora = new Date();
+  let sx = ST.revisaoAtual;
+  if (sx && RV().expirou(sx, agora)) {   // começou em outro dia: as tentativas ficam, a nota não sai
+    evidencia({ k: 'interrompida', aula: sx.aula, ctx: 'revisao', questoes: sx.questoes });
+    ST.revisaoAtual = sx = null; REV.fb = null; save();
+  }
+  if (REV.resultado) { app.innerHTML = resultadoHTML(REV.resultado); return; }
+  if (!sx) {
+    const f = RV().fila(ST, agora);
+    if (!f.length) { app.innerHTML = fimRevisaoHTML(); return; }
+    const aula = BYID.get(f[0].aula);
+    const qs = RV().escolherQuestoes(aula, ST, { semAudio: !temAudio() });
+    ST.revisaoAtual = sx = RV().iniciarCartao(aula.id, qs, agora.toISOString());
+    REV.fb = null; REV.pick = []; REV.tentadas = []; REV.tr = null; save();
+  }
+  const q = REV.fb ? REV.fb.q : RV().atual(sx);
+  if (!q) {
+    app.innerHTML = cartaoHTML(sx, null);
+    if (!REV.erro) finalizarCartao();
+    return;
+  }
+  app.innerHTML = cartaoHTML(sx, q);
+  setTimeout(() => { const i = $('#ans'); if (i && !i.disabled) i.focus({ preventScroll: true }); else { const n = $('#nextbtn'); if (n) n.focus({ preventScroll: true }); } }, 30);
+}
+
+function cartaoHTML(sx, q) {
+  const aula = BYID.get(sx.aula), naFila = RV().fila(ST, new Date()).length;
+  const topo = `<section class="band hero"><div class="wrap">
+    <div class="kicker">Revisão espaçada${naFila ? ` · ${naFila} ${naFila === 1 ? 'aula' : 'aulas'} na fila` : ''}</div>
+    <h1>Dia ${aula.dia} · ${esc(aula.movel)}</h1>
+    <p class="lead" style="max-width:60ch">Lembre a cena deste ponto do palácio: <b>${esc(aula.titulo)}</b>. Responda sem consultar; a regra aparece no fim.</p>
+  </div></section>`;
+  if (!q) {
+    const msg = REV.erro
+      ? `<h2>Não consegui agendar esta revisão</h2><p>${esc(REV.erro)}</p><p class="muted small">Suas respostas estão guardadas. Nada foi perdido.</p><div class="row"><button class="btn honey" data-act="rv-retry">Tentar de novo</button></div>`
+      : '<p>Calculando a próxima revisão…</p>';
+    return `${topo}<section class="band"><div class="wrap"><div class="panel" id="rvcalc">${msg}</div></div></section>`;
+  }
+  const { ex: e } = getEx(q), reg = sx.regs[q], pos = sx.questoes.indexOf(q), fb = REV.fb, final = !!(fb && fb.final);
+  const dis = final ? 'disabled' : '';
+  let body = '';
+  if (e.tipo === 'lacuna') {
+    const [x, y] = e.frase.split('___');
+    body = `<div class="q">${esc(x)}<input type="text" id="ans" aria-label="Resposta" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis} value="${final && fb.given ? esc(fb.given) : ''}" style="width:170px;margin:0 6px">${esc(y)} <span class="muted small">(${esc(e.dica)})</span></div>`;
+  } else if (e.tipo === 'escolha' || e.tipo === 'parada') {
+    body = `<div class="q">${esc(e.frase)}</div><div class="opts">${e.opcoes.map(o => {
+      const errada = REV.tentadas.includes(o), certa = final && o === e.resposta;
+      return `<button data-act="rv-opt" data-v="${esc(o)}" ${final || errada ? 'disabled' : ''} class="${errada ? 'sel' : ''} ${certa ? 'right' : ''}">${esc(o)}</button>`;
+    }).join('')}</div>`;
+  } else if (e.tipo === 'ordem') {
+    const order = perm(e.palavras.length, hash(q));
+    body = `<div class="build" aria-label="Sua frase">${REV.pick.map((k, i) => `<button data-act="rv-unpick" data-pos="${i}" ${dis}>${esc(e.palavras[k])}</button>`).join('') || '<span class="muted small" style="padding:8px">Toque nas palavras abaixo, na ordem certa.</span>'}</div>
+      <div class="words">${order.filter(k => !REV.pick.includes(k)).map(k => `<button data-act="rv-pick" data-k="${k}" ${dis}>${esc(e.palavras[k])}</button>`).join('')}</div>`;
+  } else if (e.tipo === 'erro') {
+    body = `<div class="q">Corrija a frase:</div><p class="wrongs">${esc(e.frase)}</p><textarea id="ans" class="wide grow" rows="1" aria-label="Frase corrigida" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${final && fb.given ? esc(fb.given) : esc(e.frase)}</textarea>`;
+  } else if (e.tipo === 'traduzir') {
+    body = `<div class="q">“${esc(e.pt)}”</div><textarea id="ans" class="wide grow" rows="1" aria-label="Tradução em inglês" placeholder="Escreva em inglês…" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${final && fb.given ? esc(fb.given) : ''}</textarea>`;
+  } else if (e.tipo === 'ditado') {
+    body = `<div class="row" style="margin-top:0"><button class="btn ghost" data-act="say" data-text="${esc(e.en)}">${ICON.play} Ouvir a frase</button><button class="btn ghost" data-act="say-slow" data-text="${esc(e.en)}">Ouvir devagar</button></div>
+      <input type="text" id="ans" class="wide" aria-label="O que você ouviu" placeholder="Escreva o que ouviu…" autocomplete="off" spellcheck="false" ${dis} value="${final && fb.given ? esc(fb.given) : ''}" style="margin-top:10px">`;
+  }
+  let fbHTML = '';
+  if (fb && !fb.final) fbHTML = '<div class="fb no" id="rvfb"><b>Ainda não.</b> Tente de novo: a resposta só aparece depois.</div>';
+  if (fb && fb.final) {
+    const diff = !fb.ok && fb.given && ['erro', 'traduzir', 'ditado'].includes(e.tipo) ? `<div class="small" style="margin-top:4px">${compareWords(expected(e), fb.given).html}</div>` : '';
+    fbHTML = `<div class="fb ${fb.ok ? 'ok' : 'no'}" id="rvfb"><b>${NOME_RES[fb.res] || ''}.</b> ${fb.ok ? '' : `Resposta: <b>${esc(expected(e))}</b>`}${diff}</div>
+      ${fb.contestavel ? '<button class="btn ghost small" data-act="rv-contest" style="margin-top:8px">Minha resposta também estava certa</button>' : ''}`;
+  }
+  const trAberta = REV.tr === q || reg.ajuda;
+  const botoes = final
+    ? `<button class="btn honey" data-act="rv-next" id="nextbtn">${RV().atual(sx) ? 'Próxima pergunta →' : 'Ver resultado →'}</button>`
+    : `${['escolha', 'parada'].includes(e.tipo) ? '' : '<button class="btn" data-act="rv-check">Verificar</button>'}
+       <button class="btn ghost" data-act="rv-skip">Pular</button>
+       ${sx.regraVista ? '' : '<button class="btn ghost" data-act="rv-regra">Não lembro: mostrar a regra</button>'}`;
+  return `${topo}<section class="band"><div class="wrap">
+    <div class="panel" id="rvcard" data-q="${esc(q)}">
+      <div class="pbar"><span><b>Pergunta ${pos + 1} de ${sx.questoes.length}</b></span><span class="small muted">${reg.tentativas.length ? `${reg.tentativas.length}ª tentativa feita` : 'primeira tentativa'}</span></div>
+      <div class="meter"><i style="width:${(pos + (final ? 1 : 0)) / sx.questoes.length * 100}%"></i></div>
+      <div class="ex">
+        <div class="exhead"><div class="extag">${TIPO[e.tipo]}</div>
+          ${e.trad && !final ? `<button class="icon flagbtn ${trAberta ? 'on' : ''}" data-act="rv-tr" aria-pressed="${trAberta}" aria-label="Ver a frase em português (conta como ajuda)" title="Ver em português (conta como ajuda)">${FLAG_BR}</button>` : ''}</div>
+        ${body}
+        ${e.trad && trAberta ? `<p class="expt" lang="pt-BR">${FLAG_BR} ${esc(e.trad)}</p>` : ''}
+        ${fbHTML}
+        <div class="row">${botoes}</div>
+      </div>
+    </div>
+    ${sx.regraVista ? `<div class="panel" style="margin-top:14px"><h3>A regra (as próximas respostas contam como ajuda)</h3>${regraHTML(BYID.get(sx.aula))}</div>` : ''}
+  </div></section>`;
+}
+
+function confere(e, given) {
+  if (['escolha', 'cena', 'parada'].includes(e.tipo)) return given === e.resposta;
+  if (e.tipo === 'ordem') return sameText(given, e.palavras.join(' '));
+  if (e.tipo === 'ditado') return sameText(given, e.en);
+  return e.resposta.some(r => sameText(given, r));
+}
+
+function rvResponder(given) {
+  const sx = ST.revisaoAtual, q = sx && RV().atual(sx); if (!q) return;
+  const { ex: e, src } = getEx(q);
+  const ok = confere(e, given), assist = !!(sx.regs[q].ajuda || sx.regraVista);
+  const res = RV().tentar(sx, q, ok);
+  evidencia({ k: 'tentativa', q, aula: src.id, ctx: 'revisao', n: sx.regs[q].tentativas.length, ok, assist, v: e.v || null });
+  if (res === 'pendente') { REV.tentadas.push(given); REV.pick = []; REV.fb = { q, final: false }; }
+  else REV.fb = { q, final: true, ok, res, given, contestavel: !ok && ['traduzir', 'erro', 'ditado', 'lacuna'].includes(e.tipo) };
+  save(); render();
+}
+
+function revAcao(act, b) {
+  const sx = ST.revisaoAtual;
+  if (act === 'rv-seguir') { REV.resultado = null; render(); window.scrollTo(0, 0); return; }
+  if (act === 'rv-retry') { REV.erro = null; render(); return; }
+  if (!sx) return;
+  if (act === 'rv-next') { REV.fb = null; REV.tentadas = []; REV.pick = []; REV.tr = null; render(); window.scrollTo(0, 0); return; }
+  if (act === 'rv-contest' && REV.fb) {
+    const q = REV.fb.q, res = RV().contestar(sx, q);
+    const ev = [...ST.eventos].reverse().find(x => x.k === 'tentativa' && x.q === q && x.ctx === 'revisao'); if (ev) { ev.ok = true; ev.contestada = true; }
+    REV.fb = { ...REV.fb, ok: true, res, contestavel: false }; save(); render(); return;
+  }
+  const q = RV().atual(sx); if (!q || (REV.fb && REV.fb.final)) return;
+  const { ex: e } = getEx(q);
+  if (act === 'rv-opt') rvResponder(b.dataset.v);
+  else if (act === 'rv-check') {
+    if (e.tipo === 'ordem') { if (REV.pick.length < e.palavras.length) return toast('Use todas as palavras.'); rvResponder(REV.pick.map(k => e.palavras[k]).join(' ')); }
+    else { const v = ($('#ans') || {}).value || ''; if (!v.trim()) return toast('Escreva sua resposta.'); rvResponder(v); }
+  }
+  else if (act === 'rv-pick') { REV.pick.push(+b.dataset.k); render(); }
+  else if (act === 'rv-unpick') { REV.pick.splice(+b.dataset.pos, 1); render(); }
+  else if (act === 'rv-skip') {
+    RV().pular(sx, q); evidencia({ k: 'pulou', q, aula: sx.aula, ctx: 'revisao' });
+    REV.fb = { q, final: true, ok: false, res: 'pulada' }; save(); render();
+  }
+  else if (act === 'rv-regra') { RV().marcarRegra(sx); evidencia({ k: 'regra', aula: sx.aula, ctx: 'revisao' }); save(); render(); }
+  else if (act === 'rv-tr') { RV().marcarAjuda(sx, q); REV.tr = q; save(); render(); }
+}
+
+/* a nota vai uma vez só para o FSRS, quando todas as perguntas do cartão estão resolvidas */
+async function finalizarCartao() {
+  if (REV.ocupado) return; REV.ocupado = true;
+  const sx = ST.revisaoAtual;
+  try {
+    const nota = RV().nota(sx); if (nota == null) throw new Error('há perguntas sem resposta');
+    const ag = await agendador();
+    const ent = ST.fsrs.cartoes[String(sx.aula)], agora = new Date();
+    const saida = await ag.revisar(ent && ent.cartao ? ent.cartao : null, nota, agora, sx.aula);
+    RV().aplicarRevisao(ST, sx, nota, saida, ag.modelo, agora.toISOString());
+    REV.resultado = { aula: sx.aula, nota, dueAt: saida.cartao.dueAt, resultados: RV().resultados(sx), questoes: sx.questoes };
+    ST.revisaoAtual = null; REV.feitas++; REV.fb = null;
+    save();
+  } catch (e) { REV.erro = e && e.message || String(e); }
+  REV.ocupado = false;
+  if (location.hash === '#revisar') render();
+}
+
+function resultadoHTML(r) {
+  const aula = BYID.get(r.aula), maisFila = RV().fila(ST, new Date()).length;
+  const tag = { 1: 'incorreta', 2: 'pouco_natural', 3: 'correta', 4: 'correta' }[r.nota];
+  return `<section class="band hero"><div class="wrap">
+    <div class="kicker">Revisão espaçada</div><h1>${esc(aula.titulo)}</h1>
+    <p class="lead">Dia ${aula.dia} · ponto ${aula.ponto}, ${esc(aula.movel)}</p>
+  </div></section>
+  <section class="band"><div class="wrap"><div class="cols2">
+    <div class="panel" id="rvres" data-nota="${r.nota}">
+      <h2>Resultado: <span class="tag ${tag}">${P.classificar.NOME_NOTA[r.nota]}</span></h2>
+      <ul class="regra">${r.questoes.map((q, i) => { const { ex: e } = getEx(q); return `<li>${TIPO[e.tipo]}: <b>${NOME_RES[r.resultados[i]]}</b></li>`; }).join('')}</ul>
+      <p>Próxima revisão desta aula: <b>${quando(r.dueAt)}</b>.</p>
+      <p class="muted small">A nota sai das respostas: tudo certo de primeira e sem ajuda é Bom; respostas com ajuda não contam como lembrança. Essa regra é uma decisão de engenharia e será revista com o histórico real.</p>
+      <div class="row"><button class="btn honey" data-act="rv-seguir" id="nextbtn">${maisFila ? 'Próxima aula →' : 'Concluir'}</button><a class="btn ghost" href="#aula-${aula.id}">Abrir a aula</a></div>
+    </div>
+    <div class="panel"><h3>A cena e a regra</h3><p>${esc(aula.cena)}</p>${regraHTML(aula)}
+      ${r.questoes.map(q => { const { ex: e } = getEx(q); return e.explica ? `<p class="small muted">${esc(e.explica)}</p>` : ''; }).join('')}
+    </div>
+  </div></div></section>`;
+}
+
+function fimRevisaoHTML() {
+  const r = RV().resumo(ST, new Date());
+  return `<section class="band hero"><div class="wrap"><div class="kicker">Revisão espaçada</div>
+    <h1>${REV.feitas ? 'Revisão em dia' : 'Nada para revisar agora'}</h1>
+    <p class="lead">${REV.feitas ? `Você revisou ${REV.feitas} ${REV.feitas === 1 ? 'aula' : 'aulas'} agora.` : 'Volte quando uma revisão vencer.'}
+    ${r.proxima ? ` Próxima: ${quando(r.proxima)}.` : ''}${r.aguardandoDia ? ` ${r.aguardandoDia} ${r.aguardandoDia === 1 ? 'aula entra' : 'aulas entram'} amanhã.` : ''}</p>
+    <div class="row"><a class="btn honey" href="#palacio">Ir para o palácio</a><a class="btn ghost" href="#revisao">Voltar à revisão</a></div>
   </div></section>`;
 }
 
@@ -854,6 +1113,7 @@ function currentLesson() { const m = location.hash.match(/^#aula-(\d+)$/); retur
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
   const act = b.dataset.act, l = currentLesson(), s = l ? S(l.id) : null;
+  if (act.startsWith('rv-')) { revAcao(act, b); return; }
   if (act === 'step') {
     curStep[l.id] = +b.dataset.n; patchLesson(l, true);
     const st = $('.steps'); if (st && st.getBoundingClientRect().top < 0) st.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
@@ -868,7 +1128,7 @@ document.addEventListener('click', async ev => {
   }
   else if (act === 'cc') { const on = !ccOn(); try { localStorage.setItem(CC_KEY, on ? '1' : '0'); } catch (e) { /* ok */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); toast(on ? 'Legenda ligada' : 'Legenda desligada'); capTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime()); }
   else if (act === 'extr') {
-    const t = $('#extr'); if (t) { t.hidden = !t.hidden; b.setAttribute('aria-pressed', !t.hidden); b.classList.toggle('on', !t.hidden); }
+    const t = $('#extr'); if (t) { t.hidden = !t.hidden; b.setAttribute('aria-pressed', !t.hidden); b.classList.toggle('on', !t.hidden); if (!t.hidden && s && s.fila) ptVisto.add(s.fila[s.pos]); }
   }
   else if (act === 'expt') {
     const t = $(`#expt-${l.id}-${b.dataset.i}`); if (t) { t.hidden = !t.hidden; b.setAttribute('aria-pressed', !t.hidden); b.classList.toggle('on', !t.hidden); }
@@ -901,6 +1161,7 @@ document.addEventListener('click', async ev => {
     setTimeout(() => { const i = $('#ans'); if (i && !i.disabled) i.focus({ preventScroll: true }); }, 30);
   } else if (act === 'mine-ok') {
     const ref = s.fila[s.pos]; s.fila.pop(); s.erradas = s.erradas.filter(r => r !== ref);
+    const ev = [...ST.eventos].reverse().find(x => x.k === 'tentativa' && x.q === ref && x.ctx === 'aula'); if (ev) { ev.ok = true; ev.contestada = true; }
     if (ST.erros[ref]) { ST.erros[ref]--; if (!ST.erros[ref]) delete ST.erros[ref]; }
     s.primeira++; answered[l.id].ok = true; save(); rerenderStep(l);
   } else if (act === 'redo') { s.fila = null; s.pratica = false; delete answered[l.id]; save(); rerenderStep(l); }
@@ -929,7 +1190,7 @@ document.addEventListener('click', async ev => {
     b.disabled = false;
   } else if (act === 'rec') { if (recRow === b.dataset.row) { stopRec(); return; } if (recRow) stopRec(); startRec(b.dataset.row); }
   else if (act === 'done') {
-    s.status = 'concluido'; s.data = today(); save();
+    s.status = 'concluido'; s.data = today(); P.estado.marcarParaRevisao(ST, l.id, s.data); save();
     const nx = nextLesson();
     if (!nx) { toast('Curso completo! As 264 aulas estão no palácio.'); location.hash = 'revisao'; return; }
     const diaOk = dayLessons(l.dia).every(x => done(x.id));
@@ -941,10 +1202,23 @@ document.addEventListener('click', async ev => {
   else if (act === 'flip') { const c = $(`#flash-${b.dataset.id}`); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? 'Esconder' : 'Revelar'; }
   else if (act === 'export') copy(JSON.stringify(ST), b);
   else if (act === 'import') {
-    try { const v = JSON.parse($('#importbox').value); if (!v || typeof v.aulas !== 'object') throw 0; ST = { aulas: v.aulas, videos: v.videos || {}, erros: v.erros || {} }; save(); render(); toast('Progresso importado.'); }
-    catch (e) { toast('Esse texto não é um progresso válido.'); }
+    // aceita exportações antigas (v1) e novas (v2); o progresso atual vira a cópia anterior
+    let v = null; try { v = JSON.parse($('#importbox').value); } catch (e) { v = null; }
+    let r = null; try { r = P.estado.versaoDe(v) !== 'invalido' ? P.estado.migrar(v, DATA.legado, agoraIso()) : null; } catch (e) { r = null; }
+    if (!r) return toast('Esse texto não é um progresso válido.');
+    if (!ARM.guardarBackup(ARM.BACKUP_ANTERIOR, JSON.stringify(ST), false).ok) return toast('Sem espaço para guardar uma cópia do progresso atual. Nada foi importado.');
+    ST = r.estado; GRAVAR_BLOQUEADO = null; save(); render(); toast('Progresso importado. O anterior ficou guardado como cópia.');
+  } else if (act === 'restore-prev') {
+    let v = null; try { v = JSON.parse(ARM.lerBackup(ARM.BACKUP_ANTERIOR)); } catch (e) { v = null; }
+    let r = null; try { r = P.estado.versaoDe(v) !== 'invalido' ? P.estado.migrar(v, DATA.legado, agoraIso()) : null; } catch (e) { r = null; }
+    if (!r) return toast('A cópia anterior não pôde ser lida.');
+    if (!ARM.guardarBackup(ARM.BACKUP_ANTERIOR, JSON.stringify(ST), false).ok) return toast('Sem espaço para guardar o progresso atual como cópia. Nada foi trocado.');
+    ST = r.estado; GRAVAR_BLOQUEADO = null; save(); render(); toast('Cópia anterior restaurada. O progresso que estava em uso virou a cópia.');
   } else if (act === 'reset') {
-    if (b.dataset.armed) { ST = fresh(); save(); render(); toast('Progresso apagado.'); }
+    if (b.dataset.armed) {
+      if (!ARM.guardarBackup(ARM.BACKUP_ANTERIOR, JSON.stringify(ST), false).ok) return toast('Sem espaço para guardar uma cópia. Exporte o progresso antes de apagar.');
+      ST = fresh(); GRAVAR_BLOQUEADO = null; save(); render(); toast('Progresso apagado. Dá para restaurar a cópia anterior aqui na Revisão.');
+    }
     else { b.dataset.armed = '1'; b.textContent = 'Toque de novo para apagar tudo'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Apagar progresso'; } }, 4000); }
   }
 });
@@ -957,7 +1231,7 @@ document.addEventListener('input', ev => { if (ev.target.classList && ev.target.
 document.addEventListener('input', ev => { if (ev.target.id === 'frase') { const l = currentLesson(); if (l) { S(l.id).frase = ev.target.value; save(); } } });
 document.addEventListener('keydown', ev => {
   if (ev.key !== 'Enter' || ev.shiftKey || ev.target.id !== 'ans') return;
-  ev.preventDefault(); const btn = $('[data-act=check]'); if (btn) btn.click();
+  ev.preventDefault(); const btn = $('[data-act=check]') || $('[data-act=rv-check]'); if (btn) btn.click();
 });
 function rerenderStep(l) { patchLesson(l, false); }
 
@@ -971,11 +1245,12 @@ function render() {
   if ((m = h.match(/^aula-(\d+)$/))) renderLesson(+m[1]);
   else if ((m = h.match(/^dia-(\d+)$/)) && dayLessons(+m[1]).length) renderPalace(+m[1]);
   else if (h === 'revisao') renderReview();
+  else if (h === 'revisar') renderRevisar();
   else renderPalace(currentDay());
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' ? 'revisao' : 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' || h === 'revisar' ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || 'palacio';
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || 'palacio';
@@ -1018,6 +1293,11 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pai
 
 fetch('data/curso.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   DATA = d; LESSONS = d.aulas; BYID = new Map(LESSONS.map(l => [l.id, l])); DAYS = Math.max(...LESSONS.map(l => l.dia));
+  for (const l of LESSONS) {
+    l.exercicios.forEach(e => QBYID.set(e.id, { src: l, ex: e }));
+    (l.paradas || []).forEach(p => QBYID.set(p.id, { src: l, ex: { tipo: 'parada', frase: p.frase, opcoes: p.opcoes, resposta: p.resposta, explica: p.explica, t: p.t, id: p.id, v: p.v } }));
+  }
+  carregarProgresso();
   render();
 }).catch(() => {
   app.innerHTML = '<section class="band"><div class="wrap"><h2>Não consegui carregar as aulas</h2><p>Abra o site por um servidor (ex.: <code>docker compose up</code>) em vez de abrir o arquivo direto do disco.</p></div></section>';

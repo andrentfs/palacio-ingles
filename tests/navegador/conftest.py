@@ -52,24 +52,28 @@ def navegador():
 class Pagina:
     """Uma aba com estado inicial controlado e registro de requisições externas."""
 
-    def __init__(self, navegador, servidor, estado=None, mobile=False, relogio=None):
+    def __init__(self, navegador, servidor, estado=None, mobile=False, relogio=None, fuso='America/Sao_Paulo', texto_bruto=None, caminho=''):
         opts = {'viewport': {'width': 390, 'height': 844}, 'is_mobile': True, 'has_touch': True} if mobile else {}
+        opts['timezone_id'] = fuso
         self.ctx = navegador.new_context(**opts)
         self.ctx.grant_permissions(['clipboard-read', 'clipboard-write'], origin=servidor)
         self.externos = set()
-        self.base = servidor
+        self.base = servidor + caminho
+        self.locais = []
 
         def rota(route):
             host = urlparse(route.request.url).hostname
             if host in ('127.0.0.1', 'localhost'):
+                self.locais.append(urlparse(route.request.url).path)
                 return route.continue_()
             self.externos.add(host)
             return route.abort()
 
         self.ctx.route('**/*', rota)
-        if estado is not None:
+        if estado is not None or texto_bruto is not None:
+            texto = texto_bruto if texto_bruto is not None else json.dumps(estado)
             self.ctx.add_init_script(
-                f"if (!sessionStorage.getItem('__semeado')) {{ localStorage.setItem({json.dumps(KEY)}, {json.dumps(json.dumps(estado))}); sessionStorage.setItem('__semeado', '1'); }}")
+                f"if (!sessionStorage.getItem('__semeado')) {{ localStorage.setItem({json.dumps(KEY)}, {json.dumps(texto)}); sessionStorage.setItem('__semeado', '1'); }}")
         self.page = self.ctx.new_page()
         if relogio:
             self.page.clock.install(time=relogio)
@@ -85,16 +89,32 @@ class Pagina:
     def estado(self):
         return self.page.evaluate(f'JSON.parse(localStorage.getItem({json.dumps(KEY)}))')
 
+    def item(self, chave):
+        return self.page.evaluate(f'localStorage.getItem({json.dumps(chave)})')
+
     def fechar(self):
         self.ctx.close()
+
+
+@pytest.fixture(scope='session')
+def servidor_pages(tmp_path_factory):
+    """Como no GitHub Pages: o site fica num subcaminho (/palacio-ingles/), não na raiz."""
+    raiz = tmp_path_factory.mktemp('pages')
+    (raiz / 'palacio-ingles').symlink_to(RAIZ, target_is_directory=True)
+    handler = functools.partial(_Silencioso, directory=str(raiz))
+    srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), handler)
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield f'http://127.0.0.1:{srv.server_address[1]}'
+    srv.shutdown()
 
 
 @pytest.fixture
 def pagina(navegador, servidor):
     criadas = []
 
-    def fabrica(**kw):
-        p = Pagina(navegador, servidor, **kw)
+    def fabrica(servidor_base=None, **kw):
+        p = Pagina(navegador, servidor_base or servidor, **kw)
         criadas.append(p)
         return p
 

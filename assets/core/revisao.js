@@ -78,13 +78,16 @@
       if (ev.k === 'pulou' || ev.ok === false) errosEv[ev.q] = (errosEv[ev.q] || 0) + 1;
     }
     const erros = id => (estado.erros[id] || 0) + (errosEv[id] || 0);
-    return itensDa(aula, opcoes)
+    const ordenados = itensDa(aula, opcoes)
       .sort((a, b) => erros(b.id) - erros(a.id)
         || (visto[a.id] || '').localeCompare(visto[b.id] || '')
         || PRIORIDADE[a.tipo] - PRIORIDADE[b.tipo]
-        || a.id.localeCompare(b.id))
-      .slice(0, n)
-      .map(x => x.id);
+        || a.id.localeCompare(b.id));
+    // tipos diferentes primeiro (mais de um jeito de recuperar a mesma regra); depois completa
+    const escolhidos = [], tipos = new Set();
+    for (const x of ordenados) if (escolhidos.length < n && !tipos.has(x.tipo)) { escolhidos.push(x); tipos.add(x.tipo); }
+    for (const x of ordenados) if (escolhidos.length < n && !escolhidos.includes(x)) escolhidos.push(x);
+    return escolhidos.map(x => x.id);
   }
 
   /** Sessão de um cartão, guardada em estado.revisaoAtual para sobreviver a recarregamentos. */

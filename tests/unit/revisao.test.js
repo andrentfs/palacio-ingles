@@ -115,3 +115,13 @@ test('sessão interrompida: sem nota enquanto houver questão pendente; expira n
   assert.equal(R.expirou(s, new Date(2026, 11, 6, 23, 50)), false);
   assert.equal(R.expirou(s, new Date(2026, 11, 7, 0, 10)), true);
 });
+
+test('tipos diferentes têm preferência dentro do mesmo cartão', () => {
+  const e = E.vazio();
+  for (const a of curso.aulas.slice(0, 40)) {
+    const ids = R.escolherQuestoes(a, e);
+    const tipos = ids.map(id => R.itensDa(a).find(x => x.id === id).tipo);
+    const distintos = new Set(R.itensDa(a).map(x => x.tipo)).size;
+    assert.equal(new Set(tipos).size, Math.min(ids.length, distintos), `aula ${a.id}: ${tipos}`);
+  }
+});
