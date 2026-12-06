@@ -108,26 +108,69 @@ def _ordem(r):
     return (r["aula"], r["id"][5], int(r["id"][6:]))
 
 
+def texto(registro):
+    """O conteúdo do arquivo de registro (TSV), em ordem estável."""
+    import io
+    f = io.StringIO()
+    w = csv.DictWriter(f, fieldnames=COLUNAS, delimiter="\t", lineterminator="\n")
+    w.writeheader()
+    for r in sorted(registro, key=_ordem):
+        w.writerow({k: r[k] for k in COLUNAS})
+    return f.getvalue()
+
+
 def gravar(caminho, registro):
-    registro = sorted(registro, key=_ordem)
-    with caminho.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=COLUNAS, delimiter="\t", lineterminator="\n")
-        w.writeheader()
-        for r in registro:
-            w.writerow({k: r[k] for k in COLUNAS})
+    """Grava num arquivo temporário e troca de uma vez (nunca deixa o registro pela metade)."""
+    import os
+    tmp = caminho.with_name(caminho.name + ".tmp")
+    tmp.write_text(texto(registro), encoding="utf-8")
+    os.replace(tmp, caminho)
 
 
 def _tipo_reg(item, tipo_item):
     return "pausa" if tipo_item == "p" else item.get("tipo", "pausa")
 
 
+RE_ID = re.compile(r"^a(\d{3})-([xp])\d+$")
+RE_HASH = re.compile(r"^(h2:)?[0-9a-f]{12}$")
+
+
 def ler_decisoes(caminho):
-    """conteudo/ids-decisoes.tsv: aula, tipo (x|p), hash da questão nova, decisao (ID ou 'novo')."""
+    """conteudo/ids-decisoes.tsv: aula, tipo (x|p), hash da questão nova, decisao (ID ou 'novo').
+
+    Valida o arquivo inteiro antes de devolver: linha repetida, campos inválidos, ID de outra
+    aula ou tipo e dois hashes apontando para o mesmo ID param o build (nada é gravado).
+    """
     if not caminho.exists():
         return {}
     with caminho.open(encoding="utf-8", newline="") as f:
         linhas = [r for r in csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t")]
-    return {(int(r["aula"]), r["tipo"], r["hash"]): r["decisao"].strip() for r in linhas}
+    erros, decisoes, alvo = [], {}, {}
+    for n, r in enumerate(linhas, 2):
+        onde = f"linha {n}"
+        aula, tipo, h, dec = (r.get("aula") or "").strip(), (r.get("tipo") or "").strip(), (r.get("hash") or "").strip(), (r.get("decisao") or "").strip()
+        if not aula.isdigit():
+            erros.append(f"{onde}: aula '{aula}' inválida"); continue
+        if tipo not in ("x", "p"):
+            erros.append(f"{onde}: tipo '{tipo}' inválido (use x ou p)"); continue
+        if not RE_HASH.match(h):
+            erros.append(f"{onde}: hash '{h}' inválido"); continue
+        m = RE_ID.match(dec)
+        if dec != "novo" and not m:
+            erros.append(f"{onde}: decisão '{dec}' inválida (um ID como a007-x2 ou 'novo')"); continue
+        if m and (int(m.group(1)) != int(aula) or m.group(2) != tipo):
+            erros.append(f"{onde}: {dec} não é da aula {aula}, tipo {tipo}"); continue
+        chave = (int(aula), tipo, h)
+        if chave in decisoes:
+            erros.append(f"{onde}: decisão repetida para o hash {h} da aula {aula}"); continue
+        if m and dec in alvo:
+            erros.append(f"{onde}: {dec} já é a decisão da {alvo[dec]}"); continue
+        decisoes[chave] = dec
+        if m:
+            alvo[dec] = onde
+    if erros:
+        raise SystemExit("ERRO: conteudo/ids-decisoes.tsv inválido. Nada foi gravado.\n  " + "\n  ".join(erros))
+    return decisoes
 
 
 def atribuir(aula, itens, tipo_item, registro, posicao_legado, decisoes=None):
@@ -145,7 +188,7 @@ def atribuir(aula, itens, tipo_item, registro, posicao_legado, decisoes=None):
     tipos = [_tipo_reg(it, tipo_item) for it in itens]
     hs = [impressao(it) for it in itens]
 
-    # 0) decisão editorial
+    # 0) decisão editorial que aponta um ID
     for i in range(n):
         d = decisoes.get((aula, tipo_item, hs[i]))
         if d == "novo":
@@ -153,18 +196,21 @@ def atribuir(aula, itens, tipo_item, registro, posicao_legado, decisoes=None):
         elif d:
             r = next((x for x in meus if x["id"] == d), None)
             if r is None:
-                raise SystemExit(f"ERRO: ids-decisoes.tsv aponta {d}, que não existe na aula {aula}")
+                raise SystemExit(f"ERRO: ids-decisoes.tsv aponta {d}, que não existe na aula {aula}. Nada foi gravado.")
+            if r not in livres:
+                raise SystemExit(f"ERRO: ids-decisoes.tsv aponta {d} para duas questões da aula {aula}. Nada foi gravado.")
             ids[i] = r
-            if r in livres:
-                livres.remove(r)
+            livres.remove(r)
 
     pendentes = lambda: [i for i in range(n) if ids[i] is None and not novo[i]]
 
-    # 1) conteúdo completo igual
-    for i in pendentes():
+    # 1) conteúdo completo igual. Vale também para as decididas como 'novo': no build seguinte a
+    #    questão nova já tem registro com esse mesmo conteúdo e precisa receber o MESMO ID.
+    for i in [i for i in range(n) if ids[i] is None]:
         cand = [r for r in livres if r["tipo"] == tipos[i] and _mesmo_hash(r, itens[i])]
         if cand:
             ids[i] = cand[0]
+            novo[i] = False
             livres.remove(cand[0])
 
     # 2) mesmo enunciado: só correspondência única nos dois sentidos
@@ -223,7 +269,7 @@ def atribuir(aula, itens, tipo_item, registro, posicao_legado, decisoes=None):
     return ids, []
 
 
-def aplicar(aulas, caminho):
+def aplicar(aulas, caminho, gravar_registro=True):
     """Coloca id, v (versão) e h (hash) em cada exercício e pausa; grava o registro.
 
     Lê decisões editoriais de ids-decisoes.tsv, na mesma pasta do registro. Se alguma
@@ -245,13 +291,16 @@ def aplicar(aulas, caminho):
                   for aula, t, it, h, c in ambiguos]
         raise SystemExit("ERRO: identidade ambígua de questões. Nada foi gravado.\n" + "\n".join(linhas) +
                          "\nDecida em conteudo/ids-decisoes.tsv (aula<TAB>tipo x|p<TAB>hash<TAB>ID existente ou 'novo').")
-    for itens, regs in planos:
-        for it, r in zip(itens, regs):
-            it["id"], it["v"], it["h"] = r["id"], r["versao"], r["hash"]
-    gravar(caminho, registro)
     vistos = set()
     for r in registro:
         if r["id"] in vistos:
-            raise SystemExit(f"ERRO: ID repetido no registro: {r['id']}")
+            raise SystemExit(f"ERRO: ID repetido no registro: {r['id']}. Nada foi gravado.")
         vistos.add(r["id"])
-    return {r["legado"]: r["id"] for r in sorted(registro, key=_ordem) if r["legado"]}
+    for itens, regs in planos:
+        for it, r in zip(itens, regs):
+            it["id"], it["v"], it["h"] = r["id"], r["versao"], r["hash"]
+    legado = {r["legado"]: r["id"] for r in sorted(registro, key=_ordem) if r["legado"]}
+    if not gravar_registro:
+        return legado, registro       # quem chamou grava junto com o resto do build
+    gravar(caminho, registro)
+    return legado

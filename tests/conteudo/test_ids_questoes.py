@@ -1,5 +1,7 @@
 """IDs permanentes das questões: estáveis com edição e reordenação."""
 import copy
+
+import pytest
 import pathlib
 import sys
 
@@ -175,3 +177,72 @@ def test_A7_hash_distingue_maiuscula_e_pontuacao(tmp_path):
     build(tmp_path, b)
     assert b[0]["exercicios"][0]["id"] == "a007-x1"
     assert b[0]["exercicios"][0]["v"] == 2, "trocar a pontuação da resposta muda a questão e precisa subir a versão"
+
+
+# ---------------------------------------------------------------- segunda auditoria (B7)
+
+def _decidido(tmp_path):
+    """Registro com as gêmeas, depois uma edição ambígua resolvida com 'novo' para uma delas."""
+    build(tmp_path, [aula(gemeas())])
+    ex = gemeas()
+    ex[0]["resposta"] = "a"
+    ex[1]["resposta"], ex[1]["opcoes"] = "a", ["a", "an", "some"]
+    h = [iq.impressao(e) for e in ex]
+    (tmp_path / "ids-decisoes.tsv").write_text(f"aula\ttipo\thash\tdecisao\n7\tx\t{h[0]}\ta007-x2\n7\tx\t{h[1]}\tnovo\n")
+    return ex
+
+
+def test_B7_decisao_novo_da_o_mesmo_id_em_tres_builds_seguidos(tmp_path):
+    ex = _decidido(tmp_path)
+    vistos = []
+    for _ in range(3):
+        b = [aula(copy.deepcopy(ex))]
+        build(tmp_path, b)
+        vistos.append([(e["id"], e["v"]) for e in b[0]["exercicios"]])
+    assert vistos[0] == vistos[1] == vistos[2] == [("a007-x2", 2), ("a007-x3", 1)], vistos
+    assert len(iq.ler(tmp_path / "ids.tsv")) == 3, "cada build com 'novo' criava mais um ID"
+
+
+def test_B7_remover_e_reinserir_a_questao_decidida_como_nova(tmp_path):
+    ex = _decidido(tmp_path)
+    build(tmp_path, [aula(copy.deepcopy(ex))])
+    build(tmp_path, [aula([copy.deepcopy(ex[0])])])          # a questão nova sai
+    b = [aula(copy.deepcopy(ex))]
+    build(tmp_path, b)                                       # e volta
+    assert [e["id"] for e in b[0]["exercicios"]] == ["a007-x2", "a007-x3"]
+
+
+@pytest.mark.parametrize("defeito", ["linha_repetida", "dois_hashes_um_id", "id_de_outra_aula", "tipo_invalido", "decisao_invalida"])
+def test_B7_decisoes_invalidas_param_o_build_sem_gravar_nada(tmp_path, defeito):
+    build(tmp_path, [aula(gemeas())])
+    reg_antes = (tmp_path / "ids.tsv").read_text()
+    ex = gemeas()
+    ex[0]["resposta"] = "a"
+    ex[1]["resposta"], ex[1]["opcoes"] = "a", ["a", "an", "some"]
+    h = [iq.impressao(e) for e in ex]
+    linhas = {
+        "linha_repetida": [f"7\tx\t{h[0]}\ta007-x2", f"7\tx\t{h[0]}\ta007-x1", f"7\tx\t{h[1]}\tnovo"],
+        "dois_hashes_um_id": [f"7\tx\t{h[0]}\ta007-x2", f"7\tx\t{h[1]}\ta007-x2"],
+        "id_de_outra_aula": [f"7\tx\t{h[0]}\ta008-x1", f"7\tx\t{h[1]}\tnovo"],
+        "tipo_invalido": [f"7\tq\t{h[0]}\ta007-x2", f"7\tx\t{h[1]}\tnovo"],
+        "decisao_invalida": [f"7\tx\t{h[0]}\tqualquer", f"7\tx\t{h[1]}\tnovo"],
+    }[defeito]
+    (tmp_path / "ids-decisoes.tsv").write_text("aula\ttipo\thash\tdecisao\n" + "\n".join(linhas) + "\n")
+    b = [aula(ex)]
+    with pytest.raises(SystemExit) as erro:
+        build(tmp_path, b)
+    assert "ids-decisoes.tsv" in str(erro.value)
+    assert (tmp_path / "ids.tsv").read_text() == reg_antes, "o registro mudou mesmo com decisões inválidas"
+    assert all("id" not in e for e in b[0]["exercicios"]), "o conteúdo recebeu IDs de um build inválido"
+
+
+def test_B7_build_invalido_nao_publica_parcialmente(tmp_path, monkeypatch):
+    """O build completo (scripts/build_curso.py) só grava arquivos depois de validar tudo."""
+    import build_curso
+    saida = tmp_path / "saida"
+    gravados = []
+    monkeypatch.setattr(build_curso, "gravar_arquivos", lambda arquivos: gravados.extend(arquivos))
+    monkeypatch.setattr(iq, "aplicar", lambda *a, **k: (_ for _ in ()).throw(SystemExit("ERRO: identidade ambígua (simulada)")))
+    with pytest.raises(SystemExit):
+        build_curso.main(["planilha/plano_estudos_ingles_264_aulas.csv"])
+    assert gravados == [], f"o build gravou {len(gravados)} arquivos antes de falhar"

@@ -15,6 +15,24 @@ ou inserir uma questão apontava o histórico para a questão errada.
   e `hash` desse conteúdo. Tradução, explicação e tempo da pausa são apresentação e não
   mudam a versão.
 - Questão removida fica no registro como "removida"; se voltar, recupera o ID.
+- **Decisões editoriais (revisto depois da segunda auditoria, B7):** o arquivo inteiro é
+  validado antes de qualquer gravação. O build para, sem gravar nada, quando há:
+  - linha repetida;
+  - aula, tipo, hash ou decisão inválidos;
+  - um ID de outra aula ou de outro tipo;
+  - dois hashes apontando para o mesmo ID.
+
+  `novo` dá o **mesmo** ID em todos os builds seguintes: no build seguinte, a questão nova já
+  tem registro com o mesmo conteúdo, e o reconhecimento por conteúdo completo vale também
+  para ela.
+- **Build atômico:** `scripts/build_curso.py` gera tudo em memória (legendas, `curso.json`,
+  registro de IDs) e só grava depois de todas as validações, cada arquivo por um temporário
+  trocado de uma vez. Um build inválido não publica nada pela metade.
+- **Mudança pedagogicamente significativa** (o que a questão pede mudou, não só a redação):
+  a equipe decide `novo` em `ids-decisoes.tsv` e a questão ganha um ID novo. O histórico do
+  aluno fica no ID antigo, que passa a "removida", e não é atribuído ao conteúdo novo.
+  Mudança menor no mesmo ID sobe a versão; os eventos guardam a versão respondida, e a
+  escolha das questões só conta erros da versão atual (ADR 0003).
 - O `curso.json` leva o mapa `legado` (posição antiga → ID) para migrar progressos v1.
 
 ## Alternativas descartadas
