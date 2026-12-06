@@ -80,7 +80,7 @@ Para deixar os exercícios fiéis aos vídeos, rode `./scripts/baixar-legendas.s
 - **No GitHub Pages:** o vídeo toca embutido e o progresso (80% assistido) libera os exercícios. A frase é corrigida pelo prompt copiado para o Claude ou para o ChatGPT. Voz pelo próprio navegador (Chrome recomendado).
 - **Como artefato do Claude:** o vídeo abre no YouTube, e a correção da frase, as dúvidas, o ditado e a leitura em voz alta usam o Claude direto na página.
 
-O progresso fica no `localStorage` do navegador e pode ser copiado e importado na tela **Revisão** (aceita exportações antigas e novas). Antes de importar ou apagar, o progresso atual vira uma cópia que dá para restaurar. Não há login nem servidor: veja as restrições em [docs/adr/0001](docs/adr/0001-restricoes-arquiteturais.md).
+O progresso fica no IndexedDB do navegador, gravado em transações (duas abas nunca gravam uma por cima da outra; ver [ADR 0010](docs/adr/0010-persistencia-indexeddb-transacional.md)), e pode ser copiado, baixado e importado na tela **Revisão** (aceita exportações antigas e novas e as cópias que o próprio app guarda). Antes de importar, restaurar ou apagar, o progresso atual vira uma cópia que dá para restaurar. O progresso das versões anteriores (no `localStorage`) é migrado na primeira abertura e o original fica intacto. O IndexedDB não protege contra limpar os dados do navegador ou perder o aparelho: baixe uma cópia de vez em quando. Não há login nem servidor: veja as restrições em [docs/adr/0001](docs/adr/0001-restricoes-arquiteturais.md).
 
 ## Testes
 
