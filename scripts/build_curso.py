@@ -171,19 +171,27 @@ def main():
             "exercicios": nucleo + extras, "tarefa": b["F"],
         })
         if paradas: aulas[-1]["paradas"] = paradas
-        src = [f for f in (ROOT / "legendas").glob(f"{vid.group(1)}.*") if f.suffix in (".srt", ".vtt")]
-        if src:
-            leg = build_legendas.convert(src[0], [q["t"] for q in paradas])
-            tsv = ROOT / "legendas" / "pt" / f"{vid.group(1)}.tsv"
-            if tsv.exists():                                   # tradução: casada pelo texto em inglês da frase
-                pt = dict(ln.split("\t", 1) for ln in tsv.read_text(encoding="utf-8").splitlines() if "\t" in ln)
-                falta = [x[3] for x in leg if x[3] not in pt]
-                if falta: print(f"aviso: aula {n}: {len(falta)} frases sem tradução (ex.: {falta[0][:50]})")
-                for x in leg: x.append(pt.get(x[3], ""))
-                aulas[-1]["video"]["traducao"] = True
-            (ROOT / "data" / "legendas").mkdir(parents=True, exist_ok=True)
-            (ROOT / "data" / "legendas" / f"{vid.group(1)}.json").write_text(json.dumps(leg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-            aulas[-1]["video"]["legenda"] = True
+    # Legendas: uma vez por vídeo, com as pausas de TODAS as aulas que usam esse vídeo
+    # (vários dias repetem o mesmo vídeo; o último não pode apagar os cortes do primeiro).
+    por_video = {}
+    for a in aulas: por_video.setdefault(a["video"]["id"], []).append(a)
+    (ROOT / "data" / "legendas").mkdir(parents=True, exist_ok=True)
+    for vid_id, grupo in por_video.items():
+        src = [f for f in (ROOT / "legendas").glob(f"{vid_id}.*") if f.suffix in (".srt", ".vtt")]
+        if not src: continue
+        cuts = sorted({q["t"] for a in grupo for q in a.get("paradas", [])})
+        leg = build_legendas.convert(src[0], cuts)
+        tsv = ROOT / "legendas" / "pt" / f"{vid_id}.tsv"
+        trad = tsv.exists()
+        if trad:                                               # tradução: casada pelo texto em inglês da frase
+            pt = dict(ln.split("\t", 1) for ln in tsv.read_text(encoding="utf-8").splitlines() if "\t" in ln)
+            falta = [x[3] for x in leg if x[3] not in pt]
+            if falta: print(f"aviso: vídeo {vid_id} (aulas {[a['id'] for a in grupo]}): {len(falta)} frases sem tradução (ex.: {falta[0][:50]})")
+            for x in leg: x.append(pt.get(x[3], ""))
+        (ROOT / "data" / "legendas" / f"{vid_id}.json").write_text(json.dumps(leg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        for a in grupo:
+            a["video"]["legenda"] = True
+            if trad: a["video"]["traducao"] = True
     sobra = sorted(set(blocks) - {int(r["Nº Aula"]) for r in rows})
     if sobra: fail(f"conteúdo para aulas que não existem na planilha: {sobra}")
     out = {"ambientes": AMBIENTES, "checkins": CHECKINS, "total": len(rows), "aulas": aulas}

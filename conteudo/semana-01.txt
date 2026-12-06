@@ -151,6 +151,9 @@ L: He is from Mexico. He is ___. [nacionalidade] = Mexican | Mexico → Mexican.
 M: People from the Netherlands are ___. {Netherlandish/Dutch*/Hollandish} | Netherlands → Dutch: um dos pares especiais.
 E: I am from Brazilian. => I am from Brazil. / I'm from Brazil. | FROM vem com o país; sem from, use a nacionalidade.
 T: Ela é portuguesa. => She is Portuguese. / She's Portuguese. | Nacionalidade com letra maiúscula: Portuguese.
+Q: 0:06.3 > 0:13.4 | Com países é I am FROM + país. E com a nacionalidade, o que a professora vai dizer? {I am from + nacionalidade/I am + nacionalidade*/I am the + nacionalidade} | Nacionalidade vai direto depois de to be, sem from: I am Brazilian.
+Q: 5:53.8 > 5:56.2 | Netherlands (Holanda). Qual é a nacionalidade? {Netherlandish/Dutch*/Hollandian} | Netherlands → DUTCH. Uma das nacionalidades que não lembram o nome do país.
+Q: 8:09.2 > 8:11.4 | Switzerland (Suíça). Qual é a nacionalidade? {Switzerlander/Swiss*/Switzish} | Switzerland → SWISS.
 F: Diga de onde você é e sua nacionalidade, e a de um amigo de outro país.
 
 # 11
@@ -163,6 +166,9 @@ L: She ___ three languages. [speak] = speaks | She + verbo com S: speaks.
 M: I speak ___. {the English/English*/english} | Idioma vai sem artigo e com letra maiúscula: English.
 E: I speak the Spanish. => I speak Spanish. | Idiomas não levam THE.
 T: Você fala alemão? => Do you speak German? | Pergunta no Present Simple: Do you speak...?
+Q: 0:49.6 > 0:51.2 | People from Brazil are Brazilian. They speak…? {Brazilian/Portuguese*/Spanish} | Brasileiro é a nacionalidade; o idioma é PORTUGUESE.
+Q: 1:38.4 > 1:40.2 | People from Egypt are Egyptian. They speak…? {Egyptian/Arabic*/English} | No Egito se fala ARABIC.
+Q: 4:00.3 > 4:02.5 | People from New Zealand are…? {New Zealandish/New Zealanders*/Zealandese} | NEW ZEALANDERS: para a Nova Zelândia, a nacionalidade é um substantivo.
 F: Diga quais idiomas você fala e em que nível.
 
 # 12
@@ -175,6 +181,9 @@ L: 6:15 = It's a quarter ___ six. [passou] = past | O ponteiro passou do 12: qua
 M: 4:45 = It's a quarter ___ five. {past/to*/at} | Faltam 15 minutos para as 5: quarter to five.
 E: It's five hours. => It's five o'clock. | Hora cheia usa o'clock, não hours.
 T: São sete e meia. => It's half past seven. / It's seven thirty. | Meia hora = half past.
+Q: 3:26.4 > 3:30.9 | 2:15 também pode ser dito como…? {half past two/quarter past two*/quarter to two} | Two fifteen = A QUARTER PAST TWO (um quarto de hora depois das duas).
+Q: 4:22.8 > 4:26.2 | E 2:45, do outro jeito? {quarter past two/quarter to three*/half to three} | Two forty-five = A QUARTER TO THREE (falta um quarto para as três).
+Q: 5:11.0 > 5:19.9 | Lembra do "ten to ten" do começo? Que horas são? {10:10/9:50*/10:50} | TEN TO TEN = faltam 10 minutos para as 10, ou seja, 9:50.
 F: Diga a hora em que você acorda e a hora em que almoça.
 
 # 13
@@ -187,6 +196,9 @@ L: The first month of the year is ___. [mês] = January | Meses sempre com maiú
 M: How do you say 2026? {two thousand twenty-six/twenty twenty-six*/twenty-six twenty} | Anos costumam ser lidos em pares: twenty twenty-six.
 E: My birthday is in March 10th. => My birthday is on March 10th. | Data completa (dia e mês) vai no prato: ON March 10th.
 T: Hoje é segunda-feira. => Today is Monday. / Today's Monday. | Dias da semana com maiúscula: Monday.
+Q: 1:04.7 > 1:10.2 | As exceções mais importantes são os três primeiros ordinais. Como se diz 1º, 2º e 3º? {oneth, twoth, threeth/first, second, third*/firsth, secondth, thirdth} | FIRST, SECOND e THIRD. Escritos: 1st, 2nd, 3rd.
+Q: 2:03.0 > 2:09.5 | No inglês britânico o dia vem antes do mês. Como se fala March 7th? {seven March/the seventh of March*/March the seven} | THE seventh OF March: com THE antes e OF entre o dia e o mês.
+Q: 3:46.9 > 3:53.6 | A data 3/5/18 nos Estados Unidos quer dizer…? {3 de maio/5 de março*/18 de maio} | Nos EUA o mês vem primeiro: 3/5 = March 5th. No resto do mundo seria 3 de maio.
 F: Escreva a data de hoje e diga sua estação favorita.
 
 # 14
@@ -199,6 +211,9 @@ L: You buy medicine at the ___. [farmácia] = pharmacy / drugstore | Remédio se
 M: Where can I buy meat? {at the bakery/at the butcher's*/at the post office} | Carne se compra no butcher's (açougue).
 E: I buy bread in the pharmacy. => I buy bread at the bakery. | Pão se compra na bakery, e loja como ponto usa AT.
 T: Tem um banco perto daqui? => Is there a bank near here? | Is there...? pergunta se algo existe por perto.
+Q: 1:06.9 > 1:10.3 | "A bank is a place where people deposit or withdraw money." O que é WITHDRAW? {depositar/sacar, tirar dinheiro*/pedir emprestado} | WITHDRAW = take out: tirar (sacar) dinheiro.
+Q: 2:36.1 > 2:46.8 | Cinema e movie theater são o mesmo lugar. Qual é o britânico e qual é o americano? {cinema americano, movie theater britânico/cinema britânico, movie theater americano*} | CINEMA é britânico; MOVIE THEATER é americano.
+Q: 5:55.9 > 6:07.5 | Gas station e petrol station: qual é o americano? {petrol station/gas station*} | GAS STATION é americano; PETROL STATION é britânico.
 F: Diga em quais lojas você foi esta semana e o que comprou.
 
 # 15
@@ -211,6 +226,9 @@ L: Hi, my ___ is Carla. [nome] = name | My name is... = meu nome é...
 M: A: Nice to meet you. B: ___ {Nice to meet you, too.*/Me too meet you./Fine, thanks.} | A resposta natural repete: Nice to meet you, too.
 E: Nice to know you. => Nice to meet you. | Ao conhecer alguém se diz nice to MEET you.
 T: Esta é minha irmã, Júlia. => This is my sister, Júlia. / This is my sister Júlia. | Para apresentar alguém: This is...
+Q: 0:56.4 > 0:59.9 | Bill diz: "It's a pleasure to meet you." O que Susan responde? {Thank you, pleasure./It's a pleasure to meet you, too.*/Me too, nice.} | É só repetir e acrescentar TOO: It's a pleasure to meet you, too.
+Q: 2:57.8 > 3:00.3 | Na situação informal, em vez de "Hello", o que eles vão dizer? {Good morning!/Hi!*/How do you do?} | No informal: HI! E depois "Nice to meet you."
+Q: 6:19.3 > 6:26.4 | Informalmente, como apresentar Scott a Steven? {Scott, he is Steven./Scott, this is Steven.*/Scott, here Steven.} | THIS IS: "Scott, this is Steven. Steven, this is Scott."
 F: Escreva como você se apresentaria numa reunião de trabalho em inglês.
 
 # 16
@@ -223,6 +241,9 @@ L: How much ___ these apples? [be] = are | These apples é plural: How much ARE.
 M: How much ___ this bag? {is*/are/does} | Um item no singular: How much IS this bag?
 E: How many is this shirt? => How much is this shirt? | Preço é sempre HOW MUCH.
 T: Posso pagar com cartão? => Can I pay by card? / Can I pay with a card? | Pagar com cartão = pay by card.
+Q: 1:11.0 > 1:18.2 | Algo custa $10.75. Como o vendedor vai dizer o preço? {ten dollars and seventy-five cents/ten seventy-five*/ten point seventy-five} | Divide no ponto e diz os dois números: TEN SEVENTY-FIVE.
+Q: 3:38.7 > 3:47.1 | Depois da compra, o amigo pergunta "How much was it?". O que você responde? {It is ten seventy-five./It was ten seventy-five.*/The price was ten seventy-five.} | Depois de comprar, IT WAS + preço.
+Q: 3:55.1 > 4:16.4 | "The price is…", "the cost is…", "I paid the money…": o que a Ronnie acha disso? {É o jeito mais natural/Soa pouco natural: evite*/Só serve para preços altos} | São expressões pouco naturais. Use só IT IS (ou IT WAS) + preço.
 F: Escreva um diálogo curto perguntando o preço de algo e decidindo comprar.
 
 # 17
@@ -235,6 +256,9 @@ L: ___ do you live? I live in Goiânia. [onde] = Where | Lugar pede WHERE.
 M: What do you do? {I'm fine./I'm a teacher.*/I do my job.} | What do you do? pergunta a profissão.
 E: How many years do you have? => How old are you? | Idade em inglês usa BE: How old are you?
 T: Qual é o seu endereço? => What's your address? / What is your address? | Address = endereço.
+Q: 1:29.6 > 1:45.0 | "Silva's your surname, isn't it?" O que é SURNAME? {primeiro nome/sobrenome*/apelido} | SURNAME = sobrenome. Logo depois ela pergunta o FIRST NAME (primeiro nome): Maria.
+Q: 7:31.5 > 7:33.5 | "How old are you?" Como ela responde a idade? {I have 30 years./I'm 30 years old.*/I'm 30 years.} | Idade em inglês é com TO BE: I'M 30 YEARS OLD (ou só I'm 30). Nunca "I have 30 years".
+Q: 8:19.9 > 8:21.8 | "Can you play tennis?" Qual é a resposta curta? {Yes, I play./Yes, I can.*/Yes, I do.} | Pergunta com CAN, resposta com CAN: Yes, I can.
 F: Responda em inglês: nome, cidade, profissão e se você é casado.
 
 # 18
@@ -247,6 +271,9 @@ L: She has ___ hair. [longo] = long | Cabelo longo = long hair (adjetivo antes).
 M: I bought ___. {a car red/a red car*/a reds car} | Adjetivo vem ANTES do substantivo e não vai para o plural.
 E: They are talls. => They are tall. | Adjetivo nunca recebe S de plural.
 T: Ele é alto e magro. => He is tall and thin. / He's tall and slim. | Tall = alto, thin ou slim = magro.
+Q: 1:46.1 > 1:49.0 | "What color are your eyes?" Como se responde? {My eyes is blue./My eyes are blue.*/I have eyes blue.} | EYES é plural, então ARE: My eyes are blue. E a cor vem depois do to be.
+Q: 6:48.4 > 6:52.4 | Pretty, lovely, gorgeous e STUNNING. O que STUNNING quer dizer? {bonitinho/extremamente bonito*/comum, sem graça} | STUNNING = extremamente bonito, de chamar atenção.
+Q: 9:53.2 > 9:55.2 | PETITE só se usa para mulheres. Ela é…? {alta e magra/baixa e magra*/forte e atlética} | PETITE = mulher baixa e magra. (Alta e magra seria LANKY.)
 F: Descreva uma pessoa da sua família: altura, cabelo e personalidade.
 
 # 19

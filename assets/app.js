@@ -664,8 +664,10 @@ function pzWatch(l) {
   const fired = new Set(); let last = -1;
   pzTick = setInterval(() => {
     if (!player || typeof player.getCurrentTime !== 'function') return;
-    const t = player.getCurrentTime(), playing = player.getPlayerState() === 1;
-    vui(t, playing);
+    const t0 = player.getCurrentTime(), playing0 = player.getPlayerState() === 1;
+    try { pzStep(t0, playing0); } finally { vui(player.getCurrentTime(), player.getPlayerState() === 1); }   // legenda depois da checagem da pausa
+  }, 200);
+  function pzStep(t, playing) {
     if (last >= 0 && (t < last - 2 || t > last + 3)) {               // o aluno pulou no vídeo
       P.forEach((p, i) => { if (t < p.t - 8) fired.delete(i); });
       if (pz && pz.fase !== 'resultado' && t < P[pz.i].t - 8) pzClose();
@@ -679,7 +681,7 @@ function pzWatch(l) {
     fired.add(i); player.pauseVideo();
     pz = { i, fase: 'aposta', escolha: '' }; pzCard(); vcover(2);
     const box = $('#parada'); if (box && box.getBoundingClientRect().bottom > innerHeight) box.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
-  }, 200);
+  }
 }
 
 function stepSentence(l, s) {
@@ -772,7 +774,7 @@ function vcaption(l, t) {
     let lo = 0, hi = c.length - 1, k = -1;
     while (lo <= hi) { const m = (lo + hi) >> 1; if (c[m][0] <= t) { k = m; lo = m + 1; } else hi = m - 1; }
     while (k >= 0 && lim != null && c[k][1] >= lim - 0.05) k--;
-    if (k >= 0 && t < c[k][2] + 0.5) cur = c[k];
+    if (k >= 0 && (t < c[k][2] + 0.5 || (lim != null && t - c[k][1] < 20))) cur = c[k];   // parado na pergunta: a frase antes dela fica
   }
   const txt = cur && ccOn() ? cur[3] : '', pt = cur && ptOn() ? (cur[4] || '') : '';
   if (box && txt !== capTxt) { capTxt = txt; box.hidden = !txt; box.innerHTML = txt ? `<span>${esc(txt)}</span>` : ''; }
