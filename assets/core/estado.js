@@ -73,6 +73,19 @@
     return p;
   }
 
+  /**
+   * Eventos de versões anteriores sem `id` recebem um, determinístico: na ordem da lista, a partir
+   * do maior id já usado. Os ids existentes não mudam (os vínculos do revlog continuam valendo), o
+   * conteúdo do evento não muda, nenhum evento é criado. Rodar de novo não muda nada (idempotente).
+   */
+  function idsDosEventos(e) {
+    if (!Array.isArray(e.eventos)) return;
+    let maior = 0;
+    for (const x of e.eventos) { const m = x && typeof x.id === 'string' && /^e(\d+)$/.exec(x.id); if (m) maior = Math.max(maior, +m[1]); }
+    for (const x of e.eventos) if (x && typeof x === 'object' && x.id === undefined) x.id = `e${++maior}`;
+    if (maior && (!Number.isInteger(e.seq) || e.seq < maior)) e.seq = maior;
+  }
+
   /** Preenche campos que faltam num estado v2 (por exemplo, exportado por uma versão futura incompleta). */
   function completar(e) {
     e.videos = e.videos && typeof e.videos === 'object' ? e.videos : {};
@@ -101,7 +114,7 @@
     if (brutos.length) throw new Error(`campos inválidos: ${brutos.join('; ')}`);
     const e = clonar(bruto);
     const mapa = legadoMapa || {};
-    if (versao === 'v2') { completar(e); ligarApostas(e, mapa); return { estado: e, migrou: false, avisos: [] }; }
+    if (versao === 'v2') { completar(e); idsDosEventos(e); ligarApostas(e, mapa); return { estado: e, migrou: false, avisos: [] }; }
 
     const avisos = [];
     const trocar = ref => (typeof ref === 'string' && Object.prototype.hasOwnProperty.call(mapa, ref)) ? mapa[ref] : ref;
@@ -234,12 +247,13 @@
     const porId = new Map();
     const comId = eventos.filter(ev => ev.id !== undefined);
     if (comId.length && comId.length !== eventos.length) p.push('eventos: alguns têm id e outros não');
+    // ids únicos; a ordem não é exigida, porque eventos antigos sem id recebem ids depois dos já
+    // existentes (idsDosEventos) e a lista continua na ordem em que os eventos aconteceram
     let anterior = 0;
     for (const ev of comId) {
       const m = typeof ev.id === 'string' && /^e(\d+)$/.exec(ev.id);
       if (!m) { p.push(`eventos: id ${String(ev.id).slice(0, 20)} inválido`); continue; }
       if (porId.has(ev.id)) p.push(`eventos: id ${ev.id} repetido`);
-      else if (+m[1] <= anterior) p.push(`eventos: ${ev.id} fora de ordem`);
       porId.set(ev.id, ev); anterior = Math.max(anterior, +m[1]);
       if (ev.v !== undefined && ev.v !== null && !INT(ev.v, 1)) p.push(`eventos: ${ev.id} com versão inválida`);
       if (ev.sessao !== undefined && typeof ev.sessao !== 'string') p.push(`eventos: ${ev.id} com sessão inválida`);

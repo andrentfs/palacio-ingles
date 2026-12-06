@@ -176,3 +176,27 @@ test('P1-04: um progresso com itens em quarentena continua sendo aceito', () => 
   assert.ok(s.problemas.length && s.estado.quarentena);
   assert.doesNotThrow(() => E.migrar(JSON.parse(JSON.stringify(s.estado)), {}, AGORA));
 });
+
+test('P1-05 (invariante): ids para eventos antigos são estáveis, únicos, idempotentes e não mexem no resto', () => {
+  const t = '2026-11-20T10:00:00.000Z';
+  const ev = (o) => ({ k: 'tentativa', t, q: 'a001-x1', aula: 1, ctx: 'aula', ok: true, ...o });
+  const casos = [
+    [ev({}), ev({ ok: false })],                                   // nenhum com id
+    [ev({ id: 'e1' }), ev({}), ev({ id: 'e2' })],                   // misturado
+    [ev({ id: 'e7' }), ev({})],                                     // id alto, sem seq
+  ];
+  for (const eventos of casos) {
+    const bruto = { v: 2, aulas: {}, videos: {}, erros: {}, eventos, fsrs: { cartoes: {}, revlog: [] } };
+    const a = E.migrar(bruto, {}, t).estado, b = E.migrar(JSON.parse(JSON.stringify(bruto)), {}, t).estado;
+    assert.deepEqual(a.eventos, b.eventos, 'determinístico');
+    assert.deepEqual(E.migrar(a, {}, t).estado.eventos, a.eventos, 'idempotente');
+    const ids = a.eventos.map(x => x.id);
+    assert.equal(new Set(ids).size, ids.length, 'únicos');
+    eventos.forEach((x, i) => { if (x.id) assert.equal(a.eventos[i].id, x.id, 'ids existentes preservados'); });
+    a.eventos.forEach((x, i) => { const { id, ...resto } = x; const { id: _, ...orig } = eventos[i]; assert.deepEqual(resto, orig, 'evento inalterado'); });
+    assert.deepEqual(E.validarCompleto(a), []);
+    const depois = E.registrarEvento(a, ev({ ok: false }));        // estudar depois de importar
+    assert.ok(!ids.includes(depois.id));
+    assert.deepEqual(E.validarCompleto(a), [], 'o progresso continua exportável e reimportável');
+  }
+});
