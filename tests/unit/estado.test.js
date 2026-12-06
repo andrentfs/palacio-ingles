@@ -145,3 +145,34 @@ test('B19: registrarEvento nunca repete id, nem quando o evento traz um id ou fa
   assert.equal(a.id, 'e6');
   assert.deepEqual(E.validarCompleto({ ...e, aulas: {}, videos: {}, erros: {} }).filter(x => /eventos/.test(x)), []);
 });
+
+test('P1-04 (invariante): campo presente e inválido nunca é normalizado em silêncio; ausente é aceito', () => {
+  const base = () => ({ v: 2, aulas: {}, videos: {}, erros: {}, eventos: [], fsrs: { cartoes: {}, revlog: [], configs: {} }, revisaoAtual: null });
+  const ruins = { lista: [[1]], objeto: [{ '0': {} }], texto: ['x'], numero: [3] };
+  const caminhos = [['aulas', 'objeto'], ['videos', 'objeto'], ['erros', 'objeto'], ['eventos', 'lista'], ['fsrs', 'objeto'],
+    ['fsrs.cartoes', 'objeto'], ['fsrs.revlog', 'lista'], ['fsrs.configs', 'objeto'], ['quarentena', 'objeto'], ['legado', 'objeto']];
+  let casos = 0;
+  for (const [caminho, tipo] of caminhos) {
+    for (const [nome, [valor]] of Object.entries(ruins)) {
+      if ((tipo === 'lista' && nome === 'lista') || (tipo === 'objeto' && nome === 'objeto')) continue;
+      const e = base(), partes = caminho.split('.');
+      (partes.length === 2 ? e[partes[0]] : e)[partes[partes.length - 1]] = valor;
+      if (caminho === 'aulas') continue;               // aulas inválida já faz o documento ser 'invalido'
+      assert.throws(() => E.migrar(e, {}, AGORA), /campos inválidos/, `${caminho} = ${nome}`);
+      casos++;
+    }
+  }
+  assert.ok(casos >= 25, casos);
+  // ausentes: aceitos e completados (formatos históricos)
+  const minimo = { v: 2, aulas: {} };
+  const { estado } = E.migrar(minimo, {}, AGORA);
+  assert.deepEqual([estado.eventos, estado.fsrs.revlog], [[], []]);
+  assert.throws(() => E.migrar({ aulas: {}, videos: {}, erros: {}, eventos: {} }, {}, AGORA), /eventos deveria ser uma lista/, 'v1 também');
+});
+
+test('P1-04: um progresso com itens em quarentena continua sendo aceito', () => {
+  const e = { ...E.vazio(), eventos: [{ id: 'e1', k: 'tentativa', t: 'ontem' }] };
+  const s = E.sanear(E.migrar(e, {}, AGORA).estado);
+  assert.ok(s.problemas.length && s.estado.quarentena);
+  assert.doesNotThrow(() => E.migrar(JSON.parse(JSON.stringify(s.estado)), {}, AGORA));
+});

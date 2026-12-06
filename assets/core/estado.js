@@ -46,6 +46,33 @@
     }
   }
 
+  /**
+   * Campos PRESENTES com tipo errado, no documento como chegou (antes de qualquer conversão).
+   * Ausente é aceito (formatos históricos não tinham todos os campos) e preenchido depois por
+   * `completar`; presente e inválido nunca é trocado por uma lista ou objeto vazio em silêncio.
+   */
+  function problemasBrutos(b) {
+    const p = [], tem = (o, k) => o && Object.prototype.hasOwnProperty.call(o, k);
+    const LISTA = x => Array.isArray(x), OBJETO = x => !!x && typeof x === 'object' && !Array.isArray(x);
+    const campo = (o, k, ok, nome, oque) => { if (tem(o, k) && !ok(o[k])) p.push(`${nome} deveria ser ${oque}`); };
+    campo(b, 'aulas', OBJETO, 'aulas', 'um objeto');
+    campo(b, 'videos', OBJETO, 'videos', 'um objeto');
+    campo(b, 'erros', OBJETO, 'erros', 'um objeto');
+    campo(b, 'eventos', LISTA, 'eventos', 'uma lista');
+    campo(b, 'fsrs', OBJETO, 'fsrs', 'um objeto');
+    if (OBJETO(b.fsrs)) {
+      campo(b.fsrs, 'cartoes', OBJETO, 'fsrs.cartoes', 'um objeto');
+      campo(b.fsrs, 'revlog', LISTA, 'fsrs.revlog', 'uma lista');
+      campo(b.fsrs, 'configs', OBJETO, 'fsrs.configs', 'um objeto');
+    }
+    campo(b, 'revisaoAtual', x => x === null || OBJETO(x), 'revisaoAtual', 'nula ou um objeto');
+    campo(b, 'quarentena', OBJETO, 'quarentena', 'um objeto');
+    campo(b, 'legado', OBJETO, 'legado', 'um objeto');
+    campo(b, 'seq', x => Number.isInteger(x) && x >= 0, 'seq', 'um inteiro');
+    campo(b, 'pausaRevisao', x => x === null || OBJETO(x), 'pausaRevisao', 'nula ou um objeto');
+    return p;
+  }
+
   /** Preenche campos que faltam num estado v2 (por exemplo, exportado por uma versão futura incompleta). */
   function completar(e) {
     e.videos = e.videos && typeof e.videos === 'object' ? e.videos : {};
@@ -69,6 +96,9 @@
     const versao = versaoDe(bruto);
     if (versao === 'invalido') throw new Error('progresso inválido: precisa ter "aulas" e uma versão conhecida');
     if (versao === 'futura') throw new Error(`progresso salvo por uma versão mais nova do site (v${bruto.v})`);
+    // valida o documento como chegou, antes de normalizar (segunda/terceira auditoria, P1-04)
+    const brutos = problemasBrutos(bruto);
+    if (brutos.length) throw new Error(`campos inválidos: ${brutos.join('; ')}`);
     const e = clonar(bruto);
     const mapa = legadoMapa || {};
     if (versao === 'v2') { completar(e); ligarApostas(e, mapa); return { estado: e, migrou: false, avisos: [] }; }
@@ -333,5 +363,5 @@
     return e.fsrs.cartoes[k];
   }
 
-  return { VERSAO, vazio, versaoDe, completar, migrar, validar, validarCompleto, problemasVinculos, hashConfig, sanear, registrarEvento, marcarParaRevisao, ISO };
+  return { VERSAO, vazio, versaoDe, completar, migrar, validar, validarCompleto, problemasBrutos, problemasVinculos, hashConfig, sanear, registrarEvento, marcarParaRevisao, ISO };
 });
