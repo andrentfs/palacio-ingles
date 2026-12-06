@@ -71,10 +71,8 @@ class Pagina:
         opts = {'viewport': {'width': 390, 'height': 844}, 'is_mobile': True, 'has_touch': True} if mobile else {}
         opts['timezone_id'] = fuso
         self.ctx = navegador.new_context(**opts)
-        try:
+        if MOTOR == 'chromium':   # só o Chromium tem essas permissões (o WebKit as recusa ao abrir a página); nos outros, os testes usam a caixa de texto
             self.ctx.grant_permissions(['clipboard-read', 'clipboard-write'], origin=servidor)
-        except Exception:   # Firefox e WebKit não têm essas permissões: os testes de área de transferência usam a caixa de texto
-            pass
         self.externos = set()
         self.base = servidor + caminho
         self.locais = []
