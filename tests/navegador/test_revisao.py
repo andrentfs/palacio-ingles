@@ -164,6 +164,9 @@ def test_sessao_interrompida_retoma_no_mesmo_dia_e_expira_no_outro(pagina):
     p = pg.abrir('revisar')
     q1 = responder(p, certo=True)
     p.wait_for_selector('.fb.ok')
+    # espera a gravação confirmar: recarregar antes do commit perde a ação pendente (limitação
+    # documentada no ADR 0010) e tornava este teste intermitente sob carga
+    p.evaluate("() => window.Palacio && Palacio.ocioso ? Palacio.ocioso() : null")
     p.reload()
     q2 = questao_atual(p)
     assert q2 != q1 and 'Pergunta 2 de 3' in p.inner_text('.pbar')
