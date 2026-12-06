@@ -603,8 +603,11 @@ function stepWatch(l, s) {
     <div class="watch">${inArtifact ? '' : `<div class="meter" aria-label="Quanto do vídeo foi assistido"><i id="pct" style="width:${s.pct}%"></i></div><span class="small" id="pcttxt">${s.pct}% assistido</span>`}
       <button class="btn" data-act="viu" ${s.viu ? 'disabled' : ''}>${s.viu ? 'Vídeo assistido ✓' : 'Já assisti: liberar exercícios'}</button></div>
     <div class="panel" style="margin-top:16px"><h3>Exemplos-chave</h3>
-      <p class="muted small">${l.fonte === 'transcricao' ? 'Tirados da transcrição do vídeo. ' : 'Criados a partir do tema da aula. '}Toque para ouvir.</p>
-      ${l.exemplos.map(e => `<p><button class="icon" data-act="say" data-text="${esc(e)}" aria-label="Ouvir">${ICON.play}</button> ${esc(e)}</p>`).join('')}
+      <p class="muted small">${l.fonte === 'transcricao' ? 'Tirados da transcrição do vídeo. ' : 'Criados a partir do tema da aula. '}Toque no ▶ para ouvir e na bandeira para ver em português.</p>
+      ${l.exemplos.map((e, i) => { const pt = (l.exemplos_pt || [])[i];
+        return `<div class="exrow"><button class="icon" data-act="say" data-text="${esc(e)}" aria-label="Ouvir">${ICON.play}</button>
+          <div class="extext"><span>${esc(e)}</span>${pt ? `<span class="expt" id="expt-${l.id}-${i}" lang="pt-BR" hidden>${esc(pt)}</span>` : ''}</div>
+          ${pt ? `<button class="icon flagbtn" data-act="expt" data-i="${i}" aria-pressed="false" aria-label="Ver em português" title="Ver em português">${FLAG_BR}</button>` : ''}</div>`; }).join('')}
     </div>`;
 }
 /* ---------- paradas no vídeo (piloto: aulas 1 a 9) ---------- */
@@ -862,6 +865,9 @@ document.addEventListener('click', async ev => {
     else if (player.getPlayerState() === 1) { guard = null; player.pauseVideo(); } else { if (pz && pz.fase === 'resultado') pzClose(); playGuarded(); }
   }
   else if (act === 'cc') { const on = !ccOn(); try { localStorage.setItem(CC_KEY, on ? '1' : '0'); } catch (e) { /* ok */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); toast(on ? 'Legenda ligada' : 'Legenda desligada'); capTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime()); }
+  else if (act === 'expt') {
+    const t = $(`#expt-${l.id}-${b.dataset.i}`); if (t) { t.hidden = !t.hidden; b.setAttribute('aria-pressed', !t.hidden); b.classList.toggle('on', !t.hidden); }
+  }
   else if (act === 'pt') {
     const on = !ptOn(); try { localStorage.setItem(PT_KEY, on ? '1' : '0'); } catch (e) { /* ok */ }
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); const v = $('#vpt'); if (v) v.hidden = !on;

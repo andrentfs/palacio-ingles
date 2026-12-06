@@ -192,6 +192,13 @@ def main():
         for a in grupo:
             a["video"]["legenda"] = True
             if trad: a["video"]["traducao"] = True
+    # tradução dos exemplos-chave (conteudo/exemplos-pt.tsv: inglês<TAB>português)
+    tsv_ex = ROOT / "conteudo" / "exemplos-pt.tsv"
+    if tsv_ex.exists():
+        tr = dict(ln.split("\t", 1) for ln in tsv_ex.read_text(encoding="utf-8").splitlines() if "\t" in ln)
+        sem = [e for a in aulas for e in a["exemplos"] if e not in tr]
+        if sem: print(f"aviso: {len(sem)} exemplos sem tradução (ex.: {sem[0][:50]})")
+        for a in aulas: a["exemplos_pt"] = [tr.get(e, "") for e in a["exemplos"]]
     sobra = sorted(set(blocks) - {int(r["Nº Aula"]) for r in rows})
     if sobra: fail(f"conteúdo para aulas que não existem na planilha: {sobra}")
     out = {"ambientes": AMBIENTES, "checkins": CHECKINS, "total": len(rows), "aulas": aulas}
