@@ -11,8 +11,7 @@ const SUPER_PROMPT = "Torne-se meu professor particular de inglês e arquiteto d
 
 let DATA = null, LESSONS = [], BYID = new Map(), QBYID = new Map(), DAYS = 0;
 const P = window.Palacio;      // núcleo puro: assets/core/*.js
-const ARM = P.armazem.criarArmazem((() => { try { return window.localStorage; } catch (e) { return null; } })(),
-  { travar: P.armazem.travaDoNavegador(navigator) || undefined });
+const ARM = P.armazem.criarArmazem((() => { try { return window.localStorage; } catch (e) { return null; } })());
 // GRAVAR_BLOQUEADO: motivo do modo de recuperação (nada é gravado nem apagado); EPOCA muda a cada troca
 // do progresso inteiro (importar, restaurar, apagar, adotar o de outra aba) e invalida operações pendentes.
 let ST = P.estado.vazio(), GRAVAR_BLOQUEADO = null, BRUTOS = [], EPOCA = 0, V1_PENDENTE = null, RENDER_PENDENTE = false;
@@ -43,23 +42,11 @@ const MSG_GRAVAR = {
   ilegivel: 'O progresso salvo mudou para um formato que esta página não entende. Nada foi gravado; baixe o progresso antes de fechar.',
   desconhecido: 'Não consegui salvar o progresso. Baixe-o antes de fechar.'
 };
-/* Gravação: uma de cada vez por aba, sempre com o estado mais recente, conferindo a revisão
-   do documento dentro de uma trava entre abas (assets/core/armazem.js). */
-let GRAVANDO = null, DE_NOVO = false;
-P.ocioso = () => (GRAVANDO ? GRAVANDO.then(() => P.ocioso()) : Promise.resolve(true));   // espera gravações pendentes
+/* Gravação síncrona: confere a revisão do documento e grava na mesma tarefa (assets/core/armazem.js). */
+P.ocioso = () => Promise.resolve(true);   // ponto de sincronização para os testes (não há gravação pendente)
 function save() {
-  if (GRAVAR_BLOQUEADO) return Promise.resolve(false);
-  if (GRAVANDO) { DE_NOVO = true; return GRAVANDO; }
-  GRAVANDO = (async () => {
-    let ok = false;
-    try { do { DE_NOVO = false; ok = await gravarAgora(); } while (DE_NOVO && ok && !GRAVAR_BLOQUEADO); }
-    finally { GRAVANDO = null; }
-    return ok;
-  })();
-  return GRAVANDO;
-}
-async function gravarAgora() {
-  const r = await ARM.gravar(ST);
+  if (GRAVAR_BLOQUEADO) return false;
+  const r = ARM.gravar(ST);
   if (r.ok) {
     aviso('gravar', '');
     if (r.grande) aviso('tamanho', 'O progresso já ocupa boa parte do espaço deste navegador. Baixe uma cópia de vez em quando.', [['download', 'Baixar o progresso']]);
@@ -76,11 +63,14 @@ function conflito() {
   aviso('conflito', `Outra aba do site salvou progresso ao mesmo tempo que esta. Para não apagar nada, esta aba parou de salvar.${c.ok ? ' O que só esta aba tinha ficou guardado à parte e aparece na tela Revisão.' : ''} Recarregue para continuar com o progresso salvo.`,
     [['recarregar', 'Recarregar'], ['download', 'Baixar o que esta aba tem']]);
 }
-/* Outra aba gravou e esta não tem nada pendente: passa a usar o progresso salvo. */
+/* Outra aba gravou: se for uma revisão mais nova, esta aba passa a usar o progresso salvo;
+   se cobriu a gravação desta aba (mesma revisão, outro autor), é conflito. */
 function adotarDeOutraAba(texto) {
-  if (!DATA || GRAVAR_BLOQUEADO || GRAVANDO || texto === null) return;
-  let d = null; try { d = JSON.parse(texto); } catch (e) { return; }
-  if (!d || d.formato !== ARM.FORMATO || !(d.rev > ARM.revisao())) return;
+  if (!DATA || GRAVAR_BLOQUEADO) return;
+  const m = ARM.analisarMudanca(texto);
+  if (m.tipo === 'coberta') { conflito(); return; }
+  if (m.tipo !== 'adotar') return;
+  const d = m.doc;
   ST = P.estado.sanear(P.estado.migrar(d.estado, DATA.legado, agoraIso()).estado).estado;
   ARM.definirRevisao(d.rev); ARM.definirV1Visto(d.v1Visto || null);
   EPOCA++; reiniciarRevisaoEmMemoria();
@@ -124,10 +114,8 @@ async function substituirProgresso(novo, mensagemOk) {
   if (GRAVAR_BLOQUEADO) { toast('Modo de recuperação: esta página não troca nem apaga progresso. Baixe o arquivo pelo aviso no topo.'); return false; }
   const problemas = P.estado.validarCompleto(novo);
   if (problemas.length) { toast(`Esse progresso tem problemas e não foi usado: ${problemas.slice(0, 2).join('; ')}${problemas.length > 2 ? '…' : ''}`); return false; }
-  if (GRAVANDO) await GRAVANDO;
-  if (GRAVAR_BLOQUEADO) return false;
   if (!ARM.guardarBackup(ARM.BACKUP_ANTERIOR, JSON.stringify(ST), false).ok) { toast('Sem espaço para guardar uma cópia do progresso atual. Nada foi trocado.'); return false; }
-  const r = await ARM.gravar(novo);
+  const r = ARM.gravar(novo);
   if (!r.ok) {
     if (r.motivo === 'obsoleto') conflito();
     else toast('Não consegui gravar. Nada foi trocado.');

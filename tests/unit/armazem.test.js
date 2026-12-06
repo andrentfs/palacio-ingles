@@ -121,7 +121,8 @@ test('versão incompatível (mais nova): bloqueado e intocado, nos dois lugares 
 
 test('falha de gravação e limite de armazenamento devolvem o motivo', async () => {
   const arm = A.criarArmazem(storageFalso({}, { cota: 50 }));
-  assert.deepEqual(await arm.gravar({ texto: 'x'.repeat(100) }).then(r => [r.ok, r.motivo]), [false, 'cota']);
+  const r = arm.gravar({ texto: 'x'.repeat(100) });
+  assert.deepEqual([r.ok, r.motivo], [false, 'cota']);
   const arm2 = A.criarArmazem(storageFalso({}, { falhaEscrita: () => true }));
   assert.equal((await arm2.gravar(E.vazio())).motivo, 'cota');
   assert.equal((await A.criarArmazem(null).gravar({})).motivo, 'leitura');
@@ -151,13 +152,32 @@ test('duas abas: a segunda gravação sobre uma revisão antiga é recusada e na
   assert.equal((await b.gravar(adotado)).rev, 2);
 });
 
-test('trava entre abas: conferir e gravar acontecem juntos, uma aba de cada vez', async () => {
+test('corrida que o localStorage não impede: mesma revisão gravada por outra aba é detectada', () => {
+  // as duas abas leram a revisão 1 antes de verem a gravação uma da outra
   const st = storageFalso();
-  let fila = Promise.resolve();
-  const trava = (n, fn) => { const r = fila.then(fn); fila = r.catch(() => {}); return r; };
-  const a = A.criarArmazem(st, { travar: trava }), b = A.criarArmazem(st, { travar: trava });
-  const [ra, rb] = await Promise.all([a.gravar({ v: 2, aulas: { '1': {} } }), b.gravar({ v: 2, aulas: { '2': {} } })]);
-  assert.deepEqual([ra.ok, rb.ok, rb.motivo], [true, false, 'obsoleto']);
+  const a = A.criarArmazem(st, { id: 'aba-a' }), b = A.criarArmazem(st, { id: 'aba-b' });
+  assert.equal(a.gravar({ v: 2, aulas: {} }).rev, 1);
+  b.definirRevisao(1);
+  assert.equal(a.gravar({ v: 2, aulas: { '3': {} } }).rev, 2);
+  const textoA = st.m.get(A.CHAVE);
+  st.m.set(A.CHAVE, textoA.replace('"rev":2', '"rev":1'));   // simula B ainda vendo a revisão 1
+  b.definirRevisao(1);
+  assert.equal(b.gravar({ v: 2, aulas: { '4': {} } }).rev, 2);  // B cobre a gravação de A
+  const textoB = st.m.get(A.CHAVE);
+  assert.equal(a.analisarMudanca(textoB).tipo, 'coberta', 'A percebe que foi coberta e preserva o que tinha');
+  assert.equal(b.analisarMudanca(textoA).tipo, 'coberta', 'B também percebe, quando o aviso de A chegar');
+});
+
+test('analisarMudanca: adota revisão mais nova, ignora a própria e lixo', () => {
+  const st = storageFalso();
+  const a = A.criarArmazem(st, { id: 'aba-a' });
+  a.gravar({ v: 2, aulas: {} });
+  const propria = st.m.get(A.CHAVE);
+  assert.equal(a.analisarMudanca(propria).tipo, 'ignorar');
+  const nova = JSON.stringify({ formato: A.FORMATO, rev: 5, autor: 'aba-b', estado: {} });
+  assert.equal(a.analisarMudanca(nova).tipo, 'adotar');
+  assert.equal(a.analisarMudanca('{lixo').tipo, 'ignorar');
+  assert.equal(a.analisarMudanca(null).tipo, 'ignorar');
 });
 
 test('cópias nunca se sobrescrevem e podem ser listadas', () => {
@@ -169,10 +189,3 @@ test('cópias nunca se sobrescrevem e podem ser listadas', () => {
   assert.deepEqual(arm.listar(A.PREFIXO_NAO_GRAVADO).map(k => st.m.get(k)), ['um', 'dois']);
 });
 
-test('trava do navegador: usa Web Locks quando existe', async () => {
-  const pedidos = [];
-  const t = A.travaDoNavegador({ locks: { request: (n, o, fn) => { pedidos.push([n, o.mode]); return Promise.resolve(fn()); } } });
-  assert.equal(await t('x', () => 7), 7);
-  assert.deepEqual(pedidos, [['x', 'exclusive']]);
-  assert.equal(A.travaDoNavegador({}), null);
-});

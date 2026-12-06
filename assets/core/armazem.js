@@ -1,6 +1,6 @@
 /* Palácio do Inglês — armazém: persistência do progresso, separada da lógica pedagógica.
-   Recebe o `storage` (localStorage no navegador, um falso nos testes) e uma função de trava
-   (Web Locks no navegador), então trocar por IndexedDB muda só este arquivo (ADR 0009).
+   Recebe o `storage` (localStorage no navegador, um falso nos testes), então trocar por
+   IndexedDB muda só este arquivo (ADR 0009).
 
    Chaves:
    - 'palacio-ingles-v2'      documento atual: {formato, rev, gravadoEm, v1Visto, estado}
@@ -11,9 +11,14 @@
    - 'palacio-corrompido-*'   cada documento ilegível encontrado, nunca sobrescrito
    - 'palacio-nao-gravado-*'  o que uma aba tinha e não pôde gravar por conflito
 
-   Gravação: dentro da trava, relê o documento e só escreve se a revisão for a que esta aba
-   conhece (rev + 1). Outra revisão = gravação obsoleta: não escreve e devolve 'obsoleto'.
-   Sem Web Locks, a conferência de revisão continua valendo, com uma janela de corrida mínima. */
+   Gravação (síncrona, numa só tarefa): relê o documento e só escreve se a revisão for a que
+   esta aba conhece; grava rev + 1 com o identificador da aba. Outra revisão = gravação
+   obsoleta: não escreve e devolve 'obsoleto'.
+   O localStorage não é transacional entre abas (cada processo vê as gravações dos outros com
+   atraso), então duas abas ainda podem gravar a mesma revisão quase ao mesmo tempo. Isso é
+   detectado depois, pelo evento de storage (`analisarMudanca`): mesma revisão de outro autor
+   = a gravação desta aba foi coberta; a aba preserva o que tinha e avisa. Nada se perde em
+   silêncio. Ver ADR 0009. */
 (function (raiz, nome, fabrica) {
   const m = fabrica(raiz);
   if (typeof module === 'object' && module.exports) module.exports = m;
@@ -26,7 +31,6 @@
   const PREFIXO_CORROMPIDO = 'palacio-corrompido-';
   const PREFIXO_NAO_GRAVADO = 'palacio-nao-gravado-';
   const FORMATO = 'palacio/2';
-  const TRAVA = 'palacio-progresso';
   const AVISO_TAMANHO = 3_000_000;   // caracteres; o limite comum do localStorage é ~5 milhões
 
   function motivoDe(err) {
@@ -46,7 +50,7 @@
   const parse = t => { try { return JSON.parse(t); } catch (e) { return undefined; } };
 
   function criarArmazem(storage, opcoes = {}) {
-    const travar = opcoes.travar || ((nome, fn) => Promise.resolve().then(fn));
+    const id = opcoes.id || `aba-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     const agora = opcoes.agora || (() => new Date().toISOString());
     const sufixo = opcoes.sufixo || (() => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
     let rev = 0, v1Visto = null, ilegivelAceito = null;
@@ -62,11 +66,11 @@
       try { storage.setItem(k, texto); return { ok: true, bytes: texto.length }; }
       catch (e) { return { ok: false, motivo: motivoDe(e), erro: String(e && e.message || e) }; }
     }
-    const envelope = (estado, r) => ({ formato: FORMATO, rev: r, gravadoEm: agora(), v1Visto, estado });
+    const envelope = (estado, r) => ({ formato: FORMATO, rev: r, autor: id, gravadoEm: agora(), v1Visto, estado });
 
     return {
       CHAVE, CHAVE_V1, BACKUP_V1, BACKUP_ANTERIOR, PREFIXO_CORROMPIDO, PREFIXO_NAO_GRAVADO, FORMATO, AVISO_TAMANHO,
-      ler, escrever,
+      ler, escrever, id,
       revisao: () => rev,
       definirRevisao(r) { rev = r; },
       v1Visto: () => v1Visto,
@@ -76,23 +80,32 @@
 
       /** Grava se ninguém gravou desde a revisão conhecida. Nunca sobrescreve um documento que não entende. */
       gravar(estado) {
-        return travar(TRAVA, () => {
-          const atual = ler(CHAVE);
-          if (atual.status === 'erro') return { ok: false, motivo: 'leitura' };
-          let revAtual = 0;
-          if (atual.status === 'ok') {
-            const d = parse(atual.texto);
-            if (d && d.formato === FORMATO && Number.isInteger(d.rev)) revAtual = d.rev;
-            else if (ilegivelAceito && hashTexto(atual.texto) === ilegivelAceito) revAtual = 0;
-            else return { ok: false, motivo: 'ilegivel' };
-          }
-          if (revAtual !== rev) return { ok: false, motivo: 'obsoleto', revAtual };
-          const texto = JSON.stringify(envelope(estado, revAtual + 1));
-          const w = escrever(CHAVE, texto);
-          if (!w.ok) return w;
-          rev = revAtual + 1; ilegivelAceito = null;
-          return { ok: true, rev, bytes: texto.length, grande: texto.length > AVISO_TAMANHO };
-        });
+        const atual = ler(CHAVE);
+        if (atual.status === 'erro') return { ok: false, motivo: 'leitura' };
+        let revAtual = 0;
+        if (atual.status === 'ok') {
+          const d = parse(atual.texto);
+          if (d && d.formato === FORMATO && Number.isInteger(d.rev)) revAtual = d.rev;
+          else if (ilegivelAceito && hashTexto(atual.texto) === ilegivelAceito) revAtual = 0;
+          else return { ok: false, motivo: 'ilegivel' };
+        }
+        if (revAtual !== rev) return { ok: false, motivo: 'obsoleto', revAtual };
+        const texto = JSON.stringify(envelope(estado, revAtual + 1));
+        const w = escrever(CHAVE, texto);
+        if (!w.ok) return w;
+        rev = revAtual + 1; ilegivelAceito = null;
+        return { ok: true, rev, bytes: texto.length, grande: texto.length > AVISO_TAMANHO };
+      },
+
+      /** O que fazer com uma mudança feita por outra aba na chave principal:
+          'adotar' (revisão mais nova), 'coberta' (mesma revisão, outro autor: a gravação desta
+          aba foi coberta) ou 'ignorar'. */
+      analisarMudanca(texto) {
+        const d = texto === null || texto === undefined ? null : parse(texto);
+        if (!d || d.formato !== FORMATO || !Number.isInteger(d.rev)) return { tipo: 'ignorar' };
+        if (d.rev > rev) return { tipo: 'adotar', doc: d };
+        if (d.rev === rev && d.autor && d.autor !== id && rev > 0) return { tipo: 'coberta', doc: d };
+        return { tipo: 'ignorar' };
       },
 
       /** Cópia com nome único: nunca sobrescreve outra. */
@@ -198,11 +211,5 @@
     return { estado: s.estado, origem: 'v1', migrou: r.migrou, modo: 'normal', motivo: null, avisos, brutos, v1Alterado: null, precisaGravar: true };
   }
 
-  /** Trava entre abas: Web Locks quando existe (Chromium, Firefox, Safari 15.4+). */
-  function travaDoNavegador(nav) {
-    if (nav && nav.locks && typeof nav.locks.request === 'function') return (n, fn) => nav.locks.request(n, { mode: 'exclusive' }, fn);
-    return null;
-  }
-
-  return { criarArmazem, carregar, travaDoNavegador, motivoDe, hashTexto, CHAVE, CHAVE_V1, BACKUP_V1, BACKUP_ANTERIOR, PREFIXO_CORROMPIDO, PREFIXO_NAO_GRAVADO, FORMATO };
+  return { criarArmazem, carregar, motivoDe, hashTexto, CHAVE, CHAVE_V1, BACKUP_V1, BACKUP_ANTERIOR, PREFIXO_CORROMPIDO, PREFIXO_NAO_GRAVADO, FORMATO };
 });
