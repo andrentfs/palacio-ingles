@@ -189,13 +189,30 @@ async function gravarAgora() {
 
 /* Outra aba confirmou uma gravação a partir da mesma revisão: esta aba não sobrescreve nada,
    guarda o que só ela tinha como cópia importável e oferece recarregar ou baixar. */
+/* CONFLITO.copia: 'guardada' (cópia confirmada no banco), 'falhou' (só esta aba tem os dados)
+   ou null (sem conflito). CONFLITO.baixou: o aluno pediu o download (não dá para saber se o
+   navegador salvou o arquivo). A tela nunca diz que guardou quando a cópia falhou. */
+const CONFLITO = { copia: null, baixou: false };
+async function guardarCopiaDoConflito() {
+  const c = BANCO ? await BANCO.guardarCopia('nao-gravado', JSON.stringify({ formato: 'palacio/copia', salvoEm: agoraIso(), estado: ST })) : { ok: false };
+  CONFLITO.copia = c.ok ? 'guardada' : 'falhou';
+  await atualizarCopias();
+  avisoConflito();
+  return c.ok;
+}
+function avisoConflito() {
+  if (CONFLITO.copia === 'guardada') {
+    aviso('conflito', 'Outra aba do site salvou progresso antes desta. Para não apagar nada, esta aba parou de salvar. O que só esta aba tinha foi guardado como cópia na tela Revisão (dá para baixar ou usar). Recarregue para continuar com o progresso salvo.',
+      [['recarregar', 'Recarregar'], ['download', 'Baixar o que esta aba tem']]);
+  } else {
+    aviso('conflito', `Outra aba do site salvou progresso antes desta, e NÃO consegui guardar uma cópia do que só esta aba tem: esses dados estão só nesta aba. Baixe o arquivo ou tente guardar de novo antes de recarregar.${CONFLITO.baixou ? ' (Download solicitado: confira se o arquivo foi salvo.)' : ''}`,
+      [['download', 'Baixar o que esta aba tem'], ['guardar-copia', 'Tentar guardar a cópia de novo']]);
+  }
+}
 async function conflito() {
   GRAVAR_BLOQUEADO = 'conflito';
-  const c = BANCO ? await BANCO.guardarCopia('nao-gravado', JSON.stringify({ formato: 'palacio/copia', salvoEm: agoraIso(), estado: ST })) : { ok: false };
-  await atualizarCopias();
-  aviso('conflito', `Outra aba do site salvou progresso antes desta. Para não apagar nada, esta aba parou de salvar.${c.ok ? ' O que só esta aba tinha ficou guardado como cópia na tela Revisão (dá para baixar ou importar).' : ' Baixe o que esta aba tem antes de recarregar.'} Recarregue para continuar com o progresso salvo.`,
-    [['recarregar', 'Recarregar'], ['download', 'Baixar o que esta aba tem']]);
-  if (location.hash === '#revisao') render();
+  await guardarCopiaDoConflito();
+  if (location.hash === '#revisao' || location.hash === '#revisar') render();
 }
 
 /* Avisos entre abas: só atualizam a tela. A integridade vem da transação, não daqui. */
@@ -1176,10 +1193,18 @@ function renderRevisar() {
     ST.revisaoAtual = sx = null; REV.fb = null; save();
   }
   if (REV.naoSalvo) {
-    const conf = GRAVAR_BLOQUEADO === 'conflito';
-    app.innerHTML = `<section class="band"><div class="wrap"><div class="panel" id="rvnaosalvo"><h2>Revisão feita, mas ainda não salva</h2>
-      <p>${conf ? 'Outra aba do site salvou progresso antes desta. Esta revisão foi guardada como cópia na tela Revisão; recarregue para continuar.' : 'Não consegui gravar o resultado neste navegador. Ele continua nesta aba: tente salvar de novo ou baixe o progresso.'}</p>
-      <div class="row">${conf ? '<button class="btn honey" data-act="av-recarregar" id="nextbtn">Recarregar</button>' : '<button class="btn honey" data-act="rv-salvar" id="nextbtn">Tentar salvar de novo</button>'}<button class="btn ghost" data-act="download">Baixar o progresso</button></div></div></div></section>`;
+    // três situações diferentes, três mensagens: cópia guardada, cópia que falhou, gravação que falhou
+    const conf = GRAVAR_BLOQUEADO === 'conflito', guardada = conf && CONFLITO.copia === 'guardada';
+    const texto = !conf ? 'Não consegui gravar o resultado neste navegador. Ele está só nesta aba: tente salvar de novo ou baixe o progresso.'
+      : guardada ? 'Outra aba do site salvou progresso antes desta. Esta revisão foi guardada como cópia na tela Revisão (dá para usar a cópia depois de recarregar).'
+      : 'Outra aba do site salvou progresso antes desta, e não consegui guardar a cópia: esta revisão está só nesta aba. Baixe o progresso ou tente guardar a cópia de novo antes de recarregar.';
+    const botoes = !conf ? '<button class="btn honey" data-act="rv-salvar" id="nextbtn">Tentar salvar de novo</button><button class="btn ghost" data-act="download">Baixar o progresso</button>'
+      : guardada ? '<button class="btn honey" data-act="av-recarregar" id="nextbtn">Recarregar</button><button class="btn ghost" data-act="download">Baixar o progresso</button>'
+      // o foco vai para o download, nunca para recarregar (que perderia a única cópia)
+      : '<button class="btn honey" data-act="download" id="nextbtn">Baixar o progresso</button><button class="btn ghost" data-act="rv-guardar-copia">Tentar guardar a cópia de novo</button>';
+    app.innerHTML = `<section class="band"><div class="wrap"><div class="panel" id="rvnaosalvo" data-copia="${conf ? CONFLITO.copia : 'sem-conflito'}"><h2>Revisão feita, mas ainda não salva</h2>
+      <p>${texto}</p>${conf && !guardada && CONFLITO.baixou ? '<p class="muted small">Download solicitado: confira se o arquivo foi salvo.</p>' : ''}
+      <div class="row">${botoes}</div></div></div></section>`;
     const n = $('#nextbtn'); if (n) n.focus({ preventScroll: true });
     return;
   }
@@ -1330,6 +1355,7 @@ async function revAcao(act, b) {
   if (act === 'rv-seguir') { REV.resultado = null; render(); window.scrollTo(0, 0); return; }
   if (act === 'rv-mais') { ST.pausaRevisao = { dia: today(), base: revisadasHoje() }; save(); render(); window.scrollTo(0, 0); return; }
   if (act === 'rv-retry') { REV.erro = null; render(); return; }
+  if (act === 'rv-guardar-copia') { if (!(await guardarCopiaDoConflito())) toast('Ainda não consegui guardar a cópia. Baixe o progresso.'); render(); return; }
   if (act === 'rv-salvar') { if (await save()) { REV.resultado = REV.naoSalvo; REV.naoSalvo = null; REV.feitas++; } render(); return; }
   if (!sx) return;
   if (act === 'rv-next') { REV.fb = null; REV.tentadas = []; REV.pick = []; REV.tr = null; REV.rascunho = null; render(); window.scrollTo(0, 0); return; }
@@ -1546,6 +1572,7 @@ document.addEventListener('click', async ev => {
   if (act === 'av-recarregar') return location.reload();
   if (act === 'av-baixar-bruto') { BRUTOS.forEach((x, i) => baixar(`palacio-ingles-${x.rotulo}-${today()}${i ? '-' + i : ''}.json`, x.texto)); return; }
   if (act === 'av-gravar-de-novo') { save(); return; }
+  if (act === 'av-guardar-copia') { if (!(await guardarCopiaDoConflito())) toast('Ainda não consegui guardar a cópia. Baixe o progresso.'); if (location.hash === '#revisar') render(); return; }
   if (act === 'av-v1-baixar' && LEGADO_PENDENTE) return baixar(`palacio-ingles-versao-anterior-${today()}.json`, LEGADO_PENDENTE.texto);
   if (act === 'av-v1-ignorar' && LEGADO_PENDENTE) { await marcarLegadoVisto(); return; }
   if (act === 'av-v1-usar' && LEGADO_PENDENTE) {
@@ -1674,7 +1701,7 @@ document.addEventListener('click', async ev => {
   else if (act === 'copy-mentor') copy(mentorPrompt(BYID.get(+b.dataset.id)), b);
   else if (act === 'flip') { const c = $(`#flash-${b.dataset.id}`); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? 'Esconder' : 'Revelar'; }
   else if (act === 'export') copy(JSON.stringify(ST), b);
-  else if (act === 'download' || act === 'av-download') baixarProgresso();
+  else if (act === 'download' || act === 'av-download') { baixarProgresso(); if (CONFLITO.copia === 'falhou') { CONFLITO.baixou = true; avisoConflito(); if (location.hash === '#revisar') render(); } }
   else if (act === 'import') {
     // aceita exportações antigas (v1) e novas (v2); o progresso atual vira a cópia anterior
     const r = progressoDeTexto($('#importbox').value);
