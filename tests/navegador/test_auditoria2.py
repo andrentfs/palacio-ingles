@@ -393,12 +393,17 @@ def test_B13_pausa_continua_depois_de_recarregar(pagina):
 # ---------------------------------------------------------------- B15 — voz para ditado (P2)
 
 def test_B15_sem_voz_em_ingles_a_revisao_nao_pede_ditado(pagina):
-    sem_voz = "if (window.speechSynthesis) { speechSynthesis.getVoices = () => [{ lang: 'pt-BR', name: 'Português' }]; }"
+    # redefine getVoices na instância e no protótipo: no WebKit a simples atribuição pode não valer
+    sem_voz = """if (window.speechSynthesis) { const so_pt = () => [{ lang: 'pt-BR', name: 'Português' }];
+      for (const alvo of [speechSynthesis, Object.getPrototypeOf(speechSynthesis)]) {
+        try { Object.defineProperty(alvo, 'getVoices', { value: so_pt, configurable: true, writable: true }); } catch (e) {} } }"""
     feita = {'viu': True, 'pratica': True, 'veredito': 'correta', 'status': 'concluido', 'voz': {}}
     # o ditado (posição 5 em cada aula) é a questão mais errada: sem a correção, ela vem primeiro
     estado = {'aulas': {str(i): dict(feita, data=f'2026-11-2{i}') for i in (1, 2, 3)}, 'videos': {}, 'erros': {f'{i}:5': 4 for i in (1, 2, 3)}}
     pg = pagina(estado=estado, relogio=MANHA, init=sem_voz)
     p = pg.abrir('revisar')
+    # a simulação precisa estar valendo neste navegador: sem voz em inglês de fato
+    assert p.evaluate("!window.speechSynthesis || !speechSynthesis.getVoices().some(v => /^en/i.test(v.lang))")
     tipos = []
     for _ in range(3):
         for _ in range(3):
