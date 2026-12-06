@@ -80,8 +80,10 @@
     carregando = new Promise((ok, falha) => {
       const s = doc.createElement('script');
       s.src = (base || '') + CAMINHO_LIB;
-      s.onload = () => (typeof FSRS !== 'undefined' ? ok(FSRS) : falha(new Error('FSRS não definiu o global'))); // eslint-disable-line no-undef
-      s.onerror = () => { carregando = null; falha(new Error('não consegui carregar a biblioteca FSRS')); };
+      // qualquer falha libera uma nova tentativa (nada de guardar uma promessa rejeitada para sempre)
+      const desistir = msg => { carregando = null; s.remove(); falha(new Error(msg)); };
+      s.onload = () => (typeof FSRS !== 'undefined' ? ok(FSRS) : desistir('a biblioteca FSRS carregou sem definir o objeto FSRS')); // eslint-disable-line no-undef
+      s.onerror = () => desistir('não consegui carregar a biblioteca FSRS');
       doc.head.appendChild(s);
     });
     return carregando;
