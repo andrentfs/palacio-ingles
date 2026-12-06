@@ -8,7 +8,7 @@ data/legendas/<videoId>.json = [[aparece, começa, termina, "frase"], ...]
 - As frases são cortadas nos tempos das pausas (cuts), para nunca mostrar a resposta antes da hora.
 Usado por scripts/build_curso.py, que passa os tempos das pausas de cada vídeo.
 """
-import re
+import html, re
 
 LEAD, MAXW = 5.0, 12
 TS = r"(\d+):(\d{2}):(\d{2})[.,](\d{3})"
@@ -27,7 +27,7 @@ def cues(text):
     return out
 
 def clean(s):
-    s = re.sub(r"<[^>]+>", "", s)
+    s = html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")   # &nbsp; e outros códigos HTML
     s = re.sub(r"\[(Music|Música|Applause)\]", "", s, flags=re.I)
     return re.sub(r"\s+", " ", s).strip()
 

@@ -286,6 +286,9 @@ L: Then I ___ breakfast with my family. [ter] = have | Café da manhã: HAVE bre
 M: At six o'clock, I go ___. {to home/home*/at home} | Go home não leva TO.
 E: I take my breakfast at seven. => I have breakfast at seven. | Refeições usam HAVE.
 T: Depois disso, eu vou para o trabalho. => After that, I go to work. | After that = depois disso.
+Q: 0:09.4 > 0:13.6 | O despertador tocou. Para desligá-lo, ele diz: "I ___ my alarm." {turn on/turn off*/turn out} | TURN OFF = desligar (o contrário é TURN ON, ligar).
+Q: 0:26.2 > 0:29.6 | "I take a shower." Qual é o outro jeito de dizer isso? {I make a shower./I have a shower.*/I do a shower.} | TAKE ou HAVE a shower: os dois são certos. MAKE não serve aqui.
+Q: 3:01.1 > 3:04.4 | Depois de "I go to bed", qual é o próximo passo da rotina? {I fall asleep.*/I wake up./I get dressed.} | FALL ASLEEP = pegar no sono, adormecer.
 F: Descreva sua manhã usando first, then e after that.
 
 # 20
@@ -298,6 +301,9 @@ L: I go to the gym ___ a week. [duas vezes] = twice | Duas vezes = twice. Uma ve
 M: She ___ late. {is always*/always is/always} | Advérbio de frequência vem DEPOIS do verbo BE: is always.
 E: I go always to work by bus. => I always go to work by bus. | Advérbio de frequência vem antes do verbo principal.
 T: Com que frequência você viaja? => How often do you travel? | Frequência = How often.
+Q: 1:15.4 > 1:19.9 | "What is the opposite of ALWAYS?" {sometimes/never*/often} | NEVER = 0% das vezes. Always = 100%.
+Q: 1:46.7 > 1:51.3 | Algo que acontece metade das vezes, uns 50%. Qual advérbio ela vai usar? {usually/sometimes*/rarely} | SOMETIMES = cerca de 50%: I sometimes sing in the shower.
+Q: 8:33.6 > 8:42.4 | Com o verbo TO BE, onde fica o advérbio? "I am busy at work" vira…? {I normally am busy at work./I am normally busy at work.*} | Com TO BE o advérbio vem DEPOIS: I am normally busy. "I normally am" está errado.
 F: Diga com que frequência você estuda inglês e por quanto tempo.
 
 # 21
@@ -310,6 +316,9 @@ L: I really enjoy ___ in the park. [walk] = walking | Depois de enjoy vem verbo 
 M: Do you like ___ ? {swim/swimming*/to swimming} | Like + ING é o mais comum: Do you like swimming?
 E: I don't like to waking up early. => I don't like waking up early. / I don't like to wake up early. | Use like + ING ou like + to + verbo base, nunca to + ING.
 T: Eu odeio esperar na fila. => I hate waiting in line. / I hate waiting in a queue. | Hate + ING.
+Q: 2:04.7 > 2:16.2 | "I really love…", "I'm a big fan of…". O que pode vir depois dessas frases? {só um substantivo/um substantivo ou um verbo com -ing*/só um verbo com to} | Substantivo ou -ING: I really love seafood. / I really love swimming in the sea.
+Q: 6:44.2 > 6:46.1 | O filme não foi bom nem ruim para ele. "You didn't like it?" O que ele responde? {I hated it./I didn't mind it.*/I loved it.} | I DIDN'T MIND IT = não me incomodou; foi ok.
+Q: 10:35.4 > 10:40.1 | Ela odeia trabalhar com o colega. "I can't ___ working with him." {like/stand*/mind} | I CAN'T STAND = não suporto.
 F: Diga duas coisas que você ama fazer e uma que você não suporta.
 
 # 22
@@ -322,6 +331,9 @@ L: That is Pedro___ bike. [posse] = 's | Posse no singular: Pedro's bike.
 M: The ___ toys are everywhere. {childrens'/children's*/childs'} | Children é plural irregular: recebe 'S.
 E: The car of my father is blue. => My father's car is blue. | Para pessoas, o natural é usar 'S: my father's car.
 T: De quem é esta chave? => Whose key is this? | De quem = WHOSE.
+Q: 2:02.6 > 2:06.5 | O cachorro tem uma cauda. "That's ___ tail." {it's/its*/his} | ITS (sem apóstrofo) é possessivo. IT'S = it is.
+Q: 3:51.0 > 3:55.7 | "This is my watch." E no fim da frase, sem substantivo depois? "This watch is ___." {my/mine*/me} | No fim da frase vai o pronome possessivo: MINE. MY precisa de um substantivo depois.
+Q: 5:22.4 > 5:28.8 | "This is mine pen" ou "This is my pen"? {This is mine pen./This is my pen.*} | PEN é um substantivo, então vem MY antes: This is my pen. E no fim: This pen is mine.
 F: Escreva duas frases sobre coisas de pessoas da sua família usando 'S.
 
 # 23
@@ -334,6 +346,9 @@ L: These shoes are very ___. [caro] = expensive | Expensive = caro. O adjetivo n
 M: I have two ___. {blacks cats/black cats*/cats blacks} | Adjetivo antes do substantivo e sem S: black cats.
 E: She has a car new. => She has a new car. | Adjetivo vem ANTES do substantivo.
 T: Esta cadeira é muito confortável. => This chair is very comfortable. | Comfortable tem 3 sílabas faladas: KÂMF-târ-bou.
+Q: 0:33.8 > 0:42.4 | Qual das duas soa natural para um nativo? {the red big bag/the big red bag*} | Tamanho antes de cor: THE BIG RED BAG. "The red big bag" soa estranho.
+Q: 0:59.1 > 1:04.4 | Ao descrever algo com vários adjetivos, qual tipo vem PRIMEIRO? {a cor/a opinião*/o tamanho} | Primeiro a OPINIÃO (ugly, pretty, nice), depois tamanho, idade, forma, cor, material, origem e finalidade.
+Q: 2:46.9 > 3:52.9 | "The Canadian red large plane" está fora de ordem. Qual é o certo? {the large red Canadian plane*/the red large Canadian plane/the Canadian large red plane} | Tamanho → cor → origem: THE LARGE RED CANADIAN PLANE.
 F: Descreva o lugar onde você está agora com três adjetivos.
 
 # 24
@@ -346,6 +361,9 @@ L: This bag is ___ heavy. I can't carry it. [demais] = too | Há um problema (n�
 M: The test was ___ easy, so I passed. {too/very*/to} | Sem problema, só intensidade: VERY easy.
 E: She is too beautiful. I love her dress. => She is very beautiful. I love her dress. | Elogio não é problema: use VERY.
 T: Está frio demais para nadar. => It's too cold to swim. / It is too cold to swim. | Too + adjetivo + to + verbo.
+Q: 2:59.5 > 3:04.9 | O filme é tão violento que você não quer assistir. "It's very violent" ou "It's too violent"? {It's very violent./It's too violent.*} | Passou do limite, não dá para assistir: TOO violent.
+Q: 3:11.4 > 3:14.5 | A joia é extremamente valiosa, e isso é bom. O que você diz? {It's very valuable.*/It's too valuable.} | Muito, mas sem problema: VERY valuable.
+Q: 3:27.2 > 3:33.4 | O quarto do hotel está tão sujo que você quer trocar. "This room is ___ dirty." {very/too*} | Inaceitável, passou do limite: TOO dirty. Please give us another room.
 F: Escreva uma frase com very e outra com too sobre o seu dia.
 
 # 25
@@ -358,6 +376,9 @@ L: My son ___ ride a bike. He's only two. [não pode] = can't / cannot | Não co
 M: She ___ three languages. {can speaks/can speak*/can to speak} | Depois de CAN, verbo base sem S e sem TO.
 E: He cans play the piano. => He can play the piano. | CAN nunca recebe S.
 T: Você sabe dirigir? => Can you drive? | Habilidade em pergunta: Can you...?
+Q: 1:13.9 > 1:17.9 | Depois de CAN, como fica o verbo? {com -ing: I can swimming/na forma base: I can swim*/com to: I can to swim} | Depois de CAN, o verbo vai na forma base: I CAN SWIM.
+Q: 2:34.4 > 2:40.0 | Can serve para presente e futuro. E COULD fala de habilidade…? {no futuro/no passado*/só em pedidos} | COULD = habilidade no passado: My grandma could swim.
+Q: 6:14.6 > 6:28.0 | Para uma conquista específica no passado (ganhar o concurso de soletração), qual é o certo? {I could win the spelling bee./I was able to win the spelling bee.*} | Conquista específica no passado pede WAS ABLE TO, não could.
 F: Escreva duas coisas que você consegue fazer e uma que não consegue.
 
 # 26
@@ -370,6 +391,9 @@ L: Is it raining? Yes, it ___. [be] = is | Pergunta com IS, resposta com IS: Yes
 M: Does your sister live here? {Yes, she does.*/Yes, she lives./Yes, she is.} | Pergunta com DOES pede resposta com DOES.
 E: Do you speak English? Yes, I speak. => Do you speak English? Yes, I do. | Resposta curta usa o auxiliar: Yes, I do.
 T: Você está cansado? Não, não estou. => Are you tired? No, I'm not. / Are you tired? No, I am not. | Com BE, responda com BE.
+Q: 1:28.6 > 1:33.9 | "Do you play tennis?" Qual é a resposta curta? {Yes, I play./Yes, I do.*/Yes, I am.} | A pergunta começa com DO, então a resposta usa DO: Yes, I do. / No, I don't.
+Q: 2:44.8 > 2:51.6 | "Did you finish your homework?" E a resposta curta? {Yes, I finished./Yes, I did.*/Yes, I do.} | Pergunta com DID, resposta com DID: Yes, I did. / No, I didn't.
+Q: 3:19.5 > 3:24.2 | "Have you seen that movie?" Como responder? {Yes, I have.*/Yes, I seen./Yes, I did.} | Pergunta com HAVE, resposta com HAVE: Yes, I have. / No, I haven't.
 F: Responda com respostas curtas: Do you like coffee? Can you cook? Are you busy?
 
 # 27
@@ -382,6 +406,9 @@ L: She ___ going to visit her mom on Sunday. [be] = is | She + IS + going to.
 M: They ___ to watch a movie tonight. {go/are going*/going} | Plano decidido: are going to + verbo.
 E: I going to call you later. => I'm going to call you later. / I am going to call you later. | Não esqueça o BE: I AM going to.
 T: Nós vamos jantar fora hoje à noite. => We're going to have dinner out tonight. / We are going to eat out tonight. | Plano já decidido: going to.
+Q: 3:27.7 > 3:30.5 | Se a ação NÃO foi planejada antes, ela usa…? {going to/will*/presente contínuo} | Não planejado (decidido na hora) = WILL, o future simple.
+Q: 3:49.5 > 3:56.1 | Para algo já planejado, quais são as duas opções? {going to ou presente contínuo*/will ou presente simples/só will} | Plano feito antes: GOING TO ou PRESENT CONTINUOUS (I'm visiting…).
+Q: 4:19.0 > 4:23.6 | A família já espera você no domingo; é um plano. O que você diz? {I'll visit my family on Sunday./I'm going to visit my family on Sunday.*} | Plano já feito: I'M GOING TO visit my family on Sunday.
 F: Escreva dois planos que você já decidiu para o próximo fim de semana.
 
 # 28
@@ -394,6 +421,9 @@ L: It's cold in here. I ___ close the window. [vou, decisão agora] = 'll / will
 M: A: I'm thirsty. B: ___ get you some water. {I'm going to/I'll*/I} | Oferta espontânea, decidida agora: I'll.
 E: Shall I to help you? => Shall I help you? | Depois de SHALL, verbo base sem TO.
 T: Eu levo você até o aeroporto. => I'll take you to the airport. / I will drive you to the airport. | Oferta: I'll + verbo.
+Q: 1:08.6 > 1:11.5 | WILL NOT costuma ser contraído. Como fica? {willn't/won't*/wont'll} | WILL NOT = WON'T: I think you won't live for 100 years.
+Q: 3:06.8 > 3:08.3 | Ela aponta para as nuvens: há uma evidência agora. "Look, I think it's ___ rain." {will/going to*} | Previsão com evidência no presente pede BE GOING TO: it's going to rain.
+Q: 4:41.5 > 4:43.0 | A campainha toca e você se oferece para atender: "Don't worry, ___ go and get it." {I/I'll*/I'm going to} | Oferta decidida na hora pede WILL: I'LL go and get it.
 F: Escreva duas ofertas de ajuda para um colega usando I'll e Shall I.
 
 # 29
@@ -406,6 +436,9 @@ L: He ___ running in the park every day. [go] = goes | Esporte com ING usa GO: g
 M: My kids ___ karate after school. {play/go/do*} | Artes marciais usam DO: do karate.
 E: I play swimming on weekends. => I go swimming on weekends. | Esporte com ING usa GO.
 T: Eu me interesso por música. => I'm interested in music. / I am interested in music. | Interested IN + assunto.
+Q: 0:50.4 > 0:55.9 | Um HOBBY é algo que você faz com regularidade e…? {para ganhar dinheiro/por diversão, sem receber por isso*/só nas férias} | HOBBY: divertido, regular e sem pagamento.
+Q: 1:28.5 > 1:34.1 | Hobby e interest são quase sinônimos. Qual é a pequena diferença de INTEREST? {é algo que você faz todo dia/é algo de que você gosta, mesmo sem fazer sempre*/é o seu trabalho} | INTEREST = "I like it": interessado em teatro, mas indo uma vez a cada dois anos.
+Q: 2:08.1 > 2:10.7 | "What does COLLECTING mean?" {colecionar, juntar coisas do mesmo tipo*/vender coisas antigas/jogar videogame} | COLLECTING = juntar um grupo de coisas: I collect comic books.
 F: Diga quais esportes ou hobbies você pratica usando play, go e do.
 
 # 30
@@ -418,6 +451,9 @@ L: My father is ___ architect. [um] = an | Profissão leva artigo: AN architect 
 M: I work ___ a software company. {in/for*/as} | Empresa para quem você trabalha: work FOR.
 E: She is doctor. => She is a doctor. / She's a doctor. | Em inglês a profissão leva A ou AN.
 T: Eu trabalho com TI. => I work in IT. | Área de trabalho: work IN.
+Q: 0:41.7 > 0:45.7 | "What is your job?" está correto. Mas numa conversa social soa…? {natural e educado/direto demais, meio estranho*/formal demais, só para entrevistas} | Soa direto e estranho. Os nativos quase nunca perguntam assim.
+Q: 1:32.4 > 1:38.3 | "What do you do?" é a forma curta de qual pergunta? {What are you doing now?/What do you do for a living?*/What do you like to do?} | WHAT DO YOU DO (FOR A LIVING)? = qual é o seu trabalho. "What are you doing?" é o que você está fazendo agora.
+Q: 2:58.4 > 3:05.2 | Para uma empresa grande e conhecida, como a Microsoft: "I work ___ Microsoft." {at/for*/in} | Com o nome da empresa: I work FOR Microsoft. Com o tipo de lugar: I work AT a hospital.
 F: Diga sua profissão, para quem você trabalha e em que área.
 
 # 31
@@ -430,6 +466,9 @@ L: There ___ three chairs in the kitchen. [be] = are | Plural: There ARE.
 M: Is there ___ table in your room? {some/a*/any} | Singular contável na pergunta: Is there A table?
 E: There are a lamp on the shelf. => There is a lamp on the shelf. | Um item só: There IS.
 T: Tem dois banheiros na minha casa. => There are two bathrooms in my house. | Tem = there is ou there are, nunca have.
+Q: 23:33.2 > 23:36.6 | Na sala, muita gente tem uma poltrona que reclina, com apoio para os pés. Ela se chama…? {a recliner*/a rocking chair/a stool} | RECLINER (ou lazy boy), de "recline", reclinar. Rocking chair é a cadeira de balanço.
+Q: 25:45.0 > 25:48.6 | "A special kind of table called an END TABLE." Onde fica essa mesinha? {ao lado do sofá*/no fim do corredor/na cozinha} | END TABLE: mesinha pequena ao lado do sofá (couch).
+Q: 36:23.1 > 36:24.4 | Uma aluna pergunta: "What is the difference between COUCH and SOFA?" {couch é maior/são a mesma coisa*/sofa é sempre de couro} | São a mesma coisa. Para ele, COUCH é a palavra mais comum.
 F: Descreva sua casa: quantos cômodos tem e o que há na sala.
 
 # 32
@@ -442,6 +481,9 @@ L: The sky is ___ today. [azul] = blue | Azul = blue.
 M: I bought ___. {a shirt white/a white shirt*/a whites shirt} | Cor vem antes do substantivo: a white shirt.
 E: I like the car red. => I like the red car. | A cor vem antes do substantivo.
 T: Qual é a sua cor favorita? => What's your favorite color? / What is your favourite colour? | Favorite (EUA) ou favourite (UK).
+Q: 0:41.1 > 0:58.0 | Cores primárias não saem da mistura de outras. Quais são elas? {red, blue and yellow*/red, green and blue/black, white and red} | Primary colours: RED, BLUE e YELLOW.
+Q: 2:10.1 > 2:15.2 | Vermelho misturado com amarelo vira…? {pink/orange*/brown} | Red + yellow = ORANGE.
+Q: 2:47.0 > 2:50.2 | E se ela misturar todas as cores? {black/brown*/grey} | Misturando tudo, sai BROWN.
 F: Descreva a cor de três coisas que você está usando agora.
 
 # 33
@@ -454,6 +496,9 @@ L: How much does it ___? It's 3 kilos. [pesar] = weigh | Peso como verbo: weigh.
 M: The opposite of heavy is ___. {small/light*/short} | Oposto de pesado = light (leve).
 E: How much tall are you? => How tall are you? | Altura: How tall...? sem much.
 T: Quanto você pesa? => How much do you weigh? | Verbo weigh: How much do you weigh?
+Q: 0:35.1 > 0:41.4 | Como se pergunta a altura de alguém em inglês? {How high are you?/How tall are you?*/How big are you?} | Altura de pessoa: HOW TALL ARE YOU? (High é para coisas e lugares.)
+Q: 2:40.1 > 2:43.6 | "He's 5'0" (five foot nothing)." O que esse "nothing" sugere? {que ele é bem alto/que ele é bem baixinho*/que ele não sabe a altura} | O "nothing" (zero polegadas) enfatiza que a pessoa é baixinha.
+Q: 3:52.0 > 3:56.9 | E para perguntar o peso de alguém? {How heavy are you?/How much do you weigh?*/How much weight are you?} | HOW MUCH DO YOU WEIGH? (verbo WEIGH, pesar).
 F: Descreva o tamanho e o peso de um objeto da sua casa.
 
 # 34
@@ -466,6 +511,9 @@ L: My grandfather ___ a white beard. [ter] = has | Aparência com partes do corp
 M: She ___ blue eyes. {is/has*/have} | Olhos: she HAS blue eyes.
 E: He has tall. => He is tall. | Altura usa o verbo BE: he IS tall.
 T: Eu estou com dor de cabeça. => I have a headache. / I've got a headache. | Dor de cabeça = headache, com HAVE.
+Q: 4:05.3 > 4:07.2 | "Slender or slim: they are really nice words." Se alguém a chamasse assim, ela ficaria…? {ofendida/lisonjeada*/indiferente} | SLENDER e SLIM são elogios: I'd be FLATTERED (lisonjeada).
+Q: 5:19.3 > 5:24.2 | PLUMP, CHUBBY, ROUND: o que essas palavras querem dizer? {muito gordo, obeso/um pouco acima do peso, de um jeito suave*/magro e alto} | Não é "fat or big": é ter "a little bit extra on them", um jeito gentil de dizer.
+Q: 8:15.3 > 8:16.7 | "Fair hair and fair skin." Aqui, FAIR quer dizer…? {justo/claro*/bonito} | FAIR = claro: cabelo loiro, pele clara.
 F: Descreva sua aparência com have e be.
 
 # 35
@@ -478,4 +526,7 @@ L: ___ the potatoes in water for twenty minutes. [ferver] = Boil | Cozinhar em �
 M: What do you usually have for ___? {the breakfast/breakfast*/a breakfast} | Refeições vão sem artigo: have breakfast.
 E: I have the lunch at noon. => I have lunch at noon. | Refeição não leva THE.
 T: Primeiro, misture os ovos e o leite. => First, mix the eggs and the milk. | Receitas usam imperativo: mix, chop, add.
+Q: 2:09.3 > 2:21.7 | "Do you know the difference between CUISINE, DISH and MEAL?" O que é CUISINE? {um prato específico/o estilo de cozinha de um país*/uma refeição do dia} | CUISINE = estilo de cozinha: Chinese cuisine = Chinese cooking = Chinese food.
+Q: 2:43.8 > 2:52.7 | Dish é algo cozido ou preparado. E MEAL? {um prato com vários ingredientes/comida em um horário específico: café, almoço e jantar*/um tipo de restaurante} | MEAL = refeição: breakfast, lunch and dinner.
+Q: 6:49.3 > 6:58.1 | DELICIOUS é um adjetivo forte. Dá para dizer "very delicious"? {sim, é o mais comum/não: diga really ou absolutely delicious*} | Adjetivo forte não aceita VERY: REALLY ou ABSOLUTELY delicious.
 F: Explique em 3 passos como preparar algo simples que você gosta de comer.
