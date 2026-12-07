@@ -44,7 +44,7 @@
   /** Como ler a trajetória, a partir dos sinais da questão (nunca como domínio). */
   function leitura(sinais) {
     const t = new Set(sinais.map(x => x.tipo));
-    if (t.has('ordem_desconhecida')) return 'ordem desconhecida (mesmo horário): não indica recuperação nem dificuldade recente';
+    if (t.has('ordem_desconhecida')) return 'mesmo horário, sem como saber a sequência: não indica recuperação nem dificuldade recente';
     if (t.has('recorrente') || t.has('isolado')) return 'dificuldade recente: o último resultado foi erro';
     if (t.has('recuperacao_independente')) return 'recuperação recente, que não prova domínio';
     if (t.has('recuperacao_assistida')) return 'recuperação só com ajuda: ainda sem acerto independente depois do último erro';

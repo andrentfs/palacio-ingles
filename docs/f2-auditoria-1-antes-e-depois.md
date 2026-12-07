@@ -8,8 +8,12 @@ node scripts/comparar_auditoria1.js /tmp/antes     # antes
 node scripts/comparar_auditoria1.js .              # depois (este branch)
 ```
 
-A correção do P1-03 (prévia velha) só aparece no navegador e está em `tests/navegador/test_prompts_auditoria1.py`
-(11 dos 14 testes falham no SHA auditado). O P2-03 (contagem de combinações) está em `tests/unit/prompts-combinacoes.test.js`.
+A correção do P1-03 (prévia velha) só aparece no navegador e está em `tests/navegador/test_prompts_auditoria1.py`.
+
+> **Correção (2ª auditoria, P2).** A afirmação original de que "11 dos 14 testes falham" e de que os guardas passam no SHA
+> auditado não estava provada pelos arquivos publicados: dois guardas usavam `Palacio.depuracao.previa()`, inexistente em
+> `4e8ea86`. Com a harness original, **13 dos 14 falham e 1 passa**; com a harness compatível com os dois SHAs, **11 de 14 falham
+> por comportamento e 3 passam**. Os números medidos estão em `docs/f2-auditoria-2-antes-e-depois.md`. O P2-03 (contagem de combinações) está em `tests/unit/prompts-combinacoes.test.js`.
 
 ## Antes (SHA auditado 4e8ea86)
 
