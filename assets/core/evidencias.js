@@ -25,7 +25,25 @@
   const vazioQ = q => ({
     ...q, eventos: 0, erros: 0, pulos: 0, acertosIndependentes: 0, acertosAssistidos: 0,
     primeirasCertas: 0, primeirasErradas: 0, posteriores: 0, ultimo: null, outraVersao: 0, contestadas: 0, legado: 0,
+    sequencia: '',           // resultados em ordem cronológica: 'e' erro (ou pulo), 'i' acerto independente, 'a' acerto assistido
   });
+
+  const NATURAL = /^e(\d+)$/;
+  /** Ordem cronológica estável: instante; empate pelo id natural (e2 antes de e10); depois pela posição no array. */
+  function ordemEventos(a, b) {
+    if (a.ms !== b.ms) return a.ms < b.ms ? -1 : 1;
+    if (a.n !== null && b.n !== null && a.n !== b.n) return a.n - b.n;
+    if ((a.n === null) !== (b.n === null)) return a.n === null ? 1 : -1;
+    if (a.n === null && a.id !== b.id) return a.id < b.id ? -1 : 1;
+    return a.i - b.i;
+  }
+
+  /** Corridas consecutivas de uma sequência: 'eeiiii' → [{r:'e',n:2},{r:'i',n:4}]. */
+  function corridas(sequencia) {
+    const c = [];
+    for (const r of String(sequencia || '')) { if (c.length && c[c.length - 1].r === r) c[c.length - 1].n++; else c.push({ r, n: 1 }); }
+    return c;
+  }
 
   /**
    * @returns {{questoes: Map, aulas: Map, global: object}}
@@ -40,8 +58,9 @@
     for (const [id, n] of Object.entries(baseLegado)) { const q = questoes.get(id); if (q && Number.isFinite(Number(n)) && Number(n) > 0) q.legado = Number(n); }
 
     const porAula = new Map();
+    const marcas = new Map();                                 // por questão: resultados com instante, para ordenar depois
     let totalEventos = 0;
-    for (const ev of eventos) {
+    for (const [indiceEvento, ev] of eventos.entries()) {
       if (!OBJ(ev)) continue;
       totalEventos++;
       if (Number.isInteger(ev.aula)) { const c = porAula.get(ev.aula) || { eventos: 0, traducao: 0, regra: 0, interrompidas: 0 }; c.eventos++; if (ev.k === 'traducao') c.traducao++; if (ev.k === 'regra') c.regra++; if (ev.k === 'interrompida') c.interrompidas++; porAula.set(ev.aula, c); }
@@ -52,12 +71,22 @@
       if (ev.k === 'pulou' && ev.motivo === 'sem-voz') continue;       // sem voz em inglês: não é erro nem acerto
       q.eventos++;
       if (ev.contestada) q.contestadas++;
-      const instante = typeof ev.t === 'string' ? ev.t : '';
-      if (ev.k === 'pulou') { q.pulos++; q.erros++; }
-      else if (ev.ok === false && !ev.contestada) q.erros++;
-      else if (ev.ok === true || ev.contestada) { if (ev.assist) q.acertosAssistidos++; else q.acertosIndependentes++; }
+      let r;
+      if (ev.k === 'pulou') { q.pulos++; q.erros++; r = 'e'; }
+      else if (ev.ok === false && !ev.contestada) { q.erros++; r = 'e'; }
+      else if (ev.ok === true || ev.contestada) { if (ev.assist) { q.acertosAssistidos++; r = 'a'; } else { q.acertosIndependentes++; r = 'i'; } }
       if (ev.k === 'tentativa') { if (ev.n === 1) { if (ev.ok) q.primeirasCertas++; else q.primeirasErradas++; } else if (ev.n > 1) q.posteriores++; }
-      if (!q.ultimo || instante > q.ultimo.t) q.ultimo = { t: instante, ok: ev.k === 'tentativa' ? (ev.ok === true || !!ev.contestada) : false, assist: !!ev.assist, pulou: ev.k === 'pulou' };
+      if (r) {
+        const ms = Date.parse(ev.t);
+        const id = typeof ev.id === 'string' ? ev.id : '';
+        const nat = NATURAL.exec(id);
+        const l = marcas.get(q.id) || []; l.push({ ms: Number.isFinite(ms) ? ms : -Infinity, n: nat ? Number(nat[1]) : null, id, i: indiceEvento, r, t: typeof ev.t === 'string' ? ev.t : '', pulou: ev.k === 'pulou', assist: r === 'a' }); marcas.set(q.id, l);
+      }
+    }
+    for (const [id, l] of marcas) {
+      const q = questoes.get(id); l.sort(ordemEventos);
+      q.sequencia = l.map(x => x.r).join('');
+      const u = l[l.length - 1]; q.ultimo = { t: u.t, ok: u.r !== 'e', assist: u.assist, pulou: u.pulou };
     }
 
     const cartoes = OBJ(e.fsrs) && OBJ(e.fsrs.cartoes) ? e.fsrs.cartoes : {};
@@ -100,5 +129,5 @@
     return { questoes, aulas, global };
   }
 
-  return { indiceQuestoes, construir };
+  return { indiceQuestoes, construir, corridas };
 });

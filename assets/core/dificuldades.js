@@ -2,27 +2,40 @@
    Cada sinal diz o que é e de onde vem. Princípios:
    - ausência de evidência NÃO é baixo desempenho (sinal próprio, sem peso de dificuldade);
    - estudado NÃO é dominado: nenhum sinal afirma domínio nem nível de proficiência;
-   - acerto assistido (tradução, regra, ajuda) NÃO é acerto independente;
-   - a contagem herdada da v1 é agregada: nunca vira "N tentativas";
-   - erro recorrente = pelo menos 2 erros em eventos; um único erro é isolado. */
+   - acerto assistido (tradução, regra, ajuda) NÃO é acerto independente, e a ordem no tempo importa:
+     uma questão com 2 erros seguidos de 4 acertos independentes NÃO é igual a uma com 4 acertos seguidos de 2 erros;
+   - recuperação recente não prova domínio: ela só pesa menos que dificuldade recente;
+   - a existência de "erros e acertos" não aumenta a prioridade por si (não há sinal de "contradição");
+   - a contagem herdada da v1 é agregada e sem ordem: nunca vira "N tentativas".
+   Política de priorização (só ordena o foco; não é nota nem nível) — pelo resultado MAIS RECENTE da questão:
+   - último resultado = erro: 2 ou mais erros no histórico → "recorrente" (5); 1 erro → "isolado" (2);
+   - último resultado = acerto, com erros antes: houve acerto independente depois do último erro → "recuperacao_independente" (1);
+     só acertos com ajuda depois do último erro → "recuperacao_assistida" (2);
+   - sem erros e só acertos com ajuda → "assistido" (2). */
 (function (raiz, nome, fabrica) {
   const m = fabrica();
   if (typeof module === 'object' && module.exports) module.exports = m;
   else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
 })(typeof globalThis !== 'undefined' ? globalThis : this, 'dificuldades', function () {
   // pesos: usados só para ORDENAR o foco; não são nota nem nível
-  const PESO = { recorrente: 5, legado_recorrente: 3, contraditoria: 2, isolado: 2, legado_isolado: 1, assistido: 2, fsrs_vencida: 3, fsrs_lapso: 2, fsrs_pendente: 1, sem_evidencia: 0 };
+  const PESO = { recorrente: 5, legado_recorrente: 3, isolado: 2, legado_isolado: 1, recuperacao_assistida: 2, recuperacao_independente: 1, assistido: 2, fsrs_vencida: 3, fsrs_lapso: 2, fsrs_pendente: 1, sem_evidencia: 0 };
 
   /** Sinais de uma questão. Devolve lista de {tipo, peso, motivo}. */
   function daQuestao(q) {
     const s = [];
     const add = (tipo, motivo) => s.push({ tipo, peso: PESO[tipo], motivo });
-    if (q.erros >= 2) add('recorrente', `${q.erros} erros registrados nesta questão`);
-    else if (q.erros === 1) add('isolado', '1 erro registrado (isolado)');
+    const seq = q.sequencia || '';
+    const depoisDoUltimoErro = seq.slice(seq.lastIndexOf('e') + 1);
+    if (q.erros > 0) {
+      if (seq.endsWith('e') || !seq) {
+        if (q.erros >= 2) add('recorrente', `${q.erros} erros registrados e o resultado mais recente foi erro (dificuldade recente)`);
+        else add('isolado', '1 erro registrado (isolado), e foi o resultado mais recente');
+      } else if (depoisDoUltimoErro.includes('i')) add('recuperacao_independente', `${q.erros} erro(s) no histórico, depois acerto independente: recuperação recente, que não prova domínio`);
+      else add('recuperacao_assistida', `${q.erros} erro(s) no histórico e depois só acertos com ajuda: ainda sem acerto independente depois do último erro`);
+    }
     if (q.legado >= 2) add('legado_recorrente', 'contagem agregada herdada da versão 1 indica erro repetido (não é número de tentativas)');
     else if (q.legado === 1) add('legado_isolado', 'contagem agregada herdada da versão 1 registra 1 erro (não é número de tentativas)');
     if (q.acertosAssistidos > 0 && q.acertosIndependentes === 0 && q.erros === 0) add('assistido', 'só há acerto com ajuda (tradução, regra ou dica), nenhum independente');
-    if (q.erros > 0 && q.acertosIndependentes > 0) add('contraditoria', `há erros e acertos independentes; o mais recente foi ${q.ultimo && q.ultimo.ok && !q.ultimo.assist ? 'acerto independente' : q.ultimo && q.ultimo.ok ? 'acerto assistido' : 'erro ou pulo'}`);
     return s;
   }
 
@@ -56,7 +69,7 @@
 
   const GRUPOS = {
     recorrentes: ['recorrente', 'legado_recorrente'],
-    assistidos: ['assistido'],
+    assistidos: ['assistido', 'recuperacao_assistida'],
     fsrs: ['fsrs_vencida', 'fsrs_lapso'],
     sem_evidencia: ['sem_evidencia'],
   };
