@@ -158,6 +158,24 @@
         });
       },
 
+      /**
+       * Lê-modifica-grava numa só transação (F3, ADR 0012): `aplicar(estadoSalvo)` é uma função PURA e síncrona que recebe o
+       * estado que está salvo AGORA e devolve {estado, resultado, ...} (ou {resultado} sem `estado` para não gravar nada).
+       * Como a decisão é tomada sobre o que está salvo, e não sobre a memória desta aba, duas abas que tentam incorporar a mesma
+       * coisa nunca confirmam as duas: a segunda encontra o resultado da primeira. Usa a mesma `transacao`, o mesmo envelope e
+       * a mesma revisão (rev + 1); não cria cópia nem toca no backup.
+       */
+      atualizar(aplicar) {
+        return transacao([PRINCIPAL], l => {
+          const p = l[PRINCIPAL];
+          if (!p) throw new Recusa('sem-principal', 'não há progresso salvo');
+          if (p.formato !== FORMATO) throw new Recusa('formato', 'documento de outro formato');
+          const r = aplicar(p.estado, p.rev);
+          if (!r || !r.estado || r.estado === p.estado) return { resultado: { ...(r || {}), estado: p.estado, rev: p.rev, gravou: false } };   // nada a gravar: devolve o que está salvo
+          return { gravar: { [PRINCIPAL]: envelope(r.estado, p.rev + 1) }, resultado: { ...r, rev: p.rev + 1, gravou: true } };
+        });
+      },
+
       /** Troca o estado inteiro (importar, apagar): o atual vira o backup e o novo vira o
           principal, na MESMA transação. Ou as duas coisas ficam, ou nenhuma. */
       substituir(novo, revEsperada, motivo, opcoes = {}) {
