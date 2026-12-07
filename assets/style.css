@@ -335,7 +335,6 @@ textarea.wide.grow{display:block;resize:none;overflow:hidden;line-height:1.45;fo
 .av-hist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
 .av-hist li{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .av-tag{font-weight:700;color:var(--muted)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 #ai-texto{min-height:160px;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace}
 #ai-previa,#ai-detalhe,#ai-excluir-painel{margin-top:16px}
 @media (max-width:560px){.av-dl{grid-template-columns:1fr}.av-dl dt{margin-top:6px}}

@@ -17,6 +17,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0009](0009-persistencia-localstorage-com-revisao.md) | localStorage com revisão, autor e conflito entre abas | Substituído pelo 0010 |
 | [0010](0010-persistencia-indexeddb-transacional.md) | Progresso no IndexedDB, transações e controle de concorrência | Aceito |
 | [0011](0011-gerador-adaptativo-de-prompts.md) | Gerador adaptativo de prompts (F2) | Aceito |
+| [0012](0012-avaliacoes-externas-de-ia.md) | Avaliações de sessões externas de IA (F3) | Proposto (aguarda auditoria) |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);

@@ -408,3 +408,25 @@ test('o prompt com avaliações externas continua dentro do limite e a redução
   assert.ok(r.caracteres <= 7000);
   assert.ok(r.secoes.includes('retorno'));
 });
+
+// ---------------------------------------------------------------- documentação executável
+test('os exemplos documentados batem com o script, e todo retorno "válido" do documento passa no validador', () => {
+  const { execFileSync } = require('node:child_process');
+  const RAIZ = path.resolve(__dirname, '../..');
+  const gerado = execFileSync(process.execPath, [path.join(RAIZ, 'scripts/exemplos_f3.js')], { encoding: 'utf8' });
+  const doc = fs.readFileSync(path.join(RAIZ, 'docs/f3-exemplos-de-prompts-e-retornos.md'), 'utf8');
+  assert.equal(doc, gerado, 'docs/f3-exemplos-de-prompts-e-retornos.md desatualizado: node scripts/exemplos_f3.js > docs/f3-exemplos-de-prompts-e-retornos.md');
+  const validos = doc.split('\n## ').filter(s => /### Retorno válido|## Sessão interrompida|Sessão interrompida/.test(s) || /^Conversa|^Revisão|^Avaliação|^Palácio|^Plano|^Tutor/.test(s));
+  const blocos = [...doc.matchAll(/### Retorno válido[^\n]*\n\n```json\n([\s\S]*?)\n```/g)].map(m => m[1]);
+  assert.equal(blocos.length, 6, 'um retorno válido por modalidade');
+  const modalidades = new Set();
+  for (const b of blocos) {
+    const v = A.validar(A.lerJson(b).valor, { curso: CURSO, agora: AGORA });
+    assert.equal(v.ok, true, v.erros.join('|')); modalidades.add(v.dados.modalidade);
+  }
+  assert.deepEqual([...modalidades].sort(), sessao.MODALIDADES.map(x => x.id).sort());
+  assert.ok(validos.length > 0);
+  // os prompts do documento respeitam o limite e trazem o pedido de retorno
+  for (const m of doc.matchAll(/(\d+) de 7000 caracteres/g)) assert.ok(+m[1] <= 7000);
+  assert.equal((doc.match(/Retorno \(no fim, depois do resumo\)/g) || []).length, 6);
+});

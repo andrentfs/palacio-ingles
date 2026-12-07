@@ -148,7 +148,10 @@ selecionável; a prévia também é selecionável. Teclado, rótulos, tema claro
 
 ## Consequências
 - Os sinais e pesos são **decisão de engenharia** a avaliar com uso real, como o mapeamento do ADR 0007.
-- A importação da avaliação feita pela IA pertence à F3 (ADR 0008): nada é lido de volta nesta fase.
+- A importação da avaliação feita pela IA pertence à F3 (ADR 0008): nada é lido de volta nesta fase. **Atualização (F3, ADR 0012):**
+  o motor ganhou a opção `retorno`, o id opaco de sessão injetado como entrada explícita (`gerar(..., { sessaoId })`, continua
+  puro), a seção essencial `retorno`, a contagem de trocas e a linha de avaliação externa por aula (com o sinal `externa_erro`,
+  peso 1). Sem id, o texto é o mesmo da F2 exceto pela contagem de trocas.
 - O prompt não é testado contra IAs reais (sem API, por restrição): os testes verificam o conteúdo do texto, não a
   qualidade da resposta de uma IA.
 - Dívida P2 de overflow de inteiros nos ids de evento permanece, sem dependência direta desta fase.
