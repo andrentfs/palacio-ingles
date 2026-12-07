@@ -544,7 +544,7 @@ const PR = { config: {}, texto: null, gerada: null, aviso: '', rev: null };
 const PR_MSG_DESATUALIZADO = 'O seu progresso mudou depois que este prompt foi gerado, então ele foi descartado. Gere o prompt de novo para ver o texto atualizado.';
 function promptsFresco() {
   if (PR.texto === null || !PR.gerada) return false;
-  return P.prompts.gerar(ST, DATA, PR.gerada.config, new Date()).texto === PR.texto;
+  return P.prompts.gerar(ST, DATA, PR.gerada.config, new Date(), { sessaoId: PR.gerada.sessaoId }).texto === PR.texto;
 }
 /** Descarta a prévia e avisa, inclusive se ela ainda estiver na tela (renderização adiada). Não desenha a tela inteira. */
 function promptsInvalidar(msg = PR_MSG_DESATUALIZADO) {
@@ -573,7 +573,7 @@ function promptsMudou(el) {
   const campo = el.dataset.pr; let v = el.value;
   PR.gerada = null; PR.aviso = '';                       // a mudança de opção foi da própria pessoa: a prévia antiga sai sem aviso
   if (campo === 'tema') { PR.config.tema = v; PR.texto = null; const pv = $('#pr-previa') || $('#pr-desatualizado'); if (pv) pv.remove(); return; }   // sem redesenhar enquanto digita
-  PR.config[campo] = (campo === 'duracao' || campo === 'aula') ? Number(v) : v;
+  PR.config[campo] = campo === 'retorno' ? el.checked : (campo === 'duracao' || campo === 'aula') ? Number(v) : v;
   if (campo === 'foco' && v === 'aula' && !PR.config.aula) PR.config.aula = LESSONS[0].id;
   PR.texto = null; renderPrompts();
   const f = campo === 'modalidade' ? app.querySelector('input[name=pr-modalidade]:checked') : $(`#pr-${campo}`);
@@ -626,6 +626,12 @@ async function promptsVerificar() {
   if (c.rev !== REV_CONF || PR.texto !== t0 || !promptsFresco()) { promptsDescartarPorMudanca(); toast('O prompt estava desatualizado e foi descartado: gere de novo antes de copiar.'); return null; }
   return t0;
 }
+/** Id opaco da sessão (ADR 0012): só letras e números aleatórios; nada de pessoa, aparelho, evento ou progresso. */
+function novoIdSessao() {
+  const b = new Uint8Array(12);
+  try { crypto.getRandomValues(b); } catch (e) { for (let i = 0; i < 12; i++) b[i] = Math.floor(Math.random() * 256); }
+  return P.avaliacoes.idDeBytes(b);
+}
 async function promptsGerar() {
   promptsLerTema();
   let c = await promptsConferirBanco();
@@ -633,8 +639,9 @@ async function promptsGerar() {
   if (c.estado === 'leitura') { anunciar(PR_MSG_NAO_CONFERIDO); toast(PR_MSG_NAO_CONFERIDO); return; }
   if (c.estado === 'divergiu') { PR.texto = null; PR.gerada = null; PR.aviso = PR_MSG_OUTRA_ABA; renderPrompts(); anunciar(PR.aviso); return; }
   promptsLerTema();
-  const r = P.prompts.gerar(ST, DATA, PR.config, new Date());   // síncrono a partir daqui: a revisão conferida é a do estado lido
-  PR.texto = r.texto; PR.gerada = { config: { ...PR.config } }; PR.aviso = ''; PR.rev = c.rev; renderPrompts();
+  const sessaoId = novoIdSessao();                               // sorteado AQUI, fora do motor puro, e guardado com a prévia
+  const r = P.prompts.gerar(ST, DATA, PR.config, new Date(), { sessaoId });   // síncrono a partir daqui: a revisão conferida é a do estado lido
+  PR.texto = r.texto; PR.gerada = { config: { ...PR.config }, sessaoId }; PR.aviso = ''; PR.rev = c.rev; renderPrompts();
   const pv = $('#pr-previa'); if (pv) pv.focus();
   anunciar(`Prompt gerado com ${r.caracteres} caracteres. Leia antes de copiar.`);
 }
@@ -669,6 +676,121 @@ function promptsAcao(act, b) {
   else if (act === 'pr-copiar') promptsCopiar(b);
   else if (act === 'pr-baixar') promptsBaixar();
 }
+
+/* ---------- Avaliações de IA (F3, ADR 0012) ----------
+   Fluxo: entrada (texto colado ou arquivo) → validação → prévia → confirmação explícita → gravação.
+   O conteúdo é externo e não confiável: só vira texto na tela (esc) e nunca é executado nem seguido como instrução.
+   Gravar e excluir usam BANCO.atualizar: a transação lê o que está salvo, decide (nova, duplicada, conflito, limite) sobre
+   ESSE estado e só então grava, com a mesma checagem de revisão das demais gravações. Duas abas que confirmam a mesma
+   avaliação nunca contam as duas: a segunda encontra a revisão já avançada ou a avaliação já salva. Nada aqui toca em
+   eventos nativos, cartões ou histórico do FSRS. */
+const AV = { texto: '', arquivo: '', previa: null, erroEntrada: null, detalhe: null, excluindo: null, mensagem: null, ocupado: false };
+const AV_ARQUIVO_MAX = 120000;
+function avMensagem(tipo, texto) { AV.mensagem = { tipo, texto }; }
+function avConferir() {
+  AV.mensagem = null; AV.previa = null; AV.erroEntrada = null;
+  const ex = P.avaliacoes.extrairJson(AV.texto);
+  if (!ex.ok) { AV.erroEntrada = ex.erro; return; }
+  const v = P.avaliacoes.validar(ex.valor, { curso: DATA, agora: agoraIso() });
+  AV.previa = v.ok ? { ok: true, dados: v.dados, totais: v.totais, totaisDeclarados: v.totaisDeclarados, avisos: v.avisos, origem: ex.origem } : { ok: false, erros: v.erros };
+}
+function renderAvaliacoes() {
+  let previa = null;
+  if (AV.previa) {
+    previa = AV.previa;
+    if (previa.ok) previa = { ...previa, status: P.avaliacoes.incorporar(ST, previa, agoraIso()).resultado };
+  }
+  const historico = P.avaliacoes.listar(ST).reverse();
+  if (AV.detalhe && !historico.some(r => r.id === AV.detalhe)) AV.detalhe = null;
+  if (AV.excluindo && !historico.some(r => r.id === AV.excluindo)) AV.excluindo = null;
+  app.innerHTML = P.avaliacoesTela.html({
+    historico, max: P.avaliacoes.LIMITES.sessoesGuardadas, texto: AV.texto, arquivo: AV.arquivo, previa, erroEntrada: AV.erroEntrada,
+    detalhe: historico.find(r => r.id === AV.detalhe) || null, excluindo: historico.find(r => r.id === AV.excluindo) || null,
+    mensagem: AV.mensagem, titulos: new Map(LESSONS.map(l => [l.id, l.titulo])), ocupado: AV.ocupado,
+  });
+}
+function avFocar(sel) { const el = $(sel); if (el) el.focus(); }
+function avRedesenhar(foco) {
+  if (location.hash === '#avaliacoes') { renderAvaliacoes(); if (foco) avFocar(foco); }
+  const m = AV.mensagem; if (m) anunciar(m.texto);
+}
+/** Passo comum de importar e excluir: descarrega o que esta aba ainda não gravou, aplica na transação e atualiza só `avaliacoes`. */
+async function avGravar(aplicar, rotuloFalha) {
+  if (GRAVAR_BLOQUEADO) { avMensagem('erro', GRAVAR_BLOQUEADO === 'conflito' ? 'Outra aba salvou antes desta: recarregue a página. Nada foi alterado.' : 'Modo de recuperação: esta página não altera o progresso. Nada foi alterado.'); return null; }
+  if (SUJO || AGENDADA) {
+    if (!(await gravarAgora())) { avMensagem('erro', `Não consegui salvar o seu progresso pendente, então ${rotuloFalha}. Veja o aviso no topo.`); return null; }
+  }
+  const r = await BANCO.atualizar(REV_CONF, salvo => {
+    const x = aplicar(salvo);
+    if (x.estado !== salvo) { const p = P.estado.validarCompleto(x.estado); if (p.length) throw new Error(`o progresso resultante teria problemas (${p[0]})`); }
+    return x;
+  });
+  if (!r.ok) {
+    if (r.motivo === 'conflito') { await adotarDoBanco(); avMensagem('aviso', 'O progresso mudou em outra aba. Esta aba foi atualizada e nada foi alterado: confira a prévia de novo e confirme outra vez.'); }
+    else avMensagem('erro', `${MSG_GRAVAR[r.motivo] || MSG_GRAVAR.erro} ${rotuloFalha[0].toUpperCase()}${rotuloFalha.slice(1)}.`);
+    return null;
+  }
+  const res = r.resultado;
+  if (res.gravou) {
+    REV_CONF = res.rev;
+    ST.avaliacoes = res.estado.avaliacoes;                     // só esta coleção muda; o resto de ST (inclusive mudanças ainda não salvas) fica como está
+    promptsInvalidar();
+    if (CANAL) CANAL.postMessage({ rev: REV_CONF, autor: BANCO.id });
+  }
+  return res;
+}
+function avImportar() {
+  return enfileirar(async () => {
+    const pv = AV.previa;
+    if (!pv || !pv.ok || AV.ocupado) return false;
+    AV.ocupado = true;
+    try {
+      const res = await avGravar(salvo => P.avaliacoes.incorporar(salvo, pv, agoraIso()), 'nada foi importado');
+      if (!res) return false;
+      if (res.resultado === 'nova') {
+        avMensagem('ok', 'Avaliação importada como relato externo, não verificado. Nenhuma revisão espaçada foi criada ou alterada e o seu progresso de estudo não mudou.');
+        AV.previa = null; AV.texto = ''; AV.arquivo = ''; AV.erroEntrada = null;
+      } else if (res.resultado === 'duplicada') { avMensagem('aviso', 'Esta avaliação já estava importada, com o mesmo conteúdo. Nada mudou e nada foi contado de novo.'); AV.previa = null; }
+      else if (res.resultado === 'conflito') avMensagem('erro', 'Já existe uma avaliação com este id e conteúdo diferente. Nada foi alterado. Exclua a anterior no histórico se quiser importar esta.');
+      else avMensagem('erro', `Limite de ${P.avaliacoes.LIMITES.sessoesGuardadas} avaliações guardadas atingido. Exclua alguma para importar outra. Nada foi alterado.`);
+      return res.resultado === 'nova';
+    } finally { AV.ocupado = false; avRedesenhar('#ai-msg'); }
+  });
+}
+function avExcluir(id) {
+  return enfileirar(async () => {
+    try {
+      const res = await avGravar(salvo => P.avaliacoes.excluir(salvo, id), 'nada foi excluído');
+      if (!res) return false;
+      AV.excluindo = null; if (AV.detalhe === id) AV.detalhe = null;
+      avMensagem(res.resultado === 'excluida' ? 'ok' : 'aviso', res.resultado === 'excluida' ? 'Avaliação excluída. Ela deixa de influenciar os próximos prompts; o seu progresso de estudo não foi tocado.' : 'Essa avaliação já não estava no histórico.');
+      return res.resultado === 'excluida';
+    } finally { avRedesenhar('#ai-msg'); }
+  });
+}
+async function avLerArquivo(arq) {
+  AV.mensagem = null; AV.previa = null; AV.erroEntrada = null;
+  if (!arq) return;
+  AV.arquivo = arq.name.slice(0, 80);
+  if (arq.size > AV_ARQUIVO_MAX) { AV.erroEntrada = `O arquivo tem ${arq.size} bytes; o limite é ${AV_ARQUIVO_MAX}. Uma avaliação não precisa de tanto.`; avRedesenhar('#ai-previa'); return; }
+  let t;
+  try { t = await arq.text(); } catch (e) { AV.erroEntrada = 'Não consegui ler o arquivo.'; avRedesenhar('#ai-previa'); return; }
+  AV.texto = t.slice(0, P.avaliacoes.LIMITES.entrada + 1);
+  avConferir(); avRedesenhar('#ai-previa');
+}
+function avaliacoesAcao(act, b) {
+  if (act === 'ai-conferir') { avConferir(); avRedesenhar('#ai-previa'); }
+  else if (act === 'ai-confirmar') avImportar();
+  else if (act === 'ai-cancelar') { AV.previa = null; AV.erroEntrada = null; avMensagem('aviso', 'Importação cancelada. Nada foi guardado.'); avRedesenhar('#ai-texto'); }
+  else if (act === 'ai-limpar') { AV.texto = ''; AV.arquivo = ''; AV.previa = null; AV.erroEntrada = null; AV.mensagem = null; avRedesenhar('#ai-texto'); }
+  else if (act === 'ai-ver') { AV.detalhe = b.dataset.id; AV.excluindo = null; avRedesenhar('#ai-detalhe'); }
+  else if (act === 'ai-fechar') { AV.detalhe = null; avRedesenhar('#ai-hist-t'); }
+  else if (act === 'ai-excluir') { AV.excluindo = b.dataset.id; AV.mensagem = null; avRedesenhar('#ai-excluir-painel'); }
+  else if (act === 'ai-excluir-nao') { AV.excluindo = null; avRedesenhar('#ai-hist-t'); }
+  else if (act === 'ai-excluir-ok') avExcluir(b.dataset.id);
+}
+document.addEventListener('input', ev => { if (ev.target && ev.target.id === 'ai-texto') AV.texto = ev.target.value; });
+document.addEventListener('change', ev => { if (ev.target && ev.target.id === 'ai-arquivo') { const f = ev.target.files && ev.target.files[0]; avLerArquivo(f); } });
 
 /* ---------- sala do palácio (desenho por ambiente) ---------- */
 const PINS = [{ n: 1, x: 120, y: 112 }, { n: 2, x: 360, y: 252 }, { n: 3, x: 640, y: 492 }, { n: 4, x: 695, y: 160 }, { n: 5, x: 880, y: 44 }];
@@ -1736,6 +1858,7 @@ document.addEventListener('click', async ev => {
   const act = b.dataset.act, l = currentLesson(), s = l ? S(l.id) : null;
   if (act.startsWith('rv-')) { revAcao(act, b); return; }
   if (act.startsWith('pr-')) { promptsAcao(act, b); return; }
+  if (act.startsWith('ai-')) { avaliacoesAcao(act, b); return; }
   // prática da aula: a ação vale só para a questão, a posição e a versão que a tela mostra
   if (PRATICA_ACOES.has(act) && l && s && s.fila && !telaDaPraticaAtual(s)) {
     toast('A tela estava desatualizada e foi recarregada. Nada foi registrado.'); rerenderStep(l); return;
@@ -1918,11 +2041,12 @@ function render() {
   else if (h === 'revisao') renderReview();
   else if (h === 'revisar') renderRevisar();
   else if (h === 'prompts') renderPrompts();
+  else if (h === 'avaliacoes') renderAvaliacoes();
   else renderPalace(currentDay());
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' || h === 'revisar' || h === 'prompts' ? h : 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' || h === 'revisar' || h === 'prompts' || h === 'avaliacoes' ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || 'palacio';
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || 'palacio';

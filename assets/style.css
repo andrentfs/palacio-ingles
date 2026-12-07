@@ -313,3 +313,29 @@ textarea.wide.grow{display:block;resize:none;overflow:hidden;line-height:1.45;fo
 .pfield select{min-height:44px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:16px}
 .plist{margin:8px 0 8px 20px;display:grid;gap:4px}
 #pr-previa{margin-top:16px}#pr-previa textarea{min-height:240px;font-size:14px;line-height:1.45}
+
+/* F3: seção Avaliações de IA */
+.plabel{font-weight:700}
+.pcheck{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}
+.pcheck input{width:20px;height:20px;flex:none;margin-top:2px}
+.pcheck:has(input:focus-visible){outline:3px solid var(--honey);outline-offset:2px;border-radius:8px}
+.av-selo{border-left:6px solid var(--honey);background:var(--bg2);padding:10px 12px;border-radius:8px;margin:10px 0}
+.av-status{padding:10px 12px;border-radius:8px;font-weight:700;margin:10px 0}
+.av-status.av-ok{background:var(--teal-bg)}.av-status.av-info{background:var(--bg2)}.av-status.av-erro{background:var(--coral-bg)}
+.av-msg{margin:12px 0}.av-msg.av-ok{border-color:var(--teal)}.av-msg.av-aviso{border-color:var(--honey)}.av-msg.av-erro,.panel.av-erro{border-color:var(--coral)}
+.av-avisos{margin:10px 0;padding:10px 12px;border-radius:8px;background:var(--bg2)}
+.av-avisos h4,.panel h4{margin:12px 0 4px}
+.av-dl{display:grid;grid-template-columns:minmax(150px,max-content) 1fr;gap:4px 14px;margin:10px 0}
+.av-dl dt{font-weight:700}.av-dl dd{margin:0;overflow-wrap:anywhere}
+.av-scroll{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+.av-scroll:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.av-tab{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+.av-tab th,.av-tab td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.av-texto{white-space:pre-wrap;overflow-wrap:anywhere}
+.av-hist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.av-hist li{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.av-tag{font-weight:700;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#ai-texto{min-height:160px;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace}
+#ai-previa,#ai-detalhe,#ai-excluir-painel{margin-top:16px}
+@media (max-width:560px){.av-dl{grid-template-columns:1fr}.av-dl dt{margin-top:6px}}

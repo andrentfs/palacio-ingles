@@ -159,19 +159,20 @@
       },
 
       /**
-       * Lê-modifica-grava numa só transação (F3, ADR 0012): `aplicar(estadoSalvo)` é uma função PURA e síncrona que recebe o
-       * estado que está salvo AGORA e devolve {estado, resultado, ...} (ou {resultado} sem `estado` para não gravar nada).
-       * Como a decisão é tomada sobre o que está salvo, e não sobre a memória desta aba, duas abas que tentam incorporar a mesma
-       * coisa nunca confirmam as duas: a segunda encontra o resultado da primeira. Usa a mesma `transacao`, o mesmo envelope e
-       * a mesma revisão (rev + 1); não cria cópia nem toca no backup.
+       * Lê-modifica-grava numa só transação (F3, ADR 0012). `aplicar(estadoSalvo)` é uma função PURA e síncrona que recebe o
+       * estado que está salvo AGORA e devolve {estado, resultado, ...} (ou só {resultado} para não gravar nada).
+       * A transação confere `revEsperada` (a revisão que esta aba conhece) como em `gravar`: se outra aba gravou antes, nada é
+       * escrito e o resultado é {motivo: 'conflito', revAtual}. Quem chama decide o que fazer (a importação NÃO bloqueia a aba:
+       * adota o que está salvo e pede nova confirmação). Mesmo envelope, mesma revisão (rev + 1); não cria cópia nem toca no backup.
        */
-      atualizar(aplicar) {
+      atualizar(revEsperada, aplicar) {
         return transacao([PRINCIPAL], l => {
           const p = l[PRINCIPAL];
           if (!p) throw new Recusa('sem-principal', 'não há progresso salvo');
           if (p.formato !== FORMATO) throw new Recusa('formato', 'documento de outro formato');
-          const r = aplicar(p.estado, p.rev);
-          if (!r || !r.estado || r.estado === p.estado) return { resultado: { ...(r || {}), estado: p.estado, rev: p.rev, gravou: false } };   // nada a gravar: devolve o que está salvo
+          if (p.rev !== revEsperada) throw new Conflito(p.rev);
+          const r = aplicar(p.estado) || {};
+          if (!r.estado || r.estado === p.estado) return { resultado: { ...r, estado: p.estado, rev: p.rev, gravou: false } };
           return { gravar: { [PRINCIPAL]: envelope(r.estado, p.rev + 1) }, resultado: { ...r, rev: p.rev + 1, gravou: true } };
         });
       },
