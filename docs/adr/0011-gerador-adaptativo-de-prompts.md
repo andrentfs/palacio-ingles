@@ -82,6 +82,14 @@ gerado no navegador; copiar e baixar são ações do aluno.
 `revlog`, não grava (testes comparam o progresso antes e depois e rodam com objeto congelado). O estado da tela
 (configuração e texto) fica em memória, fora do progresso.
 
+**Prévia nunca velha (P1-03):** a prévia fica em memória (`PR.texto`) junto com as opções usadas. Ela é descartada, com
+aviso visível e anunciado, em duas camadas: (1) **logo depois** de a troca do progresso ser confirmada (importar,
+apagar, restaurar a cópia anterior, adotar o que outra aba salvou) — se a gravação falha nada muda e a prévia
+continua valendo; (2) ao mostrar, copiar ou baixar, o texto é gerado de novo com as mesmas opções e comparado com a
+prévia, o que cobre qualquer outra mudança nas evidências (estudo, revisão) e o virar do dia ("há N dias"). Prévia
+inválida **nunca** é copiada nem baixada: é preciso gerar de novo. Mudar uma opção descarta a prévia sem aviso.
+Mesmo com o foco em um campo preenchido (redesenho adiado) a prévia velha sai da tela.
+
 **Interface:** seção `#prompts` (modalidade, configuração, recomendação com o porquê, geração, prévia legível,
 copiar e baixar `.txt`). Copiar usa a contingência já existente: se o clipboard falha, aparece uma caixa de texto
 selecionável; a prévia também é selecionável. Teclado, rótulos, tema claro/escuro e celular cobertos por teste.
