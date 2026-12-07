@@ -15,6 +15,8 @@ Cada aula tem 4 etapas: **Assistir** (vídeo + cena do palácio) → **Praticar*
 
 Depois de concluída, a aula entra na **revisão espaçada** a partir do dia seguinte. Na tela Revisão, a seção **Revisar hoje** mostra as aulas que venceram: para cada uma, até 3 perguntas sem ver a regra antes, e a nota vai para o algoritmo [FSRS](https://github.com/open-spaced-repetition/ts-fsrs), que marca a próxima data. Tudo roda no navegador, sem IA e sem servidor.
 
+Na seção **Prompts** (`#prompts`) o app gera, a partir do que você já estudou, um prompt para colar em uma IA (ChatGPT, Claude, Gemini ou outra), de forma opcional: seis modalidades, tudo calculado no seu navegador, sem enviar nada. Você lê e decide se copia. Ver o [ADR 0011](docs/adr/0011-gerador-adaptativo-de-prompts.md).
+
 ## Rodar localmente (Docker)
 
 ```bash
@@ -31,7 +33,7 @@ Não abra o `index.html` direto do disco: o navegador bloqueia a leitura do JSON
 index.html                    casca da página
 assets/style.css              visual (claro e escuro)
 assets/app.js                 app: telas e eventos (palácio, aulas, exercícios, voz, revisão)
-assets/core/*.js              núcleo sem DOM: estado e migração, armazém, classificação, revisão, adaptador FSRS
+assets/core/*.js              núcleo sem DOM: estado e migração, armazém, classificação, revisão, adaptador FSRS, gerador de prompts (F2)
 assets/vendor/ts-fsrs-6.0.1/  biblioteca FSRS copiada (MIT), com licenças e origem
 conteudo/ids-questoes.tsv     IDs permanentes de exercícios e pausas (gerado e mantido pelo build)
 docs/adr/                     decisões de arquitetura
