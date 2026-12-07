@@ -19,17 +19,19 @@
   /** Uma linha só: invisíveis viram espaço, espaços colapsam, bordas aparadas. */
   function limpar(s) { return String(s == null ? '' : s).replace(INVISIVEL, ' ').replace(/\s+/g, ' ').trim(); }
 
-  /** Corta em `max` unidades sem partir um par substituto e marca o corte com reticências. */
-  function cortar(t, max) {
+  /** Corta em, no máximo, `max` unidades UTF-16 sem partir um par substituto (emoji, caractere suplementar). Sem reticências. */
+  function cortarSeguro(t, max) {
     if (t.length <= max) return t;
     let c = t.slice(0, max);
     const u = c.charCodeAt(c.length - 1);
     if (u >= 0xd800 && u <= 0xdbff) c = c.slice(0, -1);
-    return c.trimEnd() + '…';
+    return c;
   }
+  /** Como cortarSeguro, e marca o corte com reticências (o resultado pode ter 1 unidade além de `max`). */
+  function cortar(t, max) { return t.length <= max ? t : cortarSeguro(t, max).trimEnd() + '…'; }
 
   /** Texto livre como DADO: literal JSON de uma linha. */
   function citar(s, max = MAX_TEXTO) { return JSON.stringify(cortar(limpar(s), max)); }
 
-  return { MAX_TEXTO, limpar, cortar, citar };
+  return { MAX_TEXTO, limpar, cortar, cortarSeguro, citar };
 });

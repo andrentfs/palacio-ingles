@@ -36,11 +36,15 @@
   /** 'eeiiii' → 'erro ×2 → acerto independente ×4' (do mais antigo ao mais recente; só as últimas 5 corridas). */
   function trajetoria(sequencia) {
     const c = evidencias.corridas(sequencia), cauda = c.slice(-5);
-    return (c.length > cauda.length ? '… → ' : '') + cauda.map(x => `${ROTULO_RESULTADO[x.r]} ×${x.n}`).join(' → ');
+    const texto = x => x.r === '?'
+      ? `[ordem desconhecida: ${['e', 'i', 'a'].filter(k => x.cont[k]).map(k => `${ROTULO_RESULTADO[k]} ×${x.cont[k]}`).join(', ')}]`
+      : `${ROTULO_RESULTADO[x.r]} ×${x.n}`;
+    return (c.length > cauda.length ? '… → ' : '') + cauda.map(texto).join(' → ');
   }
   /** Como ler a trajetória, a partir dos sinais da questão (nunca como domínio). */
   function leitura(sinais) {
     const t = new Set(sinais.map(x => x.tipo));
+    if (t.has('ordem_desconhecida')) return 'ordem desconhecida (mesmo horário): não indica recuperação nem dificuldade recente';
     if (t.has('recorrente') || t.has('isolado')) return 'dificuldade recente: o último resultado foi erro';
     if (t.has('recuperacao_independente')) return 'recuperação recente, que não prova domínio';
     if (t.has('recuperacao_assistida')) return 'recuperação só com ajuda: ainda sem acerto independente depois do último erro';

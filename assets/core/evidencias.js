@@ -25,24 +25,68 @@
   const vazioQ = q => ({
     ...q, eventos: 0, erros: 0, pulos: 0, acertosIndependentes: 0, acertosAssistidos: 0,
     primeirasCertas: 0, primeirasErradas: 0, posteriores: 0, ultimo: null, outraVersao: 0, contestadas: 0, legado: 0,
-    sequencia: '',           // resultados em ordem cronológica: 'e' erro (ou pulo), 'i' acerto independente, 'a' acerto assistido
+    sequencia: '', situacao: '',   // resultados em ordem: 'e' erro (ou pulo), 'i' acerto independente, 'a' assistido; '{..}' = ordem desconhecida
   });
 
   const NATURAL = /^e(\d+)$/;
-  /** Ordem cronológica estável: instante; empate pelo id natural (e2 antes de e10); depois pela posição no array. */
-  function ordemEventos(a, b) {
-    if (a.ms !== b.ms) return a.ms < b.ms ? -1 : 1;
-    if (a.n !== null && b.n !== null && a.n !== b.n) return a.n - b.n;
-    if ((a.n === null) !== (b.n === null)) return a.n === null ? 1 : -1;
-    if (a.n === null && a.id !== b.id) return a.id < b.id ? -1 : 1;
-    return a.i - b.i;
+  const ORDEM_CANONICA = { e: 0, i: 1, a: 2 };
+
+  /**
+   * Ordem dos resultados de UMA questão. O id identifica o evento; NÃO prova cronologia (a migração dá ids novos, maiores que
+   * todos os existentes, aos eventos antigos sem id, e isso nada diz sobre quando eles ocorreram). Por isso:
+   * 1. o instante do evento é a referência primária;
+   * 2. no mesmo instante, a ordem do array só vale quando o array e os ids concordam (todos têm id natural e crescem ao longo do
+   *    array): duas fontes independentes dizendo a mesma coisa. Senão a ordem é DESCONHECIDA, e o grupo entra na sequência entre
+   *    chaves, '{eeiiii}', com os resultados em ordem canônica;
+   * 3. um grupo do mesmo instante com um só tipo de resultado não tem o que ordenar e fica como está.
+   * Nada é alterado nos eventos: é só leitura.
+   */
+  function sequenciaOrdenada(l) {
+    l.sort((a, b) => a.ms !== b.ms ? (a.ms < b.ms ? -1 : 1) : a.i - b.i);
+    let seq = '';
+    for (let k = 0; k < l.length;) {
+      let j = k; while (j < l.length && l[j].ms === l[k].ms) j++;
+      const g = l.slice(k, j);
+      const homogeneo = g.every(x => x.r === g[0].r);
+      const sustentada = g.every(x => x.n !== null) && g.every((x, m) => m === 0 || x.n > g[m - 1].n);
+      if (g.length === 1 || homogeneo || sustentada) seq += g.map(x => x.r).join('');
+      else seq += '{' + g.map(x => x.r).sort((x, y) => ORDEM_CANONICA[x] - ORDEM_CANONICA[y]).join('') + '}';
+      k = j;
+    }
+    return seq;
   }
 
-  /** Corridas consecutivas de uma sequência: 'eeiiii' → [{r:'e',n:2},{r:'i',n:4}]. */
+  /** Grupos da sequência: um por resultado ordenado, e um por bloco de ordem desconhecida ('{...}'). */
+  function grupos(sequencia) {
+    const g = [], re = /\{([eia]+)\}|([eia])/g;
+    let m;
+    while ((m = re.exec(String(sequencia || '')))) {
+      const letras = m[1] || m[2], cont = { e: 0, i: 0, a: 0 };
+      for (const c of letras) cont[c]++;
+      g.push({ r: m[1] ? '?' : m[2], n: letras.length, cont, ambiguo: !!m[1] });
+    }
+    return g;
+  }
+
+  /** Corridas consecutivas: 'eeiiii' → [{r:'e',n:2},{r:'i',n:4}]; um bloco de ordem desconhecida é uma corrida {r:'?', cont}. */
   function corridas(sequencia) {
     const c = [];
-    for (const r of String(sequencia || '')) { if (c.length && c[c.length - 1].r === r) c[c.length - 1].n++; else c.push({ r, n: 1 }); }
+    for (const g of grupos(sequencia)) {
+      if (g.ambiguo) c.push({ r: '?', n: g.n, cont: g.cont });
+      else if (c.length && c[c.length - 1].r === g.r) c[c.length - 1].n++;
+      else c.push({ r: g.r, n: 1 });
+    }
     return c;
+  }
+
+  /** O que a sequência permite afirmar sobre o resultado mais recente (nunca além do que a ordem sustenta). */
+  function situacao(sequencia) {
+    const g = grupos(sequencia);
+    let ult = -1; g.forEach((x, k) => { if (x.cont.e > 0) ult = k; });
+    if (ult === -1) return '';
+    if (ult === g.length - 1) return g[ult].ambiguo ? 'desconhecida' : 'erro';
+    const depois = g.slice(ult + 1);
+    return depois.some(x => x.cont.i > 0) ? 'recuperacao_independente' : 'recuperacao_assistida';
   }
 
   /**
@@ -84,8 +128,8 @@
       }
     }
     for (const [id, l] of marcas) {
-      const q = questoes.get(id); l.sort(ordemEventos);
-      q.sequencia = l.map(x => x.r).join('');
+      const q = questoes.get(id);
+      q.sequencia = sequenciaOrdenada(l); q.situacao = situacao(q.sequencia);
       const u = l[l.length - 1]; q.ultimo = { t: u.t, ok: u.r !== 'e', assist: u.assist, pulou: u.pulou };
     }
 
@@ -129,5 +173,5 @@
     return { questoes, aulas, global };
   }
 
-  return { indiceQuestoes, construir, corridas };
+  return { indiceQuestoes, construir, corridas, situacao };
 });

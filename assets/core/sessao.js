@@ -6,6 +6,7 @@
   if (typeof module === 'object' && module.exports) module.exports = m;
   else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
 })(typeof globalThis !== 'undefined' ? globalThis : this, 'sessao', function () {
+  const dados = typeof module === 'object' && module.exports ? require('./dados.js') : globalThis.Palacio.dados;
   const MODALIDADES = [
     { id: 'revisao', nome: 'Revisão de dificuldades', ajuda: 'Reforça erros recorrentes e pontos que pedem reforço, com exercícios novos.' },
     { id: 'conversacao', nome: 'Conversação guiada', ajuda: 'Uma conversa, uma pergunta por vez, com o que você já estudou.' },
@@ -49,7 +50,7 @@
       if (Number.isInteger(n) && n >= 1 && n <= 99999) c.aula = n; else problemas.push('aula inválida');
     }
     if (b.tema !== undefined) {
-      if (typeof b.tema === 'string') c.tema = b.tema.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+      if (typeof b.tema === 'string') c.tema = dados.cortarSeguro(b.tema.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim(), 60);   // sem partir um par substituto (emoji)
       else problemas.push('tema inválido');
     }
     // foco manual sem o que ele precisa volta para o automático: a tela nunca fica sem recomendação

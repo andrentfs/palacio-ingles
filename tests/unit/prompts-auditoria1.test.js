@@ -104,18 +104,20 @@ test('P1-02: recuperação nunca é apresentada como domínio', () => {
     assert.doesNotMatch(t, /dominou|domínio comprovado|superou definitivamente|aprendeu/i, c);
   }
 });
-test('P1-02: eventos com o mesmo horário seguem critério determinístico (id natural), sem depender da ordem do array', () => {
+test('P1-02: eventos com o mesmo horário: determinístico; ordem só afirmada quando array e ids concordam (política revista na 2ª auditoria, ADR 0011)', () => {
   const mk = ordem => {
     const e = base(); const q = Q(2, 'lacuna')[0];
-    const evs = { e2: false, e10: true };            // mesmo t: e2 (erro) vem antes de e10 (acerto independente) pelo id natural
+    const evs = { e2: false, e10: true };
     for (const id of ordem) e.eventos.push({ id, k: 'tentativa', t: '2026-12-03T10:00:00.000Z', q: q.id, aula: 2, ctx: 'revisao', n: 1, ok: evs[id], assist: false, v: q.v });
     e.seq = 10;
     return e;
   };
-  const a = gerar(mk(['e2', 'e10']), { modalidade: 'revisao' }).texto, b = gerar(mk(['e10', 'e2']), { modalidade: 'revisao' }).texto;
-  assert.equal(a, b);
-  assert.match(a, /erro ×1 → acerto independente ×1/);
-  assert.doesNotMatch(a, /acerto independente ×1 → erro ×1/);
+  const a = gerar(mk(['e2', 'e10']), { modalidade: 'revisao' }).texto;
+  assert.equal(gerar(mk(['e2', 'e10']), { modalidade: 'revisao' }).texto, a);          // determinístico
+  assert.match(a, /erro ×1 → acerto independente ×1/);                                  // array e ids concordam: ordem conhecida
+  const b = gerar(mk(['e10', 'e2']), { modalidade: 'revisao' }).texto;                 // discordam: antes era "resolvido" pelo id; agora é desconhecida
+  assert.match(b, /ordem desconhecida/);
+  assert.doesNotMatch(b, /erro ×1 → acerto independente ×1|acerto independente ×1 → erro ×1/);
 });
 test('P1-02: a ordem do array de eventos não importa quando os horários diferem', () => {
   const e = trajetoria('eeiiii'); const t = gerar(e, { modalidade: 'revisao' }).texto;

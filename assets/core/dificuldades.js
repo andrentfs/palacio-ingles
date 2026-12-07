@@ -11,6 +11,8 @@
    - último resultado = erro: 2 ou mais erros no histórico → "recorrente" (5); 1 erro → "isolado" (2);
    - último resultado = acerto, com erros antes: houve acerto independente depois do último erro → "recuperacao_independente" (1);
      só acertos com ajuda depois do último erro → "recuperacao_assistida" (2);
+   - ordem dos resultados DESCONHECIDA (erros e acertos no mesmo instante, sem como saber a sequência) → "ordem_desconhecida" (2):
+     nem recuperação nem dificuldade recente são afirmadas (o id do evento não prova cronologia; ver evidencias.js);
    - sem erros e só acertos com ajuda → "assistido" (2). */
 (function (raiz, nome, fabrica) {
   const m = fabrica();
@@ -18,20 +20,19 @@
   else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
 })(typeof globalThis !== 'undefined' ? globalThis : this, 'dificuldades', function () {
   // pesos: usados só para ORDENAR o foco; não são nota nem nível
-  const PESO = { recorrente: 5, legado_recorrente: 3, isolado: 2, legado_isolado: 1, recuperacao_assistida: 2, recuperacao_independente: 1, assistido: 2, fsrs_vencida: 3, fsrs_lapso: 2, fsrs_pendente: 1, sem_evidencia: 0 };
+  const PESO = { recorrente: 5, legado_recorrente: 3, ordem_desconhecida: 2, isolado: 2, legado_isolado: 1, recuperacao_assistida: 2, recuperacao_independente: 1, assistido: 2, fsrs_vencida: 3, fsrs_lapso: 2, fsrs_pendente: 1, sem_evidencia: 0 };
 
   /** Sinais de uma questão. Devolve lista de {tipo, peso, motivo}. */
   function daQuestao(q) {
     const s = [];
     const add = (tipo, motivo) => s.push({ tipo, peso: PESO[tipo], motivo });
-    const seq = q.sequencia || '';
-    const depoisDoUltimoErro = seq.slice(seq.lastIndexOf('e') + 1);
     if (q.erros > 0) {
-      if (seq.endsWith('e') || !seq) {
-        if (q.erros >= 2) add('recorrente', `${q.erros} erros registrados e o resultado mais recente foi erro (dificuldade recente)`);
-        else add('isolado', '1 erro registrado (isolado), e foi o resultado mais recente');
-      } else if (depoisDoUltimoErro.includes('i')) add('recuperacao_independente', `${q.erros} erro(s) no histórico, depois acerto independente: recuperação recente, que não prova domínio`);
-      else add('recuperacao_assistida', `${q.erros} erro(s) no histórico e depois só acertos com ajuda: ainda sem acerto independente depois do último erro`);
+      const sit = q.situacao || 'erro';
+      if (sit === 'desconhecida') add('ordem_desconhecida', `${q.erros} erro(s) e acerto(s) no mesmo horário, com a ordem desconhecida: não dá para dizer se houve recuperação ou se a dificuldade é recente`);
+      else if (sit === 'recuperacao_independente') add('recuperacao_independente', `${q.erros} erro(s) no histórico, depois acerto independente: recuperação recente, que não prova domínio`);
+      else if (sit === 'recuperacao_assistida') add('recuperacao_assistida', `${q.erros} erro(s) no histórico e depois só acertos com ajuda: ainda sem acerto independente depois do último erro`);
+      else if (q.erros >= 2) add('recorrente', `${q.erros} erros registrados e o resultado mais recente foi erro (dificuldade recente)`);
+      else add('isolado', '1 erro registrado (isolado), e foi o resultado mais recente');
     }
     if (q.legado >= 2) add('legado_recorrente', 'contagem agregada herdada da versão 1 indica erro repetido (não é número de tentativas)');
     else if (q.legado === 1) add('legado_isolado', 'contagem agregada herdada da versão 1 registra 1 erro (não é número de tentativas)');

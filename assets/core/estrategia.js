@@ -16,7 +16,7 @@
   const NOME_SINAL = {
     recorrente: 'erro recorrente', legado_recorrente: 'erro repetido (contagem agregada da v1)',
     recuperacao_independente: 'recuperação recente com acerto independente', recuperacao_assistida: 'recuperação só com ajuda',
-    isolado: 'erro isolado', legado_isolado: 'erro isolado (contagem agregada da v1)', assistido: 'acerto só com ajuda',
+    ordem_desconhecida: 'ordem dos resultados desconhecida', isolado: 'erro isolado', legado_isolado: 'erro isolado (contagem agregada da v1)', assistido: 'acerto só com ajuda',
     fsrs_vencida: 'revisão FSRS vencida', fsrs_lapso: 'lapso no FSRS', fsrs_pendente: 'primeira revisão pendente', sem_evidencia: 'sem respostas registradas',
   };
 
