@@ -21,6 +21,7 @@ L, M, E, T e Q podem se repetir: as repetições viram exercícios extras.
 import csv, json, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_legendas
+import ids_questoes
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -122,9 +123,25 @@ def build_parada(v, where):
     e = build_ex("M", parts[1] + " | " + parts[2], where)
     return {"t": a, "fim": b, "frase": e["frase"], "opcoes": e["opcoes"], "resposta": e["resposta"], "explica": e["explica"]}
 
-def main():
-    if len(sys.argv) < 2: fail("informe o CSV da planilha")
-    rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8-sig")))
+def gravar_arquivos(arquivos):
+    """Grava tudo o que o build gerou, só depois de todas as validações. Cada arquivo vai para um
+    temporário e é trocado de uma vez (os.replace): um arquivo nunca fica pela metade."""
+    import os
+    tmps = []
+    for caminho, conteudo in arquivos:
+        caminho.parent.mkdir(parents=True, exist_ok=True)
+        tmp = caminho.with_name(caminho.name + ".tmp")
+        tmp.write_text(conteudo, encoding="utf-8")
+        tmps.append((tmp, caminho))
+    for tmp, caminho in tmps:
+        os.replace(tmp, caminho)
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if len(argv) < 1: fail("informe o CSV da planilha")
+    rows = list(csv.DictReader(open(argv[0], encoding="utf-8-sig")))
+    arquivos = []                     # (caminho, conteúdo): nada é gravado antes de tudo validar
     if len(rows) != 264: print(f"aviso: {len(rows)} aulas na planilha")
     blocks = parse_blocks()
     aulas, faltando = [], []
@@ -188,7 +205,7 @@ def main():
             falta = [x[3] for x in leg if x[3] not in pt]
             if falta: print(f"aviso: vídeo {vid_id} (aulas {[a['id'] for a in grupo]}): {len(falta)} frases sem tradução (ex.: {falta[0][:50]})")
             for x in leg: x.append(pt.get(x[3], ""))
-        (ROOT / "data" / "legendas" / f"{vid_id}.json").write_text(json.dumps(leg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        arquivos.append((ROOT / "data" / "legendas" / f"{vid_id}.json", json.dumps(leg, ensure_ascii=False, separators=(",", ":"))))
         for a in grupo:
             a["video"]["legenda"] = True
             if trad: a["video"]["traducao"] = True
@@ -216,9 +233,13 @@ def main():
         if sem_ex: print(f"aviso: {sem_ex} exercícios sem tradução")
     sobra = sorted(set(blocks) - {int(r["Nº Aula"]) for r in rows})
     if sobra: fail(f"conteúdo para aulas que não existem na planilha: {sobra}")
-    out = {"ambientes": AMBIENTES, "checkins": CHECKINS, "total": len(rows), "aulas": aulas}
-    (ROOT / "data").mkdir(exist_ok=True)
-    (ROOT / "data" / "curso.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # identidade permanente das questões (conteudo/ids-questoes.tsv): veja scripts/ids_questoes.py
+    registro_tsv = ROOT / "conteudo" / "ids-questoes.tsv"
+    legado, registro = ids_questoes.aplicar(aulas, registro_tsv, gravar_registro=False)
+    out = {"ambientes": AMBIENTES, "checkins": CHECKINS, "total": len(rows), "aulas": aulas, "legado": legado}
+    arquivos.append((ROOT / "data" / "curso.json", json.dumps(out, ensure_ascii=False, separators=(",", ":"))))
+    arquivos.append((registro_tsv, ids_questoes.texto(registro)))
+    gravar_arquivos(arquivos)
     print(f"ok: {len(aulas)} aulas com conteúdo; faltando: {len(faltando)}" + (f" (ex.: {faltando[:8]})" if faltando else ""))
 
 if __name__ == "__main__":

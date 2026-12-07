@@ -2,7 +2,6 @@
    No GitHub Pages: vídeo embutido (YouTube IFrame API), voz pelo navegador, correção via prompt copiado.
    No artefato: vídeo abre no YouTube, correção e dúvidas pelo Claude (sample), ditado e voz (dictation/tts). */
 {
-const KEY = 'palacio-ingles-v1';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = $('#app');
@@ -10,8 +9,11 @@ const NUCLEO = 6, META_EX = 10, REVISAO = 4;
 
 const SUPER_PROMPT = "Torne-se meu professor particular de inglês e arquiteto do meu Palácio da Memória. Minha meta é estudar 5 aulas por dia seguindo a lista abaixo. Conduza uma aula por vez: (1) Envie o link da aula, pronúncia escrita e a Cena Visual do Palácio da Memória no móvel do cômodo; (2) Aguarde eu assistir e dizer 'pronto'; (3) Aplique 3 exercícios baseados nos exemplos reais do vídeo + criação de 1 frase minha; (4) Avalie minha frase como Correta, Compreensível mas pouco natural, ou Incorreta (dando a versão de um nativo) e só avance quando eu dominar o tema.";
 
-let DATA = null, LESSONS = [], BYID = new Map(), DAYS = 0;
-let ST = load();
+let DATA = null, LESSONS = [], BYID = new Map(), QBYID = new Map(), DAYS = 0;
+const P = window.Palacio;      // núcleo puro: assets/core/*.js
+// GRAVAR_BLOQUEADO: motivo do modo de recuperação (nada é gravado nem apagado); EPOCA muda a cada troca
+// do progresso inteiro (importar, restaurar, apagar, adotar o de outra aba) e invalida operações pendentes.
+let ST = P.estado.vazio(), GRAVAR_BLOQUEADO = null, BRUTOS = [], EPOCA = 0, RENDER_PENDENTE = false;
 let inArtifact = false;
 const cap = { sample: null, dictation: null, tts: null };
 const curStep = {};           // etapa aberta por aula
@@ -20,12 +22,363 @@ const answered = {};          // resposta do exercício atual por aula: {ok, giv
 let player = null, tick = null, pzTick = null, pz = null, recRow = null, recText = '', browserRec = null;
 
 /* ---------- estado ---------- */
-function fresh() { return { aulas: {}, videos: {}, erros: {} }; }
-function load() {
-  try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.aulas) { v.videos ||= {}; v.erros ||= {}; return v; } } catch (e) { /* sem armazenamento */ }
-  return fresh();
+/* O formato do progresso e a migração ficam no núcleo (assets/core/estado.js); a gravação, no
+   IndexedDB (assets/core/banco.js, ADR 0010). O localStorage só é LIDO, para migrar o progresso
+   das versões anteriores e perceber se uma aba antiga continua gravando nele.
+   Invariantes:
+   - o progresso confirmado é o que está no IndexedDB; ST é a cópia de trabalho desta aba;
+   - cada gravação é uma transação que confere a revisão (REV_CONF) e grava rev + 1;
+   - sucesso só é anunciado depois do commit; em conflito, nada da aba sobrescreve o banco e o
+     que só ela tinha vira uma cópia guardada (importável). */
+function fresh() { return P.estado.vazio(); }
+const agoraIso = () => new Date().toISOString();
+let BANCO = null, REV_CONF = 0, FILA = Promise.resolve(true), AGENDADA = false, SUJO = false;
+let COPIAS = [], TEM_BACKUP = false, LEGADO_PENDENTE = null, META_LEGADO = {};
+const CANAL = (() => { try { return new BroadcastChannel('palacio-ingles'); } catch (e) { return null; } })();
+const LS = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+const lerLS = k => { try { return LS ? LS.getItem(k) : null; } catch (e) { return null; } };
+/* Leitura que distingue 'não existe' de 'não consegui ler' (para o inventário da migração). */
+const lerLSComErro = k => { if (!LS) return { ok: true, texto: null }; try { return { ok: true, texto: LS.getItem(k) }; } catch (e) { return { ok: false }; } };
+/* Tudo o que as versões anteriores podem ter deixado no localStorage. */
+function inventarioLegado() {
+  const chaves = [LEGADO.v1, LEGADO.v2, 'palacio-backup-v1', 'palacio-backup-anterior'];
+  try { for (let i = 0; i < LS.length; i++) { const k = LS.key(i); if (k && /^palacio-(corrompido|nao-gravado)-/.test(k)) chaves.push(k); } }
+  catch (e) { return { ok: false, falhou: '(lista de chaves)' }; }
+  const textos = {};
+  for (const k of chaves) { const r = lerLSComErro(k); if (!r.ok) return { ok: false, falhou: k }; if (r.texto !== null) textos[k] = r.texto; }
+  return { ok: true, textos };
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { /* segue em memória */ } }
+const LEGADO = { v1: 'palacio-ingles-v1', v2: 'palacio-ingles-v2' };
+
+/* Uma fila por aba: gravações, trocas e restaurações acontecem uma de cada vez, na ordem. */
+function enfileirar(fn) { const p = FILA.then(fn, fn); FILA = p.catch(() => false); return p; }
+P.ocioso = () => FILA.then(() => true);
+
+/* Leitor do localStorage antigo que nunca escreve nele: o que o leitor legado quiser "guardar"
+   (cópias de documentos ilegíveis) fica numa camada em memória e depois vai para o IndexedDB. */
+function storageSoLeitura(ls) {
+  const extra = new Map();
+  const chaves = () => { const ks = new Set(extra.keys()); try { for (let i = 0; i < ls.length; i++) ks.add(ls.key(i)); } catch (e) { /* sem listagem */ } return [...ks]; };
+  return {
+    extra,
+    getItem: k => extra.has(k) ? extra.get(k) : ls.getItem(k),
+    setItem: (k, v) => { extra.set(k, String(v)); },
+    removeItem: k => { extra.delete(k); },
+    key: i => chaves()[i] ?? null,
+    get length() { return chaves().length; },
+  };
+}
+
+async function carregarProgresso() {
+  try { BANCO = await P.banco.abrir(window.indexedDB, { aoFechar: () => bloquear('fechado', 'Outra aba atualizou o site. Recarregue esta aba para continuar salvando.', [['recarregar', 'Recarregar']]) }); }
+  catch (e) { return semBanco(e && e.motivo); }
+  let r = await BANCO.ler([P.banco.PRINCIPAL, P.banco.BACKUP, P.banco.META]);
+  if (!r.ok) return bloquear('leitura', 'Não consegui ler o progresso salvo neste navegador. Nada foi alterado. Recarregue a página; se continuar, feche as outras abas do site.', []);
+  if (!r.lidos.principal) {
+    const m = await migrarDoLegado();
+    if (m.parar) return;
+    r = await BANCO.ler([P.banco.PRINCIPAL, P.banco.BACKUP, P.banco.META]);   // confirma que o migrado pode ser lido
+    if (!r.ok) return bloquear('leitura', 'Não consegui reler o progresso depois de atualizar o formato. Nada foi apagado; recarregue a página.', []);
+    if (m.migrou && !r.lidos.principal) return bloquear('migracao', 'A atualização do formato do progresso não pôde ser confirmada. O progresso antigo continua intacto; recarregue a página.', [['baixar-bruto', 'Baixar o progresso antigo']]);
+  }
+  await abrirDocumento(r.lidos);
+}
+
+/* O banco tem o principal (ou nada, para um aluno novo): valida e passa a usá-lo. */
+async function abrirDocumento(lidos) {
+  const doc = lidos.principal;
+  META_LEGADO = (lidos.meta && lidos.meta.legado) || {};
+  TEM_BACKUP = !!(lidos[P.banco.BACKUP] && lidos[P.banco.BACKUP].estado);
+  if (doc) {
+    if (doc.formato !== P.banco.FORMATO || P.estado.versaoDe(doc.estado) === 'futura') {
+      BRUTOS = [{ rotulo: 'progresso', texto: JSON.stringify(doc) }];
+      return bloquear('versao', 'Este progresso foi salvo por uma versão mais nova do site. Para não estragar nada, esta página não vai gravar. Abra a versão mais nova ou baixe o arquivo.', [['baixar-bruto', 'Baixar o arquivo']]);
+    }
+    REV_CONF = doc.rev;
+    let s;
+    try { s = P.estado.sanear(P.estado.migrar(doc.estado, DATA.legado, agoraIso()).estado); }
+    catch (e) {
+      BRUTOS = [{ rotulo: 'progresso', texto: JSON.stringify(doc) }];
+      return bloquear('ilegivel', `O progresso salvo não pôde ser lido (${e.message}). Nada foi alterado: baixe o arquivo antes de continuar.`, [['baixar-bruto', 'Baixar o arquivo']]);
+    }
+    ST = s.estado;
+    if (s.problemas.length) {
+      const c = await BANCO.guardarCopia('corrompido', JSON.stringify(doc.estado));
+      BRUTOS = [{ rotulo: 'progresso-original', texto: JSON.stringify(doc.estado) }];
+      if (!c.ok) return bloquear('copia', 'Parte do progresso salvo está danificada e não consegui guardar uma cópia exata dele. Nada foi alterado: baixe o arquivo original.', [['baixar-bruto', 'Baixar o arquivo original']]);
+      aviso('carga', `Parte do progresso estava danificada (${s.problemas.length} ${s.problemas.length === 1 ? 'item' : 'itens'}: ${s.problemas.slice(0, 2).join('; ')}). Esses itens foram separados e continuam guardados; uma cópia exata do original está na tela Revisão.`, [['baixar-bruto', 'Baixar o original']]);
+      await save();
+    }
+  }
+  await atualizarCopias();
+  verificarLegado();
+}
+
+/* Primeira abertura desta versão: lê o progresso das versões anteriores (localStorage), valida,
+   migra e grava no banco numa transação junto com uma cópia exata de cada texto original.
+   Os originais no localStorage ficam como estão. Idempotente: se outra aba já migrou, não faz nada. */
+async function migrarDoLegado() {
+  // 1) inventário antes de qualquer decisão: uma leitura que falha não vira "não existe"
+  const inv = LS ? inventarioLegado() : { ok: true, textos: {} };
+  if (!inv.ok) { bloquear('leitura', `Não consegui ler o progresso das versões anteriores deste site (${inv.falhou}). Nada foi alterado. Recarregue a página; se continuar, feche as outras abas.`, []); return { parar: true }; }
+  // os textos brutos ficam disponíveis para download desde já, antes de qualquer conversão
+  BRUTOS = Object.entries(inv.textos).map(([k, t]) => ({ rotulo: k, texto: t }));
+  const ro = LS ? storageSoLeitura(LS) : null;
+  const ARM = P.armazem.criarArmazem(ro);
+  const r = P.armazem.carregar(ARM, P.estado, DATA.legado, agoraIso());
+  if (r.brutos.length) BRUTOS = r.brutos;
+  if (r.modo === 'bloqueado') { bloquear(r.motivo, r.avisos.join(' '), BRUTOS.length ? [['baixar-bruto', 'Baixar o arquivo original']] : []); return { parar: true }; }
+  if (r.origem === 'novo' && !Object.keys(inv.textos).length) return { migrou: false };
+  const textos = { v1: lerLS(LEGADO.v1), v2: lerLS(LEGADO.v2) };
+  const originais = [];
+  if (textos.v2 !== null) originais.push({ tipo: 'legado-v2', texto: textos.v2 });
+  if (textos.v1 !== null) originais.push({ tipo: 'legado-v1', texto: textos.v1 });
+  const bv1 = lerLS('palacio-backup-v1'); if (bv1 !== null && bv1 !== textos.v1) originais.push({ tipo: 'legado-backup', texto: bv1 });
+  for (const k of ro.extra.keys()) if (k.startsWith('palacio-corrompido-')) originais.push({ tipo: 'corrompido', texto: ro.extra.get(k) });
+  for (const k of ARM.listar('palacio-corrompido-')) if (!ro.extra.has(k)) originais.push({ tipo: 'corrompido', texto: lerLS(k) });
+  for (const k of ARM.listar('palacio-nao-gravado-')) originais.push({ tipo: 'nao-gravado', texto: lerLS(k) });
+  let backupAnterior = null;
+  const ba = lerLS('palacio-backup-anterior');
+  if (ba !== null) { const x = progressoDeTexto(ba); if (x.estado) backupAnterior = x.estado; else originais.push({ tipo: 'legado-copia', texto: ba }); }
+  const legado = { v1: textos.v1 === null ? null : P.armazem.hashTexto(textos.v1), v2: textos.v2 === null ? null : P.armazem.hashTexto(textos.v2) };
+  const w = await BANCO.migrar(r.estado, { de: r.origem, originais, backupAnterior, legado });
+  if (!w.ok) {
+    bloquear('migracao', `Não consegui gravar o progresso no formato novo (${MSG_GRAVAR[w.motivo] ? w.motivo : 'erro'}). O progresso antigo continua intacto neste navegador; recarregue a página ou baixe o arquivo.`, [['baixar-bruto', 'Baixar o progresso antigo']]);
+    BRUTOS = originais.map(o => ({ rotulo: o.tipo, texto: o.texto }));
+    return { parar: true };
+  }
+  const avisos = r.avisos.filter(a => !/sem questão correspondente/.test(a));
+  if (r.origem === 'novo') avisos.push('Encontrei cópias de segurança de uma versão anterior deste site. Elas estão na tela Revisão para restaurar ou baixar.');
+  if (avisos.length) aviso('carga', avisos.join(' '), BRUTOS.length ? [['baixar-bruto', 'Baixar o arquivo original']] : []);
+  return { migrou: !w.resultado.jaMigrado };
+}
+
+/* Sem IndexedDB (navegador antigo, modo privado restrito): não há onde salvar com segurança.
+   Mostra o progresso que existir no localStorage, sem gravar nada, e oferece baixá-lo. */
+function semBanco(motivo) {
+  const ARM = P.armazem.criarArmazem(LS ? storageSoLeitura(LS) : null);
+  const r = P.armazem.carregar(ARM, P.estado, DATA.legado, agoraIso());
+  ST = r.estado;
+  BRUTOS = [LEGADO.v2, LEGADO.v1].map(k => ({ rotulo: k, texto: lerLS(k) })).filter(x => x.texto !== null);
+  bloquear('indisponivel', `Este navegador não permite salvar o progresso com segurança (IndexedDB ${motivo === 'bloqueado' ? 'travado por outra aba' : 'indisponível'}). Você pode estudar, mas nada será salvo.${BRUTOS.length ? ' Baixe o progresso que já existe para não perdê-lo.' : ''}`,
+    BRUTOS.length ? [['baixar-bruto', 'Baixar o progresso existente'], ['download', 'Baixar o progresso desta aba']] : [['download', 'Baixar o progresso desta aba']]);
+}
+function bloquear(motivo, msg, acoes) {
+  GRAVAR_BLOQUEADO = motivo;
+  console.warn('[progresso]', motivo, msg);
+  aviso('bloqueio', msg, acoes || []);
+}
+
+const MSG_GRAVAR = {
+  cota: 'O navegador está sem espaço para salvar seu progresso. Nada do que já estava salvo foi perdido: baixe o progresso e libere espaço.',
+  abortada: 'A gravação do progresso foi interrompida. O que já estava salvo continua inteiro.',
+  indisponivel: 'O banco do navegador ficou indisponível. O que já estava salvo continua inteiro.',
+  formato: 'O progresso salvo mudou para um formato que esta página não entende. Nada foi gravado.',
+  erro: 'Não consegui salvar o progresso. O que já estava salvo continua inteiro.',
+};
+
+/* Gravação: entra na fila; várias chamadas seguidas viram uma só gravação do estado mais recente. */
+function save() {
+  if (GRAVAR_BLOQUEADO || !BANCO) return Promise.resolve(false);
+  SUJO = true;
+  if (AGENDADA) return FILA;
+  AGENDADA = true;
+  return enfileirar(gravarAgora);
+}
+async function gravarAgora() {
+  AGENDADA = false;
+  if (GRAVAR_BLOQUEADO || !SUJO) return !GRAVAR_BLOQUEADO;
+  SUJO = false;
+  const r = await BANCO.gravar(ST, REV_CONF);
+  if (r.ok) {
+    REV_CONF = r.resultado.rev;
+    aviso('gravar', '');
+    if (CANAL) CANAL.postMessage({ rev: REV_CONF, autor: BANCO.id });
+    const tam = JSON.stringify(ST).length;
+    if (tam > P.banco.AVISO_TAMANHO) aviso('tamanho', 'O histórico de estudo já está bem grande. Baixe uma cópia de vez em quando para não depender só deste navegador.', [['download', 'Baixar o progresso']]);
+    return true;
+  }
+  if (r.motivo === 'conflito') { await conflito(); return false; }
+  SUJO = true;
+  aviso('gravar', `${MSG_GRAVAR[r.motivo] || MSG_GRAVAR.erro} As últimas mudanças desta aba ainda não foram salvas.`, [['gravar-de-novo', 'Tentar de novo'], ['download', 'Baixar o progresso']]);
+  return false;
+}
+
+/* Outra aba confirmou uma gravação a partir da mesma revisão: esta aba não sobrescreve nada,
+   guarda o que só ela tinha como cópia importável e oferece recarregar ou baixar. */
+/* CONFLITO.copia: 'guardada' (cópia confirmada no banco), 'falhou' (só esta aba tem os dados)
+   ou null (sem conflito). CONFLITO.baixou: o aluno pediu o download (não dá para saber se o
+   navegador salvou o arquivo). A tela nunca diz que guardou quando a cópia falhou. */
+const CONFLITO = { copia: null, baixou: false };
+async function guardarCopiaDoConflito() {
+  const c = BANCO ? await BANCO.guardarCopia('nao-gravado', JSON.stringify({ formato: 'palacio/copia', salvoEm: agoraIso(), estado: ST })) : { ok: false };
+  CONFLITO.copia = c.ok ? 'guardada' : 'falhou';
+  await atualizarCopias();
+  avisoConflito();
+  return c.ok;
+}
+function avisoConflito() {
+  if (CONFLITO.copia === 'guardada') {
+    aviso('conflito', 'Outra aba do site salvou progresso antes desta. Para não apagar nada, esta aba parou de salvar. O que só esta aba tinha foi guardado como cópia na tela Revisão (dá para baixar ou usar). Recarregue para continuar com o progresso salvo.',
+      [['recarregar', 'Recarregar'], ['download', 'Baixar o que esta aba tem']]);
+  } else {
+    aviso('conflito', `Outra aba do site salvou progresso antes desta, e NÃO consegui guardar uma cópia do que só esta aba tem: esses dados estão só nesta aba. Baixe o arquivo ou tente guardar de novo antes de recarregar.${CONFLITO.baixou ? ' (Download solicitado: confira se o arquivo foi salvo.)' : ''}`,
+      [['download', 'Baixar o que esta aba tem'], ['guardar-copia', 'Tentar guardar a cópia de novo']]);
+  }
+}
+async function conflito() {
+  GRAVAR_BLOQUEADO = 'conflito';
+  await guardarCopiaDoConflito();
+  if (location.hash === '#revisao' || location.hash === '#revisar') render();
+}
+
+/* Avisos entre abas: só atualizam a tela. A integridade vem da transação, não daqui. */
+async function adotarDoBanco() {
+  if (!DATA || !BANCO || GRAVAR_BLOQUEADO || SUJO || AGENDADA) return;
+  const r = await BANCO.ler([P.banco.PRINCIPAL, P.banco.BACKUP]);
+  if (!r.ok || !r.lidos.principal || r.lidos.principal.rev <= REV_CONF || SUJO || AGENDADA) return;
+  const d = r.lidos.principal;
+  if (d.formato !== P.banco.FORMATO) return;
+  ST = P.estado.sanear(P.estado.migrar(d.estado, DATA.legado, agoraIso()).estado).estado;
+  REV_CONF = d.rev; TEM_BACKUP = !!(r.lidos[P.banco.BACKUP]);
+  EPOCA++; reiniciarRevisaoEmMemoria();
+  await atualizarCopias();
+  const l = currentLesson(), a = document.activeElement;
+  const assistindo = l && (curStep[l.id] || firstOpenStep(l)) === 1;
+  const digitando = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.value;
+  if (assistindo || digitando) { RENDER_PENDENTE = true; toast('Seu progresso foi atualizado em outra aba.'); }
+  else render();
+}
+if (CANAL) CANAL.onmessage = ev => { if (ev.data && ev.data.rev > REV_CONF) adotarDoBanco(); };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { adotarDoBanco(); verificarLegado(); } });
+window.addEventListener('storage', ev => { if (ev.key === LEGADO.v1 || ev.key === LEGADO.v2) verificarLegado(); });
+
+/* Uma aba de versão anterior (que grava no localStorage) continuou sendo usada depois da
+   atualização: nada daqui mudou; o aluno decide se baixa, usa ou ignora aquele progresso. */
+function verificarLegado() {
+  if (!BANCO || !DATA || GRAVAR_BLOQUEADO) return;
+  for (const [ver, chave] of Object.entries(LEGADO)) {
+    const t = lerLS(chave);
+    if (t === null || P.armazem.hashTexto(t) === (META_LEGADO[ver] || null)) continue;
+    LEGADO_PENDENTE = { ver, texto: t };
+    aviso('v1', 'Uma aba da versão anterior do site salvou progresso depois da atualização. Esse progresso ficou guardado à parte e não mudou nada aqui.',
+      [['v1-baixar', 'Baixar esse progresso'], ['v1-usar', 'Usar esse progresso'], ['v1-ignorar', 'Ignorar']]);
+    return;
+  }
+}
+/* `escolhido` é capturado no clique ({ver, texto, hash}): só ESSE hash é marcado como visto. Se
+   outra versão do legado chegou depois, ela continua pendente e volta a ser apresentada. */
+async function marcarLegadoVisto(escolhido) {
+  const h = { [escolhido.ver]: escolhido.hash };
+  const r = await BANCO.marcarLegado(h);
+  if (r.ok) legadoAplicado(h);
+  else toast('Não consegui registrar a escolha agora. Tente de novo.');
+}
+function legadoAplicado(h) {
+  Object.assign(META_LEGADO, h);
+  LEGADO_PENDENTE = null; aviso('v1', '');
+  verificarLegado();                     // reapresenta qualquer versão posterior à escolhida
+}
+
+async function atualizarCopias() { COPIAS = BANCO ? await BANCO.listarCopias() : []; }
+
+/* Avisos fixos no topo, um por assunto, com ações. Nunca uma falha silenciosa. */
+const AVISOS = {};
+function aviso(chave, msg, acoes = []) {
+  if (msg) AVISOS[chave] = { msg, acoes }; else delete AVISOS[chave];
+  let el = document.getElementById('aviso');
+  if (!el) { el = document.createElement('div'); el.id = 'aviso'; el.className = 'aviso'; el.setAttribute('role', 'alert'); document.body.insertBefore(el, document.getElementById('app')); }
+  const itens = Object.entries(AVISOS);
+  el.innerHTML = itens.map(([k, a]) => `<p data-aviso="${k}">${esc(a.msg)} ${a.acoes.map(([act, rot]) => `<button class="btn ghost small" data-act="av-${act}">${esc(rot)}</button>`).join(' ')}</p>`).join('');
+  el.hidden = !itens.length;
+}
+function baixar(nome, texto) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
+  a.download = nome; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+const baixarProgresso = () => baixar(`palacio-ingles-progresso-${today()}.json`, JSON.stringify(ST, null, 1));
+
+/* Troca o progresso inteiro. Valida antes; o atual vira o backup e o novo vira o principal na
+   mesma transação. Só depois do commit a tela muda e o sucesso é anunciado. */
+function substituirProgresso(novo, mensagemOk, motivo = 'importar', opcoes = {}) {
+  return enfileirar(async () => {
+    if (GRAVAR_BLOQUEADO) { toast(GRAVAR_BLOQUEADO === 'conflito' ? 'Outra aba salvou antes desta: recarregue antes de trocar o progresso.' : 'Modo de recuperação: esta página não troca nem apaga progresso. Baixe o arquivo pelo aviso no topo.'); return false; }
+    const problemas = P.estado.validarCompleto(novo);
+    if (problemas.length) { toast(`Esse progresso tem problemas e não foi usado: ${problemas.slice(0, 2).join('; ')}${problemas.length > 2 ? '…' : ''}`); return false; }
+    const r = await BANCO.substituir(novo, REV_CONF, motivo, opcoes);
+    if (!r.ok) {
+      if (r.motivo === 'conflito') await conflito();
+      else toast(`${MSG_GRAVAR[r.motivo] || MSG_GRAVAR.erro} Nada foi trocado.`);
+      return false;
+    }
+    REV_CONF = r.resultado.rev; TEM_BACKUP = true; SUJO = false;
+    if (opcoes.legado) legadoAplicado(opcoes.legado);
+    ST = novo; EPOCA++; reiniciarRevisaoEmMemoria();
+    if (CANAL) CANAL.postMessage({ rev: REV_CONF, autor: BANCO.id });
+    render(); toast(mensagemOk);
+    return true;
+  });
+}
+function restaurarBackup() {
+  return enfileirar(async () => {
+    if (GRAVAR_BLOQUEADO) { toast('Modo de recuperação: esta página não troca nem apaga progresso.'); return false; }
+    const r = await BANCO.restaurar(REV_CONF, e => P.estado.validarCompleto(e));
+    if (!r.ok) {
+      if (r.motivo === 'conflito') await conflito();
+      else if (r.motivo === 'invalido') toast(`A cópia anterior tem problemas e não foi usada: ${r.erro}. Ela continua guardada.`);
+      else toast(`${MSG_GRAVAR[r.motivo] || MSG_GRAVAR.erro} Nada foi trocado: o progresso atual e a cópia anterior continuam guardados.`);
+      return false;
+    }
+    REV_CONF = r.resultado.rev; SUJO = false;
+    ST = P.estado.sanear(P.estado.migrar(r.resultado.estado, DATA.legado, agoraIso()).estado).estado;
+    EPOCA++; reiniciarRevisaoEmMemoria();
+    if (CANAL) CANAL.postMessage({ rev: REV_CONF, autor: BANCO.id });
+    render(); toast('Cópia anterior restaurada. O progresso que estava em uso virou a cópia.');
+    return true;
+  });
+}
+
+/* Aceita: progresso exportado (v1 ou v2), o envelope das versões em localStorage
+   ({formato: 'palacio/2', estado}), o registro do IndexedDB ({formato: 'palacio/idb1', estado})
+   e as cópias que o próprio app guarda ({formato: 'palacio/copia', estado}). */
+function progressoDeTexto(texto) {
+  let v = null; try { v = JSON.parse(texto); } catch (e) { return { erro: 'Esse texto não é um progresso válido: não é JSON (confira se copiou o progresso inteiro).' }; }
+  if (v && typeof v === 'object' && !Array.isArray(v) && v.estado && typeof v.estado === 'object' && ('formato' in v || 'salvoEm' in v)) {
+    if (v.formato && !['palacio/2', 'palacio/idb1', 'palacio/copia'].includes(v.formato)) return { erro: `Formato de arquivo desconhecido (${String(v.formato).slice(0, 30)}).` };
+    v = v.estado;
+  }
+  const ver = P.estado.versaoDe(v);
+  if (ver === 'futura') return { erro: 'Esse progresso é de uma versão mais nova do site.' };
+  if (ver === 'invalido') return { erro: 'Esse texto não tem o formato de um progresso do Palácio (faltam "aulas" e "videos").' };
+  try { return { estado: P.estado.migrar(v, DATA.legado, agoraIso()).estado }; }
+  catch (e) { return { erro: `Esse progresso não pôde ser convertido: ${e.message}` }; }
+}
+
+/* Leitura para os testes automatizados e para diagnóstico (só leitura). */
+P.depuracao = {
+  async salvo() { await P.ocioso(); if (!BANCO) return null; const r = await BANCO.ler([P.banco.PRINCIPAL]); return r.ok && r.lidos.principal ? r.lidos.principal.estado : null; },
+  async registros() {
+    await P.ocioso(); if (!BANCO) return {};
+    const r = await BANCO.ler([P.banco.PRINCIPAL, P.banco.BACKUP, P.banco.META]), out = {};
+    if (r.ok) for (const [k, v] of Object.entries(r.lidos)) if (v) out[k] = JSON.stringify(v);
+    for (const c of await BANCO.listarCopias()) out[c.nome] = c.texto;
+    return out;
+  },
+  revisao: () => REV_CONF,
+  bloqueio: () => GRAVAR_BLOQUEADO,
+};
+
+/* evidência de aprendizagem: cada resposta vira um evento (nunca apagado nem resumido) */
+function evidencia(ev) { try { P.estado.registrarEvento(ST, { t: agoraIso(), ...ev }); } catch (e) { console.warn('[evidência]', e); } }
+/* Tradução vista na prática antes de responder: fica no progresso (S(aula).ajudaVista), para a
+   evidência continuar contando a ajuda depois de recarregar a página. */
+const ptVisto = {
+  has: ref => { const g = getEx(ref); return !!(g && (S(g.src.id).ajudaVista || []).includes(ref)); },
+  add: ref => { const g = getEx(ref); if (!g) return; const s = S(g.src.id); s.ajudaVista ||= []; if (!s.ajudaVista.includes(ref)) { s.ajudaVista.push(ref); save(); } },
+  delete: ref => { const g = getEx(ref); if (!g) return; const s = S(g.src.id); if (s.ajudaVista) s.ajudaVista = s.ajudaVista.filter(x => x !== ref); },
+};
 function S(id) {
   return ST.aulas[id] || (ST.aulas[id] = { viu: false, pct: 0, seen: '', fila: null, pos: 0, primeira: 0, pratica: false, frase: '', veredito: '', ai: null, voz: {}, status: 'pendente', data: '' });
 }
@@ -56,9 +409,10 @@ async function copy(text, btn) {
   try { await navigator.clipboard.writeText(text); toast('Copiado! Agora é só colar.'); }
   catch (e) {
     toast('Não deu para copiar direto: selecione o texto abaixo.');
-    if (btn && !(btn.nextElementSibling && btn.nextElementSibling.classList.contains('copybox'))) {
-      const ta = document.createElement('textarea'); ta.className = 'copybox'; ta.readOnly = true; ta.value = text;
-      btn.insertAdjacentElement('afterend', ta); ta.select();
+    if (btn) {
+      let ta = btn.nextElementSibling && btn.nextElementSibling.classList.contains('copybox') ? btn.nextElementSibling : null;
+      if (!ta) { ta = document.createElement('textarea'); ta.className = 'copybox'; ta.readOnly = true; btn.insertAdjacentElement('afterend', ta); }
+      ta.value = text; ta.select();   // sempre o texto atual, nunca o de um clique anterior
     }
   }
 }
@@ -344,7 +698,7 @@ function renderMeta() {
   const d = currentDay(), env = envOfDay(d), feitas = dayLessons(d).filter(l => done(l.id)).length;
   $('#meta').innerHTML = `<span>Dia <b>${d}</b> de ${DAYS} · ${esc(env.nome)}</span><span>Hoje: <b>${feitas}/${dayLessons(d).length}</b></span><span>Total: <b>${doneCount()}/${DATA.total}</b></span><span>Sequência: <b>${streak()}</b> ${streak() === 1 ? 'dia' : 'dias'}</span>`;
   const h = location.hash.replace('#', '') || 'palacio';
-  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === (h.startsWith('dia-') ? 'palacio' : h)));
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === (h.startsWith('dia-') ? 'palacio' : h === 'revisar' ? 'revisao' : h)));
 }
 function checkinsHTML() {
   const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
@@ -401,8 +755,8 @@ function renderPalace(dia) {
 }
 
 /* ---------- fila de exercícios ---------- */
-function poolOf(l) { return l.exercicios.map((e, i) => `${l.id}:${i}`); }
-function pzPool(l) { return (l.paradas || []).map((p, i) => `P:${l.id}:${i}`); }
+function poolOf(l) { return l.exercicios.map(e => e.id); }
+function pzPool(l) { return (l.paradas || []).map(p => p.id); }
 function buildQueue(l) {
   const own = poolOf(l).slice(0, NUCLEO);
   const prev = LESSONS.filter(x => x.id < l.id);
@@ -417,8 +771,8 @@ function buildQueue(l) {
     review.push(...[...wrong, ...shuffled].slice(0, REVISAO - 1));
   }
   // perguntas das paradas: as que você errou ou pulou no vídeo voltam primeiro (2 por aula, no lugar de 2 revisões)
-  const ap = S(l.id).apostas || {};
-  const pzq = pzPool(l).map((r, i) => [r, ap[i] === l.paradas[i].resposta ? 1 : 0]).sort((a, b) => a[1] - b[1]).map(x => x[0]).slice(0, 2);
+  const ap = S(l.id).apostasId || {};   // apostas ligadas ao ID da pausa (sobrevive a reordenação)
+  const pzq = pzPool(l).map((r, i) => [r, ap[r] === l.paradas[i].resposta ? 1 : 0]).sort((a, b) => a[1] - b[1]).map(x => x[0]).slice(0, 2);
   if (pzq.length) review.splice(pzq.length > 1 ? 2 : 3);
   const extras = poolOf(l).slice(NUCLEO).slice(0, Math.max(0, META_EX - own.length - review.length - pzq.length));
   const q = pzq.length
@@ -426,19 +780,33 @@ function buildQueue(l) {
     : [own[0], own[1], own[2], review[0], own[3], own[4], review[1], own[5], review[2], review[3], ...extras];
   return q.filter(Boolean);
 }
+/* Resolve uma referência de questão. Referência desconhecida (questão removida, aula que não
+   existe, posição antiga sem correspondente) devolve null: o histórico dela continua guardado,
+   mas ela sai das filas ativas (auditoria A5). */
 function getEx(ref) {
+  if (typeof ref !== 'string') return null;
   if (ref.startsWith('C:')) {
-    const alvo = BYID.get(+ref.slice(2)); const dl = LESSONS.filter(x => x.semana === alvo.semana && x.id !== alvo.id);
+    const alvo = BYID.get(+ref.slice(2)); if (!alvo) return null;
+    const dl = LESSONS.filter(x => x.semana === alvo.semana && x.id !== alvo.id);
     const seed = hash(ref), outros = perm(dl.length, seed).slice(0, 2).map(i => dl[i].titulo).filter(t => t !== alvo.titulo);
     const opcoes = perm(outros.length + 1, seed + 7).map(i => [alvo.titulo, ...outros][i]);
     return { src: alvo, ex: { tipo: 'cena', frase: `No palácio, o que está ancorado no ponto ${alvo.ponto} (${alvo.movel}) do Dia ${alvo.dia}?`, opcoes, resposta: alvo.titulo, explica: alvo.cena } };
   }
-  if (ref.startsWith('P:')) {
-    const [, lid, i] = ref.split(':').map(Number), src = BYID.get(lid), p = src.paradas && src.paradas[i];
-    return { src, ex: p && { tipo: 'parada', frase: p.frase, opcoes: p.opcoes, resposta: p.resposta, explica: p.explica, t: p.t } };
-  }
-  const [lid, i] = ref.split(':').map(Number); const src = BYID.get(lid);
-  return { src, ex: src.exercicios[i] };
+  // ID permanente (a003-x1); uma referência posicional antiga ("3:0") ainda resolve pelo mapa do curso
+  const id = QBYID.has(ref) ? ref : (DATA.legado || {})[ref];
+  return id && QBYID.has(id) ? QBYID.get(id) : null;
+}
+/* Tira da fila ativa da aula as referências que não existem mais; guarda-as em `foraDaFila`. */
+function limparFila(s) {
+  if (!Array.isArray(s.fila)) return;
+  const fora = [];
+  let pos = s.pos || 0;
+  const nova = s.fila.filter((r, i) => { const ok = !!getEx(r); if (!ok) { fora.push(r); if (i < pos) pos--; } return ok; });
+  if (!fora.length) return;
+  s.foraDaFila = [...(s.foraDaFila || []), ...fora];
+  s.fila = nova; s.pos = Math.max(0, Math.min(pos, nova.length));
+  s.erradas = (s.erradas || []).filter(r => !!getEx(r));
+  save();
 }
 function expected(e) {
   if (e.tipo === 'lacuna') return e.frase.replace('___', e.resposta[0]);
@@ -447,17 +815,20 @@ function expected(e) {
   if (e.tipo === 'ditado') return e.en;
   return e.resposta[0];
 }
+/* Um corretor só para a prática e a revisão (segunda auditoria): mesma resposta, mesmo veredito,
+   e os mesmos tipos podem ser contestados ('minha resposta também estava certa'). */
+const CONTESTAVEIS = ['traduzir', 'erro', 'ditado', 'lacuna'];
+const COMPARA_PALAVRAS = ['erro', 'traduzir', 'ditado'];
 function checkAnswer(ref, e, given) {
-  if (e.tipo === 'escolha' || e.tipo === 'cena' || e.tipo === 'parada') return given === e.resposta;
-  if (e.tipo === 'ordem') { const p = orderPick[ref] || []; return p.length === e.palavras.length && p.every((k, n) => e.palavras[k] === e.palavras[n]); }
-  if (e.tipo === 'ditado') return sameText(given, e.en);
-  return e.resposta.some(r => sameText(given, r));
+  if (e.tipo === 'ordem') { const p = orderPick[ref] || []; return p.length === e.palavras.length && confere(e, p.map(k => e.palavras[k]).join(' ')); }
+  return confere(e, given);
 }
 const TIPO = { lacuna: 'Complete', escolha: 'Escolha', ordem: 'Monte a frase', erro: 'Ache o erro', traduzir: 'Traduza', ditado: 'Ouça e escreva', cena: 'Revisão do palácio', parada: 'Pergunta do vídeo' };
 
 function stepPractice(l, s) {
   if (!s.fila) { s.fila = buildQueue(l); s.pos = 0; s.primeira = 0; s.erradas = []; save(); }
   s.erradas ||= [];
+  limparFila(s);
   if (s.pratica || s.pos >= s.fila.length) {
     s.pratica = true;
     const base = new Set(s.fila).size;
@@ -482,21 +853,25 @@ function stepPractice(l, s) {
     body = `<div class="q">Corrija a frase:</div><p class="wrongs">${esc(e.frase)}</p><textarea id="ans" class="wide grow" rows="1" aria-label="Frase corrigida" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${a ? esc(a.given) : esc(e.frase)}</textarea>`;
   } else if (e.tipo === 'traduzir') {
     body = `<div class="q">“${esc(e.pt)}”</div><textarea id="ans" class="wide grow" rows="1" aria-label="Tradução em inglês" placeholder="Escreva em inglês…" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${a ? esc(a.given) : ''}</textarea>`;
+  } else if (e.tipo === 'ditado' && !temAudio() && !a) {
+    // sem voz em inglês, o ditado não pode ser feito: pular não conta como erro nem como acerto
+    body = `<div class="q">Ouça e escreva</div><p class="muted">Este navegador não tem voz em inglês instalada, então não dá para ouvir a frase. Este exercício pode ser pulado sem contar erro.</p>
+      <div class="row"><button class="btn ghost" data-act="ditado-sem-voz">Pular este ditado</button></div>`;
   } else if (e.tipo === 'ditado') {
     body = `<div class="row" style="margin-top:0"><button class="btn ghost" data-act="say" data-text="${esc(e.en)}">${ICON.play} Ouvir a frase</button><button class="btn ghost" data-act="say-slow" data-text="${esc(e.en)}">Ouvir devagar</button></div>
       <input type="text" id="ans" class="wide" aria-label="O que você ouviu" placeholder="Escreva o que ouviu…" autocomplete="off" spellcheck="false" ${dis} value="${a ? esc(a.given) : ''}" style="margin-top:10px">`;
   }
   let fb = '';
   if (a) {
-    const diff = !a.ok && ['erro', 'traduzir', 'ditado'].includes(e.tipo) && a.given ? `<div class="small" style="margin-top:4px">${compareWords(expected(e), a.given).html}</div>` : '';
+    const diff = !a.ok && COMPARA_PALAVRAS.includes(e.tipo) && a.given ? `<div class="small" style="margin-top:4px">${compareWords(expected(e), a.given).html}</div>` : '';
     fb = `<div class="fb ${a.ok ? 'ok' : 'no'}">${a.ok ? '<b>Correto!</b>' : `<b>Ainda não.</b> Resposta: <b>${esc(expected(e))}</b>${/[.?!]$/.test(expected(e)) ? '' : '.'}`} ${esc(e.explica)}${diff}
       ${!a.ok ? '<div class="small" style="margin-top:6px">Esse exercício volta no fim da rodada.</div>' : ''}</div>
-      ${!a.ok && ['traduzir', 'erro', 'ditado'].includes(e.tipo) ? '<button class="btn ghost small" data-act="mine-ok" style="margin-top:8px">Minha resposta também estava certa</button>' : ''}`;
+      ${!a.ok && CONTESTAVEIS.includes(e.tipo) ? '<button class="btn ghost small" data-act="mine-ok" style="margin-top:8px">Minha resposta também estava certa</button>' : ''}`;
   }
   return `<div class="panel">
     <div class="pbar"><span><b>Exercício ${Math.min(s.pos + 1, total)} de ${total}</b>${total > META_EX ? ' (com repetições)' : ''}</span><span class="small muted">${s.primeira} acertos de primeira</span></div>
     <div class="meter"><i style="width:${s.pos / total * 100}%"></i></div>
-    <div class="ex">
+    <div class="ex" data-ref="${esc(ref)}" data-pos="${s.pos}" data-v="${esc(e.v || '')}">
       <div class="exhead"><div class="extag${isRev ? ' rev' : ''}">${TIPO[e.tipo]}${e.tipo === 'parada' && !isRev ? ` · aos ${mmss(e.t)}` : ''}${isRev && e.tipo !== 'cena' ? ` · revisão da aula ${src.id}: ${esc(short(src.titulo, 40))}` : ''}</div>
         ${e.trad ? `<button class="icon flagbtn" data-act="extr" aria-pressed="false" aria-label="Ver a frase em português" title="Ver a frase em português">${FLAG_BR}</button>` : ''}</div>
       ${body}
@@ -510,10 +885,14 @@ function answer(l, given) {
   const ok = checkAnswer(ref, e, given);
   answered[l.id] = { ok, given };
   const firstTime = !s.erradas.includes(ref) && s.fila.indexOf(ref) === s.pos;
+  // n: 1 = primeira vez na rodada; 2 = a questão voltou depois de um erro
+  evidencia({ k: 'tentativa', q: ref, aula: getEx(ref).src.id, ctx: 'aula', n: firstTime ? 1 : 2, ok, assist: ptVisto.has(ref), v: e.v || null });
+  ptVisto.delete(ref);   // a ajuda vale para esta tentativa; se a questão voltar, a nova tentativa começa sem ajuda
   if (ok) { if (firstTime) s.primeira++; if (ST.erros[ref]) { ST.erros[ref]--; if (!ST.erros[ref]) delete ST.erros[ref]; } }
   else { ST.erros[ref] = (ST.erros[ref] || 0) + 1; if (!s.erradas.includes(ref)) s.erradas.push(ref); s.fila.push(ref); }
   save(); rerenderStep(l);
-  setTimeout(() => { const n = $('#nextbtn'); if (n) n.focus({ preventScroll: true }); }, 30);
+  const n = $('#nextbtn'); if (n) n.focus({ preventScroll: true });
+  const fb = $('#app .fb'); if (fb) anunciar(fb.textContent);
 }
 
 /* ---------- aula ---------- */
@@ -579,7 +958,7 @@ function askHTML(l) {
   return `<div class="panel" style="margin-top:14px"><h3>Dúvida sobre o vídeo?</h3>
     <p class="muted small">Pergunte o que ficou confuso. ${cap.sample ? 'O Claude responde aqui mesmo.' : 'O prompt já vai com a aula e a cena.'}</p>
     <textarea id="ask" placeholder="Escreva sua dúvida em português…"></textarea>
-    <div class="row">${cap.sample ? `<button class="btn" data-act="ask">Perguntar ao Claude</button>` : `<button class="btn ghost" data-act="ask-copy">Copiar pergunta</button><a class="btn ghost" id="ask-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir no Claude</a>`}</div>
+    <div class="row">${cap.sample ? `<button class="btn" data-act="ask">Perguntar ao Claude</button>` : `<button class="btn ghost" data-act="ask-copy">Copiar pergunta</button><a class="btn ghost" id="ask-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a>`}</div><p class="muted small">Copie, abra o Claude (ou outra IA) e cole a pergunta você mesmo. Nada é enviado automaticamente.</p>
     <div class="ai" id="ask-out" hidden></div></div>`;
 }
 function stepWatch(l, s) {
@@ -617,9 +996,9 @@ const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2
 function paradasHTML(l, s) {
   const P = l.paradas || []; if (!P.length) return '';
   if (inArtifact) return `<div class="panel pzlist"><b>${P.length} perguntas do vídeo</b> <span class="muted small">No GitHub Pages o vídeo pausa sozinho nesses momentos. Aqui elas aparecem na prática.</span></div>`;
-  const ap = s.apostas || {}, rev = s.reveladas || Object.keys(ap).map(Number);
+  const ap = s.apostasId || {}, rev = s.reveladasId || Object.keys(ap);
   return `<div class="pzlist"><span class="small muted">O vídeo vai pausar ${P.length} vezes para você apostar no que o professor vai dizer:</span>
-      ${P.map((p, i) => { const a = ap[i], open = rev.includes(i);   // ✓/✗ só depois que o professor responde
+      ${P.map((p, i) => { const a = ap[p.id], open = rev.includes(p.id);   // ✓/✗ só depois que o professor responde
         const st = !open ? '' : a === p.resposta ? 'ok' : !a ? 'skip' : 'no';
         return `<button class="pzchip ${st}" data-act="pz-seek" data-i="${i}" ${open ? `title="Rever a pausa de ${mmss(p.t)}"` : 'disabled title="Ainda não revelada"'}>${st === 'ok' ? '✓' : st === 'no' ? '✗' : st === 'skip' ? '–' : '?'} ${mmss(p.t)}</button>`; }).join('')}</div>`;
 }
@@ -637,7 +1016,7 @@ function pzCard() {
       <p>Sua aposta: <b>${esc(pz.escolha)}</b>. Continue o vídeo: a resposta vem nos próximos segundos.</p>
       <div class="row"><button class="btn honey" data-act="pz-go">${ICON.play} Continuar o vídeo</button></div>`;
   } else {
-    const a = (s.apostas || {})[pz.i], ok = a === p.resposta;
+    const a = (s.apostasId || {})[p.id], ok = a === p.resposta;
     html = `<div class="kicker">Pausa ${n} · resultado</div>
       ${ok ? `<div class="yay"><span class="yaycheck" aria-hidden="true">✓${burst()}</span><div><b>Parabéns!</b><span>Você acertou antes de o professor dizer.</span></div></div>` : ''}
       <div class="fb ${ok ? 'ok' : 'no'}">${ok ? '' : a ? `<b>Não foi dessa vez.</b> Você apostou em “${esc(a)}”. Resposta: <b>${esc(p.resposta)}</b>.` : `Resposta: <b>${esc(p.resposta)}</b>.`} ${esc(p.explica)}</div>
@@ -650,7 +1029,7 @@ function burst() {
   return `<span class="burst">${Array.from({ length: 14 }, (_, i) => { const ang = i / 14 * Math.PI * 2 + (i % 2) * .2, d = 44 + (i * 37 % 30);
     return `<i style="--x:${(Math.cos(ang) * d).toFixed(1)}px;--y:${(Math.sin(ang) * d).toFixed(1)}px;--c:${BURST_C[i % 4]};--r:${i * 47 % 360}deg"></i>`; }).join('')}</span>`;
 }
-function pzReveal(l) { const s = S(l.id); s.reveladas ||= []; if (!s.reveladas.includes(pz.i)) s.reveladas.push(pz.i); save(); pz.fase = 'resultado'; pzCard(); pzChips(l); }
+function pzReveal(l) { const s = S(l.id), id = l.paradas[pz.i].id; s.reveladasId ||= []; if (!s.reveladasId.includes(id)) s.reveladasId.push(id); save(); pz.fase = 'resultado'; pzCard(); pzChips(l); }
 function pzClose() { pz = null; const box = $('#parada'); if (box) { box.hidden = true; box.innerHTML = ''; } }
 function pzChips(l) { const w = $('.pzlist'); if (w) w.outerHTML = paradasHTML(l, S(l.id)); }
 function vui(t, playing) {
@@ -679,7 +1058,7 @@ function pzWatch(l) {
     }
     last = t;
     if (pz && pz.fase === 'espera' && t >= P[pz.i].fim) { pzReveal(l); return; }
-    if (pz && pz.fase === 'aposta' && playing && t >= P[pz.i].fim) { (S(l.id).apostas ||= {})[pz.i] ??= ''; pzReveal(l); return; }
+    if (pz && pz.fase === 'aposta' && playing && t >= P[pz.i].fim) { (S(l.id).apostasId ||= {})[P[pz.i].id] ??= ''; pzReveal(l); return; }
     if (!playing || (pz && pz.fase !== 'resultado')) return;
     const i = P.findIndex((p, k) => !fired.has(k) && t >= p.t && t < p.t + 1.5);
     if (i < 0) return;
@@ -699,7 +1078,7 @@ function stepSentence(l, s) {
     ${cap.sample
       ? `<div class="row"><button class="btn" data-act="eval">Avaliar com o Claude</button></div><div id="evalout">${ai}</div>`
       : `<p class="muted small" style="margin-top:10px">Copie o prompt, cole no Claude ou no ChatGPT e marque abaixo o veredito que recebeu.</p>
-         <div class="row"><button class="btn ghost" data-act="eval-copy">Copiar prompt de correção</button><a class="btn ghost" id="eval-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir no Claude</a></div>
+         <div class="row"><button class="btn ghost" data-act="eval-copy">Copiar prompt de correção</button><a class="btn ghost" id="eval-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a></div><p class="muted small">Copie, abra o Claude (ou outra IA) e cole o prompt você mesmo. Nada é enviado automaticamente.</p>
          <div class="verdict">${Object.entries(labels).map(([k, t]) => `<button data-act="verdict" data-v="${k}" class="${v === k ? 'sel' : ''}">${t}</button>`).join('')}</div>`}
     ${v === 'incorreta' ? '<div class="fb no">Reescreva usando a versão do nativo como modelo e avalie de novo. Só avança quando dominar.</div>' : ''}
     ${v === 'correta' || v === 'pouco_natural' ? `<div class="row"><button class="btn honey" data-act="step" data-n="4">Próximo: falar →</button></div>` : ''}
@@ -721,9 +1100,20 @@ function stepSpeak(l, s) {
 }
 
 /* ---------- revisão ---------- */
+/* O painel "Revisar hoje" se atualiza sozinho enquanto a página está aberta (cartões vencem com o
+   tempo, e uma aula concluída ontem entra à meia-noite). Só troca o painel, nada mais. */
+let painelTimer = null;
+function atualizarPainelRevisar() {
+  if (location.hash !== '#revisao') { clearInterval(painelTimer); painelTimer = null; return; }
+  const atual = $('#revhoje'); if (!atual) return;
+  const novo = revisarHojeHTML();
+  if (atual.outerHTML !== novo) atual.outerHTML = novo;
+}
+
 function renderReview() {
+  clearInterval(painelTimer); painelTimer = setInterval(atualizarPainelRevisar, 30000);
   const feitas = LESSONS.filter(l => done(l.id)).sort((a, b) => (S(b.id).data || '').localeCompare(S(a.id).data || '') || b.id - a.id);
-  const erros = Object.entries(ST.erros).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([ref, n]) => { const { src, ex } = getEx(ref); return { src, ex, n }; }).filter(x => x.ex);
+  const erros = Object.entries(ST.erros).filter(([ref]) => getEx(ref)).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([ref, n]) => { const { src, ex } = getEx(ref); return { src, ex, n }; });
   app.innerHTML = `
   <section class="band hero"><div class="wrap">
     <div class="kicker">Revisão espaçada</div>
@@ -731,6 +1121,7 @@ function renderReview() {
     <p class="lead">Olhe o ponto, tente lembrar a cena e a regra, depois revele. Os exercícios que você errou voltam sozinhos nas próximas aulas.</p>
   </div></section>
   <section class="band"><div class="wrap">
+    ${revisarHojeHTML()}
     ${feitas.length ? `<div class="cards">${feitas.slice(0, 40).map(l => `
       <div class="panel flash" id="flash-${l.id}">
         <div class="muted small"><b>Dia ${l.dia} · ponto ${l.ponto} · ${esc(l.movel)}</b></div>
@@ -745,10 +1136,357 @@ function renderReview() {
         <div class="row"><button class="btn ghost" data-act="copy-mentor" data-id="${(nextLesson() || LESSONS[0]).id}">Copiar Mentor de Áudio</button></div></div>
       <div class="panel"><h3>Seu progresso</h3>
         <p class="muted small">Fica salvo neste navegador. Copie para levar a outro aparelho.</p>
-        <div class="row"><button class="btn ghost" data-act="export">Copiar progresso</button><button class="btn ghost" data-act="reset">Apagar progresso</button></div>
+        <div class="row"><button class="btn ghost" data-act="export">Copiar progresso</button><button class="btn ghost" data-act="download">Baixar arquivo</button><button class="btn ghost" data-act="reset">Apagar progresso</button></div>
+        ${copiasGuardadasHTML()}
         <textarea id="importbox" placeholder="Cole aqui um progresso copiado e toque em Importar" style="margin-top:10px;min-height:70px"></textarea>
-        <div class="row"><button class="btn ghost" data-act="import">Importar</button></div></div>
+        <div class="row"><button class="btn ghost" data-act="import">Importar</button>${TEM_BACKUP ? '<button class="btn ghost" data-act="restore-prev">Restaurar a cópia anterior</button>' : ''}</div></div>
     </div>
+  </div></section>`;
+}
+
+/* cópias que o app guardou para não perder nada: progresso não gravado por conflito, documentos
+   ilegíveis e os textos originais das versões anteriores. Todas podem ser baixadas e importadas. */
+const ROTULO_COPIA = {
+  'nao-gravado': 'Progresso de outra aba que não chegou a ser gravado',
+  'corrompido': 'Progresso danificado ou ilegível encontrado (cópia exata)',
+  'legado-v1': 'Progresso da versão 1 do site, como estava antes da atualização',
+  'legado-v2': 'Progresso da versão 2 do site, como estava antes da atualização',
+  'legado-backup': 'Cópia de segurança da versão 1',
+  'legado-copia': 'Cópia anterior da versão 2 que não pôde ser lida',
+};
+function copiasGuardadasHTML() {
+  if (!COPIAS.length) return '';
+  return `<div class="small" style="margin-top:10px" id="copias"><b>Cópias guardadas para não perder nada</b>${COPIAS.map(c => `<div class="row copia" style="margin-top:6px" data-tipo="${esc(c.tipo)}"><span class="muted">${esc(ROTULO_COPIA[c.tipo] || c.tipo)} · ${esc(String(c.salvoEm || '').slice(0, 10))}</span>
+    <button class="btn ghost small" data-act="ng-baixar" data-k="${esc(c.nome)}">Baixar</button><button class="btn ghost small" data-act="ng-importar" data-k="${esc(c.nome)}">Usar esta cópia</button><button class="btn ghost small" data-act="ng-descartar" data-k="${esc(c.nome)}">Descartar</button></div>`).join('')}</div>`;
+}
+
+/* ---------- revisão espaçada (FSRS) ----------
+   Fluxo principal sem IA: a fila, a escolha das questões e a nota vêm de assets/core/revisao.js
+   e classificar.js; o agendamento, do adaptador assets/core/fsrs.js (ts-fsrs local).
+   A regra da aula só aparece depois das perguntas, ou se o aluno pedir (e então conta como ajuda). */
+const RV = () => P.revisao;
+const aulaExiste = id => BYID.has(+id);
+const REV = { fb: null, pick: [], tentadas: [], tr: null, rascunho: null, resultado: null, naoSalvo: null, ocupado: false, erro: null, feitas: 0, foco: null, anunciado: null };
+function reiniciarRevisaoEmMemoria() { Object.assign(REV, { fb: null, pick: [], tentadas: [], tr: null, rascunho: null, resultado: null, naoSalvo: null, erro: null }); }
+let AGENDADOR = null;
+function agendador() {
+  if (!AGENDADOR) AGENDADOR = P.fsrs.carregarNoNavegador(document).then(lib => P.fsrs.criarAgendador(lib)).catch(e => { AGENDADOR = null; throw e; });
+  return AGENDADOR;
+}
+/* Ditado só quando há voz em inglês de verdade: ter speechSynthesis não basta (há navegadores sem
+   nenhuma voz em inglês instalada). Consultado a cada sessão, então vozes que chegam depois valem. */
+const vozIngles = () => { try { return 'speechSynthesis' in window && speechSynthesis.getVoices().some(v => /^en([-_]|$)/i.test(v.lang || '')); } catch (e) { return false; } };
+const temAudio = () => !!cap.tts || vozIngles();
+/* a tela agrupa por dia; o horário exato calculado pelo FSRS fica guardado sem arredondar */
+function quando(isoTxt) {
+  const d = new Date(isoTxt), n = P.tempo.diasDeCalendario(new Date(), d);
+  const hora = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  if (n <= 0) return `hoje às ${hora}`;
+  if (n === 1) return `amanhã às ${hora}`;
+  return `em ${n} dias (${fmtDate(P.tempo.diaLocal(d))})`;
+}
+const NOME_RES = { independente: 'Certo de primeira', autocorrecao: 'Certo na segunda tentativa', com_traducao: 'Certo, com a tradução aberta',
+  regra_revelada: 'Certo, mas depois de ver a regra', corrigida_com_ajuda: 'Certo, mas depois de errar e pedir ajuda', errada: 'Não foi desta vez', pulada: 'Pulada' };
+const regraHTML = a => `<ul class="regra">${a.regra.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>`;
+
+function revisarHojeHTML() {
+  const r = RV().resumo(ST, new Date(), aulaExiste);
+  let corpo;
+  if (r.disponiveis) corpo = `<p><b>${r.disponiveis} ${r.disponiveis === 1 ? 'aula' : 'aulas'}</b> para lembrar agora. Cada uma tem até ${RV().QUESTOES_POR_CARTAO} perguntas, e a regra só aparece no fim.</p>
+    <div class="row"><a class="btn honey" href="#revisar" data-revisar>Começar${r.disponiveis > RV().LIMITE_POR_SESSAO ? ` (${RV().LIMITE_POR_SESSAO} por vez)` : ''}</a></div>`;
+  else if (!r.total) corpo = '<p>Conclua uma aula: ela entra aqui a partir do dia seguinte.</p>';
+  else corpo = '<p>Nada para revisar agora.</p>';
+  const extra = [
+    r.aguardandoDia ? `${r.aguardandoDia} ${r.aguardandoDia === 1 ? 'aula concluída hoje entra' : 'aulas concluídas hoje entram'} amanhã.` : '',
+    r.proxima && !r.disponiveis ? `Próxima revisão marcada: ${quando(r.proxima)}.` : '',
+    ST.fsrs.revlog.length ? `Revisões feitas: ${ST.fsrs.revlog.length}.` : ''
+  ].filter(Boolean);
+  return `<div class="panel revhoje" id="revhoje" style="margin-bottom:18px"><h2>Revisar hoje</h2>${corpo}${extra.length ? `<p class="muted small">${extra.join(' ')}</p>` : ''}</div>`;
+}
+
+function renderRevisar() {
+  const agora = new Date();
+  let sx = ST.revisaoAtual;
+  if (sx && RV().expirou(sx, agora)) {   // começou em outro dia: as tentativas ficam, a nota não sai
+    evidencia({ k: 'interrompida', aula: sx.aula, ctx: 'revisao', questoes: sx.questoes, sessao: sx.id, motivo: 'dia' });
+    ST.revisaoAtual = sx = null; REV.fb = null; save();
+  }
+  if (sx && (!BYID.has(sx.aula) || RV().versoesMudaram(sx, q => { const g = getEx(q); return g ? (g.ex.v || null) : undefined; }))) {
+    // o catálogo mudou durante a sessão (questão sumiu ou mudou de versão): a evidência não vale para o conteúdo novo
+    evidencia({ k: 'interrompida', aula: sx.aula, ctx: 'revisao', questoes: sx.questoes, sessao: sx.id, motivo: 'catalogo' });
+    ST.revisaoAtual = sx = null; REV.fb = null; save();
+  }
+  if (REV.naoSalvo) {
+    // três situações diferentes, três mensagens: cópia guardada, cópia que falhou, gravação que falhou
+    const conf = GRAVAR_BLOQUEADO === 'conflito', guardada = conf && CONFLITO.copia === 'guardada';
+    const texto = !conf ? 'Não consegui gravar o resultado neste navegador. Ele está só nesta aba: tente salvar de novo ou baixe o progresso.'
+      : guardada ? 'Outra aba do site salvou progresso antes desta. Esta revisão foi guardada como cópia na tela Revisão (dá para usar a cópia depois de recarregar).'
+      : 'Outra aba do site salvou progresso antes desta, e não consegui guardar a cópia: esta revisão está só nesta aba. Baixe o progresso ou tente guardar a cópia de novo antes de recarregar.';
+    const botoes = !conf ? '<button class="btn honey" data-act="rv-salvar" id="nextbtn">Tentar salvar de novo</button><button class="btn ghost" data-act="download">Baixar o progresso</button>'
+      : guardada ? '<button class="btn honey" data-act="av-recarregar" id="nextbtn">Recarregar</button><button class="btn ghost" data-act="download">Baixar o progresso</button>'
+      // o foco vai para o download, nunca para recarregar (que perderia a única cópia)
+      : '<button class="btn honey" data-act="download" id="nextbtn">Baixar o progresso</button><button class="btn ghost" data-act="rv-guardar-copia">Tentar guardar a cópia de novo</button>';
+    app.innerHTML = `<section class="band"><div class="wrap"><div class="panel" id="rvnaosalvo" data-copia="${conf ? CONFLITO.copia : 'sem-conflito'}"><h2>Revisão feita, mas ainda não salva</h2>
+      <p>${texto}</p>${conf && !guardada && CONFLITO.baixou ? '<p class="muted small">Download solicitado: confira se o arquivo foi salvo.</p>' : ''}
+      <div class="row">${botoes}</div></div></div></section>`;
+    const n = $('#nextbtn'); if (n) n.focus({ preventScroll: true });
+    return;
+  }
+  if (REV.resultado) {
+    app.innerHTML = resultadoHTML(REV.resultado);
+    const n = $('#nextbtn'); if (n) n.focus({ preventScroll: true });
+    const h = $('#rvres h2'); if (h && REV.anunciado !== 'res' + REV.feitas) { REV.anunciado = 'res' + REV.feitas; anunciar(h.textContent); }
+    return;
+  }
+  if (!sx && revisadasNaSessao() >= RV().LIMITE_POR_SESSAO) { app.innerHTML = pausaRevisaoHTML(); return; }
+  if (!sx) {
+    const f = RV().fila(ST, agora, RV().LIMITE_POR_SESSAO, aulaExiste);
+    if (!f.length) { app.innerHTML = fimRevisaoHTML(); return; }
+    const aula = BYID.get(f[0].aula);
+    const qs = RV().escolherQuestoes(aula, ST, { semAudio: !temAudio() });
+    const versoes = {}; for (const q of qs) versoes[q] = getEx(q).ex.v || null;
+    ST.revisaoAtual = sx = RV().iniciarCartao(aula.id, qs, agora.toISOString(), RV().novoId(), versoes);
+    REV.fb = null; REV.pick = []; REV.tentadas = []; REV.tr = null; save();
+  }
+  const q = REV.fb ? REV.fb.q : RV().atual(sx);
+  if (!q) {
+    app.innerHTML = cartaoHTML(sx, null);
+    if (!REV.erro) finalizarCartao();
+    return;
+  }
+  // rascunho: o que está no campo continua lá depois de abrir ajuda, regra ou de uma atualização da tela
+  const campo = $('#ans'), atual = $('#rvcard');
+  if (campo && !campo.disabled && atual && atual.dataset.sessao === String(sx.id) && atual.dataset.q === q) REV.rascunho = { sessao: sx.id, q, texto: campo.value };
+  app.innerHTML = cartaoHTML(sx, q);
+  focarRevisao();
+  const fb = $('#rvfb'), chave = fb ? `${sx.id}|${q}|${sx.regs[q].tentativas.length}|${REV.fb && REV.fb.res}` : null;
+  if (fb && chave !== REV.anunciado) { REV.anunciado = chave; anunciar(fb.textContent); }
+}
+
+/* Leitor de tela: texto curto numa região viva própria (o <main> é redesenhado a cada ação). */
+function anunciar(txt) {
+  const r = $('#anuncio'); if (!r) return;
+  r.textContent = '';
+  setTimeout(() => { r.textContent = String(txt).replace(/\s+/g, ' ').trim(); }, 50);
+}
+
+/* Depois de redesenhar o cartão, o foco vai para onde o aluno continua: mesma opção ou palavra
+   (ou a vizinha), o campo de resposta com o que ele escreveu, ou o botão de seguir. */
+function focarRevisao() {
+  const alvo = REV.foco; REV.foco = null;
+  const ir = el => { if (el && !el.disabled) { el.focus({ preventScroll: true }); return true; } return false; };
+  const lista = s => [...document.querySelectorAll(s)].filter(b => !b.disabled);
+  if (ir($('#nextbtn'))) return;
+  if (alvo) {
+    if (alvo.tipo === 'opt' && ir(lista('[data-act=rv-opt]')[0])) return;
+    if (alvo.tipo === 'pick') { const ps = lista('[data-act=rv-pick]'); if (ir(ps[Math.min(alvo.i, ps.length - 1)]) || ir($('[data-act=rv-check]'))) return; }
+    if (alvo.tipo === 'unpick') { const us = lista('[data-act=rv-unpick]'); if (ir(us[Math.min(alvo.i, us.length - 1)]) || ir(lista('[data-act=rv-pick]')[0])) return; }
+  }
+  const ans = $('#ans');
+  if (ans && !ans.disabled) { ans.focus({ preventScroll: true }); const n = ans.value.length; try { ans.setSelectionRange(n, n); } catch (e) { /* campo sem seleção */ } return; }
+  ir(lista('[data-act=rv-opt]')[0]) || ir(lista('[data-act=rv-pick]')[0]);
+}
+
+function cartaoHTML(sx, q) {
+  const aula = BYID.get(sx.aula), naFila = RV().fila(ST, new Date(), RV().LIMITE_POR_SESSAO, aulaExiste).length;
+  const topo = `<section class="band hero"><div class="wrap">
+    <div class="kicker">Revisão espaçada${naFila ? ` · ${naFila} ${naFila === 1 ? 'aula' : 'aulas'} na fila` : ''}</div>
+    <h1>Dia ${aula.dia} · ${esc(aula.movel)}</h1>
+    <p class="lead" style="max-width:60ch">Lembre a cena deste ponto do palácio: <b>${esc(aula.titulo)}</b>. Responda sem consultar; a regra aparece no fim.</p>
+  </div></section>`;
+  if (!q) {
+    const msg = REV.erro
+      ? `<h2>Não consegui agendar esta revisão</h2><p>${esc(REV.erro)}</p><p class="muted small">Suas respostas estão guardadas. Nada foi perdido.</p><div class="row"><button class="btn honey" data-act="rv-retry">Tentar de novo</button></div>`
+      : '<p>Calculando a próxima revisão…</p>';
+    return `${topo}<section class="band"><div class="wrap"><div class="panel" id="rvcalc">${msg}</div></div></section>`;
+  }
+  const { ex: e } = getEx(q), reg = sx.regs[q], pos = sx.questoes.indexOf(q), fb = REV.fb, final = !!(fb && fb.final);
+  const dis = final ? 'disabled' : '';
+  // depois de uma tentativa errada o campo mantém o que o aluno escreveu, para ele corrigir
+  const rascunho = REV.rascunho && REV.rascunho.sessao === sx.id && REV.rascunho.q === q ? REV.rascunho.texto : null;
+  const digitado = final ? fb.given : (rascunho != null ? rascunho : (fb && REV.tentadas.length ? REV.tentadas[REV.tentadas.length - 1] : null));
+  let body = '';
+  if (e.tipo === 'lacuna') {
+    const [x, y] = e.frase.split('___');
+    body = `<div class="q">${esc(x)}<input type="text" id="ans" aria-label="Resposta" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis} value="${esc(digitado || '')}" style="width:170px;margin:0 6px">${esc(y)} <span class="muted small">(${esc(e.dica)})</span></div>`;
+  } else if (e.tipo === 'escolha' || e.tipo === 'parada') {
+    body = `<div class="q">${esc(e.frase)}</div><div class="opts">${e.opcoes.map(o => {
+      const errada = REV.tentadas.includes(o), certa = final && o === e.resposta;
+      return `<button data-act="rv-opt" data-v="${esc(o)}" ${final || errada ? 'disabled' : ''} class="${errada ? 'sel' : ''} ${certa ? 'right' : ''}">${esc(o)}</button>`;
+    }).join('')}</div>`;
+  } else if (e.tipo === 'ordem') {
+    const order = perm(e.palavras.length, hash(q));
+    body = `<div class="build" aria-label="Sua frase">${REV.pick.map((k, i) => `<button data-act="rv-unpick" data-pos="${i}" ${dis}>${esc(e.palavras[k])}</button>`).join('') || '<span class="muted small" style="padding:8px">Toque nas palavras abaixo, na ordem certa.</span>'}</div>
+      <div class="words">${order.filter(k => !REV.pick.includes(k)).map(k => `<button data-act="rv-pick" data-k="${k}" ${dis}>${esc(e.palavras[k])}</button>`).join('')}</div>`;
+  } else if (e.tipo === 'erro') {
+    body = `<div class="q">Corrija a frase:</div><p class="wrongs">${esc(e.frase)}</p><textarea id="ans" class="wide grow" rows="1" aria-label="Frase corrigida" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${esc(digitado || e.frase)}</textarea>`;
+  } else if (e.tipo === 'traduzir') {
+    body = `<div class="q">“${esc(e.pt)}”</div><textarea id="ans" class="wide grow" rows="1" aria-label="Tradução em inglês" placeholder="Escreva em inglês…" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${esc(digitado || '')}</textarea>`;
+  } else if (e.tipo === 'ditado') {
+    body = `<div class="row" style="margin-top:0"><button class="btn ghost" data-act="say" data-text="${esc(e.en)}">${ICON.play} Ouvir a frase</button><button class="btn ghost" data-act="say-slow" data-text="${esc(e.en)}">Ouvir devagar</button></div>
+      <input type="text" id="ans" class="wide" aria-label="O que você ouviu" placeholder="Escreva o que ouviu…" autocomplete="off" spellcheck="false" ${dis} value="${esc(digitado || '')}" style="margin-top:10px">`;
+  }
+  let fbHTML = '';
+  if (fb && !fb.final) fbHTML = '<div class="fb no" id="rvfb"><b>Ainda não.</b> Tente de novo: a resposta só aparece depois.</div>';
+  if (fb && fb.final) {
+    const diff = !fb.ok && fb.given && COMPARA_PALAVRAS.includes(e.tipo) ? `<div class="small" style="margin-top:4px">${compareWords(expected(e), fb.given).html}</div>` : '';
+    fbHTML = `<div class="fb ${fb.ok ? 'ok' : 'no'}" id="rvfb"><b>${NOME_RES[fb.res] || ''}.</b> ${fb.ok ? '' : `Resposta: <b>${esc(expected(e))}</b>`}${diff}</div>
+      ${fb.contestavel ? '<button class="btn ghost small" data-act="rv-contest" style="margin-top:8px">Minha resposta também estava certa</button>' : ''}`;
+  }
+  const trAberta = REV.tr === q || reg.ajuda;
+  const botoes = final
+    ? `<button class="btn honey" data-act="rv-next" id="nextbtn">${RV().atual(sx) ? 'Próxima pergunta →' : 'Ver resultado →'}</button>`
+    : `${['escolha', 'parada'].includes(e.tipo) ? '' : '<button class="btn" data-act="rv-check">Verificar</button>'}
+       <button class="btn ghost" data-act="rv-skip">Pular</button>
+       ${sx.regraVista ? '' : '<button class="btn ghost" data-act="rv-regra">Não lembro: mostrar a regra</button>'}`;
+  return `${topo}<section class="band"><div class="wrap">
+    <div class="panel" id="rvcard" data-q="${esc(q)}" data-sessao="${esc(sx.id)}" data-v="${esc(e.v || '')}">
+      <div class="pbar"><span><b>Pergunta ${pos + 1} de ${sx.questoes.length}</b></span><span class="small muted">${reg.tentativas.length ? `${reg.tentativas.length}ª tentativa feita` : 'primeira tentativa'}</span></div>
+      <div class="meter"><i style="width:${(pos + (final ? 1 : 0)) / sx.questoes.length * 100}%"></i></div>
+      <div class="ex">
+        <div class="exhead"><div class="extag">${TIPO[e.tipo]}</div>
+          ${e.trad && !final ? `<button class="icon flagbtn ${trAberta ? 'on' : ''}" data-act="rv-tr" aria-pressed="${trAberta}" aria-label="Ver a frase em português (conta como ajuda)" title="Ver em português (conta como ajuda)">${FLAG_BR}</button>` : ''}</div>
+        ${body}
+        ${e.trad && trAberta ? `<p class="expt" lang="pt-BR">${FLAG_BR} ${esc(e.trad)}</p>` : ''}
+        ${fbHTML}
+        <div class="row">${botoes}</div>
+      </div>
+    </div>
+    ${sx.regraVista ? `<div class="panel" style="margin-top:14px"><h3>A regra (as próximas respostas contam como ajuda)</h3>${regraHTML(BYID.get(sx.aula))}</div>` : ''}
+  </div></section>`;
+}
+
+function confere(e, given) {
+  if (['escolha', 'cena', 'parada'].includes(e.tipo)) return given === e.resposta;
+  if (e.tipo === 'ordem') return sameText(given, e.palavras.join(' '));
+  if (e.tipo === 'ditado') return sameText(given, e.en);
+  return e.resposta.some(r => sameText(given, r));
+}
+
+function rvResponder(given) {
+  const sx = ST.revisaoAtual, q = sx && RV().atual(sx); if (!q) return;
+  const { ex: e, src } = getEx(q);
+  const ok = confere(e, given), ajuda = RV().ajudaAtual(sx, q);
+  const res = RV().tentar(sx, q, ok);
+  evidencia({ k: 'tentativa', q, aula: src.id, ctx: 'revisao', sessao: sx.id, n: sx.regs[q].tentativas.length, ok, assist: !!ajuda, ajuda, v: e.v || null });
+  if (res === 'pendente') { REV.tentadas.push(given); REV.pick = []; REV.fb = { q, final: false }; }
+  else REV.fb = { q, final: true, ok, res, given, contestavel: !ok && CONTESTAVEIS.includes(e.tipo) };
+  save(); render();
+}
+
+async function revAcao(act, b) {
+  const sx = ST.revisaoAtual;
+  if (act === 'rv-seguir') { REV.resultado = null; render(); window.scrollTo(0, 0); return; }
+  if (act === 'rv-mais') { ST.pausaRevisao = { dia: today(), base: revisadasHoje() }; save(); render(); window.scrollTo(0, 0); return; }
+  if (act === 'rv-retry') { REV.erro = null; render(); return; }
+  if (act === 'rv-guardar-copia') { if (!(await guardarCopiaDoConflito())) toast('Ainda não consegui guardar a cópia. Baixe o progresso.'); render(); return; }
+  if (act === 'rv-salvar') { if (await save()) { REV.resultado = REV.naoSalvo; REV.naoSalvo = null; REV.feitas++; } render(); return; }
+  if (!sx) return;
+  if (act === 'rv-next') { REV.fb = null; REV.tentadas = []; REV.pick = []; REV.tr = null; REV.rascunho = null; render(); window.scrollTo(0, 0); return; }
+  if (act === 'rv-contest' && REV.fb) {
+    const q = REV.fb.q, res = RV().contestar(sx, q);
+    const ev = [...ST.eventos].reverse().find(x => x.k === 'tentativa' && x.q === q && x.ctx === 'revisao'); if (ev) { ev.ok = true; ev.contestada = true; }
+    REV.fb = { ...REV.fb, ok: true, res, contestavel: false }; save(); render(); return;
+  }
+  const q = RV().atual(sx); if (!q || (REV.fb && REV.fb.final)) return;
+  const { ex: e } = getEx(q);
+  // a ação vale só para a tela da sessão, questão e versão atuais (a tela pode ter ficado para trás
+  // depois de uma atualização vinda de outra aba ou de uma troca do progresso)
+  const card = $('#rvcard');
+  if (!card || card.dataset.sessao !== String(sx.id) || card.dataset.q !== q || card.dataset.v !== String(e.v || '')) {
+    toast('A tela estava desatualizada e foi recarregada. Nada foi registrado.'); render(); return;
+  }
+  if (act === 'rv-opt') { REV.foco = { tipo: 'opt' }; rvResponder(b.dataset.v); }
+  else if (act === 'rv-check') {
+    if (e.tipo === 'ordem') { if (REV.pick.length < e.palavras.length) return toast('Use todas as palavras.'); rvResponder(REV.pick.map(k => e.palavras[k]).join(' ')); }
+    else { const v = ($('#ans') || {}).value || ''; if (!v.trim()) return toast('Escreva sua resposta.'); rvResponder(v); }
+  }
+  else if (act === 'rv-pick') {
+    const i = [...document.querySelectorAll('[data-act=rv-pick]')].indexOf(b);
+    REV.pick.push(+b.dataset.k); REV.foco = { tipo: 'pick', i: Math.max(0, i) }; render();
+  }
+  else if (act === 'rv-unpick') { REV.pick.splice(+b.dataset.pos, 1); REV.foco = { tipo: 'unpick', i: +b.dataset.pos }; render(); }
+  else if (act === 'rv-skip') {
+    RV().pular(sx, q); evidencia({ k: 'pulou', q, aula: sx.aula, ctx: 'revisao', sessao: sx.id, v: (getEx(q).ex.v || null) });
+    REV.fb = { q, final: true, ok: false, res: 'pulada' }; save(); render();
+  }
+  else if (act === 'rv-regra') { RV().marcarRegra(sx); evidencia({ k: 'regra', aula: sx.aula, ctx: 'revisao', sessao: sx.id }); save(); render(); }
+  else if (act === 'rv-tr') { RV().marcarAjuda(sx, q); REV.tr = q; save(); render(); }
+}
+
+/* a nota vai uma vez só para o FSRS, quando todas as perguntas do cartão estão resolvidas */
+async function finalizarCartao() {
+  if (REV.ocupado) return; REV.ocupado = true;
+  const sx = ST.revisaoAtual;
+  if (!sx.id) sx.id = RV().novoId();
+  // a operação pertence a este progresso e a esta sessão; se um deles mudar durante a espera, é descartada
+  const epoca = EPOCA, sessao = sx.id;
+  const valida = () => EPOCA === epoca && ST.revisaoAtual && ST.revisaoAtual.id === sessao && !ST.fsrs.revlog.some(r => r.sessao === sessao);
+  try {
+    const nota = RV().nota(sx); if (nota == null) throw new Error('há perguntas sem resposta');
+    const ag = await agendador();
+    if (!valida()) { REV.ocupado = false; if (location.hash === '#revisar') render(); return; }
+    const ent = ST.fsrs.cartoes[String(sx.aula)], agora = new Date();
+    const antes = ent && ent.cartao ? ent.cartao : null;
+    const saida = await ag.revisar(antes, nota, agora, sx.aula);
+    if (!valida()) { REV.ocupado = false; if (location.hash === '#revisar') render(); return; }
+    RV().aplicarRevisao(ST, sx, nota, saida, ag.descricao, agora.toISOString(), antes);
+    const resultado = { aula: sx.aula, nota, dueAt: saida.cartao.dueAt, resultados: RV().resultados(sx), questoes: sx.questoes };
+    ST.revisaoAtual = null; REV.fb = null;
+    // o resultado só aparece depois de a revisão estar gravada (transação confirmada)
+    if (await save()) { REV.resultado = resultado; REV.feitas++; }
+    else REV.naoSalvo = resultado;
+  } catch (e) { REV.erro = e && e.message || String(e); }
+  REV.ocupado = false;
+  if (location.hash === '#revisar') render();
+}
+
+function resultadoHTML(r) {
+  const aula = BYID.get(r.aula), maisFila = RV().fila(ST, new Date(), RV().LIMITE_POR_SESSAO, aulaExiste).length;
+  const tag = { 1: 'incorreta', 2: 'pouco_natural', 3: 'correta', 4: 'correta' }[r.nota];
+  return `<section class="band hero"><div class="wrap">
+    <div class="kicker">Revisão espaçada</div><h1>${esc(aula.titulo)}</h1>
+    <p class="lead">Dia ${aula.dia} · ponto ${aula.ponto}, ${esc(aula.movel)}</p>
+  </div></section>
+  <section class="band"><div class="wrap"><div class="cols2">
+    <div class="panel" id="rvres" data-nota="${r.nota}">
+      <h2>Resultado: <span class="tag ${tag}">${P.classificar.NOME_NOTA[r.nota]}</span></h2>
+      <ul class="regra">${r.questoes.map((q, i) => { const { ex: e } = getEx(q); return `<li>${TIPO[e.tipo]}: <b>${NOME_RES[r.resultados[i]]}</b></li>`; }).join('')}</ul>
+      <p>Próxima revisão desta aula: <b>${quando(r.dueAt)}</b>.</p>
+      <p class="muted small">A nota sai das respostas: tudo certo de primeira e sem ajuda é Bom; acertar na segunda tentativa, sem ajuda, é Difícil; errar, pular, precisar ver a regra ou responder com a tradução aberta é Errei (a tradução entrega o que você deveria lembrar). Essa regra é uma decisão de engenharia e será revista com o histórico real.</p>
+      <div class="row"><button class="btn honey" data-act="rv-seguir" id="nextbtn">${maisFila ? 'Próxima aula →' : 'Concluir'}</button><a class="btn ghost" href="#aula-${aula.id}">Abrir a aula</a></div>
+    </div>
+    <div class="panel"><h3>A cena e a regra</h3><p>${esc(aula.cena)}</p>${regraHTML(aula)}
+      ${r.questoes.map(q => { const { ex: e } = getEx(q); return e.explica ? `<p class="small muted">${esc(e.explica)}</p>` : ''; }).join('')}
+    </div>
+  </div></div></section>`;
+}
+
+/* Limite por sessão: depois de 10 aulas, uma pausa. Continuar é escolha explícita do aluno.
+   A contagem vem do revlog (revisões de hoje), não da memória da página: recarregar não pula a
+   pausa. 'Revisar mais 10' guarda no progresso a partir de onde contar. */
+const revisadasHoje = () => ST.fsrs.revlog.filter(r => P.tempo.diaLocal(r.t) === today()).length;
+function revisadasNaSessao() {
+  const p = ST.pausaRevisao, base = p && p.dia === today() ? p.base : 0;
+  return revisadasHoje() - base;
+}
+function pausaRevisaoHTML() {
+  const resto = RV().fila(ST, new Date(), RV().LIMITE_POR_SESSAO, aulaExiste).length;
+  return `<section class="band hero"><div class="wrap"><div class="kicker">Revisão espaçada</div>
+    <h1>Boa pausa</h1>
+    <p class="lead">Você revisou ${revisadasNaSessao()} aulas agora. Revisar demais de uma vez cansa e piora a memória das últimas.
+    ${resto ? `Ainda ${resto === 1 ? 'há 1 aula' : `há ${resto}${resto >= RV().LIMITE_POR_SESSAO ? ' ou mais' : ''} aulas`} na fila; ela continua amanhã ou quando você voltar.` : ''}</p>
+    <div class="row"><a class="btn honey" href="#palacio" id="nextbtn">Ir para o palácio</a>${resto ? '<button class="btn ghost" data-act="rv-mais">Revisar mais 10</button>' : ''}</div>
+  </div></section>`;
+}
+
+function fimRevisaoHTML() {
+  const r = RV().resumo(ST, new Date(), aulaExiste);
+  return `<section class="band hero"><div class="wrap"><div class="kicker">Revisão espaçada</div>
+    <h1>${REV.feitas ? 'Revisão em dia' : 'Nada para revisar agora'}</h1>
+    <p class="lead">${REV.feitas ? `Você revisou ${REV.feitas} ${REV.feitas === 1 ? 'aula' : 'aulas'} agora.` : 'Volte quando uma revisão vencer.'}
+    ${r.proxima ? ` Próxima: ${quando(r.proxima)}.` : ''}${r.aguardandoDia ? ` ${r.aguardandoDia} ${r.aguardandoDia === 1 ? 'aula entra' : 'aulas entram'} amanhã.` : ''}</p>
+    <div class="row"><a class="btn honey" href="#palacio">Ir para o palácio</a><a class="btn ghost" href="#revisao">Voltar à revisão</a></div>
   </div></section>`;
 }
 
@@ -854,13 +1592,53 @@ function currentLesson() { const m = location.hash.match(/^#aula-(\d+)$/); retur
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
   const act = b.dataset.act, l = currentLesson(), s = l ? S(l.id) : null;
+  if (act.startsWith('rv-')) { revAcao(act, b); return; }
+  // prática da aula: a ação vale só para a questão, a posição e a versão que a tela mostra
+  if (PRATICA_ACOES.has(act) && l && s && s.fila && !telaDaPraticaAtual(s)) {
+    toast('A tela estava desatualizada e foi recarregada. Nada foi registrado.'); rerenderStep(l); return;
+  }
+  if (act === 'av-recarregar') return location.reload();
+  if (act === 'av-baixar-bruto') { BRUTOS.forEach((x, i) => baixar(`palacio-ingles-${x.rotulo}-${today()}${i ? '-' + i : ''}.json`, x.texto)); return; }
+  if (act === 'av-gravar-de-novo') { save(); return; }
+  if (act === 'av-guardar-copia') { if (!(await guardarCopiaDoConflito())) toast('Ainda não consegui guardar a cópia. Baixe o progresso.'); if (location.hash === '#revisar') render(); return; }
+  if (act === 'av-v1-baixar' && LEGADO_PENDENTE) return baixar(`palacio-ingles-versao-anterior-${today()}.json`, LEGADO_PENDENTE.texto);
+  // o legado escolhido é capturado no clique: versão, texto e hash exatos
+  const escolhido = LEGADO_PENDENTE && { ...LEGADO_PENDENTE, hash: P.armazem.hashTexto(LEGADO_PENDENTE.texto) };
+  if (act === 'av-v1-ignorar' && escolhido) { await marcarLegadoVisto(escolhido); return; }
+  if (act === 'av-v1-usar' && escolhido) {
+    const r = progressoDeTexto(escolhido.texto);
+    if (r.erro) return toast(r.erro);
+    await substituirProgresso(r.estado, 'Agora você está usando o progresso da aba antiga. O que estava aqui virou a cópia anterior.', 'legado',
+      { legado: { [escolhido.ver]: escolhido.hash } });
+    return;
+  }
+  const copiaSel = act.startsWith('ng-') ? COPIAS.find(c => c.nome === b.dataset.k) : null;
+  if (act === 'ng-baixar' && copiaSel) { baixar(`palacio-ingles-${copiaSel.tipo}-${String(copiaSel.salvoEm || today()).slice(0, 10)}.json`, copiaSel.texto); return; }
+  if (act === 'ng-importar' && copiaSel) {
+    const r = progressoDeTexto(copiaSel.texto);
+    if (r.erro) return toast(`Esta cópia não pode ser usada diretamente: ${r.erro} Ela continua guardada; baixe-a para examinar.`);
+    await substituirProgresso(r.estado, 'Cópia em uso. O progresso que estava em uso virou a cópia anterior.', 'copia');
+    return;
+  }
+  if (act === 'ng-descartar' && copiaSel) {
+    // a cópia pode ser a única com aquele progresso: descartar pede confirmação e oferece baixar antes
+    if (!b.dataset.armed) {
+      b.dataset.armed = '1'; b.textContent = 'Toque de novo: descartar sem baixar?';
+      setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Descartar'; } }, 5000);
+      return toast('Esta cópia pode ser o único lugar com esse progresso. Baixe antes, se tiver dúvida.');
+    }
+    const r = await enfileirar(() => BANCO.apagarCopia(copiaSel.nome));
+    await atualizarCopias(); render();
+    toast(r.ok ? 'Cópia descartada.' : 'Não consegui descartar a cópia; ela continua guardada.');
+    return;
+  }
   if (act === 'step') {
     curStep[l.id] = +b.dataset.n; patchLesson(l, true);
     const st = $('.steps'); if (st && st.getBoundingClientRect().top < 0) st.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
   }
   else if (act === 'viu') { s.viu = true; save(); curStep[l.id] = 2; patchLesson(l, true); toast('Exercícios liberados!'); }
   else if (act === 'theme') toggleTheme();
-  else if (act === 'pz-opt' && pz) { (s.apostas ||= {})[pz.i] = b.dataset.v; s.reveladas = (s.reveladas || Object.keys(s.apostas).map(Number)).filter(i => i !== pz.i); pzChips(l); save(); pz.escolha = b.dataset.v; pz.fase = 'espera'; pzCard(); }
+  else if (act === 'pz-opt' && pz) { const id = l.paradas[pz.i].id; (s.apostasId ||= {})[id] = b.dataset.v; s.reveladasId = (s.reveladasId || Object.keys(s.apostasId)).filter(x => x !== id); pzChips(l); save(); pz.escolha = b.dataset.v; pz.fase = 'espera'; pzCard(); }
   else if (act === 'pz-go' && player) playGuarded();
   else if (act === 'vplay' && player && typeof player.getPlayerState === 'function') {
     if (pz && pz.fase === 'aposta') { toast('Escolha uma resposta ou toque em Pular.'); const c = $('#parada'); if (c) c.scrollIntoView({ block: 'nearest' }); }
@@ -868,7 +1646,7 @@ document.addEventListener('click', async ev => {
   }
   else if (act === 'cc') { const on = !ccOn(); try { localStorage.setItem(CC_KEY, on ? '1' : '0'); } catch (e) { /* ok */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); toast(on ? 'Legenda ligada' : 'Legenda desligada'); capTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime()); }
   else if (act === 'extr') {
-    const t = $('#extr'); if (t) { t.hidden = !t.hidden; b.setAttribute('aria-pressed', !t.hidden); b.classList.toggle('on', !t.hidden); }
+    const t = $('#extr'); if (t) { t.hidden = !t.hidden; b.setAttribute('aria-pressed', !t.hidden); b.classList.toggle('on', !t.hidden); if (!t.hidden && s && s.fila) ptVisto.add(s.fila[s.pos]); }
   }
   else if (act === 'expt') {
     const t = $(`#expt-${l.id}-${b.dataset.i}`); if (t) { t.hidden = !t.hidden; b.setAttribute('aria-pressed', !t.hidden); b.classList.toggle('on', !t.hidden); }
@@ -879,7 +1657,7 @@ document.addEventListener('click', async ev => {
     toast(on ? 'Tradução em português ligada' : 'Tradução desligada'); ptTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime());
   }
   else if (act === 'vfull') { const w = $('#vwrap'); if (document.fullscreenElement) document.exitFullscreen(); else if (w && w.requestFullscreen) w.requestFullscreen().catch(() => {}); }
-  else if (act === 'pz-skip' && pz) { (s.apostas ||= {})[pz.i] = ''; s.reveladas = (s.reveladas || []).filter(i => i !== pz.i); pzChips(l); save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; playGuarded(); pzCard(); }
+  else if (act === 'pz-skip' && pz) { const id = l.paradas[pz.i].id; (s.apostasId ||= {})[id] = ''; s.reveladasId = (s.reveladasId || []).filter(x => x !== id); pzChips(l); save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; playGuarded(); pzCard(); }
   else if (act === 'pz-rever' && pz && player) { const p = l.paradas[pz.i]; pzClose(); player.seekTo(Math.max(0, p.t - 3), true); playGuarded(); }
   else if (act === 'pz-close') pzClose();
   else if (act === 'pz-seek' && player) { const p = l.paradas[+b.dataset.i]; pzClose(); player.seekTo(Math.max(0, p.t - 6), true); playGuarded(); }
@@ -888,12 +1666,23 @@ document.addEventListener('click', async ev => {
   else if (act === 'opt') answer(l, b.dataset.v);
   else if (act === 'pick' || act === 'unpick') {
     const ref = s.fila[s.pos], p = orderPick[ref] || (orderPick[ref] = []);
+    const i = act === 'pick' ? [...document.querySelectorAll('[data-act=pick]')].indexOf(b) : +b.dataset.pos;
     if (act === 'pick') p.push(+b.dataset.k); else p.splice(+b.dataset.pos, 1);
     rerenderStep(l);
+    // o foco fica na palavra vizinha (ou no Verificar), em vez de cair no início da página
+    const mesmas = [...document.querySelectorAll(`[data-act=${act}]`)], outras = [...document.querySelectorAll(`[data-act=${act === 'pick' ? 'unpick' : 'pick'}]`)];
+    const alvo = mesmas[Math.min(Math.max(i, 0), mesmas.length - 1)] || $('[data-act=check]') || outras[0];
+    if (alvo) alvo.focus({ preventScroll: true });
   } else if (act === 'check') {
     const ref = s.fila[s.pos], { ex: e } = getEx(ref);
     if (e.tipo === 'ordem') { const p = orderPick[ref] || []; if (p.length < e.palavras.length) return toast('Use todas as palavras.'); answer(l, p.map(k => e.palavras[k]).join(' ')); }
     else { const v = ($('#ans') || {}).value || ''; if (!v.trim()) return toast('Escreva sua resposta.'); answer(l, v); }
+  } else if (act === 'ditado-sem-voz') {
+    // sem evidência de desempenho: só avança (o ditado volta numa revisão quando houver voz)
+    const ref = s.fila[s.pos]; delete answered[l.id];
+    s.pos++; if (s.pos >= s.fila.length) s.pratica = true;
+    evidencia({ k: 'pulou', q: ref, aula: getEx(ref).src.id, ctx: 'aula', motivo: 'sem-voz', v: getEx(ref).ex.v || null });
+    save(); rerenderStep(l);
   } else if (act === 'next') {
     const ref = s.fila[s.pos]; delete orderPick[ref]; delete answered[l.id];
     s.pos++; if (s.pos >= s.fila.length) { s.pratica = true; toast('Prática concluída!'); }
@@ -901,11 +1690,12 @@ document.addEventListener('click', async ev => {
     setTimeout(() => { const i = $('#ans'); if (i && !i.disabled) i.focus({ preventScroll: true }); }, 30);
   } else if (act === 'mine-ok') {
     const ref = s.fila[s.pos]; s.fila.pop(); s.erradas = s.erradas.filter(r => r !== ref);
+    const ev = [...ST.eventos].reverse().find(x => x.k === 'tentativa' && x.q === ref && x.ctx === 'aula'); if (ev) { ev.ok = true; ev.contestada = true; }
     if (ST.erros[ref]) { ST.erros[ref]--; if (!ST.erros[ref]) delete ST.erros[ref]; }
     s.primeira++; answered[l.id].ok = true; save(); rerenderStep(l);
   } else if (act === 'redo') { s.fila = null; s.pratica = false; delete answered[l.id]; save(); rerenderStep(l); }
   else if (act === 'verdict') { s.veredito = b.dataset.v; save(); rerenderStep(l); }
-  else if (act === 'eval-copy') { s.frase = $('#frase').value; save(); if (!s.frase.trim()) return toast('Escreva sua frase primeiro.'); const p = evalPrompt(l, s.frase); copy(p, b); const a = $('#eval-open'); if (a) a.href = 'https://claude.ai/new?q=' + encodeURIComponent(p); }
+  else if (act === 'eval-copy') { s.frase = $('#frase').value; save(); if (!s.frase.trim()) return toast('Escreva sua frase primeiro.'); copy(evalPrompt(l, s.frase), b); }   // o prompt vai só para a área de transferência: nada do aluno no endereço da IA
   else if (act === 'eval') {
     s.frase = $('#frase').value; save(); if (!s.frase.trim()) return toast('Escreva sua frase primeiro.');
     b.disabled = true; b.textContent = 'Avaliando…';
@@ -920,7 +1710,7 @@ document.addEventListener('click', async ev => {
       if (e && e.code === 'not_granted') { cap.sample = null; render(); toast('Sem permissão para usar o Claude aqui. Use o prompt copiado.'); }
       else toast(e && e.code === 'rate_limited' ? 'Muitas avaliações seguidas. Espere um pouco.' : 'Não consegui avaliar agora. Tente de novo.');
     }
-  } else if (act === 'ask-copy') { const q = $('#ask').value.trim(); if (!q) return toast('Escreva sua dúvida primeiro.'); const p = askPrompt(l, q); copy(p, b); const a = $('#ask-open'); if (a) a.href = 'https://claude.ai/new?q=' + encodeURIComponent(p); }
+  } else if (act === 'ask-copy') { const q = $('#ask').value.trim(); if (!q) return toast('Escreva sua dúvida primeiro.'); copy(askPrompt(l, q), b); }
   else if (act === 'ask') {
     const q = $('#ask').value.trim(); if (!q) return toast('Escreva sua dúvida primeiro.');
     const out = $('#ask-out'); out.hidden = false; out.textContent = 'Pensando…'; b.disabled = true;
@@ -929,7 +1719,9 @@ document.addEventListener('click', async ev => {
     b.disabled = false;
   } else if (act === 'rec') { if (recRow === b.dataset.row) { stopRec(); return; } if (recRow) stopRec(); startRec(b.dataset.row); }
   else if (act === 'done') {
-    s.status = 'concluido'; s.data = today(); save();
+    s.status = 'concluido'; s.data = today(); P.estado.marcarParaRevisao(ST, l.id, s.data);
+    // anuncia a conclusão só depois de gravada
+    if (!(await save())) { rerenderStep(l); return toast('A aula foi marcada nesta aba, mas não consegui salvar. Veja o aviso no topo.'); }
     const nx = nextLesson();
     if (!nx) { toast('Curso completo! As 264 aulas estão no palácio.'); location.hash = 'revisao'; return; }
     const diaOk = dayLessons(l.dia).every(x => done(x.id));
@@ -940,11 +1732,16 @@ document.addEventListener('click', async ev => {
   else if (act === 'copy-mentor') copy(mentorPrompt(BYID.get(+b.dataset.id)), b);
   else if (act === 'flip') { const c = $(`#flash-${b.dataset.id}`); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? 'Esconder' : 'Revelar'; }
   else if (act === 'export') copy(JSON.stringify(ST), b);
+  else if (act === 'download' || act === 'av-download') { baixarProgresso(); if (CONFLITO.copia === 'falhou') { CONFLITO.baixou = true; avisoConflito(); if (location.hash === '#revisar') render(); } }
   else if (act === 'import') {
-    try { const v = JSON.parse($('#importbox').value); if (!v || typeof v.aulas !== 'object') throw 0; ST = { aulas: v.aulas, videos: v.videos || {}, erros: v.erros || {} }; save(); render(); toast('Progresso importado.'); }
-    catch (e) { toast('Esse texto não é um progresso válido.'); }
+    // aceita exportações antigas (v1) e novas (v2); o progresso atual vira a cópia anterior
+    const r = progressoDeTexto($('#importbox').value);
+    if (r.erro) return toast(r.erro);
+    await substituirProgresso(r.estado, 'Progresso importado. O anterior ficou guardado como cópia.');
+  } else if (act === 'restore-prev') {
+    await restaurarBackup();
   } else if (act === 'reset') {
-    if (b.dataset.armed) { ST = fresh(); save(); render(); toast('Progresso apagado.'); }
+    if (b.dataset.armed) await substituirProgresso(fresh(), 'Progresso apagado. Dá para restaurar a cópia anterior aqui na Revisão.', 'apagar');
     else { b.dataset.armed = '1'; b.textContent = 'Toque de novo para apagar tudo'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Apagar progresso'; } }, 4000); }
   }
 });
@@ -957,9 +1754,14 @@ document.addEventListener('input', ev => { if (ev.target.classList && ev.target.
 document.addEventListener('input', ev => { if (ev.target.id === 'frase') { const l = currentLesson(); if (l) { S(l.id).frase = ev.target.value; save(); } } });
 document.addEventListener('keydown', ev => {
   if (ev.key !== 'Enter' || ev.shiftKey || ev.target.id !== 'ans') return;
-  ev.preventDefault(); const btn = $('[data-act=check]'); if (btn) btn.click();
+  ev.preventDefault(); const btn = $('[data-act=check]') || $('[data-act=rv-check]'); if (btn) btn.click();
 });
 function rerenderStep(l) { patchLesson(l, false); }
+const PRATICA_ACOES = new Set(['opt', 'pick', 'unpick', 'check', 'mine-ok', 'extr', 'ditado-sem-voz']);
+function telaDaPraticaAtual(s) {
+  const ex = $('.ex'), ref = s.fila[s.pos], g = ref && getEx(ref);
+  return !!(ex && g && ex.dataset.ref === ref && ex.dataset.pos === String(s.pos) && ex.dataset.v === String(g.ex.v || ''));
+}
 
 /* ---------- roteador ---------- */
 function render() {
@@ -971,11 +1773,12 @@ function render() {
   if ((m = h.match(/^aula-(\d+)$/))) renderLesson(+m[1]);
   else if ((m = h.match(/^dia-(\d+)$/)) && dayLessons(+m[1]).length) renderPalace(+m[1]);
   else if (h === 'revisao') renderReview();
+  else if (h === 'revisar') renderRevisar();
   else renderPalace(currentDay());
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' ? 'revisao' : 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' || h === 'revisar' ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || 'palacio';
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || 'palacio';
@@ -1016,12 +1819,25 @@ function toggleTheme() {
 paintThemeButton();
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintThemeButton);
 
+// Duas falhas diferentes, duas mensagens: aulas que não carregam (servidor) e progresso que não abre.
 fetch('data/curso.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   DATA = d; LESSONS = d.aulas; BYID = new Map(LESSONS.map(l => [l.id, l])); DAYS = Math.max(...LESSONS.map(l => l.dia));
-  render();
-}).catch(() => {
+  for (const l of LESSONS) {
+    l.exercicios.forEach(e => QBYID.set(e.id, { src: l, ex: e }));
+    (l.paradas || []).forEach(p => QBYID.set(p.id, { src: l, ex: { tipo: 'parada', frase: p.frase, opcoes: p.opcoes, resposta: p.resposta, explica: p.explica, t: p.t, id: p.id, v: p.v } }));
+  }
+  return true;
+}, () => {
   app.innerHTML = '<section class="band"><div class="wrap"><h2>Não consegui carregar as aulas</h2><p>Abra o site por um servidor (ex.: <code>docker compose up</code>) em vez de abrir o arquivo direto do disco.</p></div></section>';
   $('#meta').textContent = '';
+  return false;
+}).then(ok => {
+  if (!ok) return;
+  return carregarProgresso().catch(e => {
+    console.error(e);
+    bloquear('erro', `Erro inesperado ao abrir o progresso (${e && e.message || e}). Nada foi alterado nem apagado. Recarregue a página; se continuar, baixe os arquivos originais.`,
+      [['recarregar', 'Recarregar'], ...(BRUTOS.length ? [['baixar-bruto', 'Baixar os arquivos originais']] : []), ['download', 'Baixar o progresso desta aba']]);
+  }).then(() => render());
 });
 initArtifact();
 }

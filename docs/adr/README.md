@@ -1,0 +1,23 @@
+# Registros de decisão de arquitetura (ADR)
+
+Um arquivo por decisão: `NNNN-titulo-curto.md`, em português, com Status, Contexto,
+Decisão, Alternativas e Consequências. Uma decisão mudada ganha um ADR novo que
+substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
+
+| Nº | Decisão | Status |
+| --- | --- | --- |
+| [0001](0001-restricoes-arquiteturais.md) | Restrições arquiteturais definitivas | Aceito |
+| [0002](0002-dois-fluxos-independentes.md) | Fluxo principal sem IA; fluxo com IA opcional | Aceito |
+| [0003](0003-evidencias-e-persistencia.md) | Evidências só acrescentadas; persistência isolada | Aceito |
+| [0004](0004-ids-permanentes-das-questoes.md) | IDs permanentes, versão e hash das questões | Aceito |
+| [0005](0005-fsrs-com-ts-fsrs-local.md) | FSRS pela ts-fsrs 6.0.1 copiada no repositório | Aceito |
+| [0006](0006-migracao-v1-v2.md) | Migração do progresso v1 para v2 | Aceito |
+| [0007](0007-nota-fsrs-a-partir-das-respostas.md) | Da resposta para a nota FSRS | Aceito, a avaliar com dados |
+| [0008](0008-ia-externa-nao-altera-fsrs.md) | Avaliação de IA externa não altera o FSRS | Aceito (vale a partir da F3) |
+| [0009](0009-persistencia-localstorage-com-revisao.md) | localStorage com revisão, autor e conflito entre abas | Substituído pelo 0010 |
+| [0010](0010-persistencia-indexeddb-transacional.md) | Progresso no IndexedDB, transações e controle de concorrência | Aceito |
+
+Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
+e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);
+os ADRs 0003 e 0010 foram revistos outra vez depois da terceira;
+cada trecho revisto diz qual achado o motivou.
