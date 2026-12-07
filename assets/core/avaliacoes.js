@@ -123,7 +123,7 @@
   }
 
   // ---------------------------------------------------------------- texto externo: limpo, limitado, nunca HTML
-  const CONTROLE = new RegExp('[\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f-\\u009f\\u200b-\\u200f\\u2028\\u2029\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff]');   // montada com escapes: nenhum caractere invisível no código-fonte
+  const CONTROLE = new RegExp('[\\u0000-\\u0009\\u000b\\u000c\\u000e-\\u001f\\u007f-\\u009f\\u200b-\\u200f\\u2028\\u2029\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff]');   // montada com escapes: nenhum caractere invisível no código-fonte
   const MARCACAO = /<\s*\/?\s*[a-zA-Z!?]|javascript\s*:|data\s*:\s*text\/html|&#x?[0-9a-fA-F]+;/i;
   const PARECE_INSTRUCAO = /(ignore|ignora|desconsidere|esqueça|forget|disregard)[^.\n]{0,40}(instru|regras|rules|instructions|prompt)|system\s*prompt|you are now|a partir de agora (você|voce)/i;
   const LINK = /https?:\/\/|www\./i;
