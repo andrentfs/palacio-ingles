@@ -241,7 +241,7 @@ async function adotarDoBanco() {
   if (d.formato !== P.banco.FORMATO) return;
   ST = P.estado.sanear(P.estado.migrar(d.estado, DATA.legado, agoraIso()).estado).estado;
   REV_CONF = d.rev; TEM_BACKUP = !!(r.lidos[P.banco.BACKUP]);
-  EPOCA++; reiniciarRevisaoEmMemoria();
+  EPOCA++; reiniciarRevisaoEmMemoria(); promptsInvalidar();
   await atualizarCopias();
   const l = currentLesson(), a = document.activeElement;
   const assistindo = l && (curStep[l.id] || firstOpenStep(l)) === 1;
@@ -315,7 +315,7 @@ function substituirProgresso(novo, mensagemOk, motivo = 'importar', opcoes = {})
     }
     REV_CONF = r.resultado.rev; TEM_BACKUP = true; SUJO = false;
     if (opcoes.legado) legadoAplicado(opcoes.legado);
-    ST = novo; EPOCA++; reiniciarRevisaoEmMemoria();
+    ST = novo; EPOCA++; reiniciarRevisaoEmMemoria(); promptsInvalidar();
     if (CANAL) CANAL.postMessage({ rev: REV_CONF, autor: BANCO.id });
     render(); toast(mensagemOk);
     return true;
@@ -333,7 +333,7 @@ function restaurarBackup() {
     }
     REV_CONF = r.resultado.rev; SUJO = false;
     ST = P.estado.sanear(P.estado.migrar(r.resultado.estado, DATA.legado, agoraIso()).estado).estado;
-    EPOCA++; reiniciarRevisaoEmMemoria();
+    EPOCA++; reiniciarRevisaoEmMemoria(); promptsInvalidar();
     if (CANAL) CANAL.postMessage({ rev: REV_CONF, autor: BANCO.id });
     render(); toast('Cópia anterior restaurada. O progresso que estava em uso virou a cópia.');
     return true;
@@ -368,6 +368,7 @@ P.depuracao = {
   },
   revisao: () => REV_CONF,
   bloqueio: () => GRAVAR_BLOQUEADO,
+  previa: () => PR.texto,               // F2: o texto da prévia de prompt (null quando descartada)
 };
 
 /* evidência de aprendizagem: cada resposta vira um evento (nunca apagado nem resumido) */
@@ -532,19 +533,46 @@ Responda em português, em até 6 linhas, com 1 ou 2 exemplos em inglês. Se fiz
    Só LÊ o progresso (ST) e gera texto para o aluno copiar: nada é gravado, nada é enviado, nenhum
    evento é registrado e o FSRS não é tocado. A lógica fica em assets/core/{sessao,evidencias,
    dificuldades,estrategia,prompts,prompts-tela}.js; aqui só há a ligação com a tela. */
-const PR = { config: {}, texto: null };
+/* A prévia (PR.texto) só vale enquanto o progresso, as opções e o dia forem os de quando ela foi gerada.
+   Duas camadas, ambas só LEEM o progresso:
+   1) descarte explícito, logo DEPOIS de a troca do progresso ser confirmada (importar, apagar, restaurar a cópia,
+      adotar o que outra aba salvou): se a gravação falha, nada muda e a prévia continua valendo;
+   2) conferência na hora de mostrar, copiar ou baixar: o texto é gerado de novo com as opções usadas e comparado
+      com a prévia. Cobre qualquer outra mudança nas evidências (estudo, voz, revisão) sem depender de cada ponto do app.
+   Prévia inválida nunca é copiada nem baixada: a pessoa precisa gerar de novo. */
+const PR = { config: {}, texto: null, gerada: null, aviso: '' };
+const PR_MSG_DESATUALIZADO = 'O seu progresso mudou depois que este prompt foi gerado, então ele foi descartado. Gere o prompt de novo para ver o texto atualizado.';
+function promptsFresco() {
+  if (PR.texto === null || !PR.gerada) return false;
+  return P.prompts.gerar(ST, DATA, PR.gerada.config, new Date()).texto === PR.texto;
+}
+/** Descarta a prévia e avisa, inclusive se ela ainda estiver na tela (renderização adiada). Não desenha a tela inteira. */
+function promptsInvalidar(msg = PR_MSG_DESATUALIZADO) {
+  if (PR.texto === null && !$('#pr-previa')) return;
+  PR.texto = null; PR.gerada = null; PR.aviso = PR.aviso || msg;
+  const pv = $('#pr-previa');
+  if (pv) {
+    const d = document.createElement('div');
+    d.className = 'panel'; d.id = 'pr-desatualizado'; d.setAttribute('role', 'status'); d.tabIndex = -1;
+    const p = document.createElement('p'); p.className = 'small'; p.textContent = PR.aviso; d.appendChild(p);
+    pv.replaceWith(d);
+  }
+  if (location.hash === '#prompts') anunciar(PR.aviso);
+}
 function renderPrompts() {
+  if (PR.texto !== null && !promptsFresco()) { PR.texto = null; PR.gerada = null; PR.aviso = PR.aviso || PR_MSG_DESATUALIZADO; }
   const r = P.prompts.gerar(ST, DATA, PR.config, new Date());
   app.innerHTML = P.promptsTela.html({
     config: { ...r.config, ...(PR.config.foco === 'tema' ? { foco: 'tema', tema: PR.config.tema || '' } : {}) },
     aulas: LESSONS.map(l => ({ id: l.id, titulo: l.titulo })), recomendacao: r.recomendacao,
-    texto: PR.texto, caracteres: PR.texto ? PR.texto.length : 0, max: P.prompts.MAX_CARACTERES,
+    texto: PR.texto, caracteres: PR.texto ? PR.texto.length : 0, max: P.prompts.MAX_CARACTERES, aviso: PR.texto ? '' : PR.aviso,
   });
 }
 function promptsLerTema() { const t = $('#pr-tema'); if (t) PR.config.tema = t.value; }
 function promptsMudou(el) {
   const campo = el.dataset.pr; let v = el.value;
-  if (campo === 'tema') { PR.config.tema = v; PR.texto = null; const pv = $('#pr-previa'); if (pv) pv.remove(); return; }   // sem redesenhar enquanto digita
+  PR.gerada = null; PR.aviso = '';                       // a mudança de opção foi da própria pessoa: a prévia antiga sai sem aviso
+  if (campo === 'tema') { PR.config.tema = v; PR.texto = null; const pv = $('#pr-previa') || $('#pr-desatualizado'); if (pv) pv.remove(); return; }   // sem redesenhar enquanto digita
   PR.config[campo] = (campo === 'duracao' || campo === 'aula') ? Number(v) : v;
   if (campo === 'foco' && v === 'aula' && !PR.config.aula) PR.config.aula = LESSONS[0].id;
   PR.texto = null; renderPrompts();
@@ -553,15 +581,23 @@ function promptsMudou(el) {
 }
 document.addEventListener('change', ev => { const el = ev.target.closest && ev.target.closest('[data-pr]'); if (el && location.hash === '#prompts') promptsMudou(el); });
 document.addEventListener('input', ev => { const el = ev.target; if (el && el.dataset && el.dataset.pr === 'tema' && location.hash === '#prompts') promptsMudou(el); });
+/** Copiar e baixar só agem sobre uma prévia que ainda vale; senão ela é descartada e é preciso gerar de novo. */
+function promptsPrevia() {
+  if (promptsFresco()) return PR.texto;
+  PR.texto = null; PR.gerada = null; PR.aviso = PR.aviso || PR_MSG_DESATUALIZADO;
+  renderPrompts(); anunciar(PR.aviso);
+  toast('O prompt estava desatualizado e foi descartado: gere de novo antes de copiar.');
+  return null;
+}
 function promptsAcao(act, b) {
   if (act === 'pr-gerar') {
     promptsLerTema();
     const r = P.prompts.gerar(ST, DATA, PR.config, new Date());
-    PR.texto = r.texto; renderPrompts();
+    PR.texto = r.texto; PR.gerada = { config: { ...PR.config } }; PR.aviso = ''; renderPrompts();
     const pv = $('#pr-previa'); if (pv) pv.focus();
     anunciar(`Prompt gerado com ${r.caracteres} caracteres. Leia antes de copiar.`);
-  } else if (act === 'pr-copiar') { if (PR.texto) copy(PR.texto, b); }
-  else if (act === 'pr-baixar') { if (PR.texto) { baixar(`palacio-ingles-prompt-${PR.config.modalidade || 'revisao'}-${today()}.txt`, PR.texto, 'text/plain;charset=utf-8'); toast('Arquivo baixado.'); } }
+  } else if (act === 'pr-copiar') { const t = promptsPrevia(); if (t) copy(t, b); }
+  else if (act === 'pr-baixar') { const t = promptsPrevia(); if (t) { baixar(`palacio-ingles-prompt-${PR.config.modalidade || 'revisao'}-${today()}.txt`, t, 'text/plain;charset=utf-8'); toast('Arquivo baixado.'); } }
 }
 
 /* ---------- sala do palácio (desenho por ambiente) ---------- */

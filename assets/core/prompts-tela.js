@@ -13,7 +13,7 @@
   const opcoes = (lista, atual) => lista.map(x => { const id = x.id !== undefined ? x.id : x, nome = x.nome || `${x} minutos`; return `<option value="${esc(id)}"${String(id) === String(atual) ? ' selected' : ''}>${esc(nome)}</option>`; }).join('');
   const campo = (id, rotulo, corpo, dica) => `<div class="pfield"><label for="${id}">${esc(rotulo)}</label>${corpo}${dica ? `<span class="muted small" id="${id}-d">${esc(dica)}</span>` : ''}</div>`;
 
-  /** modelo: {config, aulas:[{id,titulo}], recomendacao, texto, caracteres, max, avisoTexto} */
+  /** modelo: {config, aulas:[{id,titulo}], recomendacao, texto, caracteres, max, aviso} */
   function html(modelo) {
     const c = modelo.config;
     const mods = sessao.MODALIDADES.map(m => `<label class="pmod"><input type="radio" name="pr-modalidade" value="${m.id}" data-pr="modalidade"${m.id === c.modalidade ? ' checked' : ''}><span><b>${esc(m.nome)}</b><small class="muted">${esc(m.ajuda)}</small></span></label>`).join('');
@@ -34,6 +34,7 @@
         <textarea id="pr-texto" class="wide" readonly rows="14">${esc(modelo.texto)}</textarea>
         <div class="row"><button class="btn honey" data-act="pr-copiar">Copiar prompt</button><button class="btn ghost" data-act="pr-baixar">Baixar como .txt</button></div>
       </div>` : '';
+    const desatualizado = !modelo.texto && modelo.aviso ? `<div class="panel" id="pr-desatualizado" role="status" tabindex="-1"><p class="small">${esc(modelo.aviso)}</p></div>` : '';
     return `<section class="band hero"><div class="wrap">
       <div class="kicker">Estudar com uma IA (opcional)</div>
       <h1>Gere um prompt feito para você</h1>
@@ -50,7 +51,7 @@
       </form>
       <div class="panel" aria-labelledby="pr-rec-t"><h2 id="pr-rec-t">3. O que o app recomenda e por quê</h2>${rec}
         <div class="row"><button class="btn honey" data-act="pr-gerar" id="pr-gerar">Gerar prompt</button></div></div>
-      ${previa}
+      ${previa}${desatualizado}
     </div></section>`;
   }
   return { html, esc };
