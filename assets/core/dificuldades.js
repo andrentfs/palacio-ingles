@@ -18,7 +18,7 @@
     const s = [];
     const add = (tipo, motivo) => s.push({ tipo, peso: PESO[tipo], motivo });
     if (q.erros >= 2) add('recorrente', `${q.erros} erros registrados nesta questão`);
-    else if (q.erros === 1) add('isolado', '1 erro registrado (ainda não é recorrente)');
+    else if (q.erros === 1) add('isolado', '1 erro registrado (isolado)');
     if (q.legado >= 2) add('legado_recorrente', 'contagem agregada herdada da versão 1 indica erro repetido (não é número de tentativas)');
     else if (q.legado === 1) add('legado_isolado', 'contagem agregada herdada da versão 1 registra 1 erro (não é número de tentativas)');
     if (q.acertosAssistidos > 0 && q.acertosIndependentes === 0 && q.erros === 0) add('assistido', 'só há acerto com ajuda (tradução, regra ou dica), nenhum independente');
