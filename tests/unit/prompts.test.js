@@ -41,7 +41,8 @@ test('estudante sem progresso: todas as modalidades funcionam, começam do iníc
   for (const m of MODALIDADES) {
     const r = gerar(novo(), { modalidade: m });
     assert.ok(r.recomendacao.semProgresso, m);
-    assert.match(r.texto, /iniciante total/, m);
+    assert.doesNotMatch(r.texto, /iniciante/i, m);   // ausência de histórico não é diagnóstico (auditoria 1, P1-01)
+    assert.match(r.texto, /proficiência anterior é DESCONHECIDA/, m);
     assert.match(r.texto, /Aula 1 —/, m);
     assert.doesNotMatch(r.texto, /\d+ erro\(s\)|acerto\(s\) independente|herdada da versão 1: \d/, m);
     assert.doesNotMatch(r.texto, /Frase escrita por mim/, m);
@@ -86,11 +87,12 @@ test('poucas evidências: um erro isolado não vira recorrente nem "baixo nível
   assert.match(r.texto, /Estudado não significa dominado/);
 });
 
-test('evidências contraditórias: erro e acerto independente aparecem como contradição, sem afirmar domínio', () => {
+test('erro seguido de acertos independentes é recuperação recente: descrita, sem afirmar domínio nem subir a prioridade', () => {
   const e = novo(); concluida(e, 4); const q = Q(4)[0].id;
   ev(e, 4, q, false); ev(e, 4, q, true); ev(e, 4, q, true);
   const cl = dificuldades.classificar(evidencias.construir(e, CURSO, AGORA));
-  assert.ok(cl.get(4).tipos.has('contraditoria'));
+  assert.ok(cl.get(4).tipos.has('recuperacao_independente'));
+  assert.ok(!cl.get(4).tipos.has('contraditoria') && !cl.get(4).tipos.has('recorrente'));
   const r = gerar(e, { modalidade: 'avaliacao' });
   assert.doesNotMatch(r.texto, /domin(ou|ado) (esta|a)|aprendeu/i);
 });

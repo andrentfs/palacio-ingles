@@ -46,7 +46,7 @@ def test_fluxo_das_seis_modalidades_sem_progresso(pagina):
         assert p.locator('#pr-previa').count() == 0, 'mudar a configuração descarta a prévia antiga'
         assert 'Aula 1' in p.inner_text('#pr-rec-t + ul, .panel:has(#pr-rec-t)')
         t = gerar(p)
-        assert f'Modalidade: {nome}' in t and 'iniciante total' in t, mid
+        assert f'Modalidade: {nome}' in t and 'iniciante' not in t and 'proficiência anterior é DESCONHECIDA' in t, mid
         assert 'Seu prompt (' in p.inner_text('#pr-previa-t')
 
 
