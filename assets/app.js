@@ -292,9 +292,9 @@ function aviso(chave, msg, acoes = []) {
   el.innerHTML = itens.map(([k, a]) => `<p data-aviso="${k}">${esc(a.msg)} ${a.acoes.map(([act, rot]) => `<button class="btn ghost small" data-act="av-${act}">${esc(rot)}</button>`).join(' ')}</p>`).join('');
   el.hidden = !itens.length;
 }
-function baixar(nome, texto) {
+function baixar(nome, texto, tipo = 'application/json') {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
+  a.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
   a.download = nome; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
 }
@@ -526,6 +526,42 @@ function askPrompt(l, q) {
 Regra: ${regraTxt(l)}. Exemplos: ${l.exemplos.join(' | ')}. Cena do meu Palácio da Memória: ${l.cena}
 Minha dúvida: ${q}
 Responda em português, em até 6 linhas, com 1 ou 2 exemplos em inglês. Se fizer sentido, use a cena do palácio para explicar.`;
+}
+
+/* ---------- prompts adaptativos (F2, ADR 0011) ----------
+   Só LÊ o progresso (ST) e gera texto para o aluno copiar: nada é gravado, nada é enviado, nenhum
+   evento é registrado e o FSRS não é tocado. A lógica fica em assets/core/{sessao,evidencias,
+   dificuldades,estrategia,prompts,prompts-tela}.js; aqui só há a ligação com a tela. */
+const PR = { config: {}, texto: null };
+function renderPrompts() {
+  const r = P.prompts.gerar(ST, DATA, PR.config, new Date());
+  app.innerHTML = P.promptsTela.html({
+    config: { ...r.config, ...(PR.config.foco === 'tema' ? { foco: 'tema', tema: PR.config.tema || '' } : {}) },
+    aulas: LESSONS.map(l => ({ id: l.id, titulo: l.titulo })), recomendacao: r.recomendacao,
+    texto: PR.texto, caracteres: PR.texto ? PR.texto.length : 0, max: P.prompts.MAX_CARACTERES,
+  });
+}
+function promptsLerTema() { const t = $('#pr-tema'); if (t) PR.config.tema = t.value; }
+function promptsMudou(el) {
+  const campo = el.dataset.pr; let v = el.value;
+  if (campo === 'tema') { PR.config.tema = v; PR.texto = null; const pv = $('#pr-previa'); if (pv) pv.remove(); return; }   // sem redesenhar enquanto digita
+  PR.config[campo] = (campo === 'duracao' || campo === 'aula') ? Number(v) : v;
+  if (campo === 'foco' && v === 'aula' && !PR.config.aula) PR.config.aula = LESSONS[0].id;
+  PR.texto = null; renderPrompts();
+  const f = campo === 'modalidade' ? app.querySelector('input[name=pr-modalidade]:checked') : $(`#pr-${campo}`);
+  if (f) f.focus();
+}
+document.addEventListener('change', ev => { const el = ev.target.closest && ev.target.closest('[data-pr]'); if (el && location.hash === '#prompts') promptsMudou(el); });
+document.addEventListener('input', ev => { const el = ev.target; if (el && el.dataset && el.dataset.pr === 'tema' && location.hash === '#prompts') promptsMudou(el); });
+function promptsAcao(act, b) {
+  if (act === 'pr-gerar') {
+    promptsLerTema();
+    const r = P.prompts.gerar(ST, DATA, PR.config, new Date());
+    PR.texto = r.texto; renderPrompts();
+    const pv = $('#pr-previa'); if (pv) pv.focus();
+    anunciar(`Prompt gerado com ${r.caracteres} caracteres. Leia antes de copiar.`);
+  } else if (act === 'pr-copiar') { if (PR.texto) copy(PR.texto, b); }
+  else if (act === 'pr-baixar') { if (PR.texto) { baixar(`palacio-ingles-prompt-${PR.config.modalidade || 'revisao'}-${today()}.txt`, PR.texto, 'text/plain;charset=utf-8'); toast('Arquivo baixado.'); } }
 }
 
 /* ---------- sala do palácio (desenho por ambiente) ---------- */
@@ -1593,6 +1629,7 @@ document.addEventListener('click', async ev => {
   const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
   const act = b.dataset.act, l = currentLesson(), s = l ? S(l.id) : null;
   if (act.startsWith('rv-')) { revAcao(act, b); return; }
+  if (act.startsWith('pr-')) { promptsAcao(act, b); return; }
   // prática da aula: a ação vale só para a questão, a posição e a versão que a tela mostra
   if (PRATICA_ACOES.has(act) && l && s && s.fila && !telaDaPraticaAtual(s)) {
     toast('A tela estava desatualizada e foi recarregada. Nada foi registrado.'); rerenderStep(l); return;
@@ -1774,11 +1811,12 @@ function render() {
   else if ((m = h.match(/^dia-(\d+)$/)) && dayLessons(+m[1]).length) renderPalace(+m[1]);
   else if (h === 'revisao') renderReview();
   else if (h === 'revisar') renderRevisar();
+  else if (h === 'prompts') renderPrompts();
   else renderPalace(currentDay());
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' || h === 'revisar' ? h : 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' || h === 'revisar' || h === 'prompts' ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || 'palacio';
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || 'palacio';
