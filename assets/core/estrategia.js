@@ -17,7 +17,7 @@
     recorrente: 'erro recorrente', legado_recorrente: 'erro repetido (contagem agregada da v1)',
     recuperacao_independente: 'recuperação recente com acerto independente', recuperacao_assistida: 'recuperação só com ajuda',
     ordem_desconhecida: 'ordem dos resultados desconhecida', isolado: 'erro isolado', legado_isolado: 'erro isolado (contagem agregada da v1)', assistido: 'acerto só com ajuda',
-    fsrs_vencida: 'revisão FSRS vencida', fsrs_lapso: 'lapso no FSRS', fsrs_pendente: 'primeira revisão pendente', sem_evidencia: 'sem respostas registradas',
+    fsrs_vencida: 'revisão FSRS vencida', fsrs_lapso: 'lapso no FSRS', fsrs_pendente: 'primeira revisão pendente', externa_erro: 'erro declarado em avaliação de IA importada (não verificado)', sem_evidencia: 'sem respostas registradas',
   };
 
   const ordemAula = (a, b) => b.pontos - a.pontos || (b.aula.data || '').localeCompare(a.aula.data || '') || a.aula.id - b.aula.id;

@@ -30,7 +30,7 @@
 
   const PADRAO = Object.freeze({
     modalidade: 'revisao', duracao: 10, foco: 'auto', aula: null, tema: '', dificuldade: 'recorrentes',
-    contexto: 'cotidiano', idioma: 'pt', nivel: 'adequado', correcao: 'apos_cada',
+    contexto: 'cotidiano', idioma: 'pt', nivel: 'adequado', correcao: 'apos_cada', retorno: true,
   });
   const ids = lista => lista.map(x => x.id !== undefined ? x.id : x);
 
@@ -45,6 +45,7 @@
     escolhe('modalidade', ids(MODALIDADES)); escolhe('duracao', DURACOES); escolhe('foco', FOCOS);
     escolhe('dificuldade', ids(DIFICULDADES)); escolhe('contexto', ids(CONTEXTOS)); escolhe('idioma', ids(IDIOMAS));
     escolhe('nivel', ids(NIVEIS)); escolhe('correcao', ids(CORRECOES));
+    if (b.retorno !== undefined) { if (typeof b.retorno === 'boolean') c.retorno = b.retorno; else problemas.push('retorno inválido'); }
     if (b.aula !== undefined && b.aula !== null) {
       const n = Number(b.aula);
       if (Number.isInteger(n) && n >= 1 && n <= 99999) c.aula = n; else problemas.push('aula inválida');
