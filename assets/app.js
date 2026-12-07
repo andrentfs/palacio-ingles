@@ -716,6 +716,7 @@ function avRedesenhar(foco) {
 }
 /** Passo comum de importar e excluir: descarrega o que esta aba ainda não gravou, aplica na transação e atualiza só `avaliacoes`. */
 async function avGravar(aplicar, rotuloFalha) {
+  if (!BANCO) { avMensagem('erro', 'O armazenamento deste navegador não está disponível, então nada foi alterado.'); return null; }
   if (GRAVAR_BLOQUEADO) { avMensagem('erro', GRAVAR_BLOQUEADO === 'conflito' ? 'Outra aba salvou antes desta: recarregue a página. Nada foi alterado.' : 'Modo de recuperação: esta página não altera o progresso. Nada foi alterado.'); return null; }
   if (SUJO || AGENDADA) {
     if (!(await gravarAgora())) { avMensagem('erro', `Não consegui salvar o seu progresso pendente, então ${rotuloFalha}. Veja o aviso no topo.`); return null; }
@@ -789,7 +790,12 @@ function avaliacoesAcao(act, b) {
   else if (act === 'ai-excluir-nao') { AV.excluindo = null; avRedesenhar('#ai-hist-t'); }
   else if (act === 'ai-excluir-ok') avExcluir(b.dataset.id);
 }
-document.addEventListener('input', ev => { if (ev.target && ev.target.id === 'ai-texto') AV.texto = ev.target.value; });
+document.addEventListener('input', ev => {
+  if (!ev.target || ev.target.id !== 'ai-texto') return;
+  AV.texto = ev.target.value;
+  // editar o texto invalida a prévia: o que se confirma é sempre o que foi conferido, nunca um texto diferente do que está na caixa
+  if (AV.previa || AV.erroEntrada) { AV.previa = null; AV.erroEntrada = null; const pv = $('#ai-previa'); if (pv) pv.remove(); }
+});
 document.addEventListener('change', ev => { if (ev.target && ev.target.id === 'ai-arquivo') { const f = ev.target.files && ev.target.files[0]; avLerArquivo(f); } });
 
 /* ---------- sala do palácio (desenho por ambiente) ---------- */

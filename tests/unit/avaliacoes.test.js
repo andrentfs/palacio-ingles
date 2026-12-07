@@ -390,7 +390,7 @@ test('prioridade conservadora: erro externo pesa 1 só em aula já iniciada; ace
   const antiga = base({ exercicios: [{ ordem: 1, aula: 2, resultado: 'erro' }], totaisDeclarados: undefined, dificuldades: undefined, recuperacoes: undefined });
   const recente = base({ exercicios: [{ ordem: 1, aula: 2, resultado: 'independente' }], totaisDeclarados: undefined, dificuldades: undefined, recuperacoes: undefined });
   recente.sessao.id = ID2; recente.sessao.encerradaEm = '2026-12-07T14:50:00Z'; antiga.sessao.encerradaEm = '2026-12-06T10:00:00Z';
-  let e = A.incorporar(nat, val(antiga), AGORA).estado; e = A.incorporar(e, val(recente), AGORA).estado;
+  let e = A.incorporar(nat, val(antiga), '2026-12-07T15:00:00.000Z').estado; e = A.incorporar(e, val(recente), '2026-12-07T15:05:00.000Z').estado;
   assert.equal(dificuldades.classificar(evN, A.resumir(e)).get(2).pontos, semExt.pontos);
 });
 test('evidência externa contraditória não sobrescreve o histórico nativo', () => {
@@ -429,4 +429,15 @@ test('os exemplos documentados batem com o script, e todo retorno "válido" do d
   // os prompts do documento respeitam o limite e trazem o pedido de retorno
   for (const m of doc.matchAll(/(\d+) de 7000 caracteres/g)) assert.ok(+m[1] <= 7000);
   assert.equal((doc.match(/Retorno \(no fim, depois do resumo\)/g) || []).length, 6);
+});
+
+test('"a mais recente" é a última IMPORTADA: a data declarada pela IA não decide', () => {
+  const antiga = base({ exercicios: [{ ordem: 1, aula: 2, resultado: 'independente' }], totaisDeclarados: undefined, dificuldades: undefined, recuperacoes: undefined });
+  const nova = base({ exercicios: [{ ordem: 1, aula: 2, resultado: 'erro' }], totaisDeclarados: undefined, dificuldades: undefined, recuperacoes: undefined });
+  antiga.sessao.encerradaEm = '2026-12-07T23:00:00Z';                 // a IA declara uma data "mais nova"
+  nova.sessao.id = ID2; nova.sessao.encerradaEm = '2026-01-01T10:00:00Z';
+  let e = A.incorporar(comEstado(), val(antiga), '2026-12-07T15:00:00.000Z').estado;
+  e = A.incorporar(e, val(nova), '2026-12-07T15:10:00.000Z').estado;  // importada depois
+  assert.deepEqual(A.listar(e).map(r => r.id), [ID, ID2]);
+  assert.equal(A.resumir(e).aulas.get(2).ultima.erros, 1);
 });

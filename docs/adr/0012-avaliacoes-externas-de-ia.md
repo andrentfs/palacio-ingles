@@ -91,7 +91,7 @@ adivinha qual JSON usar. Entrada máxima: 60.000 caracteres (arquivo: 120 KB).
   (nova, duplicada, conflito, limite) é tomada **sobre o que está salvo**, dentro da transação, e o estado resultante é
   validado por `validarCompleto` antes de gravar; qualquer falha aborta tudo (**sem escrita parcial**).
 - **Fluxo da tela** (`#avaliacoes`): entrada (texto ou arquivo) → validação → **prévia** → **confirmação explícita** →
-  gravação. Antes de gravar, a aba descarrega o que ainda não salvou; se não conseguir, **não importa**. Depois do commit, só
+  gravação. Editar o texto depois de conferir descarta a prévia (só se confirma o que foi conferido). Antes de gravar, a aba descarrega o que ainda não salvou; se não conseguir, **não importa**. Depois do commit, só
   a coleção `avaliacoes` é trocada na memória (o resto de `ST`, inclusive mudanças ainda não salvas, fica), a revisão da aba
   avança, a prévia de prompt é descartada e as outras abas são avisadas.
 - **Duas abas**: a segunda a confirmar encontra a revisão já avançada → `conflito`, **sem bloquear a aba** (diferente de uma
@@ -108,7 +108,7 @@ adivinha qual JSON usar. Entrada máxima: 60.000 caracteres (arquivo: 120 KB).
   declarado (o primeiro a sair se o prompt passar de 7.000 caracteres).
 - **Prioridade (explicável e conservadora):** um sinal novo, `externa_erro`, de **peso 1** (o menor sinal ativo), no máximo
   **um por aula**, só se (a) a aula **já foi iniciada no app** e (b) a avaliação externa **mais recente** daquela aula declarou
-  ao menos um erro. Acerto independente ou com ajuda **nunca** reduz a prioridade, nunca vira recuperação nem domínio.
+  ao menos um erro ("mais recente" = a última **importada**; a data que a IA declara não decide, só desempata). Acerto independente ou com ajuda **nunca** reduz a prioridade, nunca vira recuperação nem domínio.
   A classificação das tentativas nativas **não muda**, e uma avaliação externa contraditória não sobrescreve o histórico
   nativo (a trajetória nativa continua descrita como era). Nenhuma avaliação externa é usada para calcular proficiência.
   Os pesos são decisão de engenharia a avaliar com uso real, como no ADR 0011.

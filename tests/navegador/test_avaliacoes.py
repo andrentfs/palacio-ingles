@@ -558,3 +558,12 @@ def test_item_de_menu_fica_marcado_na_secao(pagina):
     pg, p = abrir_av(pagina)
     assert 'on' in (p.get_attribute('nav.nav a[data-nav=avaliacoes]', 'class') or '').split()
     assert 'on' not in (p.get_attribute('nav.nav a[data-nav=prompts]', 'class') or '').split()
+
+
+def test_editar_o_texto_invalida_a_previa(pagina):
+    pg, p = abrir_av(pagina)
+    conferir(p, texto())
+    assert p.locator('#ai-confirmar').count() == 1
+    p.focus('#ai-texto'); p.keyboard.press('End'); p.keyboard.type(' ')
+    assert p.locator('#ai-previa').count() == 0 and p.locator('#ai-confirmar').count() == 0   # só se confirma o que foi conferido
+    assert sessoes(pg) == {}

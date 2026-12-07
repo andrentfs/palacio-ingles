@@ -335,10 +335,11 @@
   const vazia = () => ({ v: 1, sessoes: {} });
   const clonar = o => JSON.parse(JSON.stringify(o));
   const sessoesDe = estado => (estado && OBJ(estado.avaliacoes) && OBJ(estado.avaliacoes.sessoes)) ? estado.avaliacoes.sessoes : {};
-  /** Registros em ordem estável: mais antigo primeiro (encerrada ou importada em), depois id. */
+  /** Registros em ordem estável: mais antigo primeiro. A ordem é a da IMPORTAÇÃO (instante do app); a data que a IA declara
+      só desempata, porque é um dado externo não verificado e não pode decidir qual avaliação é "a mais recente". */
   function listar(estado) {
-    const quando = r => r.dados.encerradaEm || r.importadaEm || '';
-    return Object.values(sessoesDe(estado)).sort((a, b) => quando(a) < quando(b) ? -1 : quando(a) > quando(b) ? 1 : a.id < b.id ? -1 : 1);
+    const k = r => [r.importadaEm || '', r.dados.encerradaEm || '', r.id];
+    return Object.values(sessoesDe(estado)).sort((a, b) => { const x = k(a), y = k(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return 0; });
   }
 
   /**
