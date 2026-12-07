@@ -8,13 +8,14 @@
   else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
 })(typeof globalThis !== 'undefined' ? globalThis : this, 'estrategia', function (raiz) {
   const dep = n => (typeof module === 'object' && module.exports) ? require(`./${n}.js`) : raiz.Palacio[n];
-  const dif = dep('dificuldades');
+  const dif = dep('dificuldades'), dados = dep('dados');
 
   const AULAS_POR_DURACAO = { 5: 1, 10: 2, 15: 2, 20: 3, 30: 4 };
   const QUESTOES_POR_AULA = { 5: 2, 10: 2, 15: 3, 20: 3, 30: 3 };
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const NOME_SINAL = {
-    recorrente: 'erro recorrente', legado_recorrente: 'erro repetido (contagem agregada da v1)', contraditoria: 'evidência contraditória',
+    recorrente: 'erro recorrente', legado_recorrente: 'erro repetido (contagem agregada da v1)',
+    recuperacao_independente: 'recuperação recente com acerto independente', recuperacao_assistida: 'recuperação só com ajuda',
     isolado: 'erro isolado', legado_isolado: 'erro isolado (contagem agregada da v1)', assistido: 'acerto só com ajuda',
     fsrs_vencida: 'revisão FSRS vencida', fsrs_lapso: 'lapso no FSRS', fsrs_pendente: 'primeira revisão pendente', sem_evidencia: 'sem respostas registradas',
   };
@@ -50,14 +51,14 @@
 
     if (modo === 'aula') {
       const c = classes.get(config.aula);
-      if (c) { pool = [c]; criterio = `aula escolhida por você (${config.aula})`; if (!c.aula.iniciada) avisos.push(`A aula ${config.aula} ainda não foi estudada: o prompt trata o conteúdo como novo, sem supor conhecimento.`); }
+      if (c) { pool = [c]; criterio = `aula escolhida por você (${config.aula})`; if (!c.aula.iniciada) avisos.push(`A aula ${config.aula} ainda não foi estudada no app: o prompt a apresenta como conteúdo ainda não visto aqui e não diagnostica o seu nível.`); }
       else { avisos.push(`A aula ${config.aula} não existe no curso; usei o foco automático.`); modo = 'auto'; }
     } else if (modo === 'tema') {
       const t = norm(config.tema);
       const acha = c => { const l = curso.aulas.find(x => x.id === c.aula.id); return norm([l.titulo, ...(l.regra || []).map(r => r.join(' ')), ...(l.exemplos || [])].join(' ')).includes(t); };
       pool = lista.filter(acha).sort(ordemAula);
-      if (pool.length) criterio = `aulas cujo título, regra ou exemplos citam "${config.tema}"`;
-      else { avisos.push(`Nenhuma aula cita "${config.tema}"; usei o foco automático.`); modo = 'auto'; }
+      if (pool.length) criterio = `aulas cujo título, regra ou exemplos citam ${dados.citar(config.tema, 60)}`;
+      else { avisos.push(`Nenhuma aula cita ${dados.citar(config.tema, 60)}; usei o foco automático.`); modo = 'auto'; }
     } else if (modo === 'dificuldade') {
       const tipos = dif.GRUPOS[config.dificuldade] || [];
       pool = lista.filter(c => tipos.some(t => c.tipos.has(t))).sort(ordemAula);
@@ -76,13 +77,15 @@
       } else if (recentes.length) { pool = recentes; criterio = 'aulas estudadas mais recentes (não há erros registrados)'; avisos.push('Não há erros registrados: o reforço é geral, não dirigido a um erro.'); }
     }
 
-    let semProgresso = false;
+    // "sem progresso" é uma propriedade do ESTADO (nada estudado, nem eventos, nem legado), não de qual aula foi escolhida.
+    // Ausência de histórico não diz nada sobre a proficiência anterior: a aula 1 é só o ponto de partida configurável.
+    const semProgresso = !!g.semProgresso;
     if (!pool.length) {
       const primeira = lista.slice().sort((a, b) => a.aula.id - b.aula.id)[0];
       if (primeira) pool = [primeira];
-      semProgresso = true; criterio = 'não há progresso registrado: começo pela primeira aula do curso';
-      avisos.push('Sem progresso registrado: o prompt parte do início do curso e não supõe nenhum conhecimento prévio.');
+      criterio = 'ponto de partida do curso (a primeira aula); não é um diagnóstico do seu nível';
     }
+    if (semProgresso) avisos.push('Sem progresso registrado: a proficiência anterior é desconhecida e a aula de partida é só um ponto de partida configurável, não um diagnóstico.');
 
     const foco = pool.slice(0, config.modalidade === 'plano' ? Math.min(nAulas + 1, 5) : nAulas).map(c => {
       const l = curso.aulas.find(x => x.id === c.aula.id);
@@ -96,7 +99,8 @@
 
     // contexto do plano: pendências do FSRS e próximas aulas (só leitura)
     const pendencias = lista.filter(c => c.aula.fsrs.situacao === 'vencida').sort(ordemAula).slice(0, 5).map(c => c.aula.id);
-    const proximas = lista.filter(c => !c.aula.iniciada).map(c => c.aula.id).sort((a, b) => a - b).slice(0, 3);
+    const proximas = lista.filter(c => !c.aula.iniciada).map(c => c.aula.id).sort((a, b) => a - b).slice(0, 3)
+      .map(id => ({ id, titulo: (curso.aulas.find(x => x.id === id) || {}).titulo || '' }));
     return { modalidade: config.modalidade, criterio, foco, explicacao, avisos, semProgresso, pendencias, proximas, totais: { concluidas: g.concluidas, iniciadas: g.iniciadas, noCurso: g.aulasNoCurso, vencidas: g.vencidas, pendentes: g.pendentes } };
   }
 
