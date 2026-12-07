@@ -90,7 +90,7 @@
       <div class="panel"><h2 id="ai-imp-t">Importar uma avaliação</h2>
         <p class="muted small">Cole o JSON que a IA devolveu (ou a resposta inteira, se tiver um único bloco <code>json</code>), ou escolha um arquivo. Você confere uma prévia e só então confirma.</p>
         <div class="pfield"><label for="ai-texto">Texto da avaliação (JSON)</label>
-          <textarea id="ai-texto" class="wide" rows="8" spellcheck="false" autocomplete="off" aria-describedby="ai-texto-d" maxlength="60000">${esc(m.texto)}</textarea>
+          <textarea id="ai-texto" class="wide" rows="8" spellcheck="false" autocomplete="off" aria-describedby="ai-texto-d">${esc(m.texto)}</textarea>
           <span class="muted small" id="ai-texto-d">Até 60.000 caracteres.</span></div>
         <div class="pfield"><label for="ai-arquivo">Ou escolha um arquivo (.json, .txt ou .md)</label>
           <input type="file" id="ai-arquivo" accept=".json,.txt,.md,application/json,text/plain,text/markdown" aria-describedby="ai-arquivo-d">

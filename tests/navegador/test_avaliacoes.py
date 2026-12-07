@@ -545,3 +545,16 @@ def test_mensagens_continuam_legiveis_em_outras_telas(pagina):
     p.wait_for_selector('.hero')
     p.evaluate("location.hash = '#avaliacoes'"); p.wait_for_selector('#ai-texto')
     assert p.locator('.av-hist li').count() == 1
+
+
+def test_texto_acima_do_limite_e_recusado_com_mensagem_clara(pagina):
+    pg, p = abrir_av(pagina)
+    conferir(p, '{"a":"' + 'x' * 60500 + '"}')
+    assert 'o limite é 60000' in p.inner_text('#ai-previa')
+    assert sessoes(pg) == {}
+
+
+def test_item_de_menu_fica_marcado_na_secao(pagina):
+    pg, p = abrir_av(pagina)
+    assert 'on' in (p.get_attribute('nav.nav a[data-nav=avaliacoes]', 'class') or '').split()
+    assert 'on' not in (p.get_attribute('nav.nav a[data-nav=prompts]', 'class') or '').split()
