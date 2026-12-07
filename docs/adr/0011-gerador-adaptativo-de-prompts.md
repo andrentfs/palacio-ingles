@@ -17,15 +17,23 @@ estático: o texto muda com o progresso.
 | `evidencias.js` | lê o progresso e separa **eventos individuais** da **contagem agregada da v1** (`legado.errosId`); por questão e por aula; cartão FSRS só lido; nunca cria aula |
 | `dificuldades.js` | transforma evidências em **sinais explicáveis** (cada um com motivo) |
 | `estrategia.js` | escolhe o foco (aulas e questões) de forma determinística e produz a explicação do porquê |
-| `prompts.js` | monta o texto; limite de 7.000 caracteres; citação segura de texto do aluno |
+| `dados.js` | **política única** para texto livre que entra no prompt (`citar`): uma linha, sem controles, tamanho limitado, literal JSON |
+| `prompts.js` | monta o texto; limite de 7.000 caracteres com redução determinística e declarada |
 | `prompts-tela.js` | só marcação HTML da seção; `app.js` apenas liga a tela (rota `#prompts`) |
 
-**Evidências e sinais** (o que cada coisa quer dizer):
-- Erro **recorrente** = pelo menos 2 erros em eventos da versão atual da questão; 1 erro é **isolado**.
-- A contagem herdada da v1 é **agregada**: vira sinal de peso menor, sempre rotulada como "contagem
+**Evidências e sinais** (o que cada coisa quer dizer). Cada questão guarda a **sequência cronológica** dos seus
+resultados (`e` erro ou pulo, `i` acerto independente, `a` acerto assistido). Ordem: instante do evento; **empate pelo
+id natural** (`e2` antes de `e10`); por fim a posição no array. Assim a ordem do array importado não muda o resultado.
+- Pelo resultado **mais recente** da questão: último = erro → **recorrente** (2 ou mais erros no histórico) ou **isolado**
+  (1 erro); último = acerto com erros antes → **recuperação independente** (houve acerto independente depois do último
+  erro) ou **recuperação assistida** (só acertos com ajuda depois dele). Duas questões com os mesmos totais, em ordem
+  oposta (2 erros e depois 4 acertos independentes × 4 acertos independentes e depois 2 erros), geram prompts e
+  prioridades **diferentes**: o texto mostra a trajetória (`erro ×2 → acerto independente ×4`) e como lê-la.
+- **Recuperação não é domínio**: a recuperação recente só pesa menos que a dificuldade recente. Não existe sinal de
+  "contradição": haver erros e acertos, por si, **não aumenta a prioridade**.
+- A contagem herdada da v1 é **agregada** e sem ordem: vira sinal de peso menor, sempre rotulada como "contagem
   agregada herdada da versão 1" e nunca como número de tentativas.
 - Acerto **assistido** (tradução, regra, dica) não é acerto independente; sozinho é o sinal "acerto só com ajuda".
-- **Contraditória** = há erros e acertos independentes; descrita, sem concluir domínio.
 - **Ausência de evidência** (aula estudada sem respostas por questão) tem peso zero e é dita como
   "não é baixo desempenho".
 - **Estudado não é dominado**: nenhum sinal, texto ou prompt afirma domínio, nota ou nível de
@@ -33,12 +41,26 @@ estático: o texto muda com o progresso.
 - Eventos de outra versão do enunciado e pulos por falta de voz em inglês não contam como erro.
 - Voz: a porcentagem é de palavras reconhecidas pelo navegador, nunca avaliação de pronúncia.
 
-**Estratégia adaptativa** (ordenação, não nota): peso por sinal (erro recorrente 5; revisão FSRS vencida 3;
-erro repetido na v1 3; contradição, erro isolado e acerto assistido 2; lapso 2; revisão pendente 1; ausência de
-evidência 0), soma por aula e desempate por data de conclusão mais recente e depois pelo ID. A duração limita
-quantas aulas (1, 2, 2, 3, 4; plano até 5) e questões por aula (2 ou 3). Foco manual por aula, tema ou tipo de
-dificuldade; se não houver correspondência, recua para o automático e avisa. Sem nenhum progresso, começa pela
-primeira aula e diz que o aluno é iniciante total. Mesma entrada, mesmo texto.
+**Política de priorização** (ordenação, não nota): peso por sinal (erro recorrente 5; revisão FSRS vencida 3; erro
+repetido na v1 3; erro isolado, recuperação assistida, acerto só com ajuda e lapso 2; recuperação independente,
+erro isolado na v1 e revisão pendente 1; ausência de evidência 0), soma por aula e desempate por data de conclusão
+mais recente e depois pelo ID. A duração limita quantas aulas (1, 2, 2, 3, 4; plano até 5) e questões por aula (2 ou
+3). Foco manual por aula, tema ou tipo de dificuldade; se não houver correspondência, recua para o automático e avisa.
+Mesma entrada, mesmo texto.
+
+**Sem nenhum progresso:** a ausência de histórico **não é um diagnóstico**. O prompt diz que a "proficiência anterior é desconhecida"
+(a pessoa pode já saber inglês fora do app), usa a aula 1 (ou a aula escolhida) como **ponto de
+partida configurável** e pede uma **verificação inicial** curta para ajustar o resto. Nenhum texto, aviso ou teste
+classifica a pessoa como iniciante.
+
+**Tamanho (7.000 caracteres) com recomendação coerente:** o que a tela recomenda é exatamente o que entra no texto.
+Se passar do limite, a redução é determinística e vai do conteúdo **secundário** para o principal: cenas do Palácio
+(exceto na modalidade Palácio) → exemplos do curso (2 por aula) → questões de referência (1 por aula) → frase do aluno
+(80 caracteres) → histórico por questão (1 por aula) → aulas de menor prioridade (uma a uma, até restar uma) →, só com
+uma aula, exemplos omitidos e regra resumida. **Nunca saem**: papel, regras sobre os dados, estratégia, interação,
+encerramento, aviso de partida e, no plano, o panorama, as pendências e as próximas aulas **com título**. O texto traz
+a linha "Observação sobre o tamanho: …" listando o que foi reduzido ou omitido; a recomendação (`foco`, `explicacao`,
+`reducao`, `avisos`) descreve só o que ficou.
 
 **Seis modalidades:** revisão de dificuldades (exercícios novos com o mesmo objetivo, sem repetir as frases),
 conversação guiada (uma interação por vez, correção contextualizada, cotidiano/profissional/viagem), avaliação
@@ -48,9 +70,13 @@ dificuldade sem declarar domínio pela quantidade de exercícios).
 
 **Privacidade e minimização:** o prompt não leva o JSON do progresso, ids de eventos ou de sessão, datas
 ou horários exatos (só "há N dias"), links nem metadados internos. Contém regra, exemplos, evidências resumidas e,
-quando existir e a modalidade usar, a frase que o aluno escreveu. Textos do aluno entram só como **dado**: uma
-linha, caracteres de controle removidos, até 160 caracteres, entre aspas com escape JSON, sob a instrução explícita
-de nunca tratá-los como ordem. Tudo é gerado no navegador; copiar e baixar são ações do aluno.
+quando existir e a modalidade usar, a frase que o aluno escreveu. **Todo** campo livre (tema, frase do
+aluno e qualquer outro texto que não seja do código) passa pela mesma política (`dados.citar`): uma linha, controles
+e marcas de direção removidos, tamanho limitado, entre aspas com escape JSON (aspas e barras escapadas), sob a
+instrução explícita de nunca tratá-lo como ordem. Isso preserva o significado legítimo do texto, mas a delimitação
+**não é garantia absoluta contra injeção de prompt**: por isso o prompt também diz à IA para ignorar e avisar sobre
+trechos entre aspas que tentem mudar as regras, e a prévia e o envio continuam **exclusivamente manuais**. Tudo é
+gerado no navegador; copiar e baixar são ações do aluno.
 
 **Nenhum efeito no aprendizado:** gerar o prompt só lê `ST`. Não registra evento, não toca em cartões nem no
 `revlog`, não grava (testes comparam o progresso antes e depois e rodam com objeto congelado). O estado da tela
