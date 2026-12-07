@@ -368,7 +368,7 @@ P.depuracao = {
   },
   revisao: () => REV_CONF,
   bloqueio: () => GRAVAR_BLOQUEADO,
-  previa: () => PR.texto,               // F2: o texto da prévia de prompt (null quando descartada)
+  previa: () => PR.texto, previaRev: () => PR.rev,               // F2: o texto da prévia de prompt (null quando descartada)
 };
 
 /* evidência de aprendizagem: cada resposta vira um evento (nunca apagado nem resumido) */
@@ -540,7 +540,7 @@ Responda em português, em até 6 linhas, com 1 ou 2 exemplos em inglês. Se fiz
    2) conferência na hora de mostrar, copiar ou baixar: o texto é gerado de novo com as opções usadas e comparado
       com a prévia. Cobre qualquer outra mudança nas evidências (estudo, voz, revisão) sem depender de cada ponto do app.
    Prévia inválida nunca é copiada nem baixada: a pessoa precisa gerar de novo. */
-const PR = { config: {}, texto: null, gerada: null, aviso: '' };
+const PR = { config: {}, texto: null, gerada: null, aviso: '', rev: null };
 const PR_MSG_DESATUALIZADO = 'O seu progresso mudou depois que este prompt foi gerado, então ele foi descartado. Gere o prompt de novo para ver o texto atualizado.';
 function promptsFresco() {
   if (PR.texto === null || !PR.gerada) return false;
@@ -581,23 +581,93 @@ function promptsMudou(el) {
 }
 document.addEventListener('change', ev => { const el = ev.target.closest && ev.target.closest('[data-pr]'); if (el && location.hash === '#prompts') promptsMudou(el); });
 document.addEventListener('input', ev => { const el = ev.target; if (el && el.dataset && el.dataset.pr === 'tema' && location.hash === '#prompts') promptsMudou(el); });
-/** Copiar e baixar só agem sobre uma prévia que ainda vale; senão ela é descartada e é preciso gerar de novo. */
-function promptsPrevia() {
-  if (promptsFresco()) return PR.texto;
+/* Consistência entre abas (ADR 0011, "Prévia e abas"). Outra aba pode ter confirmado uma importação, um reset ou uma
+   restauração, e o aviso (BroadcastChannel, visibilitychange) pode chegar tarde ou nunca. Por isso gerar, copiar e baixar
+   NÃO dependem de aviso: cada um confere, numa leitura transacional do banco (BANCO.ler, a mesma da sincronização), se a
+   revisão salva ainda é a que esta aba tem (REV_CONF) e se o texto ainda sai igual do progresso em memória. Só então o
+   texto conferido é entregue. Divergiu → a prévia é descartada e o fluxo normal de sincronização (adotarDoBanco) roda.
+   Falha de leitura → nada é entregue (a prévia fica, sem ser descartada: nada indica que esteja errada).
+   Janela residual: entre o fim da leitura e a entrega, outra aba ainda pode confirmar uma troca; o que já foi copiado ou
+   baixado não é revogável. A prévia só LÊ o progresso: não grava eventos nem toca o FSRS. */
+const PR_MSG_NAO_CONFERIDO = 'Não consegui conferir o progresso salvo, então nada foi copiado nem baixado. Tente de novo.';
+const PR_MSG_OUTRA_ABA = 'O progresso salvo mudou em outra aba. Esta aba ainda não sincronizou, então o prompt não foi gerado. Recarregue a página para ver o progresso atual.';
+/** Lê a revisão salva. Devolve { estado: 'ok' | 'divergiu' | 'leitura', rev }. Sem banco não há revisão salva a conferir. */
+async function promptsConferirBanco() {
+  if (!BANCO) return { estado: 'ok', rev: REV_CONF };
+  let rev = null;
+  for (let k = 0; k < 2; k++) {                       // uma gravação desta própria aba pode terminar durante a leitura: lê de novo
+    let r;
+    try { r = await BANCO.ler([P.banco.PRINCIPAL]); } catch (e) { return { estado: 'leitura', rev: null }; }
+    if (!r || !r.ok) return { estado: 'leitura', rev: null };
+    const d = r.lidos[P.banco.PRINCIPAL];
+    rev = d ? d.rev : 0;
+    if (rev === REV_CONF) return { estado: 'ok', rev };
+  }
+  return { estado: 'divergiu', rev };
+}
+function promptsDescartarPorMudanca() {
   PR.texto = null; PR.gerada = null; PR.aviso = PR.aviso || PR_MSG_DESATUALIZADO;
   renderPrompts(); anunciar(PR.aviso);
-  toast('O prompt estava desatualizado e foi descartado: gere de novo antes de copiar.');
-  return null;
+}
+/** Devolve o texto da prévia depois de conferido, ou null (com aviso) se não puder ser entregue. */
+async function promptsVerificar() {
+  const t0 = PR.texto;
+  if (t0 === null) return null;
+  if (!promptsFresco()) { promptsDescartarPorMudanca(); toast('O prompt estava desatualizado e foi descartado: gere de novo antes de copiar.'); return null; }
+  const c = await promptsConferirBanco();
+  if (PR.texto !== t0) return null;                   // a prévia mudou durante a conferência (nova geração, opção, descarte): esta ação perdeu o sentido
+  if (c.estado === 'leitura') { anunciar(PR_MSG_NAO_CONFERIDO); toast(PR_MSG_NAO_CONFERIDO); return null; }
+  if (c.estado === 'divergiu') {
+    await adotarDoBanco();                            // fluxo normal: adota o que a outra aba salvou (e descarta a prévia)
+    promptsInvalidar();                               // se não pôde adotar (alterações pendentes nesta aba), descarta do mesmo jeito
+    toast('O progresso mudou em outra aba: o prompt foi descartado. Gere de novo.');
+    return null;
+  }
+  if (c.rev !== REV_CONF || PR.texto !== t0 || !promptsFresco()) { promptsDescartarPorMudanca(); toast('O prompt estava desatualizado e foi descartado: gere de novo antes de copiar.'); return null; }
+  return t0;
+}
+async function promptsGerar() {
+  promptsLerTema();
+  let c = await promptsConferirBanco();
+  if (c.estado === 'divergiu') { await adotarDoBanco(); c = await promptsConferirBanco(); }
+  if (c.estado === 'leitura') { anunciar(PR_MSG_NAO_CONFERIDO); toast(PR_MSG_NAO_CONFERIDO); return; }
+  if (c.estado === 'divergiu') { PR.texto = null; PR.gerada = null; PR.aviso = PR_MSG_OUTRA_ABA; renderPrompts(); anunciar(PR.aviso); return; }
+  promptsLerTema();
+  const r = P.prompts.gerar(ST, DATA, PR.config, new Date());   // síncrono a partir daqui: a revisão conferida é a do estado lido
+  PR.texto = r.texto; PR.gerada = { config: { ...PR.config } }; PR.aviso = ''; PR.rev = c.rev; renderPrompts();
+  const pv = $('#pr-previa'); if (pv) pv.focus();
+  anunciar(`Prompt gerado com ${r.caracteres} caracteres. Leia antes de copiar.`);
+}
+/** Copia só o texto conferido. A área de transferência é pedida dentro do clique, com o texto como promessa, porque o Safari
+    perde a ativação do usuário ao atravessar a leitura assíncrona do banco; se a conferência falha, a promessa é rejeitada e
+    nada chega à área de transferência. Sem isso, writeText e, por fim, a caixa de contingência, sempre com o texto conferido. */
+async function promptsCopiar(b) {
+  if (PR.texto === null) return;
+  let entregar, recusar;
+  const promessa = new Promise((ok, no) => { entregar = ok; recusar = no; });
+  promessa.catch(() => {});
+  let escrita = null;
+  try {
+    if (navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined') escrita = navigator.clipboard.write([new ClipboardItem({ 'text/plain': promessa })]);
+  } catch (e) { escrita = null; }
+  if (escrita) escrita.catch(() => {});
+  const t = await promptsVerificar();
+  if (t === null) { recusar(new Error('prompt não conferido')); return; }
+  entregar(new Blob([t], { type: 'text/plain' }));
+  if (escrita) {
+    try { await Promise.race([escrita, new Promise((_, no) => setTimeout(() => no(new Error('tempo esgotado')), 4000))]); toast('Copiado! Agora é só colar.'); return; }
+    catch (e) { /* cai para writeText e, se preciso, para a caixa de contingência */ }
+  }
+  await copy(t, b);
+}
+async function promptsBaixar() {
+  const t = await promptsVerificar();
+  if (t !== null) { baixar(`palacio-ingles-prompt-${PR.config.modalidade || 'revisao'}-${today()}.txt`, t, 'text/plain;charset=utf-8'); toast('Arquivo baixado.'); }
 }
 function promptsAcao(act, b) {
-  if (act === 'pr-gerar') {
-    promptsLerTema();
-    const r = P.prompts.gerar(ST, DATA, PR.config, new Date());
-    PR.texto = r.texto; PR.gerada = { config: { ...PR.config } }; PR.aviso = ''; renderPrompts();
-    const pv = $('#pr-previa'); if (pv) pv.focus();
-    anunciar(`Prompt gerado com ${r.caracteres} caracteres. Leia antes de copiar.`);
-  } else if (act === 'pr-copiar') { const t = promptsPrevia(); if (t) copy(t, b); }
-  else if (act === 'pr-baixar') { const t = promptsPrevia(); if (t) { baixar(`palacio-ingles-prompt-${PR.config.modalidade || 'revisao'}-${today()}.txt`, t, 'text/plain;charset=utf-8'); toast('Arquivo baixado.'); } }
+  if (act === 'pr-gerar') promptsGerar();
+  else if (act === 'pr-copiar') promptsCopiar(b);
+  else if (act === 'pr-baixar') promptsBaixar();
 }
 
 /* ---------- sala do palácio (desenho por ambiente) ---------- */

@@ -22,12 +22,27 @@ estático: o texto muda com o progresso.
 | `prompts-tela.js` | só marcação HTML da seção; `app.js` apenas liga a tela (rota `#prompts`) |
 
 **Evidências e sinais** (o que cada coisa quer dizer). Cada questão guarda a **sequência cronológica** dos seus
-resultados (`e` erro ou pulo, `i` acerto independente, `a` acerto assistido). Ordem: instante do evento; **empate pelo
-id natural** (`e2` antes de `e10`); por fim a posição no array. Assim a ordem do array importado não muda o resultado.
+resultados (`e` erro ou pulo, `i` acerto independente, `a` acerto assistido) em ordem de **instante do evento**.
+**O id identifica o evento; não prova cronologia** (2ª auditoria, P1-01): a migração dá ids novos (`e13`, `e14`, maiores
+que todos os existentes) aos eventos antigos sem id, e isso nada diz sobre quando eles ocorreram. Por isso:
+1. o **instante** é a referência primária; a ordem do array importado não muda o resultado quando os instantes diferem;
+2. no **mesmo instante**, a ordem do array só vale quando ele e os ids **concordam** (todos com id natural, crescente ao
+   longo do array: duas fontes independentes dizendo o mesmo). Se discordam (o caso do Codex: 2 erros legados sem id,
+   que receberam `e13` e `e14`, listados **antes** de acertos `e9`..`e12`), ou se algum evento do grupo ainda não tem id
+   natural, a ordem é **desconhecida**: o id migrado não é prova de recência, e o array, sozinho, não foi corroborado.
+   Um histórico antigo **sem nenhum id** em que a migração numerou tudo na ordem do array fica concordante: o array
+   é a única evidência registrada e é mantida (limite: não há como provar que o arquivo antigo estava em ordem);
+3. um grupo de mesmo instante com **um só tipo de resultado** (só erros, só acertos) não tem o que ordenar;
+4. um grupo de ordem desconhecida entra na sequência entre chaves (`{eeiiii}`), vira o sinal **`ordem_desconhecida`**
+   (peso 2) e aparece no prompt como `[ordem desconhecida: erro ×2, acerto independente ×4]`, com a leitura "não indica
+   recuperação nem dificuldade recente". **Nunca** é lido como recorrente, isolado nem recuperação; se o grupo ambíguo
+   não é o último, o que vem depois dele continua legível (recuperação ou erro certos).
+Nenhum id, instante ou campo do evento é alterado (a leitura é pura), o formato salvo não mudou e nenhuma migração nova
+foi criada: exportar e importar de novo dá a mesma trajetória, o mesmo texto e a mesma prioridade (idempotente).
 - Pelo resultado **mais recente** da questão: último = erro → **recorrente** (2 ou mais erros no histórico) ou **isolado**
   (1 erro); último = acerto com erros antes → **recuperação independente** (houve acerto independente depois do último
   erro) ou **recuperação assistida** (só acertos com ajuda depois dele). Duas questões com os mesmos totais, em ordem
-  oposta (2 erros e depois 4 acertos independentes × 4 acertos independentes e depois 2 erros), geram prompts e
+  conhecida oposta (2 erros e depois 4 acertos independentes × 4 acertos independentes e depois 2 erros), geram prompts e
   prioridades **diferentes**: o texto mostra a trajetória (`erro ×2 → acerto independente ×4`) e como lê-la.
 - **Recuperação não é domínio**: a recuperação recente só pesa menos que a dificuldade recente. Não existe sinal de
   "contradição": haver erros e acertos, por si, **não aumenta a prioridade**.
@@ -90,6 +105,35 @@ prévia, o que cobre qualquer outra mudança nas evidências (estudo, revisão) 
 inválida **nunca** é copiada nem baixada: é preciso gerar de novo. Mudar uma opção descarta a prévia sem aviso.
 Mesmo com o foco em um campo preenchido (redesenho adiado) a prévia velha sai da tela.
 
+**Prévia e abas (2ª auditoria, P1-02).** Uma aba pode ficar para trás sem receber aviso (BroadcastChannel e
+`visibilitychange` só atualizam a tela; o aviso pode chegar tarde ou nunca). Por isso gerar, copiar e baixar **não
+dependem de aviso**: cada um faz uma **leitura transacional do banco** (`BANCO.ler`, a mesma leitura consistente da
+sincronização, sem redesenhar a persistência) e compara a revisão salva com a revisão que a aba tem (`REV_CONF`); a prévia
+guarda a revisão de onde saiu (`PR.rev`). Além disso o texto é gerado de novo e comparado (camada 2 acima).
+- **Divergiu** (outra aba confirmou importação, reset ou restauração): a prévia é descartada e roda o fluxo normal
+  de sincronização (`adotarDoBanco`); se a aba tem alterações pendentes e não pode adotar, a prévia é descartada do mesmo jeito.
+  Nada velho é copiado, baixado ou mostrado na caixa de contingência. Gerar com a aba atrasada sincroniza antes.
+- **Falha de leitura:** nada é entregue e nenhum prompt é gerado; a prévia existente **não** é descartada (nada indica que
+  esteja errada) e a pessoa é avisada.
+- **Mudança externa abortada** (importação que falhou ou foi recusada): nenhuma revisão mudou, a prévia continua valendo.
+- **Concorrência na própria conferência:** depois da leitura assíncrona, a ação só segue se a prévia ainda é a mesma
+  (`PR.texto`), a revisão lida ainda é a da aba e o texto ainda sai igual do progresso em memória; se um aviso fez a aba
+  adotar o progresso novo durante a conferência, a entrega é cancelada. Duas ações simultâneas entregam o mesmo texto
+  conferido ou nenhum.
+- **Área de transferência:** o Safari perde a ativação do usuário ao atravessar a leitura assíncrona. Por isso `copiar`
+  chama `navigator.clipboard.write` **dentro do clique** com um `ClipboardItem` cujo texto é uma promessa; a promessa é
+  resolvida com o texto conferido ou rejeitada (nada chega à área de transferência). Sem `ClipboardItem`, ou se `write`
+  for recusado, usa `writeText` e, por fim, a caixa de contingência, sempre com o texto conferido. O download (âncora com
+  `blob:`) não depende dessa ativação.
+- **Garantias:** o conteúdo entregue é o texto gerado do progresso em memória que, no instante da leitura, tinha a mesma
+  revisão do banco. A geração e o compartilhamento só leem: não gravam eventos nem tocam o FSRS; o motor de prompts
+  continua uma função pura.
+- **Janela residual (não eliminável):** entre o fim da leitura e a entrega (microtarefas) outra aba ainda pode confirmar
+  uma troca; o IndexedDB não oferece ligar a leitura à entrega na área de transferência. Nesse caso o texto conferido (que
+  era o salvo no momento da leitura) é entregue, **não há como revogar o que já foi copiado ou baixado**, e a ação seguinte
+  é barrada. Há um teste que reproduz essa janela. Uma aba que nunca adota o progresso (alterações pendentes, bloqueio por
+  conflito) também só tem a prévia descartada, sem sincronizar.
+
 **Interface:** seção `#prompts` (modalidade, configuração, recomendação com o porquê, geração, prévia legível,
 copiar e baixar `.txt`). Copiar usa a contingência já existente: se o clipboard falha, aparece uma caixa de texto
 selecionável; a prévia também é selecionável. Teclado, rótulos, tema claro/escuro e celular cobertos por teste.
@@ -108,3 +152,5 @@ selecionável; a prévia também é selecionável. Teclado, rótulos, tema claro
 - O prompt não é testado contra IAs reais (sem API, por restrição): os testes verificam o conteúdo do texto, não a
   qualidade da resposta de uma IA.
 - Dívida P2 de overflow de inteiros nos ids de evento permanece, sem dependência direta desta fase.
+- Ordem desconhecida é uma **perda de informação aceita**: o texto diz isso em vez de inventar uma trajetória. Só
+  acontece com eventos de mesmo instante exato e resultados diferentes cuja ordem o arquivo não sustenta.

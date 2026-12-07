@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from conftest import MOTOR  # a leitura real do clipboard só é possível no Chromium
+from conftest import MOTOR, negar_clipboard  # a leitura real do clipboard só é possível no Chromium
 
 MODALIDADES = {'revisao': 'Revisão de dificuldades', 'conversacao': 'Conversação guiada', 'avaliacao': 'Avaliação de conhecimento',
                'palacio': 'Palácio da Memória', 'plano': 'Plano de estudo', 'tutor': 'Tutor adaptativo'}
@@ -100,7 +100,7 @@ def test_copiar_usa_o_clipboard_ou_a_contingencia_e_o_texto_e_o_mesmo(pagina):
     pg, p = abrir(pagina, estado=COM_ERROS)
     t = gerar(p)
     # contingência real do app: com a escrita recusada, aparece a caixa de texto com o mesmo conteúdo
-    p.evaluate("() => { navigator.clipboard.writeText = () => Promise.reject(new Error('sem clipboard')); }")
+    negar_clipboard(p)
     p.click('[data-act=pr-copiar]')
     p.wait_for_selector('.copybox')
     assert p.input_value('.copybox') == t

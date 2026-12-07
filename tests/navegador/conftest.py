@@ -68,6 +68,27 @@ LER_AREA = """() => Promise.race([navigator.clipboard.readText(),
     new Promise((_, no) => setTimeout(() => no(new Error('leitura da área de transferência indisponível')), 3000))])"""
 
 
+ESPIAR_AREA = """() => {
+  window.__copiou = [];
+  navigator.clipboard.writeText = t => { window.__copiou.push(t); return Promise.resolve(); };
+  navigator.clipboard.write = async itens => { for (const it of itens) { const b = await it.getType('text/plain'); window.__copiou.push(await b.text()); } };
+}"""
+NEGAR_AREA = """() => {
+  navigator.clipboard.writeText = () => Promise.reject(new Error('sem clipboard'));
+  navigator.clipboard.write = () => Promise.reject(new Error('sem clipboard'));
+}"""
+
+
+def espiar_clipboard(p):
+    """Registra em window.__copiou o texto que o app ENTREGA à área de transferência (por write com ClipboardItem ou por writeText)."""
+    p.evaluate(ESPIAR_AREA)
+
+
+def negar_clipboard(p):
+    """Recusa toda escrita na área de transferência: o app deve cair na caixa de contingência (.copybox)."""
+    p.evaluate(NEGAR_AREA)
+
+
 def texto_exportado(p, botao='[data-act=export]'):
     """Clica em exportar e devolve o texto exportado. Se o navegador deixa ler o que o app acabou de
     copiar (Chromium; no Firefox a leitura espera um clique em "Colar" e no WebKit é negada, por isso
