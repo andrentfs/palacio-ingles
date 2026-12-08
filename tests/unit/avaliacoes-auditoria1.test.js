@@ -292,3 +292,145 @@ test('P2-05: o prompt informa campos, enumerações e todos os limites do import
   assert.match(t, /nível, nota/i); assert.match(t, /\\n/); assert.match(t, /HTML/);
   assert.ok(t.length <= prompts.MAX_CARACTERES);
 });
+
+// ================================================================ P2-05 — retornos montados SÓ com o que o prompt informa (as seis modalidades)
+/** Lê do TEXTO do prompt os limites que a IA recebe (nunca das constantes do validador) e monta retornos com eles. */
+function contratoDoTexto(t) {
+  const n = (re, nome) => { const m = re.exec(t); assert.ok(m, `o prompt não informa: ${nome}`); return Number(m[1]); };
+  return {
+    aulas: n(/aulas \(1 a (\d+), sem repetir\)/, 'aulas'), motivo: n(/sessao\.motivoInterrupcao \(até (\d+)\)/, 'motivo'),
+    exercicios: n(/exercicios \(até (\d+)\)/, 'exercicios'), enunciado: n(/enunciado \(até (\d+)\)/, 'enunciado'), resposta: n(/resposta \(até (\d+)\)/, 'resposta'), evidencia: n(/evidencia \(até (\d+)\)/, 'evidencia'),
+    dificuldades: n(/dificuldades \(até (\d+)\)/, 'dificuldades'), recuperacoes: n(/recuperacoes \(até (\d+)\)/, 'recuperacoes'), descricao: n(/descricao até (\d+)/, 'descricao'),
+    resumo: n(/resumo até (\d+)/, 'resumo'), recomendacoes: n(/recomendacoes: até (\d+) de/, 'recomendacoes'), recomendacao: n(/recomendacoes: até \d+ de até (\d+)/, 'recomendacao'), entrada: n(/menos de (\d+) caracteres/, 'entrada'),
+    resultados: /resultado ([a-z_|]+) \(/.exec(t)[1].split('|'), tipos: /tipo \(([a-z_|]+)\)/.exec(t)[1].split('|'),
+  };
+}
+const TXT = (c, n) => 'á'.repeat(n);
+function retornoDoPrompt(c, texto, modalidade, aulas, forma) {
+  const sess = { id: ID, modalidade, estado: forma === 'interrompida' ? 'interrompida' : 'concluida', aulas };
+  if (forma === 'interrompida') sess.motivoInterrupcao = TXT(c, c.motivo);
+  if (forma !== 'minimo') sess.encerradaEm = '2026-12-07T14:30:00Z';
+  const d = { schema: 'palacio/avaliacao-ia', versao: 1, sessao: sess, exercicios: [] };
+  const plano = modalidade === 'plano';
+  if (!plano && forma !== 'sem_exercicios') {
+    const q = CURSO.aulas.find(a => a.id === aulas[0]).exercicios[0].id;
+    const nEx = forma === 'limites' || forma === 'acima' ? c.exercicios : forma === 'minimo' ? 1 : 3;
+    d.exercicios = Array.from({ length: nEx }, (_, i) => ({ ordem: i + 1, aula: aulas[i % aulas.length], resultado: c.resultados[i % c.resultados.length] }));
+    if (forma !== 'minimo') Object.assign(d.exercicios[0], { questao: q, tipo: c.tipos[0], enunciado: TXT(c, forma === 'limites' ? c.enunciado : 20), resposta: TXT(c, forma === 'limites' ? c.resposta : 20), evidencia: TXT(c, forma === 'limites' ? c.evidencia : 20) });
+  }
+  if (forma === 'limites' || forma === 'completo' || forma === 'interrompida') {
+    const m = forma === 'limites';
+    d.dificuldades = Array.from({ length: m ? c.dificuldades : 1 }, () => ({ aula: aulas[0], descricao: TXT(c, m ? c.descricao : 30) }));
+    d.recuperacoes = Array.from({ length: m ? c.recuperacoes : 1 }, () => ({ aula: aulas[0], descricao: TXT(c, m ? c.descricao : 30) }));
+    d.resumo = (TXT(c, 100) + '\n').repeat(m ? 7 : 1) + (m ? 'á'.repeat(c.resumo - 7 * 101 - 0) : 'Resumo.');
+    d.resumo = m ? d.resumo.slice(0, c.resumo) : 'Resumo.\nSegunda linha.';
+    if (m) d.resumo = d.resumo.replace(/\n$/, 'á');
+    d.recomendacoes = Array.from({ length: m ? c.recomendacoes : 1 }, () => TXT(c, m ? c.recomendacao : 30));
+  }
+  if (forma === 'acima') { d.exercicios = d.exercicios.length ? d.exercicios : [{ ordem: 1, aula: aulas[0], resultado: 'erro' }]; d.exercicios[0].resposta = TXT(c, c.resposta + 1); }
+  void texto; return d;
+}
+test('P2-05: retornos montados só com o contrato que o prompt informa passam (mínimo, completo, nos limites, interrompida, sem exercícios) e o que passa dos limites é recusado — nas seis modalidades', () => {
+  let casos = 0;
+  for (const modalidade of A.MODALIDADES) {
+    for (const reducao of [false, true]) {
+      const e = reducao ? (() => { const x = estado.vazio(); for (const a of CURSO.aulas.slice(0, 30)) { x.aulas[a.id] = { viu: true, pratica: true, status: 'concluido', data: '2026-11-25', voz: { 0: 80 }, frase: 'She work every day. '.repeat(30), veredito: 'incorreta' }; } return x; })() : comAula();
+      const r = prompts.gerar(e, CURSO, { modalidade, duracao: reducao ? 30 : 10, retorno: true }, new Date(AGORA), { sessaoId: ID });
+      if (reducao) assert.ok(r.recomendacao.reducao.length > 0, `${modalidade}: redução máxima exercitada`);
+      assert.ok(r.caracteres <= prompts.MAX_CARACTERES);
+      const c = contratoDoTexto(r.texto);
+      const ex = JSON.parse(r.texto.split('\n').find(x => x.startsWith('{"schema"')));
+      const aulas = ex.sessao.aulas;
+      for (const forma of ['minimo', 'completo', 'limites', 'interrompida', 'sem_exercicios']) {
+        const d = retornoDoPrompt(c, r.texto, modalidade, aulas, forma);
+        const bruto = JSON.stringify(d);
+        assert.ok(bruto.length < c.entrada, `${modalidade}/${forma}: ${bruto.length} cabe nos ${c.entrada} do prompt`);
+        const ext = A.extrairJson(bruto); assert.equal(ext.ok, true, `${modalidade}/${forma}: ${ext.erro}`);
+        const v = A.validar(ext.valor, { curso: CURSO, agora: AGORA });
+        assert.equal(v.ok, true, `${modalidade}/${forma} (redução=${reducao}): ${(v.erros || []).join('; ')}`);
+        const inc = A.incorporar(comAula(), v, AGORA);
+        assert.equal(inc.resultado, 'nova', `${modalidade}/${forma}`);
+        assert.deepEqual(A.problemas(inc.estado), [], `${modalidade}/${forma}`);
+        casos++;
+      }
+      // acima de qualquer limite informado: recusa explícita (nada é cortado)
+      const acima = retornoDoPrompt(c, r.texto, modalidade, aulas, 'acima');
+      if (modalidade !== 'plano') { const v = A.validar(JSON.parse(JSON.stringify(acima)), { curso: CURSO, agora: AGORA }); assert.equal(v.ok, false, `${modalidade}: acima do limite`); assert.match(v.erros.join(' '), /limite/); }
+      const mais = JSON.parse(JSON.stringify(retornoDoPrompt(c, r.texto, modalidade, aulas, 'completo'))); mais.recomendacoes = Array(c.recomendacoes + 1).fill('a');
+      assert.equal(A.validar(mais, { curso: CURSO, agora: AGORA }).ok, false);
+      const mais2 = JSON.parse(JSON.stringify(retornoDoPrompt(c, r.texto, modalidade, aulas, 'completo'))); mais2.dificuldades = Array(c.dificuldades + 1).fill({ aula: aulas[0], descricao: 'a' });
+      assert.equal(A.validar(mais2, { curso: CURSO, agora: AGORA }).ok, false);
+      casos++;
+    }
+  }
+  assert.equal(casos, 6 * 2 * 6);
+});
+test('P2-05: o contrato do prompt e o validador não divergem (cada limite do prompt é exatamente o do validador)', () => {
+  const r = prompts.gerar(comAula(), CURSO, { modalidade: 'revisao', duracao: 10 }, new Date(AGORA), { sessaoId: ID });
+  const c = contratoDoTexto(r.texto), L = A.LIMITES;
+  assert.deepEqual({ ...c, resultados: undefined, tipos: undefined }, { aulas: L.aulas, motivo: L.motivo, exercicios: L.exercicios, enunciado: L.enunciado, resposta: L.resposta, evidencia: L.evidencia, dificuldades: L.dificuldades, recuperacoes: L.recuperacoes, descricao: L.descricao, resumo: L.resumo, recomendacoes: L.recomendacoes, recomendacao: L.recomendacao, entrada: L.entrada, resultados: undefined, tipos: undefined });
+  assert.deepEqual(c.resultados, A.RESULTADOS); assert.deepEqual(c.tipos, A.TIPOS);
+  // o limite informado é o de fato: um a mais é recusado, exatamente no limite passa
+  for (const [campo, aplica] of [['resposta', (o, n) => { o.exercicios[0].resposta = 'a'.repeat(n); }], ['evidencia', (o, n) => { o.exercicios[0].evidencia = 'a'.repeat(n); }], ['enunciado', (o, n) => { o.exercicios[0].enunciado = 'a'.repeat(n); }], ['resumo', (o, n) => { o.resumo = 'a'.repeat(n); }], ['motivo', (o, n) => { o.sessao.motivoInterrupcao = 'a'.repeat(n); }]]) {
+    const ok = base(); aplica(ok, c[campo]); assert.equal(val(ok).ok, true, `${campo} no limite`);
+    const mais = base(); aplica(mais, c[campo] + 1); assert.equal(val(mais).ok, false, `${campo} acima do limite`);
+  }
+});
+
+// ================================================================ P2-01 — ciclo completo perto dos máximos (inclusive Unicode)
+test('P2-01: extração → validação → normalização → prévia → persistência → recarga → exportação → reimportação, perto dos máximos', () => {
+  for (const [nome, ch] of [['ASCII', 'abcdefgh '], ['acentos', 'çãéíõ '], ['emoji', '😀a'], ['aspas e barra', '"\\a'], ['CJK', '日本語 ']]) {
+    for (const tam of [0.5, 0.8, 1]) {
+      const o = maximo({ resposta: ch }); 
+      const cortar = s => { const m = Math.floor(s.length * tam); let t = s.slice(0, m); if (/[\ud800-\udbff]$/.test(t)) t = t.slice(0, -1); return t.replace(/ +$/, '') || 'a'; };
+      o.exercicios.forEach(x => { x.enunciado = cortar(x.enunciado); x.resposta = cortar(x.resposta); x.evidencia = cortar(x.evidencia); });
+      const bruto = JSON.stringify(o, null, tam === 1 ? 0 : 2);
+      const ex = A.extrairJson(bruto);
+      if (!ex.ok) { assert.match(ex.erro, /limite/, `${nome}/${tam}`); continue; }       // recusa explícita e antecipada, nunca a meio do caminho
+      const v = val(ex.valor);
+      if (!v.ok) { assert.match(v.erros.join(' '), /limite|ocupa/, `${nome}/${tam}`); continue; }
+      const inc = A.incorporar(comAula(), v, AGORA);
+      assert.equal(inc.resultado, 'nova', `${nome}/${tam}: prévia válida não pode ser recusada na persistência`);
+      assert.ok(A.tamanhoDoRegistro(inc.registro) <= A.LIMITES.registro);
+      // recarga (JSON do banco) e exportação/reimportação do progresso
+      const recarregado = JSON.parse(JSON.stringify(inc.estado));
+      assert.deepEqual(estado.validarCompleto(recarregado), [], `${nome}/${tam}: recarga`);
+      const exportado = JSON.stringify(recarregado, null, 1);
+      const migrado = estado.migrar(JSON.parse(exportado), {}, AGORA).estado;
+      const s = estado.sanear(migrado);
+      assert.deepEqual(s.problemas, [], `${nome}/${tam}: reimportação`);
+      assert.deepEqual(s.estado.avaliacoes.sessoes[ID], inc.registro, `${nome}/${tam}: nada mudou no ciclo`);
+      assert.equal(A.incorporar(s.estado, v, '2027-01-01T00:00:00.000Z').resultado, 'duplicada');
+    }
+  }
+});
+test('P2-01: o caso medido pela auditoria (≈ 52,7 mil de entrada → ≈ 58 mil normalizados) agora cabe', () => {
+  const o = base(); o.totaisDeclarados = undefined; o.dificuldades = []; o.recuperacoes = [];
+  o.exercicios = Array.from({ length: 60 }, (_, i) => ({ ordem: i + 1, aula: 2, resultado: 'erro', enunciado: 'e'.repeat(200), resposta: 'r'.repeat(160), evidencia: 'v'.repeat(240) }));
+  const bruto = JSON.stringify(o, null, 2);
+  const v = val(A.extrairJson(bruto).valor); assert.equal(v.ok, true, (v.erros || []).join('|'));
+  const inc = A.incorporar(comAula(), v, AGORA);
+  assert.equal(inc.resultado, 'nova'); assert.ok(A.tamanhoDoRegistro(inc.registro) > 40000, 'o registro normalizado passa dos 40 mil antigos');
+});
+test('P2-01: coleção cheia (200 sessões) e limite de tamanho da coleção são explícitos', () => {
+  let e = comAula();
+  for (let i = 0; i < A.LIMITES.sessoesGuardadas; i++) {
+    const id = `ia-limite${String(i).padStart(6, '0')}`;
+    const r = A.incorporar(e, val(base({ sessao: { ...base().sessao, id } })), AGORA); assert.equal(r.resultado, 'nova'); e = r.estado;
+  }
+  assert.deepEqual(estado.validarCompleto(e), []);
+  const r = A.incorporar(e, val(base()), AGORA); assert.equal(r.resultado, 'limite'); assert.equal(r.motivo, 'quantidade');
+  // por tamanho: registros grandes até a coleção não comportar mais um
+  let g = comAula(), n = 0, ultimo;
+  for (; n < 200; n++) {
+    const o = maximo({ resposta: 'abcdefgh ' }); o.sessao.id = `ia-grande${String(n).padStart(6, '0')}`;
+    const v = val(o); assert.equal(v.ok, true, (v.erros || []).join('|'));
+    ultimo = A.incorporar(g, v, AGORA);
+    if (ultimo.resultado !== 'nova') break;
+    g = ultimo.estado;
+  }
+  assert.equal(ultimo.resultado, 'limite'); assert.equal(ultimo.motivo, 'tamanho');
+  assert.ok(n >= 20 && n < 200, `${n} registros grandes cabem`);
+  assert.deepEqual(estado.validarCompleto(g), [], 'a coleção que cabe é válida por inteiro');
+  assert.ok(JSON.stringify(g.avaliacoes.sessoes).length <= A.LIMITES.colecao);
+});

@@ -66,16 +66,44 @@ em silêncio), lixo depois do JSON, controle dentro de texto e aninhamento acima
 (o resumo legível) é ignorado. Zero blocos, mais de um, bloco de outra linguagem ou cerca sem fechar são **recusados**: nunca se
 adivinha qual JSON usar. Entrada máxima: 60.000 caracteres (arquivo: 120 KB).
 
+#### 3.1 Política única de limites (1ª auditoria, P2-01)
+Todas as unidades são **unidades de código UTF-16** (`String.length`; um emoji conta 2), não bytes. Nenhum texto é cortado:
+acima do limite, recusa explícita. Os limites vivem em `avaliacoes.LIMITES` e **o prompt os lê dali** (não há cópia).
+
+| Limite | Valor | Para quê / por quê |
+|---|---|---|
+| `entrada` | 60.000 | texto colado ou arquivo, medido antes de ler (proteção contra entrada gigante) |
+| `aulas`, `exercicios`, `dificuldades`, `recuperacoes`, `recomendacoes` | 10, 60, 20, 20, 8 | itens por lista (o que cabe numa sessão de 5 a 30 minutos) |
+| `enunciado`, `resposta`, `evidencia`, `descricao`, `recomendacao`, `motivo`, `resumo` | 200, 160, 240, 200, 200, 200, 800 | caracteres por texto |
+| `registro` | **90.000** | JSON do registro **normalizado** que vai ao progresso. A normalização expande a entrada (campos ausentes viram `null`, avisos derivados, totais): a auditoria mediu 52.768 → 58.020. A margem de 30 mil sobre a entrada cobre o pior caso calculado (~4,5 mil de chaves nulas + ~0,6 mil nas observações + ~11 mil de avisos + ~0,5 mil de moldura) |
+| `colecao` | **3.000.000** | JSON de `avaliacoes.sessoes` inteiro; abaixo do aviso de 5 milhões do progresso (ADR 0010) |
+| `sessoesGuardadas` | 200 | quantidade (acima: `limite`, motivo `quantidade`; por tamanho: motivo `tamanho`) |
+| `avisos` / `aviso` | 100 / 300 | forma dos avisos guardados |
+
+O limite de **registro é conferido dentro de `validar`**, com a mesma função que a persistência usa (`tamanhoDoRegistro(montarRegistro(...))`):
+o que chega à prévia sempre cabe no que será guardado; uma prévia válida nunca é recusada depois por um limite estrutural
+detectável (só por estado novo, como outra aba, duplicidade ou coleção cheia, e isso é sempre dito).
+
+#### 3.2 Espaços, CR e quebras de linha (P2-02)
+Nada é normalizado em silêncio. Só o **espaço comum (U+0020) nas pontas** é aparado (documentado). **CR (U+000D) é sempre
+recusado**, sozinho ou em CRLF, em qualquer campo (o contrato usa só `\n`). **LF só no resumo**, e só no **meio**: LF no começo
+ou no fim do resumo é recusado, não aparado. Tabulação, outros controles, separadores de linha/parágrafo Unicode e texto
+invisível são recusados, **inclusive nas pontas**. O JSON inteiro pode ter CRLF **fora** dos textos (arquivo de Windows).
+
 ### 4. Identidade da sessão, duplicidade e conflito
 - **Id opaco** `ia-<12 [a-z0-9]>`, sorteado por `crypto.getRandomValues` **fora** do motor puro (em `app.js`, no clique de
   "Gerar prompt") e injetado em `prompts.gerar(estado, curso, config, agora, { sessaoId })`. O motor continua puro e
   determinístico: **mesmo id, mesmo texto**; ids diferentes diferem só no id. O id **não** contém dado pessoal, id de evento,
   aparelho nem o JSON do progresso, e fica guardado com a prévia, para a conferência de prévia velha da F2 gerar o mesmo texto.
 - **Gerar o prompt não registra nada.** Uma sessão só passa a existir quando a pessoa importa um retorno e confirma.
-- Comparação: o conteúdo normalizado vira uma **forma canônica** (chaves ordenadas), independente da ordem das chaves e dos
-  espaços do JSON recebido. Mesmo id + mesma forma = **duplicada** (nada muda, nada é contado de novo). Mesmo id + forma
-  diferente = **conflito explícito** (nada muda; a pessoa exclui a anterior e importa a nova, se quiser). Limite de 200
-  avaliações guardadas (acima: recusa explícita).
+- Comparação (P2-03): a **identidade** (`avaliacoes.identidade`) é a forma canônica (chaves ordenadas) de **todo o conteúdo
+  externo preservado**: os `dados` normalizados **e** os `totaisDeclarados` (`{}` ≡ ausente). Fica **fora** dela, de propósito:
+  o instante da importação, os avisos derivados, os totais derivados (decorrem dos exercícios), `origem`/`verificada`.
+  Independe da ordem das chaves e dos espaços. Mesmo id + mesma identidade = **duplicada** (nada muda, nada é contado de novo).
+  Mesmo id + identidade diferente, em qualquer campo isolado, = **conflito explícito** (nada muda; a pessoa exclui a anterior
+  e importa a nova, se quiser). Limites de quantidade e de tamanho da coleção: recusa explícita (`limite`).
+- **O id da sessão é uma identificação declarada, não autenticação nem prova de que a sessão aconteceu.** Quem colar um JSON
+  com um id válido (sorteado ou não pelo app) o terá aceito; o id só dá estabilidade (idempotência, conflito) e nunca confiança.
 
 ### 5. Persistência e concorrência (sem reimplementar a persistência do ADR 0010)
 - **Coleção própria dentro do estado v2**: `avaliacoes: { v: 1, sessoes: { [id]: registro } }`, separada dos eventos nativos.
@@ -86,10 +114,39 @@ adivinha qual JSON usar. Entrada máxima: 60.000 caracteres (arquivo: 120 KB).
   continuam abrindo. Um registro externo adulterado (por exemplo `verificada: true`, totais que não batem) vai para a
   **quarentena** existente sem perder o resto do progresso. Reimportar um progresso antigo (sem a coleção) substitui o estado
   inteiro como qualquer importação de progresso: o anterior fica como cópia, e as avaliações dele voltam com a restauração.
-- **`BANCO.atualizar(revEsperada, aplicar)`**: uma só transação `readwrite` (a mesma `transacao` genérica) que lê o principal,
+- **Validação completa do registro guardado (P1-01).** `problemasRegistro` não é mais uma conferência rasa: o registro é
+  **reconstruído como o documento que o originou** e passa pelas **mesmas regras da importação** (`validar`, em modo
+  estrutural, sem depender de o curso ainda ter a aula): campos obrigatórios e desconhecidos, tipos, limites, enumerações,
+  relações entre aulas/exercícios/dificuldades/recuperações, textos (CR, controle, marcação), campos de nível/nota/proficiência
+  proibidos. Exige também **forma exata** em cada nível (nenhum campo a mais ou a menos), chave da coleção = `id` do registro
+  = `id` da sessão, `importadaEm` ISO, `origem`/`verificada` fixos, totais iguais aos derivados, `totaisDeclarados` iguais ao
+  que a importação normalizaria, avisos (lista de textos curtos, de uma linha, sem marcação; só a forma, porque dependem do
+  relógio da importação) e o tamanho do registro. A forma guardada tem de ser **exatamente a normalizada**. Registro que falhe
+  vai para a **quarentena** existente (original preservado, inclusive chave `__proto__`, guardada por `defineProperty`), e o resto
+  (aulas, FSRS, eventos, avaliações válidas) continua. Vale na carga do IndexedDB, na importação de progresso e na restauração
+  de cópia (`validarCompleto`/`sanear`). **Defesa em profundidade:** a tela de avaliações escapa **todo** valor dinâmico,
+  inclusive os "numéricos", e não presume a forma do registro; a validação não é a única defesa contra XSS.
+- **`BANCO.atualizar(revEsperada, aplicar, inicial)`**: uma só transação `readwrite` (a mesma `transacao` genérica) que lê o principal,
   confere a revisão como `gravar`, chama a função **pura e síncrona** `aplicar(estadoSalvo)` e grava `rev + 1`. A decisão
   (nova, duplicada, conflito, limite) é tomada **sobre o que está salvo**, dentro da transação, e o estado resultante é
   validado por `validarCompleto` antes de gravar; qualquer falha aborta tudo (**sem escrita parcial**).
+- **Primeira importação numa instalação limpa (P1-02).** Sem registro principal (nada foi salvo ainda), `atualizar` parte de
+  `inicial` (o estado vazio desta aba) na **revisão 0** e grava a revisão 1 **na mesma transação**: a inicialização é atômica,
+  conferida por revisão (duas abas disputando a primeira gravação não se sobrescrevem: a perdedora recebe conflito, adota o
+  que está salvo e pede nova confirmação), idempotente (importar de novo o mesmo conteúdo não grava) e **só acontece ao
+  importar**: gerar um prompt nunca grava progresso, e nenhum cartão FSRS nasce.
+- **Revisão em memória só avança (investigação de concorrência).** `adotarDoBanco` não passa pela fila; quando a conclusão
+  de uma gravação desta aba é entregue **depois** de uma revisão mais nova ter sido adotada (outra aba gravou entre o commit e
+  a continuação), aplicar o resultado antigo fazia `REV_CONF` **regredir** (a próxima gravação daria conflito e bloquearia a
+  aba) e **ressuscitava** avaliações apagadas pela outra aba. **Reproduzido** com entrega atrasada da conclusão da transação
+  (o commit já é durável; só o evento chega tarde, o que o IndexedDB permite) em três entrelaçamentos: outra aba exclui, outra
+  aba apaga tudo (substitui), outra aba importa outra avaliação. Correção: `confirmarRevisao(rev)` só avança; se uma revisão igual
+  ou mais nova já foi adotada, o estado em memória (que já veio do banco e já inclui esta gravação) **não** é sobrescrito. Vale
+  para importar/excluir (`avGravar`), a gravação normal (`gravarAgora`), a troca (`substituirProgresso`) e a restauração.
+  **Limite honesto:** o atraso é simulado por teste (um navegador real raramente o produz, porque a continuação roda logo
+  após `oncomplete`), e a janela entre a leitura de `adotarDoBanco` e a sua aplicação continua existindo (a integridade vem da
+  revisão conferida dentro da transação, não do aviso entre abas). Alterações locais durante uma importação pendente são
+  serializadas na mesma fila e não geram conflito (teste).
 - **Fluxo da tela** (`#avaliacoes`): entrada (texto ou arquivo) → validação → **prévia** → **confirmação explícita** →
   gravação. Editar o texto depois de conferir descarta a prévia (só se confirma o que foi conferido). Antes de gravar, a aba descarrega o que ainda não salvou; se não conseguir, **não importa**. Depois do commit, só
   a coleção `avaliacoes` é trocada na memória (o resto de `ST`, inclusive mudanças ainda não salvas, fica), a revisão da aba
@@ -121,16 +178,31 @@ Nova opção `retorno` (padrão **ligado**; checkbox na tela de Prompts; desliga
 Com o id injetado, entra a seção essencial `retorno`, **depois** do encerramento, que **sobrevive a toda redução de tamanho**
 (só o conteúdo secundário das aulas é reduzido): pede ao fim (1) o resumo legível e (2) **um** bloco ` ```json ` com o id exato;
 em sessão interrompida, **só o observado**; sem inventar exercícios, respostas, notas nem desempenho; no **plano**,
-`"exercicios":[]`; sem nível, nota ou proficiência; textos curtos sem HTML. **Contagem explícita de trocas** ("Troca N de M",
+`"exercicios":[]`; sem nível, nota ou proficiência; textos curtos sem HTML. **Contrato compacto (P2-05):** a seção traz os
+campos obrigatórios e opcionais, as enumerações (`resultado`, `tipo`), todos os limites (aulas, exercícios, ordem, enunciado,
+resposta, evidência, dificuldades, recuperações, resumo, recomendações, motivo de interrupção, tamanho do JSON), a regra de
+uma linha / `\n` só no resumo / nunca CR, a proibição de HTML, links, controles, texto invisível e de campos de nível, nota,
+score, CEFR ou proficiência. Tudo é **gerado das constantes de `avaliacoes`** (nenhum número duplicado) e há teste que lê os
+limites **do texto do prompt** e monta retornos nas seis modalidades (mínimo, completo, nos limites, acima, interrompida, sem
+exercícios, redução máxima). **Consequência de tamanho:** a seção cresceu (~2 mil caracteres) e **nunca é reduzida**; com o retorno
+ligado, a redução de conteúdo secundário começa mais cedo, e a primeira a sair continua sendo a linha de avaliações externas
+(declarada no próprio prompt: "avaliações de IA importadas omitidas"). Desligar o retorno devolve o espaço. **Contagem explícita de trocas** ("Troca N de M",
 M da duração configurada) em todas as modalidades menos o plano, preservando "uma pergunta de cada vez". Nas 945 combinações
-de configuração × 3 estados continuam valendo o limite de 7.000 caracteres e as instruções essenciais; o pedido de retorno
-só entra quando há id. O motor de prompts continua puro.
+de configuração × 3 estados (matriz da F2, sem id) continuam valendo o limite de 7.000 caracteres e as instruções essenciais; o pedido de retorno
+só entra quando há id. A matriz versionada **com retorno** (`prompts-combinacoes-retorno.test.js`) passa **sempre** o id: 945 ×
+4 estados (vazio, histórico, grande, com avaliações externas) × retorno ligado/desligado = **7.560 cenários internos**, em 7
+casos de teste (um por estado e três de apoio): limite, aulas do texto = foco final, id exato, exemplo de JSON validado pelo
+próprio validador, instruções essenciais, ausência do retorno quando desligado, redução efetiva da evidência externa,
+nenhuma mutação e determinismo. O motor de prompts continua puro.
 
 ### 8. Privacidade e limites pedagógicos
 - Tudo é local; nada é enviado. Nenhum dado pessoal em código, fixtures ou exemplos (só dados sintéticos). O prompt não leva
   o JSON do progresso, ids de evento, datas exatas nem metadados do aparelho: o único identificador é o id opaco da sessão.
-- O **progresso exportado agora inclui `avaliacoes`** (o texto que a IA devolveu e a pessoa importou). É dado da própria
-  pessoa, no arquivo dela; quem compartilha o arquivo de progresso compartilha também essas avaliações.
+- O **progresso exportado inclui `avaliacoes`** (o texto que a IA devolveu e a pessoa importou). As avaliações são
+  **separadas da evidência nativa** (não contam como resposta nem mexem em revisão) e **guardadas só neste navegador**, mas
+  **entram no arquivo de progresso**. Quem compartilha o arquivo ou o texto copiado compartilha respostas, frases, resumos e
+  essas avaliações (P2-06). A tela de avaliações e a de exportação (Revisão) dizem isso com texto próximo aos botões
+  (`role="note"`, ligado a eles por `aria-describedby`); nada é enviado automaticamente.
 - Limites: o app não verifica se a IA avaliou bem; não há como impedir que alguém cole uma avaliação inventada à mão (ela
   entra rotulada como externa e não verificada e pesa 1, só em aula já iniciada); o validador não detecta erro semântico
   (por exemplo, classificar como "erro" um acerto); a heurística de "texto com cara de instrução" é **só aviso** e não protege
