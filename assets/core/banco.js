@@ -159,21 +159,24 @@
       },
 
       /**
-       * Lê-modifica-grava numa só transação (F3, ADR 0012). `aplicar(estadoSalvo)` é uma função PURA e síncrona que recebe o
+       * Lê-modifica-grava numa só transação (F3, ADR 0012). Sem registro principal (instalação limpa, nada salvo ainda), a
+       * transação parte de `inicial` na revisão 0 e grava a revisão 1: a inicialização e a alteração são UMA transação
+       * (atômica, conferida por revisão: duas abas disputando a primeira gravação não se sobrescrevem; a perdedora recebe
+       * Conflito). Sem `inicial` e sem principal, recusa ('sem-principal'). Gerar um prompt nunca chama isto. `aplicar(estadoSalvo)` é uma função PURA e síncrona que recebe o
        * estado que está salvo AGORA e devolve {estado, resultado, ...} (ou só {resultado} para não gravar nada).
        * A transação confere `revEsperada` (a revisão que esta aba conhece) como em `gravar`: se outra aba gravou antes, nada é
        * escrito e o resultado é {motivo: 'conflito', revAtual}. Quem chama decide o que fazer (a importação NÃO bloqueia a aba:
        * adota o que está salvo e pede nova confirmação). Mesmo envelope, mesma revisão (rev + 1); não cria cópia nem toca no backup.
        */
-      atualizar(revEsperada, aplicar) {
+      atualizar(revEsperada, aplicar, inicial) {
         return transacao([PRINCIPAL], l => {
           const p = l[PRINCIPAL];
-          if (!p) throw new Recusa('sem-principal', 'não há progresso salvo');
-          if (p.formato !== FORMATO) throw new Recusa('formato', 'documento de outro formato');
-          if (p.rev !== revEsperada) throw new Conflito(p.rev);
-          const r = aplicar(p.estado) || {};
-          if (!r.estado || r.estado === p.estado) return { resultado: { ...r, estado: p.estado, rev: p.rev, gravou: false } };
-          return { gravar: { [PRINCIPAL]: envelope(r.estado, p.rev + 1) }, resultado: { ...r, rev: p.rev + 1, gravou: true } };
+          const rev = confere(p, revEsperada);                           // sem principal = revisão 0 (o mesmo critério de gravar/substituir)
+          const base = p ? p.estado : inicial;
+          if (!base) throw new Recusa('sem-principal', 'não há progresso salvo');
+          const r = aplicar(base) || {};
+          if (!r.estado || r.estado === base) return { resultado: { ...r, estado: base, rev, gravou: false } };
+          return { gravar: { [PRINCIPAL]: envelope(r.estado, rev + 1) }, resultado: { ...r, rev: rev + 1, gravou: true } };
         });
       },
 

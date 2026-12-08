@@ -178,6 +178,12 @@ const MSG_GRAVAR = {
 };
 
 /* Gravação: entra na fila; várias chamadas seguidas viram uma só gravação do estado mais recente. */
+/** Registra a revisão confirmada por uma gravação desta aba. Só avança: devolve false se uma revisão igual ou mais nova já
+    foi adotada (ver avGravar), caso em que o estado em memória não deve ser sobrescrito pelo resultado atrasado. */
+function confirmarRevisao(rev) {
+  if (REV_CONF >= rev) return false;
+  REV_CONF = rev; return true;
+}
 function save() {
   if (GRAVAR_BLOQUEADO || !BANCO) return Promise.resolve(false);
   SUJO = true;
@@ -191,9 +197,9 @@ async function gravarAgora() {
   SUJO = false;
   const r = await BANCO.gravar(ST, REV_CONF);
   if (r.ok) {
-    REV_CONF = r.resultado.rev;
+    confirmarRevisao(r.resultado.rev);
     aviso('gravar', '');
-    if (CANAL) CANAL.postMessage({ rev: REV_CONF, autor: BANCO.id });
+    if (CANAL) CANAL.postMessage({ rev: r.resultado.rev, autor: BANCO.id });
     const tam = JSON.stringify(ST).length;
     if (tam > P.banco.AVISO_TAMANHO) aviso('tamanho', 'O histórico de estudo já está bem grande. Baixe uma cópia de vez em quando para não depender só deste navegador.', [['download', 'Baixar o progresso']]);
     return true;
@@ -313,10 +319,11 @@ function substituirProgresso(novo, mensagemOk, motivo = 'importar', opcoes = {})
       else toast(`${MSG_GRAVAR[r.motivo] || MSG_GRAVAR.erro} Nada foi trocado.`);
       return false;
     }
-    REV_CONF = r.resultado.rev; TEM_BACKUP = true; SUJO = false;
+    TEM_BACKUP = true; SUJO = false;
     if (opcoes.legado) legadoAplicado(opcoes.legado);
-    ST = novo; EPOCA++; reiniciarRevisaoEmMemoria(); promptsInvalidar();
-    if (CANAL) CANAL.postMessage({ rev: REV_CONF, autor: BANCO.id });
+    // só avança (ver avGravar): se uma revisão mais nova já foi adotada, o estado em memória já veio do banco
+    if (confirmarRevisao(r.resultado.rev)) { ST = novo; EPOCA++; reiniciarRevisaoEmMemoria(); promptsInvalidar(); }
+    if (CANAL) CANAL.postMessage({ rev: r.resultado.rev, autor: BANCO.id });
     render(); toast(mensagemOk);
     return true;
   });
@@ -331,10 +338,12 @@ function restaurarBackup() {
       else toast(`${MSG_GRAVAR[r.motivo] || MSG_GRAVAR.erro} Nada foi trocado: o progresso atual e a cópia anterior continuam guardados.`);
       return false;
     }
-    REV_CONF = r.resultado.rev; SUJO = false;
-    ST = P.estado.sanear(P.estado.migrar(r.resultado.estado, DATA.legado, agoraIso()).estado).estado;
-    EPOCA++; reiniciarRevisaoEmMemoria(); promptsInvalidar();
-    if (CANAL) CANAL.postMessage({ rev: REV_CONF, autor: BANCO.id });
+    SUJO = false;
+    if (confirmarRevisao(r.resultado.rev)) {
+      ST = P.estado.sanear(P.estado.migrar(r.resultado.estado, DATA.legado, agoraIso()).estado).estado;
+      EPOCA++; reiniciarRevisaoEmMemoria(); promptsInvalidar();
+    }
+    if (CANAL) CANAL.postMessage({ rev: r.resultado.rev, autor: BANCO.id });
     render(); toast('Cópia anterior restaurada. O progresso que estava em uso virou a cópia.');
     return true;
   });
@@ -721,11 +730,13 @@ async function avGravar(aplicar, rotuloFalha) {
   if (SUJO || AGENDADA) {
     if (!(await gravarAgora())) { avMensagem('erro', `Não consegui salvar o seu progresso pendente, então ${rotuloFalha}. Veja o aviso no topo.`); return null; }
   }
+  // Instalação limpa (nada salvo ainda): a inicialização vira parte desta MESMA transação (revisão 0 → 1), partindo do estado
+  // vazio desta aba. Sem alterações pendentes aqui (foram descarregadas acima), `ST` é exatamente o que se gravaria.
   const r = await BANCO.atualizar(REV_CONF, salvo => {
     const x = aplicar(salvo);
     if (x.estado !== salvo) { const p = P.estado.validarCompleto(x.estado); if (p.length) throw new Error(`o progresso resultante teria problemas (${p[0]})`); }
     return x;
-  });
+  }, JSON.parse(JSON.stringify(ST)));
   if (!r.ok) {
     if (r.motivo === 'conflito') { await adotarDoBanco(); avMensagem('aviso', 'O progresso mudou em outra aba. Esta aba foi atualizada e nada foi alterado: confira a prévia de novo e confirme outra vez.'); }
     else avMensagem('erro', `${MSG_GRAVAR[r.motivo] || MSG_GRAVAR.erro} ${rotuloFalha[0].toUpperCase()}${rotuloFalha.slice(1)}.`);
@@ -733,10 +744,14 @@ async function avGravar(aplicar, rotuloFalha) {
   }
   const res = r.resultado;
   if (res.gravou) {
-    REV_CONF = res.rev;
-    ST.avaliacoes = res.estado.avaliacoes;                     // só esta coleção muda; o resto de ST (inclusive mudanças ainda não salvas) fica como está
-    promptsInvalidar();
-    if (CANAL) CANAL.postMessage({ rev: REV_CONF, autor: BANCO.id });
+    // Só avança. `adotarDoBanco` não passa pela fila: se uma revisão MAIS NOVA (outra aba gravou depois) já foi adotada antes
+    // desta continuação rodar, o estado em memória já vem do banco e já inclui esta gravação; aplicar `res` agora faria a
+    // revisão regredir (a próxima gravação daria conflito) e ressuscitaria avaliações apagadas por essa outra aba.
+    if (confirmarRevisao(res.rev)) {
+      ST.avaliacoes = res.estado.avaliacoes;                   // só esta coleção muda; o resto de ST (inclusive mudanças ainda não salvas) fica como está
+      promptsInvalidar();
+    }
+    if (CANAL) CANAL.postMessage({ rev: res.rev, autor: BANCO.id });
   }
   return res;
 }
