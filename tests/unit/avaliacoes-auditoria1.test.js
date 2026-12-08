@@ -157,7 +157,7 @@ test('P1-01: a interface escapa TUDO o que é dinâmico, inclusive campos "numé
   let h;
   assert.doesNotThrow(() => { h = T.html(modelo); });
   assert.equal(/<img/i.test(h), false, 'nenhuma tag <img> viva');
-  assert.equal(/onerror\s*=/i.test(h.replace(/&quot;/g, '"').replace(/data-id="[^"]*"/g, '')) && /<[^>]*onerror/i.test(h), false);
+  assert.equal(/\sonerror\s*=/i.test(h.replace(/&quot;[^<>]*?&quot;/g, '').replace(/&lt;[^<>]*?&gt;/g, '')), false, 'nenhum atributo onerror vivo (o que sobra do texto escapado não é marcação)');
   assert.match(h, /&lt;img/);
 });
 

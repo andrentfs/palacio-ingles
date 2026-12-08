@@ -361,7 +361,14 @@
     const guardar = (onde, chave, valor, motivo) => {
       problemas.push(`${onde}${chave !== null ? '.' + chave : ''}: ${motivo}`);
       if (chave === null) (q[onde] = Array.isArray(q[onde]) ? q[onde] : []).push(valor);
-      else (q[onde] = OBJ(q[onde]) ? q[onde] : {})[chave] = valor;
+      else {
+        const caixa = (q[onde] = OBJ(q[onde]) ? q[onde] : {});
+        // defineProperty: uma chave como "__proto__" vira propriedade própria (e fica guardada) em vez de trocar o protótipo;
+        // se a chave já está na quarentena, a anterior é preservada e esta ganha um sufixo (nada é sobrescrito)
+        let k = String(chave), n = 1;
+        while (Object.prototype.hasOwnProperty.call(caixa, k)) k = `${chave}#${++n}`;
+        Object.defineProperty(caixa, k, { value: valor, enumerable: true, writable: true, configurable: true });
+      }
     };
     for (const [k, a] of Object.entries(e.aulas)) {
       const x = idValido(k) ? problemasAula(a) : ['número de aula inválido'];

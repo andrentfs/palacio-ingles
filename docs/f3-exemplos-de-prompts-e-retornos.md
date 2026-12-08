@@ -4,7 +4,7 @@ Gerados por `node scripts/exemplos_f3.js` com um progresso **sintético** (aulas
 
 ## Revisão de dificuldades
 
-Configuração: 10 minutos. 6387 de 7000 caracteres.
+Configuração: 10 minutos. 6236 de 7000 caracteres.
 
 ### Prompt
 
@@ -29,23 +29,12 @@ Conteúdo e evidências do foco desta sessão (aulas com mais sinais de dificuld
 
 ### Aula 1 — Present Simple (Dia 1, ambiente "Sua Casa")
 Regra: I, you, we, they: work, live, study; he, she, it: works, teaches, studies, has; negativa: don't ou doesn't + verbo base (He doesn't sing); pergunta: Do they...? Does she...? Yes, she does.
-Exemplos do curso: The sun rises in the east. | He works at a bank. | I wake up at six every day. | Our class starts at nine.
+Exemplos do curso: The sun rises in the east. | He works at a bank.
 Evidências: estudada, mas sem respostas registradas por questão (ausência de evidência, não é baixo desempenho); revisão espaçada: vencida; concluída há 6 dias.
 Questões de referência (use só o objetivo; crie exercícios DIFERENTES, com outras palavras e situações):
 - [lacuna] "She always ___ the bus."
-- [traduzir] "Eles vendem livros online?"
-Cena do Palácio da Memória (ponto 1, Porta de entrada): Ao abrir a porta, o sol nasce em cima do tapete: é a ROTINA, o Present Simple. Na soleira, um segurança gigante com o crachá DOESN'T arranca uma cobra que faz SSS do verbo. Depois de doesn't, o verbo fica sem o S.
 
-### Aula 3 — Articles (Dia 1, ambiente "Sua Casa")
-Regra: AN: antes de som de vogal ou H mudo (an eye, an hour); A: qualquer um, antes de som de consoante (a muffin, a cookie); THE: específico ou citado pela 2ª vez (The fruit was bad); países: sem artigo (Canada), mas the USA, the United Kingdom, the Philippines
-Exemplos do curso: I'd like an ice cream. | I'd like a cookie, please. | I bought some fruit. | The fruit was bad.
-Evidências: respostas registradas nesta aula: 0 erro(s), 0 acerto(s) independente(s), 1 acerto(s) com ajuda; concluída há 4 dias.
-Histórico por questão (resultados do mais antigo ao mais recente):
-- [escolha] "She lives in ___ United Kingdom.": acerto com ajuda ×1 (só acertos com ajuda, sem acerto independente)
-Questões de referência (use só o objetivo; crie exercícios DIFERENTES, com outras palavras e situações):
-- [escolha] "She lives in ___ United Kingdom." — só há acerto com ajuda (tradução, regra ou dica), nenhum independente
-- [lacuna] "It takes ___ hour to get there."
-Cena do Palácio da Memória (ponto 3, Mesa de centro): Em cima da mesa de centro: A banana, que começa com som de consoante; AN apple mordida por um ANjo, porque começa com som de vogal; e THE crown, a única coroa da sala, iluminada por um holofote porque é específica.
+Observação sobre o tamanho: para caber no limite de tamanho (7000 caracteres), cenas do Palácio da Memória omitidas; exemplos do curso reduzidos a 2 por aula; questões de referência reduzidas a 1 por aula; a aula 3 saiu do foco (menor prioridade).
 
 Estratégia: recuperação ativa e prática variada sobre o conteúdo acima, começando pelo que tem mais sinais de reforço.
 1. Comece com uma pergunta curta que me faça lembrar a regra sem mostrá-la; só explique se eu errar ou pedir.
@@ -64,13 +53,19 @@ Encerramento:
 - No fim, resuma em poucas linhas: o que fiz sem ajuda, o que ainda pede reforço e uma sugestão de próximo passo. Não atribua nota nem nível.
 
 Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloco ```json para eu colar no app, assim:
-{"schema":"palacio/avaliacao-ia","versao":1,"sessao":{"id":"ia-exemplo00001","modalidade":"revisao","estado":"concluida","aulas":[1,3]},"exercicios":[{"ordem":1,"aula":1,"resultado":"erro","resposta":"…"}],"dificuldades":[{"aula":1,"descricao":"…"}],"resumo":"…","recomendacoes":["…"]}
+{"schema":"palacio/avaliacao-ia","versao":1,"sessao":{"id":"ia-exemplo00001","modalidade":"revisao","estado":"concluida","aulas":[1]},"exercicios":[{"ordem":1,"aula":1,"resultado":"erro","resposta":"…"}],"dificuldades":[{"aula":1,"descricao":"…"}],"resumo":"…","recomendacoes":["…"]}
 - Copie o id "ia-exemplo00001" sem alterar. Use "estado":"interrompida" se eu parar antes do fim e, nesse caso, inclua só o que foi realmente observado.
 - "exercicios": um item por exercício que eu realmente fiz ("ordem" 1, 2…; "aula" entre as do foco; "resultado": "independente", "assistido" para acerto com ajuda, "erro" ou "nao_avaliado"). Não invente exercícios, respostas nem desempenho.
-- Sem nível, nota nem proficiência. Textos curtos, sem HTML nem links. O app confere o JSON e eu confirmo antes de importar.
+Contrato do JSON (o app recusa o que fugir dele e nunca corta texto):
+- Obrigatórios: schema, versao, sessao{id, modalidade, estado, aulas: 1 a 10 aulas, sem repetir} e exercicios (lista, pode ser []). Opcionais: sessao.encerradaEm (ISO 8601 com fuso), sessao.motivoInterrupcao (até 200), totaisDeclarados{independentes, assistidos, erros, naoAvaliados}, dificuldades, recuperacoes, resumo, recomendacoes.
+- exercicios: até 60; "ordem" 1 a 60 sem repetir; "aula" entre as de sessao.aulas; "resultado" obrigatório: independente | assistido | erro | nao_avaliado; opcionais: "tipo" (lacuna | escolha | ordem | erro | traduzir | ditado | conversa | outro), "questao" (id da questão do curso), "enunciado" (até 200), "resposta" (até 160), "evidencia" (até 240).
+- dificuldades (até 20) e recuperacoes (até 20): {"aula", "questao" opcional, "descricao" até 200}. resumo: até 800. recomendacoes: até 8 textos de até 200. O JSON inteiro tem de ter menos de 60000 caracteres.
+- Todo texto é de uma linha, sem "\n" (só o resumo aceita "\n", e nunca no começo nem no fim; jamais retorno de carro), sem HTML, links, caracteres de controle nem texto invisível. Acima do limite, o app recusa tudo.
+- Sem nível, nota nem proficiência: nenhum campo de nível, nota, score, CEFR ou proficiência, e nenhum campo fora deste contrato.
+O app confere o JSON e eu confirmo a prévia antes de importar.
 ````
 
-### Retorno válido (1 independente(s), 1 com ajuda, 1 erro(s); avisos do validador: 0)
+### Retorno válido (1 independente(s), 0 com ajuda, 1 erro(s); avisos do validador: 0)
 
 ```json
 {
@@ -81,8 +76,7 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
     "modalidade": "revisao",
     "estado": "concluida",
     "aulas": [
-      1,
-      3
+      1
     ],
     "encerradaEm": "2026-12-07T16:10:00Z"
   },
@@ -103,18 +97,11 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
       "tipo": "lacuna",
       "resultado": "independente",
       "resposta": "She works at a bank."
-    },
-    {
-      "ordem": 3,
-      "aula": 3,
-      "tipo": "outro",
-      "resultado": "assistido",
-      "evidencia": "acertou depois de uma dica"
     }
   ],
   "totaisDeclarados": {
     "independentes": 1,
-    "assistidos": 1,
+    "assistidos": 0,
     "erros": 1,
     "naoAvaliados": 0
   },
@@ -139,7 +126,7 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
 
 ## Conversação guiada
 
-Configuração: 10 minutos, contexto viagem. 5399 de 7000 caracteres.
+Configuração: 10 minutos, contexto viagem. 6652 de 7000 caracteres.
 
 ### Prompt
 
@@ -195,7 +182,13 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
 {"schema":"palacio/avaliacao-ia","versao":1,"sessao":{"id":"ia-exemplo00001","modalidade":"conversacao","estado":"concluida","aulas":[2,3]},"exercicios":[{"ordem":1,"aula":2,"resultado":"erro","resposta":"…"}],"dificuldades":[{"aula":2,"descricao":"…"}],"resumo":"…","recomendacoes":["…"]}
 - Copie o id "ia-exemplo00001" sem alterar. Use "estado":"interrompida" se eu parar antes do fim e, nesse caso, inclua só o que foi realmente observado.
 - "exercicios": um item por exercício que eu realmente fiz ("ordem" 1, 2…; "aula" entre as do foco; "resultado": "independente", "assistido" para acerto com ajuda, "erro" ou "nao_avaliado"). Não invente exercícios, respostas nem desempenho.
-- Sem nível, nota nem proficiência. Textos curtos, sem HTML nem links. O app confere o JSON e eu confirmo antes de importar.
+Contrato do JSON (o app recusa o que fugir dele e nunca corta texto):
+- Obrigatórios: schema, versao, sessao{id, modalidade, estado, aulas: 1 a 10 aulas, sem repetir} e exercicios (lista, pode ser []). Opcionais: sessao.encerradaEm (ISO 8601 com fuso), sessao.motivoInterrupcao (até 200), totaisDeclarados{independentes, assistidos, erros, naoAvaliados}, dificuldades, recuperacoes, resumo, recomendacoes.
+- exercicios: até 60; "ordem" 1 a 60 sem repetir; "aula" entre as de sessao.aulas; "resultado" obrigatório: independente | assistido | erro | nao_avaliado; opcionais: "tipo" (lacuna | escolha | ordem | erro | traduzir | ditado | conversa | outro), "questao" (id da questão do curso), "enunciado" (até 200), "resposta" (até 160), "evidencia" (até 240).
+- dificuldades (até 20) e recuperacoes (até 20): {"aula", "questao" opcional, "descricao" até 200}. resumo: até 800. recomendacoes: até 8 textos de até 200. O JSON inteiro tem de ter menos de 60000 caracteres.
+- Todo texto é de uma linha, sem "\n" (só o resumo aceita "\n", e nunca no começo nem no fim; jamais retorno de carro), sem HTML, links, caracteres de controle nem texto invisível. Acima do limite, o app recusa tudo.
+- Sem nível, nota nem proficiência: nenhum campo de nível, nota, score, CEFR ou proficiência, e nenhum campo fora deste contrato.
+O app confere o JSON e eu confirmo a prévia antes de importar.
 ````
 
 ### Retorno válido (1 independente(s), 1 com ajuda, 1 erro(s); avisos do validador: 0)
@@ -267,7 +260,7 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
 
 ## Avaliação de conhecimento
 
-Configuração: 10 minutos. 5513 de 7000 caracteres.
+Configuração: 10 minutos. 6766 de 7000 caracteres.
 
 ### Prompt
 
@@ -324,7 +317,13 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
 {"schema":"palacio/avaliacao-ia","versao":1,"sessao":{"id":"ia-exemplo00001","modalidade":"avaliacao","estado":"concluida","aulas":[2,3]},"exercicios":[{"ordem":1,"aula":2,"resultado":"erro","resposta":"…"}],"dificuldades":[{"aula":2,"descricao":"…"}],"resumo":"…","recomendacoes":["…"]}
 - Copie o id "ia-exemplo00001" sem alterar. Use "estado":"interrompida" se eu parar antes do fim e, nesse caso, inclua só o que foi realmente observado.
 - "exercicios": um item por exercício que eu realmente fiz ("ordem" 1, 2…; "aula" entre as do foco; "resultado": "independente", "assistido" para acerto com ajuda, "erro" ou "nao_avaliado"). Não invente exercícios, respostas nem desempenho.
-- Sem nível, nota nem proficiência. Textos curtos, sem HTML nem links. O app confere o JSON e eu confirmo antes de importar.
+Contrato do JSON (o app recusa o que fugir dele e nunca corta texto):
+- Obrigatórios: schema, versao, sessao{id, modalidade, estado, aulas: 1 a 10 aulas, sem repetir} e exercicios (lista, pode ser []). Opcionais: sessao.encerradaEm (ISO 8601 com fuso), sessao.motivoInterrupcao (até 200), totaisDeclarados{independentes, assistidos, erros, naoAvaliados}, dificuldades, recuperacoes, resumo, recomendacoes.
+- exercicios: até 60; "ordem" 1 a 60 sem repetir; "aula" entre as de sessao.aulas; "resultado" obrigatório: independente | assistido | erro | nao_avaliado; opcionais: "tipo" (lacuna | escolha | ordem | erro | traduzir | ditado | conversa | outro), "questao" (id da questão do curso), "enunciado" (até 200), "resposta" (até 160), "evidencia" (até 240).
+- dificuldades (até 20) e recuperacoes (até 20): {"aula", "questao" opcional, "descricao" até 200}. resumo: até 800. recomendacoes: até 8 textos de até 200. O JSON inteiro tem de ter menos de 60000 caracteres.
+- Todo texto é de uma linha, sem "\n" (só o resumo aceita "\n", e nunca no começo nem no fim; jamais retorno de carro), sem HTML, links, caracteres de controle nem texto invisível. Acima do limite, o app recusa tudo.
+- Sem nível, nota nem proficiência: nenhum campo de nível, nota, score, CEFR ou proficiência, e nenhum campo fora deste contrato.
+O app confere o JSON e eu confirmo a prévia antes de importar.
 ````
 
 ### Retorno válido (1 independente(s), 1 com ajuda, 1 erro(s); avisos do validador: 0)
@@ -396,7 +395,7 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
 
 ## Palácio da Memória
 
-Configuração: 10 minutos. 5942 de 7000 caracteres.
+Configuração: 10 minutos. 6376 de 7000 caracteres.
 
 ### Prompt
 
@@ -421,19 +420,13 @@ Conteúdo e evidências do foco desta sessão (aulas já estudadas, as com sinai
 
 ### Aula 3 — Articles (Dia 1, ambiente "Sua Casa")
 Regra: AN: antes de som de vogal ou H mudo (an eye, an hour); A: qualquer um, antes de som de consoante (a muffin, a cookie); THE: específico ou citado pela 2ª vez (The fruit was bad); países: sem artigo (Canada), mas the USA, the United Kingdom, the Philippines
-Exemplos do curso: I'd like an ice cream. | I'd like a cookie, please. | I bought some fruit. | The fruit was bad.
+Exemplos do curso: I'd like an ice cream. | I'd like a cookie, please.
 Evidências: respostas registradas nesta aula: 0 erro(s), 0 acerto(s) independente(s), 1 acerto(s) com ajuda; concluída há 4 dias.
 Histórico por questão (resultados do mais antigo ao mais recente):
 - [escolha] "She lives in ___ United Kingdom.": acerto com ajuda ×1 (só acertos com ajuda, sem acerto independente)
 Cena do Palácio da Memória (ponto 3, Mesa de centro): Em cima da mesa de centro: A banana, que começa com som de consoante; AN apple mordida por um ANjo, porque começa com som de vogal; e THE crown, a única coroa da sala, iluminada por um holofote porque é específica.
 
-### Aula 2 — Pronouns (Dia 1, ambiente "Sua Casa")
-Regra: HE, SHE: vêm antes de VERBO (She likes chickens); HIS, HER: vêm antes de SUBSTANTIVO (Her dog is cute); mulher: she, her (nunca he); homem: he, his
-Exemplos do curso: She likes chickens. | He hates apricots. | Her dog is cute. | His chickens are in the nest.
-Evidências: respostas registradas nesta aula: 2 erro(s), 1 acerto(s) independente(s), 0 acerto(s) com ajuda; concluída há 5 dias.
-Histórico por questão (resultados do mais antigo ao mais recente):
-- [lacuna] "My mom went to the store and ___ bought bread.": erro ×2 → acerto independente ×1 (recuperação recente, que não prova domínio)
-Cena do Palácio da Memória (ponto 2, Sofá da sala): No sofá, um galo de terno ri alto: é HE, sempre seguido de verbo (He laughs). Ao lado dele está a galinha DELE: HIS chicken, seguido de substantivo. Na outra ponta, uma mulher (SHE + verbo) segura no colo o cachorro DELA: HER dog.
+Observação sobre o tamanho: para caber no limite de tamanho (7000 caracteres), exemplos do curso reduzidos a 2 por aula; a aula 2 saiu do foco (menor prioridade).
 
 Estratégia: recuperação ativa usando as cenas do meu Palácio da Memória (não troque as cenas).
 1. Peça que eu "caminhe" mentalmente pelo ponto da cena e descreva o que vejo; só então pergunte qual regra ou vocabulário está ancorado ali.
@@ -452,13 +445,19 @@ Encerramento:
 - No fim, resuma em poucas linhas: o que fiz sem ajuda, o que ainda pede reforço e uma sugestão de próximo passo. Não atribua nota nem nível.
 
 Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloco ```json para eu colar no app, assim:
-{"schema":"palacio/avaliacao-ia","versao":1,"sessao":{"id":"ia-exemplo00001","modalidade":"palacio","estado":"concluida","aulas":[2,3]},"exercicios":[{"ordem":1,"aula":2,"resultado":"erro","resposta":"…"}],"dificuldades":[{"aula":2,"descricao":"…"}],"resumo":"…","recomendacoes":["…"]}
+{"schema":"palacio/avaliacao-ia","versao":1,"sessao":{"id":"ia-exemplo00001","modalidade":"palacio","estado":"concluida","aulas":[3]},"exercicios":[{"ordem":1,"aula":3,"resultado":"erro","resposta":"…"}],"dificuldades":[{"aula":3,"descricao":"…"}],"resumo":"…","recomendacoes":["…"]}
 - Copie o id "ia-exemplo00001" sem alterar. Use "estado":"interrompida" se eu parar antes do fim e, nesse caso, inclua só o que foi realmente observado.
 - "exercicios": um item por exercício que eu realmente fiz ("ordem" 1, 2…; "aula" entre as do foco; "resultado": "independente", "assistido" para acerto com ajuda, "erro" ou "nao_avaliado"). Não invente exercícios, respostas nem desempenho.
-- Sem nível, nota nem proficiência. Textos curtos, sem HTML nem links. O app confere o JSON e eu confirmo antes de importar.
+Contrato do JSON (o app recusa o que fugir dele e nunca corta texto):
+- Obrigatórios: schema, versao, sessao{id, modalidade, estado, aulas: 1 a 10 aulas, sem repetir} e exercicios (lista, pode ser []). Opcionais: sessao.encerradaEm (ISO 8601 com fuso), sessao.motivoInterrupcao (até 200), totaisDeclarados{independentes, assistidos, erros, naoAvaliados}, dificuldades, recuperacoes, resumo, recomendacoes.
+- exercicios: até 60; "ordem" 1 a 60 sem repetir; "aula" entre as de sessao.aulas; "resultado" obrigatório: independente | assistido | erro | nao_avaliado; opcionais: "tipo" (lacuna | escolha | ordem | erro | traduzir | ditado | conversa | outro), "questao" (id da questão do curso), "enunciado" (até 200), "resposta" (até 160), "evidencia" (até 240).
+- dificuldades (até 20) e recuperacoes (até 20): {"aula", "questao" opcional, "descricao" até 200}. resumo: até 800. recomendacoes: até 8 textos de até 200. O JSON inteiro tem de ter menos de 60000 caracteres.
+- Todo texto é de uma linha, sem "\n" (só o resumo aceita "\n", e nunca no começo nem no fim; jamais retorno de carro), sem HTML, links, caracteres de controle nem texto invisível. Acima do limite, o app recusa tudo.
+- Sem nível, nota nem proficiência: nenhum campo de nível, nota, score, CEFR ou proficiência, e nenhum campo fora deste contrato.
+O app confere o JSON e eu confirmo a prévia antes de importar.
 ````
 
-### Retorno válido (1 independente(s), 1 com ajuda, 1 erro(s); avisos do validador: 0)
+### Retorno válido (1 independente(s), 0 com ajuda, 1 erro(s); avisos do validador: 0)
 
 ```json
 {
@@ -469,7 +468,6 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
     "modalidade": "palacio",
     "estado": "concluida",
     "aulas": [
-      2,
       3
     ],
     "encerradaEm": "2026-12-07T16:10:00Z"
@@ -477,8 +475,8 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
   "exercicios": [
     {
       "ordem": 1,
-      "aula": 2,
-      "questao": "a002-x1",
+      "aula": 3,
+      "questao": "a003-x1",
       "tipo": "lacuna",
       "resultado": "erro",
       "resposta": "She work at a bank.",
@@ -486,48 +484,41 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
     },
     {
       "ordem": 2,
-      "aula": 2,
-      "questao": "a002-x1",
+      "aula": 3,
+      "questao": "a003-x1",
       "tipo": "lacuna",
       "resultado": "independente",
       "resposta": "She works at a bank."
-    },
-    {
-      "ordem": 3,
-      "aula": 3,
-      "tipo": "outro",
-      "resultado": "assistido",
-      "evidencia": "acertou depois de uma dica"
     }
   ],
   "totaisDeclarados": {
     "independentes": 1,
-    "assistidos": 1,
+    "assistidos": 0,
     "erros": 1,
     "naoAvaliados": 0
   },
   "dificuldades": [
     {
-      "aula": 2,
+      "aula": 3,
       "descricao": "concordância do verbo na terceira pessoa"
     }
   ],
   "recuperacoes": [
     {
-      "aula": 2,
+      "aula": 3,
       "descricao": "acertou de forma independente depois de errar"
     }
   ],
   "resumo": "A pessoa errou uma vez e depois acertou sem ajuda. Ainda vale revisar a terceira pessoa.",
   "recomendacoes": [
-    "Revisar a aula 2 em outra sessão"
+    "Revisar a aula 3 em outra sessão"
   ]
 }
 ```
 
 ## Plano de estudo
 
-Configuração: 10 minutos. 5984 de 7000 caracteres.
+Configuração: 10 minutos. 6643 de 7000 caracteres.
 
 ### Prompt
 
@@ -552,26 +543,21 @@ Conteúdo e evidências do foco desta sessão (aulas com mais sinais de dificuld
 
 ### Aula 1 — Present Simple (Dia 1, ambiente "Sua Casa")
 Regra: I, you, we, they: work, live, study; he, she, it: works, teaches, studies, has; negativa: don't ou doesn't + verbo base (He doesn't sing); pergunta: Do they...? Does she...? Yes, she does.
-Exemplos do curso: The sun rises in the east. | He works at a bank. | I wake up at six every day. | Our class starts at nine.
+Exemplos do curso: The sun rises in the east. | He works at a bank.
 Evidências: estudada, mas sem respostas registradas por questão (ausência de evidência, não é baixo desempenho); revisão espaçada: vencida; concluída há 6 dias.
 
 ### Aula 3 — Articles (Dia 1, ambiente "Sua Casa")
 Regra: AN: antes de som de vogal ou H mudo (an eye, an hour); A: qualquer um, antes de som de consoante (a muffin, a cookie); THE: específico ou citado pela 2ª vez (The fruit was bad); países: sem artigo (Canada), mas the USA, the United Kingdom, the Philippines
-Exemplos do curso: I'd like an ice cream. | I'd like a cookie, please. | I bought some fruit. | The fruit was bad.
+Exemplos do curso: I'd like an ice cream. | I'd like a cookie, please.
 Evidências: respostas registradas nesta aula: 0 erro(s), 0 acerto(s) independente(s), 1 acerto(s) com ajuda; concluída há 4 dias.
 Histórico por questão (resultados do mais antigo ao mais recente):
 - [escolha] "She lives in ___ United Kingdom.": acerto com ajuda ×1 (só acertos com ajuda, sem acerto independente)
 
-### Aula 2 — Pronouns (Dia 1, ambiente "Sua Casa")
-Regra: HE, SHE: vêm antes de VERBO (She likes chickens); HIS, HER: vêm antes de SUBSTANTIVO (Her dog is cute); mulher: she, her (nunca he); homem: he, his
-Exemplos do curso: She likes chickens. | He hates apricots. | Her dog is cute. | His chickens are in the nest.
-Evidências: respostas registradas nesta aula: 2 erro(s), 1 acerto(s) independente(s), 0 acerto(s) com ajuda; concluída há 5 dias.
-Histórico por questão (resultados do mais antigo ao mais recente):
-- [lacuna] "My mom went to the store and ___ bought bread.": erro ×2 → acerto independente ×1 (recuperação recente, que não prova domínio)
-
 Panorama (somente leitura do app): 3 de 264 aulas concluídas; 1 revisão(ões) vencida(s); 0 primeira(s) revisão(ões) pendente(s).
 Aulas com revisão vencida: 1.
 Próximas aulas ainda não estudadas: 4 (Prepositions of place), 5 (Prepositions of time), 6 (Conjunctions; linkers).
+
+Observação sobre o tamanho: para caber no limite de tamanho (7000 caracteres), exemplos do curso reduzidos a 2 por aula; a aula 2 saiu do foco (menor prioridade).
 
 Estratégia: monte um plano de estudo realista, com blocos que caibam em 10 minutos hoje, mais um esboço dos próximos dias.
 1. Use somente os dados abaixo (revisões pendentes, pontos de reforço, próximas aulas). Não invente progresso, notas nem nível.
@@ -589,10 +575,16 @@ Encerramento:
 - No fim, resuma em poucas linhas: o que fiz sem ajuda, o que ainda pede reforço e uma sugestão de próximo passo. Não atribua nota nem nível.
 
 Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloco ```json para eu colar no app, assim:
-{"schema":"palacio/avaliacao-ia","versao":1,"sessao":{"id":"ia-exemplo00001","modalidade":"plano","estado":"concluida","aulas":[1,2,3]},"exercicios":[],"dificuldades":[{"aula":1,"descricao":"…"}],"resumo":"…","recomendacoes":["…"]}
+{"schema":"palacio/avaliacao-ia","versao":1,"sessao":{"id":"ia-exemplo00001","modalidade":"plano","estado":"concluida","aulas":[1,3]},"exercicios":[],"dificuldades":[{"aula":1,"descricao":"…"}],"resumo":"…","recomendacoes":["…"]}
 - Copie o id "ia-exemplo00001" sem alterar. Use "estado":"interrompida" se eu parar antes do fim e, nesse caso, inclua só o que foi realmente observado.
 - Aqui não há exercícios realizados: deixe "exercicios":[] e não invente resultados.
-- Sem nível, nota nem proficiência. Textos curtos, sem HTML nem links. O app confere o JSON e eu confirmo antes de importar.
+Contrato do JSON (o app recusa o que fugir dele e nunca corta texto):
+- Obrigatórios: schema, versao, sessao{id, modalidade, estado, aulas: 1 a 10 aulas, sem repetir} e exercicios (lista, pode ser []). Opcionais: sessao.encerradaEm (ISO 8601 com fuso), sessao.motivoInterrupcao (até 200), totaisDeclarados{independentes, assistidos, erros, naoAvaliados}, dificuldades, recuperacoes, resumo, recomendacoes.
+- exercicios: até 60; "ordem" 1 a 60 sem repetir; "aula" entre as de sessao.aulas; "resultado" obrigatório: independente | assistido | erro | nao_avaliado; opcionais: "tipo" (lacuna | escolha | ordem | erro | traduzir | ditado | conversa | outro), "questao" (id da questão do curso), "enunciado" (até 200), "resposta" (até 160), "evidencia" (até 240).
+- dificuldades (até 20) e recuperacoes (até 20): {"aula", "questao" opcional, "descricao" até 200}. resumo: até 800. recomendacoes: até 8 textos de até 200. O JSON inteiro tem de ter menos de 60000 caracteres.
+- Todo texto é de uma linha, sem "\n" (só o resumo aceita "\n", e nunca no começo nem no fim; jamais retorno de carro), sem HTML, links, caracteres de controle nem texto invisível. Acima do limite, o app recusa tudo.
+- Sem nível, nota nem proficiência: nenhum campo de nível, nota, score, CEFR ou proficiência, e nenhum campo fora deste contrato.
+O app confere o JSON e eu confirmo a prévia antes de importar.
 ````
 
 ### Retorno válido (0 independente(s), 0 com ajuda, 0 erro(s); avisos do validador: 0)
@@ -607,7 +599,6 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
     "estado": "concluida",
     "aulas": [
       1,
-      2,
       3
     ],
     "encerradaEm": "2026-12-07T16:10:00Z"
@@ -623,7 +614,7 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
 
 ## Tutor adaptativo
 
-Configuração: 10 minutos. 6526 de 7000 caracteres.
+Configuração: 10 minutos. 6433 de 7000 caracteres.
 
 ### Prompt
 
@@ -648,25 +639,14 @@ Conteúdo e evidências do foco desta sessão (aulas já estudadas, as com sinai
 
 ### Aula 3 — Articles (Dia 1, ambiente "Sua Casa")
 Regra: AN: antes de som de vogal ou H mudo (an eye, an hour); A: qualquer um, antes de som de consoante (a muffin, a cookie); THE: específico ou citado pela 2ª vez (The fruit was bad); países: sem artigo (Canada), mas the USA, the United Kingdom, the Philippines
-Exemplos do curso: I'd like an ice cream. | I'd like a cookie, please. | I bought some fruit. | The fruit was bad.
+Exemplos do curso: I'd like an ice cream. | I'd like a cookie, please.
 Evidências: respostas registradas nesta aula: 0 erro(s), 0 acerto(s) independente(s), 1 acerto(s) com ajuda; concluída há 4 dias.
 Histórico por questão (resultados do mais antigo ao mais recente):
 - [escolha] "She lives in ___ United Kingdom.": acerto com ajuda ×1 (só acertos com ajuda, sem acerto independente)
 Questões de referência (use só o objetivo; crie exercícios DIFERENTES, com outras palavras e situações):
 - [escolha] "She lives in ___ United Kingdom." — só há acerto com ajuda (tradução, regra ou dica), nenhum independente
-- [lacuna] "It takes ___ hour to get there."
-Cena do Palácio da Memória (ponto 3, Mesa de centro): Em cima da mesa de centro: A banana, que começa com som de consoante; AN apple mordida por um ANjo, porque começa com som de vogal; e THE crown, a única coroa da sala, iluminada por um holofote porque é específica.
 
-### Aula 2 — Pronouns (Dia 1, ambiente "Sua Casa")
-Regra: HE, SHE: vêm antes de VERBO (She likes chickens); HIS, HER: vêm antes de SUBSTANTIVO (Her dog is cute); mulher: she, her (nunca he); homem: he, his
-Exemplos do curso: She likes chickens. | He hates apricots. | Her dog is cute. | His chickens are in the nest.
-Evidências: respostas registradas nesta aula: 2 erro(s), 1 acerto(s) independente(s), 0 acerto(s) com ajuda; concluída há 5 dias.
-Histórico por questão (resultados do mais antigo ao mais recente):
-- [lacuna] "My mom went to the store and ___ bought bread.": erro ×2 → acerto independente ×1 (recuperação recente, que não prova domínio)
-Questões de referência (use só o objetivo; crie exercícios DIFERENTES, com outras palavras e situações):
-- [lacuna] "My mom went to the store and ___ bought bread." — 2 erro(s) no histórico, depois acerto independente: recuperação recente, que não prova domínio
-- [escolha] "___ dog is very cute."
-Cena do Palácio da Memória (ponto 2, Sofá da sala): No sofá, um galo de terno ri alto: é HE, sempre seguido de verbo (He laughs). Ao lado dele está a galinha DELE: HIS chicken, seguido de substantivo. Na outra ponta, uma mulher (SHE + verbo) segura no colo o cachorro DELA: HER dog.
+Observação sobre o tamanho: para caber no limite de tamanho (7000 caracteres), cenas do Palácio da Memória omitidas; exemplos do curso reduzidos a 2 por aula; questões de referência reduzidas a 1 por aula; a aula 2 saiu do foco (menor prioridade).
 
 Estratégia: tutor adaptativo que combina explicação curta, recuperação ativa, exercícios e conversa.
 1. Comece pedindo que eu lembre a regra do primeiro ponto; explique só o que faltar.
@@ -685,13 +665,19 @@ Encerramento:
 - No fim, resuma em poucas linhas: o que fiz sem ajuda, o que ainda pede reforço e uma sugestão de próximo passo. Não atribua nota nem nível.
 
 Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloco ```json para eu colar no app, assim:
-{"schema":"palacio/avaliacao-ia","versao":1,"sessao":{"id":"ia-exemplo00001","modalidade":"tutor","estado":"concluida","aulas":[2,3]},"exercicios":[{"ordem":1,"aula":2,"resultado":"erro","resposta":"…"}],"dificuldades":[{"aula":2,"descricao":"…"}],"resumo":"…","recomendacoes":["…"]}
+{"schema":"palacio/avaliacao-ia","versao":1,"sessao":{"id":"ia-exemplo00001","modalidade":"tutor","estado":"concluida","aulas":[3]},"exercicios":[{"ordem":1,"aula":3,"resultado":"erro","resposta":"…"}],"dificuldades":[{"aula":3,"descricao":"…"}],"resumo":"…","recomendacoes":["…"]}
 - Copie o id "ia-exemplo00001" sem alterar. Use "estado":"interrompida" se eu parar antes do fim e, nesse caso, inclua só o que foi realmente observado.
 - "exercicios": um item por exercício que eu realmente fiz ("ordem" 1, 2…; "aula" entre as do foco; "resultado": "independente", "assistido" para acerto com ajuda, "erro" ou "nao_avaliado"). Não invente exercícios, respostas nem desempenho.
-- Sem nível, nota nem proficiência. Textos curtos, sem HTML nem links. O app confere o JSON e eu confirmo antes de importar.
+Contrato do JSON (o app recusa o que fugir dele e nunca corta texto):
+- Obrigatórios: schema, versao, sessao{id, modalidade, estado, aulas: 1 a 10 aulas, sem repetir} e exercicios (lista, pode ser []). Opcionais: sessao.encerradaEm (ISO 8601 com fuso), sessao.motivoInterrupcao (até 200), totaisDeclarados{independentes, assistidos, erros, naoAvaliados}, dificuldades, recuperacoes, resumo, recomendacoes.
+- exercicios: até 60; "ordem" 1 a 60 sem repetir; "aula" entre as de sessao.aulas; "resultado" obrigatório: independente | assistido | erro | nao_avaliado; opcionais: "tipo" (lacuna | escolha | ordem | erro | traduzir | ditado | conversa | outro), "questao" (id da questão do curso), "enunciado" (até 200), "resposta" (até 160), "evidencia" (até 240).
+- dificuldades (até 20) e recuperacoes (até 20): {"aula", "questao" opcional, "descricao" até 200}. resumo: até 800. recomendacoes: até 8 textos de até 200. O JSON inteiro tem de ter menos de 60000 caracteres.
+- Todo texto é de uma linha, sem "\n" (só o resumo aceita "\n", e nunca no começo nem no fim; jamais retorno de carro), sem HTML, links, caracteres de controle nem texto invisível. Acima do limite, o app recusa tudo.
+- Sem nível, nota nem proficiência: nenhum campo de nível, nota, score, CEFR ou proficiência, e nenhum campo fora deste contrato.
+O app confere o JSON e eu confirmo a prévia antes de importar.
 ````
 
-### Retorno válido (1 independente(s), 1 com ajuda, 1 erro(s); avisos do validador: 0)
+### Retorno válido (1 independente(s), 0 com ajuda, 1 erro(s); avisos do validador: 0)
 
 ```json
 {
@@ -702,7 +688,6 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
     "modalidade": "tutor",
     "estado": "concluida",
     "aulas": [
-      2,
       3
     ],
     "encerradaEm": "2026-12-07T16:10:00Z"
@@ -710,8 +695,8 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
   "exercicios": [
     {
       "ordem": 1,
-      "aula": 2,
-      "questao": "a002-x1",
+      "aula": 3,
+      "questao": "a003-x1",
       "tipo": "lacuna",
       "resultado": "erro",
       "resposta": "She work at a bank.",
@@ -719,41 +704,34 @@ Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloc
     },
     {
       "ordem": 2,
-      "aula": 2,
-      "questao": "a002-x1",
+      "aula": 3,
+      "questao": "a003-x1",
       "tipo": "lacuna",
       "resultado": "independente",
       "resposta": "She works at a bank."
-    },
-    {
-      "ordem": 3,
-      "aula": 3,
-      "tipo": "outro",
-      "resultado": "assistido",
-      "evidencia": "acertou depois de uma dica"
     }
   ],
   "totaisDeclarados": {
     "independentes": 1,
-    "assistidos": 1,
+    "assistidos": 0,
     "erros": 1,
     "naoAvaliados": 0
   },
   "dificuldades": [
     {
-      "aula": 2,
+      "aula": 3,
       "descricao": "concordância do verbo na terceira pessoa"
     }
   ],
   "recuperacoes": [
     {
-      "aula": 2,
+      "aula": 3,
       "descricao": "acertou de forma independente depois de errar"
     }
   ],
   "resumo": "A pessoa errou uma vez e depois acertou sem ajuda. Ainda vale revisar a terceira pessoa.",
   "recomendacoes": [
-    "Revisar a aula 2 em outra sessão"
+    "Revisar a aula 3 em outra sessão"
   ]
 }
 ```

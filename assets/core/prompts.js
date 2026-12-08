@@ -214,6 +214,20 @@
       '- No fim, resuma em poucas linhas: o que fiz sem ajuda, o que ainda pede reforço e uma sugestão de próximo passo. Não atribua nota nem nível.',
     ].join('\n');
 
+    /** Contrato compacto do JSON para a IA: campos, enumerações e limites vêm das MESMAS constantes que o validador usa
+        (avaliacoes.LIMITES, RESULTADOS, TIPOS), então os dois nunca divergem (há um teste de deriva). */
+    const contratoDoRetorno = () => {
+      const L = avaliacoes.LIMITES;
+      return [
+        'Contrato do JSON (o app recusa o que fugir dele e nunca corta texto):',
+        `- Obrigatórios: schema, versao, sessao{id, modalidade, estado, aulas: 1 a ${L.aulas} aulas, sem repetir} e exercicios (lista, pode ser []). Opcionais: sessao.encerradaEm (ISO 8601 com fuso), sessao.motivoInterrupcao (até ${L.motivo}), totaisDeclarados{independentes, assistidos, erros, naoAvaliados}, dificuldades, recuperacoes, resumo, recomendacoes.`,
+        `- exercicios: até ${L.exercicios}; "ordem" 1 a ${L.exercicios} sem repetir; "aula" entre as de sessao.aulas; "resultado" obrigatório: ${avaliacoes.RESULTADOS.join(' | ')}; opcionais: "tipo" (${avaliacoes.TIPOS.join(' | ')}), "questao" (id da questão do curso), "enunciado" (até ${L.enunciado}), "resposta" (até ${L.resposta}), "evidencia" (até ${L.evidencia}).`,
+        `- dificuldades (até ${L.dificuldades}) e recuperacoes (até ${L.recuperacoes}): {"aula", "questao" opcional, "descricao" até ${L.descricao}}. resumo: até ${L.resumo}. recomendacoes: até ${L.recomendacoes} textos de até ${L.recomendacao}. O JSON inteiro tem de ter menos de ${L.entrada} caracteres.`,
+        '- Todo texto é de uma linha, sem "\\n" (só o resumo aceita "\\n", e nunca no começo nem no fim; jamais retorno de carro), sem HTML, links, caracteres de controle nem texto invisível. Acima do limite, o app recusa tudo.',
+        '- Sem nível, nota nem proficiência: nenhum campo de nível, nota, score, CEFR ou proficiência, e nenhum campo fora deste contrato.',
+      ];
+    };
+
     /** Pedido opcional do retorno estruturado (F3). Só entra com `retorno` ligado E com o id da sessão injetado por quem chama. */
     const retornoDe = foco => {
       if (!config.retorno || !sessaoId) return '';
@@ -226,7 +240,8 @@
         mod === 'plano'
           ? '- Aqui não há exercícios realizados: deixe "exercicios":[] e não invente resultados.'
           : '- "exercicios": um item por exercício que eu realmente fiz ("ordem" 1, 2…; "aula" entre as do foco; "resultado": "independente", "assistido" para acerto com ajuda, "erro" ou "nao_avaliado"). Não invente exercícios, respostas nem desempenho.',
-        '- Sem nível, nota nem proficiência. Textos curtos, sem HTML nem links. O app confere o JSON e eu confirmo antes de importar.',
+        ...contratoDoRetorno(),
+        'O app confere o JSON e eu confirmo a prévia antes de importar.',
       ].join('\n');
     };
 

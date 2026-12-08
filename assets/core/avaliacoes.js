@@ -19,10 +19,22 @@
   const ESTADOS = ['concluida', 'interrompida'];
   const RESULTADOS = ['independente', 'assistido', 'erro', 'nao_avaliado'];
   const TIPOS = ['lacuna', 'escolha', 'ordem', 'erro', 'traduzir', 'ditado', 'conversa', 'outro'];
+  /* Política única de limites (ADR 0012, "Limites"). TODAS as unidades são unidades de código UTF-16 (`String.length`), não
+     bytes nem pontos de código; um emoji conta 2. Nenhum texto é cortado: acima do limite, recusa.
+     - entrada: texto colado/arquivo, medido ANTES de qualquer leitura (proteção contra entrada gigante);
+     - campos de texto, listas e profundidade: o contrato que a IA recebe no prompt (derivados destas mesmas constantes);
+     - registro: JSON do registro JÁ NORMALIZADO que vai ao progresso (campos ausentes viram null, avisos derivados, totais).
+       Vale entrada + margem, porque a normalização EXPANDE (a auditoria mediu 52.768 → 58.020). A margem cobre o pior caso
+       calculado: ~4,5 mil de chaves nulas (60 exercícios × 75) + ~0,6 mil nas observações + ~11 mil de avisos (no máximo
+       ~100 × ~110) + ~0,5 mil de moldura; 30 mil dá folga a tudo isso. A recusa por tamanho acontece em `validar`, ANTES da
+       prévia, usando a mesma função que a persistência (`tamanhoDoRegistro`): uma prévia válida nunca é recusada por isso depois;
+     - coleção: JSON de `avaliacoes.sessoes` inteiro (200 sessões × média realista ≪ 90 mil); abaixo do aviso de 5 milhões do
+       progresso inteiro (banco.js). O limite de 200 sessões e este se aplicam em `incorporar` (resultado 'limite'). */
   const LIMITES = {
     entrada: 60000, profundidade: 6, sessoesGuardadas: 200,
     aulas: 10, exercicios: 60, dificuldades: 20, recuperacoes: 20, recomendacoes: 8,
     resumo: 800, recomendacao: 200, descricao: 200, enunciado: 200, resposta: 160, evidencia: 240, motivo: 200,
+    registro: 90000, colecao: 3000000, avisos: 100, aviso: 300, aulaMax: 99999,
   };
   const ID_SESSAO = /^ia-[a-z0-9]{12}$/;
   const ID_QUESTAO = /^[A-Za-z0-9._-]{1,40}$/;
@@ -123,7 +135,7 @@
   }
 
   // ---------------------------------------------------------------- texto externo: limpo, limitado, nunca HTML
-  const CONTROLE = new RegExp('[\\u0000-\\u0009\\u000b\\u000c\\u000e-\\u001f\\u007f-\\u009f\\u200b-\\u200f\\u2028\\u2029\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff]');   // montada com escapes: nenhum caractere invisível no código-fonte
+  const CONTROLE = new RegExp('[\\u0000-\\u0009\\u000b-\\u001f\\u007f-\\u009f\\u200b-\\u200f\\u2028\\u2029\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff]');   // montada com escapes: nenhum caractere invisível no código-fonte
   const MARCACAO = /<\s*\/?\s*[a-zA-Z!?]|javascript\s*:|data\s*:\s*text\/html|&#x?[0-9a-fA-F]+;/i;
   const PARECE_INSTRUCAO = /(ignore|ignora|desconsidere|esqueça|forget|disregard)[^.\n]{0,40}(instru|regras|rules|instructions|prompt)|system\s*prompt|you are now|a partir de agora (você|voce)/i;
   const LINK = /https?:\/\/|www\./i;
@@ -136,29 +148,44 @@
     return false;
   }
 
-  /** Conferência de forma e limites de UM texto; devolve o texto sem espaços nas pontas, ou registra o erro. */
+  /* Política de espaços e quebras (P2-02). Nada é normalizado em silêncio:
+     - só o espaço comum (U+0020) nas pontas é aparado (documentado; o restante do texto fica exatamente como veio);
+     - retorno de carro (CR, U+000D) é SEMPRE recusado, sozinho ou em CRLF: o contrato usa só \n;
+     - quebra de linha (LF) só no resumo, e só no meio: LF no começo ou no fim do resumo é recusada, não aparada;
+     - qualquer outro controle, tabulação ou texto invisível é recusado, inclusive nas pontas. */
+  const aparar = v => v.replace(/^ +/, '').replace(/ +$/, '');
+
+  /** Conferência de forma e limites de UM texto; devolve o texto sem espaços comuns nas pontas, ou registra o erro. */
   function texto(ctx, caminho, v, max, { obrigatorio = false, multilinha = false } = {}) {
     if (v === undefined || v === null) { if (obrigatorio) ctx.erro(caminho, 'é obrigatório'); return null; }
     if (typeof v !== 'string') { ctx.erro(caminho, 'deveria ser um texto'); return null; }
-    const t = v.trim();
+    const t = aparar(v);
     if (!t) { if (obrigatorio) ctx.erro(caminho, 'não pode ficar vazio'); return null; }
     if (t.length > max) { ctx.erro(caminho, `tem ${t.length} caracteres; o limite é ${max} (o app não corta o texto em silêncio)`); return null; }
     if (substitutoIsolado(t)) { ctx.erro(caminho, 'tem um caractere Unicode incompleto'); return null; }
-    const ctrl = multilinha ? t.replace(/\n/g, '') : t;
-    if (CONTROLE.test(ctrl) || (!multilinha && /\n/.test(t))) { ctx.erro(caminho, 'tem caractere de controle, quebra de linha ou texto invisível'); return null; }
+    if (t.includes('\r')) { ctx.erro(caminho, 'tem retorno de carro (CR, \\r); use só \\n para quebrar linha, e apenas no resumo'); return null; }
+    if (multilinha) {
+      if (t[0] === '\n' || t[t.length - 1] === '\n') { ctx.erro(caminho, 'tem quebra de linha no começo ou no fim; o app não apara isso em silêncio'); return null; }
+    } else if (t.includes('\n')) { ctx.erro(caminho, 'tem quebra de linha; neste campo só uma linha é aceita'); return null; }
+    if (CONTROLE.test(multilinha ? t.replace(/\n/g, '') : t)) { ctx.erro(caminho, 'tem caractere de controle, tabulação ou texto invisível'); return null; }
     if (MARCACAO.test(t)) { ctx.erro(caminho, 'tem marcação parecida com HTML ou script; avaliações são só texto'); return null; }
     if (PARECE_INSTRUCAO.test(t)) ctx.aviso(`${caminho}: parece uma instrução dirigida a uma IA; é só texto e nunca será usado como instrução`);
     if (LINK.test(t)) ctx.aviso(`${caminho}: tem um endereço da web; o app não abre links`);
     return t;
   }
 
+  /* Sem `curso` a validação é ESTRUTURAL (usada para conferir um registro já guardado, que não depende de o curso ainda ter
+     a mesma aula): o número da aula só precisa ser um inteiro plausível e a questão só precisa ter a forma de um id. */
   function indiceCurso(curso) {
+    if (!curso) {
+      return { estrutural: true, temAula: a => Number.isInteger(a) && a >= 1 && a <= LIMITES.aulaMax, temQuestao: q => typeof q === 'string' && ID_QUESTAO.test(q), aulaDaQuestao: () => undefined };
+    }
     const aulas = new Map(), questoes = new Map();
-    for (const a of (curso && curso.aulas) || []) {
+    for (const a of curso.aulas || []) {
       aulas.set(a.id, a);
       for (const e of a.exercicios || []) questoes.set(e.id, a.id);
     }
-    return { aulas, questoes };
+    return { estrutural: false, temAula: a => aulas.has(a), temQuestao: q => questoes.has(q), aulaDaQuestao: q => questoes.get(q) };
   }
 
   /** Campos permitidos; tudo o mais é recusa, e os de nível/nota/proficiência têm mensagem própria. */
@@ -214,7 +241,7 @@
       aulas = lista(ctx, 'sessao.aulas', s.aulas, LIMITES.aulas, true);
       const vistas = new Set();
       for (const [k, a] of aulas.entries()) {
-        if (!Number.isInteger(a) || !idx.aulas.has(a)) { ctx.erro(`sessao.aulas[${k}]`, 'não é uma aula que existe no curso'); continue; }
+        if (!Number.isInteger(a) || !idx.temAula(a)) { ctx.erro(`sessao.aulas[${k}]`, 'não é uma aula que existe no curso'); continue; }
         if (vistas.has(a)) { ctx.erro(`sessao.aulas[${k}]`, `a aula ${a} está repetida`); continue; }
         vistas.add(a);
       }
@@ -241,12 +268,12 @@
       const x = { ordem: null, aula: null, questao: null, tipo: null, resultado: null, enunciado: null, resposta: null, evidencia: null };
       if (INT(e.ordem, 1, LIMITES.exercicios)) { if (ordens.has(e.ordem)) ctx.erro(`${c}.ordem`, `a ordem ${e.ordem} está repetida`); ordens.add(e.ordem); x.ordem = e.ordem; }
       else ctx.erro(`${c}.ordem`, `deveria ser um inteiro de 1 a ${LIMITES.exercicios}`);
-      if (Number.isInteger(e.aula) && idx.aulas.has(e.aula)) {
+      if (Number.isInteger(e.aula) && idx.temAula(e.aula)) {
         if (noConjunto(e.aula)) x.aula = e.aula; else ctx.erro(`${c}.aula`, `a aula ${e.aula} não está em sessao.aulas`);
       } else ctx.erro(`${c}.aula`, 'não é uma aula que existe no curso');
       if (e.questao !== undefined && e.questao !== null) {
-        if (typeof e.questao !== 'string' || !ID_QUESTAO.test(e.questao) || !idx.questoes.has(e.questao)) ctx.erro(`${c}.questao`, 'não é uma questão que existe no curso');
-        else if (idx.questoes.get(e.questao) !== e.aula) ctx.erro(`${c}.questao`, `a questão pertence à aula ${idx.questoes.get(e.questao)}, não à ${e.aula}`);
+        if (typeof e.questao !== 'string' || !ID_QUESTAO.test(e.questao) || !idx.temQuestao(e.questao)) ctx.erro(`${c}.questao`, 'não é uma questão que existe no curso');
+        else if (!idx.estrutural && idx.aulaDaQuestao(e.questao) !== e.aula) ctx.erro(`${c}.questao`, `a questão pertence à aula ${idx.aulaDaQuestao(e.questao)}, não à ${e.aula}`);
         else x.questao = e.questao;
       }
       if (e.tipo !== undefined && e.tipo !== null) { if (TIPOS.includes(e.tipo)) x.tipo = e.tipo; else ctx.erro(`${c}.tipo`, `deveria ser um de: ${TIPOS.join(', ')}`); }
@@ -269,8 +296,8 @@
         const x = { aula: null, questao: null, descricao: texto(ctx, `${c}.descricao`, d.descricao, LIMITES.descricao, { obrigatorio: true }) };
         if (Number.isInteger(d.aula) && noConjunto(d.aula)) x.aula = d.aula; else ctx.erro(`${c}.aula`, 'deveria ser uma das aulas de sessao.aulas');
         if (d.questao !== undefined && d.questao !== null) {
-          if (typeof d.questao !== 'string' || !idx.questoes.has(d.questao)) ctx.erro(`${c}.questao`, 'não é uma questão que existe no curso');
-          else if (idx.questoes.get(d.questao) !== d.aula) ctx.erro(`${c}.questao`, 'a questão não pertence a essa aula');
+          if (typeof d.questao !== 'string' || !ID_QUESTAO.test(d.questao) || !idx.temQuestao(d.questao)) ctx.erro(`${c}.questao`, 'não é uma questão que existe no curso');
+          else if (!idx.estrutural && idx.aulaDaQuestao(d.questao) !== d.aula) ctx.erro(`${c}.questao`, 'a questão não pertence a essa aula');
           else x.questao = d.questao;
         }
         out.push(x);
@@ -314,6 +341,8 @@
       }
     }
 
+    if (totaisDeclarados && !Object.keys(totaisDeclarados).length) totaisDeclarados = null;   // `{}` e ausente são a mesma declaração: nenhuma
+
     const resumo = texto(ctx, 'resumo', obj.resumo, LIMITES.resumo, { multilinha: true });
     const recomendacoes = [];
     for (const [k, r] of lista(ctx, 'recomendacoes', obj.recomendacoes, LIMITES.recomendacoes).entries()) {
@@ -321,8 +350,23 @@
       if (t) recomendacoes.push(t);
     }
     if (erros.length) return { ok: false, erros, avisos };
-    return { ok: true, erros, avisos, dados: { ...sessao, exercicios, dificuldades, recuperacoes, resumo, recomendacoes }, totais, totaisDeclarados };
+    const v = { ok: true, erros, avisos, dados: { ...sessao, exercicios, dificuldades, recuperacoes, resumo, recomendacoes }, totais, totaisDeclarados };
+    // o mesmo teste da persistência, ANTES da prévia: o que aparece na prévia sempre cabe no que será guardado
+    const tam = tamanhoDoRegistro(montarRegistro(v, PLACEHOLDER_INSTANTE));
+    if (tam > LIMITES.registro) return { ok: false, erros: [`avaliação: depois de normalizada ocupa ${tam} caracteres; o limite por avaliação é ${LIMITES.registro}. Reduza o tamanho dos textos (nada é cortado em silêncio)`], avisos };
+    return v;
   }
+
+  const PLACEHOLDER_INSTANTE = '2000-01-01T00:00:00.000Z';   // mesmo comprimento de qualquer instante gravado pelo app (toISOString)
+  /** O registro como é guardado no progresso (único lugar que o monta: validar, incorporar e os testes usam esta função). */
+  function montarRegistro(validada, agoraIso) {
+    return {
+      id: validada.dados.id, importadaEm: agoraIso, origem: 'ia-externa', verificada: false,
+      dados: JSON.parse(JSON.stringify(validada.dados)), totais: { ...validada.totais },
+      totaisDeclarados: validada.totaisDeclarados ? { ...validada.totaisDeclarados } : null, avisos: validada.avisos.slice(),
+    };
+  }
+  const tamanhoDoRegistro = r => JSON.stringify(r).length;
 
   /** Forma canônica (chaves ordenadas) do conteúdo normalizado: duas importações do mesmo conteúdo dão o mesmo texto. */
   function canonico(v) {
@@ -347,17 +391,20 @@
    * conteúdo diferente = 'conflito' (nada muda: a pessoa decide); senão 'nova'. Devolve um estado NOVO, sem tocar nos eventos
    * nativos nem no FSRS. É pura: roda dentro da transação do banco, sobre o que está salvo.
    */
+  /** Identidade de uma avaliação: TODO o conteúdo externo preservado (os dados normalizados e os totais declarados pela IA).
+      Fora dela, de propósito: o instante da importação, os avisos derivados, os totais derivados (decorrem dos exercícios), a
+      origem e a marca "verificada" (metadados locais). A ordem das chaves e as pontas em branco não importam (canonico + texto()). */
+  const identidade = r => canonico({ dados: r.dados, totaisDeclarados: r.totaisDeclarados && Object.keys(r.totaisDeclarados).length ? r.totaisDeclarados : null });
+
   function incorporar(estado, validada, agoraIso) {
     const sessoes = sessoesDe(estado), id = validada.dados.id, atual = sessoes[id];
-    if (atual) return { resultado: canonico(atual.dados) === canonico(validada.dados) ? 'duplicada' : 'conflito', estado, registro: atual };
-    if (Object.keys(sessoes).length >= LIMITES.sessoesGuardadas) return { resultado: 'limite', estado };
+    if (atual) return { resultado: identidade(atual) === identidade(validada) ? 'duplicada' : 'conflito', estado, registro: atual };
+    if (Object.keys(sessoes).length >= LIMITES.sessoesGuardadas) return { resultado: 'limite', motivo: 'quantidade', estado };
+    const registro = montarRegistro(validada, agoraIso);
+    if (JSON.stringify(sessoes).length + JSON.stringify(registro).length > LIMITES.colecao) return { resultado: 'limite', motivo: 'tamanho', estado };
     const novo = clonar(estado);
     novo.avaliacoes = OBJ(novo.avaliacoes) ? novo.avaliacoes : vazia();
     novo.avaliacoes.sessoes = OBJ(novo.avaliacoes.sessoes) ? novo.avaliacoes.sessoes : {};
-    const registro = {
-      id, importadaEm: agoraIso, origem: 'ia-externa', verificada: false,
-      dados: clonar(validada.dados), totais: validada.totais, totaisDeclarados: validada.totaisDeclarados, avisos: validada.avisos.slice(),
-    };
     novo.avaliacoes.sessoes[id] = registro;
     return { resultado: 'nova', estado: novo, registro };
   }
@@ -368,29 +415,72 @@
     return { resultado: 'excluida', estado: novo };
   }
 
-  /** Integridade de um registro já guardado (importação de progresso, restauração). Não depende do curso. */
+  /* Contrato do registro persistido: forma EXATA (todos os campos presentes, nenhum a mais) em cada nível. */
+  const CHAVES = {
+    registro: ['id', 'importadaEm', 'origem', 'verificada', 'dados', 'totais', 'totaisDeclarados', 'avisos'],
+    dados: ['id', 'modalidade', 'estado', 'aulas', 'encerradaEm', 'motivoInterrupcao', 'exercicios', 'dificuldades', 'recuperacoes', 'resumo', 'recomendacoes'],
+    exercicio: ['ordem', 'aula', 'questao', 'tipo', 'resultado', 'enunciado', 'resposta', 'evidencia'],
+    observacao: ['aula', 'questao', 'descricao'],
+    totais: ['independentes', 'assistidos', 'erros', 'naoAvaliados'],
+  };
+  function formaExata(ctx, caminho, o, chaves) {
+    soCampos(ctx, caminho, o, chaves);
+    for (const k of chaves) if (!own(o, k)) ctx.erro(`${caminho}.${k}`, 'campo obrigatório ausente no registro guardado');
+  }
+
+  /**
+   * Integridade de um registro JÁ GUARDADO (carga do banco, importação de progresso, restauração de cópia). Reaproveita o
+   * validador da importação: o registro é reconstruído como o documento que o originou e passa pelas MESMAS regras (campos,
+   * tipos, limites, enumerações, relações, textos); depois exige que a forma guardada seja exatamente a normalizada (nada
+   * a mais, nada em falta, nada fora de ordem, nenhum total que não bata). Sem curso (estrutural): não depende de o curso
+   * ainda ter a mesma aula. Os avisos guardados são derivados no instante da importação e não são reproduzíveis (dependem do
+   * relógio); por isso só têm a forma conferida: lista de textos curtos, sem marcação nem controle.
+   */
   function problemasRegistro(r, chave) {
-    const p = [];
     if (!OBJ(r)) return ['não é um objeto'];
-    if (r.id !== chave || !ID_SESSAO.test(String(r.id))) p.push('id inválido');
-    if (typeof r.importadaEm !== 'string' || isNaN(Date.parse(r.importadaEm))) p.push('importadaEm inválido');
-    if (r.origem !== 'ia-externa' || r.verificada !== false) p.push('uma avaliação externa não pode constar como verificada');
+    const erros = [], aviso = [];
+    const ctx = { erro: (c, m) => { if (erros.length < 12) erros.push(`${c}: ${m}`); }, aviso: m => aviso.push(m) };
+    formaExata(ctx, 'registro', r, CHAVES.registro);
+    if (typeof r.id !== 'string' || !ID_SESSAO.test(r.id)) ctx.erro('id', 'id inválido');
+    else if (r.id !== chave) ctx.erro('id', 'o id do registro é diferente da chave em que ele está guardado');
+    if (!ISO(r.importadaEm)) ctx.erro('importadaEm', 'deveria ser um instante ISO 8601');
+    if (r.origem !== 'ia-externa' || r.verificada !== false) ctx.erro('origem', 'uma avaliação externa não pode constar como verificada nem de outra origem');
     const d = r.dados;
-    if (!OBJ(d)) return [...p, 'dados ausentes'];
-    if (d.id !== r.id) p.push('id dos dados diferente');
-    if (!MODALIDADES.includes(d.modalidade)) p.push('modalidade inválida');
-    if (!ESTADOS.includes(d.estado)) p.push('estado inválido');
-    if (!Array.isArray(d.aulas) || d.aulas.length > LIMITES.aulas || !d.aulas.every(a => Number.isInteger(a) && a > 0)) p.push('aulas inválidas');
-    if (!Array.isArray(d.exercicios) || d.exercicios.length > LIMITES.exercicios) p.push('exercícios inválidos');
+    if (!OBJ(d)) { ctx.erro('dados', 'ausentes ou malformados'); return erros; }
+    formaExata(ctx, 'dados', d, CHAVES.dados);
+    if (d.id !== r.id) ctx.erro('dados.id', 'diferente do id do registro');
+    // avisos: só a forma
+    if (!Array.isArray(r.avisos)) ctx.erro('avisos', 'deveria ser uma lista');
     else {
-      for (const e of d.exercicios) if (!OBJ(e) || !RESULTADOS.includes(e.resultado) || !Number.isInteger(e.aula) || !(d.aulas || []).includes(e.aula)) { p.push('exercício inválido'); break; }
-      if (!p.length && !OBJ(r.totais)) p.push('totais ausentes');
-      else if (!p.length && canonico(r.totais) !== canonico(totaisDe(d.exercicios))) p.push('totais não batem com os exercícios');
+      if (r.avisos.length > LIMITES.avisos) ctx.erro('avisos', `tem ${r.avisos.length} itens; o limite é ${LIMITES.avisos}`);
+      for (const a of r.avisos.slice(0, LIMITES.avisos)) if (typeof a !== 'string' || !a || a.length > LIMITES.aviso || CONTROLE.test(a) || /[\n\r]/.test(a) || MARCACAO.test(a)) { ctx.erro('avisos', 'cada aviso deveria ser um texto curto, de uma linha, sem marcação'); break; }
     }
-    const longos = (v, max) => Array.isArray(v) && v.length <= max;
-    if (!longos(d.recomendacoes, LIMITES.recomendacoes) || !longos(d.dificuldades, LIMITES.dificuldades) || !longos(d.recuperacoes, LIMITES.recuperacoes)) p.push('listas inválidas');
-    if (JSON.stringify(r).length > 40000) p.push('registro grande demais');
-    return p;
+    // totais guardados
+    if (!OBJ(r.totais)) ctx.erro('totais', 'ausentes ou malformados');
+    else { formaExata(ctx, 'totais', r.totais, CHAVES.totais); for (const k of CHAVES.totais) if (!INT(r.totais[k], 0, LIMITES.exercicios)) { ctx.erro(`totais.${k}`, `deveria ser um inteiro de 0 a ${LIMITES.exercicios}`); break; } }
+    if (r.totaisDeclarados !== null && !OBJ(r.totaisDeclarados)) ctx.erro('totaisDeclarados', 'deveria ser nulo ou um objeto');
+    if (!Array.isArray(d.exercicios) || !Array.isArray(d.dificuldades) || !Array.isArray(d.recuperacoes) || !Array.isArray(d.aulas)) {
+      ctx.erro('dados', 'exercicios, dificuldades, recuperacoes e aulas deveriam ser listas'); return erros;
+    }
+    if (d.exercicios.length > LIMITES.exercicios || d.dificuldades.length > LIMITES.dificuldades || d.recuperacoes.length > LIMITES.recuperacoes) { ctx.erro('dados', 'listas acima do limite'); return erros; }
+    for (const [k, e] of d.exercicios.entries()) if (OBJ(e)) formaExata(ctx, `dados.exercicios[${k}]`, e, CHAVES.exercicio);
+    for (const campo of ['dificuldades', 'recuperacoes']) for (const [k, o] of d[campo].entries()) if (OBJ(o)) formaExata(ctx, `dados.${campo}[${k}]`, o, CHAVES.observacao);
+    if (erros.length) return erros;
+    // as mesmas regras da importação, sobre o documento reconstruído
+    const orig = {
+      schema: SCHEMA, versao: VERSAO,
+      sessao: { id: d.id, modalidade: d.modalidade, estado: d.estado, aulas: d.aulas, encerradaEm: d.encerradaEm === null ? undefined : d.encerradaEm, motivoInterrupcao: d.motivoInterrupcao === null ? undefined : d.motivoInterrupcao },
+      exercicios: d.exercicios, dificuldades: d.dificuldades, recuperacoes: d.recuperacoes,
+      resumo: d.resumo === null ? undefined : d.resumo, recomendacoes: d.recomendacoes,
+      totaisDeclarados: r.totaisDeclarados === null ? undefined : r.totaisDeclarados,
+    };
+    const v = validar(orig, { agora: null });
+    if (!v.ok) return v.erros.slice(0, 6);
+    if (canonico(v.dados) !== canonico(d)) erros.push('dados: não estão na forma normalizada da importação (espaços, ordem ou campos diferentes)');
+    if (canonico(v.totais) !== canonico(r.totais)) erros.push('totais: não batem com os exercícios');
+    if (canonico(v.totaisDeclarados) !== canonico(r.totaisDeclarados && Object.keys(r.totaisDeclarados).length ? r.totaisDeclarados : null)) erros.push('totaisDeclarados: diferentes do que a importação normalizaria');
+    if (tamanhoDoRegistro(r) > LIMITES.registro) erros.push(`registro: ocupa ${tamanhoDoRegistro(r)} caracteres; o limite é ${LIMITES.registro}`);
+    return erros;
   }
   function problemas(estado) {
     const out = [];
@@ -399,6 +489,7 @@
     if (!OBJ(a) || a.v !== 1 || !OBJ(a.sessoes)) return ['avaliacoes: formato inválido'];
     const ids = Object.keys(a.sessoes);
     if (ids.length > LIMITES.sessoesGuardadas) out.push(`avaliacoes: mais de ${LIMITES.sessoesGuardadas} sessões`);
+    if (JSON.stringify(a.sessoes).length > LIMITES.colecao) out.push(`avaliacoes: coleção maior que ${LIMITES.colecao} caracteres`);
     for (const [k, r] of Object.entries(a.sessoes)) for (const x of problemasRegistro(r, k)) out.push(`avaliacoes.${String(k).slice(0, 20)}: ${x}`);
     return out;
   }
@@ -436,5 +527,5 @@
     return s;
   }
 
-  return { SCHEMA, VERSAO, MODALIDADES, ESTADOS, RESULTADOS, TIPOS, LIMITES, ID_SESSAO, lerJson, extrairJson, validar, canonico, totaisDe, vazia, listar, incorporar, excluir, problemas, problemasRegistro, resumir, idDeBytes };
+  return { SCHEMA, VERSAO, MODALIDADES, ESTADOS, RESULTADOS, TIPOS, LIMITES, ID_SESSAO, lerJson, extrairJson, validar, canonico, totaisDe, vazia, listar, incorporar, excluir, problemas, problemasRegistro, resumir, idDeBytes, identidade, montarRegistro, tamanhoDoRegistro };
 });
