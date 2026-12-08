@@ -164,7 +164,8 @@ def test_P202_cr_e_recusado_na_interface(pagina, valor):
     p.fill('#ai-texto', json.dumps(d)); p.click('#ai-conferir')
     p.wait_for_selector('#ai-previa, .av-recusa, #ai-erro, #ai-msg, #ai-texto')
     p.wait_for_timeout(300)
-    assert p.locator('#ai-previa').count() == 0, 'CR não pode chegar à prévia'
+    assert p.locator('#ai-confirmar').count() == 0, 'CR não pode chegar à prévia importável'
+    assert 'recusada' in p.inner_text('#ai-previa') and 'resposta' in p.inner_text('#ai-previa')
     assert sessoes(pg) == {}
 
 
@@ -173,13 +174,20 @@ def test_P206_avisos_de_privacidade_na_tela_de_avaliacoes_e_na_exportacao(pagina
     pg, p = abrir_av(pagina)
     t = p.inner_text('#app')
     assert 'incluídas no arquivo de progresso' in t and 'compartilhar' in t.lower()
-    assert 'separado do seu progresso' not in t.lower().replace('separada do seu progresso', '') or 'exportado' in t
+    assert 'separada do seu progresso' not in t and 'separado do seu progresso' not in t
+    assert 'compartilha também suas respostas, resumos' in t
     p.evaluate("location.hash = '#revisao'"); p.wait_for_selector('#importbox')
     r = p.inner_text('#app')
     assert 'avaliações de IA' in r and 'respostas' in r and 'resumos' in r
     assert p.locator('[data-act=export]').get_attribute('aria-describedby')
     assert p.locator('#' + p.locator('[data-act=export]').get_attribute('aria-describedby')).count() == 1
+    assert 'passa a incluir as avaliações de IA que você importar' in p.inner_text('#exp-aviso')
     exportado = json.loads(texto_exportado(p)); assert exportado['avaliacoes'] == {'v': 1, 'sessoes': {}}
+    p.evaluate("location.hash = '#avaliacoes'"); p.wait_for_selector('#ai-texto')
+    importar_ok(p)
+    p.evaluate("location.hash = '#revisao'"); p.wait_for_selector('#importbox')
+    assert 'inclui suas respostas, frases e resumos e as 1 avaliação(ões) de IA importada(s)' in p.inner_text('#exp-aviso')
+    exportado = json.loads(texto_exportado(p)); assert ID in exportado['avaliacoes']['sessoes']
 
 
 def test_P206_exportacao_com_avaliacoes_preserva_apos_importar(pagina):
@@ -270,3 +278,15 @@ def test_CONC_alteracao_local_durante_a_importacao_nao_gera_conflito(pagina):
     e = pg.estado(aba=a)
     assert ID in e['avaliacoes']['sessoes'] and e['aulas']['4']['viu'] is True
     assert a.evaluate("Palacio.depuracao.bloqueio()") in (None, False, '')
+
+
+def test_P205_prompt_com_retorno_e_evidencia_externa_respeita_o_limite_e_declara_a_reducao(pagina):
+    pg, p = abrir_av(pagina)
+    importar_ok(p)
+    p.evaluate("location.hash = '#prompts'"); p.wait_for_selector('#pr-form')
+    p.check('#pr-retorno'); p.click('#pr-gerar'); p.wait_for_selector('#pr-texto')
+    t = p.input_value('#pr-texto')
+    assert len(t) <= 7000 and 'Contrato (o app recusa' in t and 'Sem nível, nota nem proficiência' in t
+    tem_externa = 'Avaliações de IA importadas (relato externo NÃO verificado' in t
+    declarada = 'avaliações de IA importadas omitidas' in t
+    assert tem_externa != declarada, 'a evidência externa ou está no prompt, ou a redução declara que saiu'

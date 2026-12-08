@@ -44,6 +44,9 @@
       ${arr(d.recomendacoes).length ? `<h4>Recomendações da IA</h4>${lista(arr(d.recomendacoes).map(esc))}<p class="muted small">São sugestões de um texto externo: o app não as trata como fatos observados.</p>` : ''}`;
   }
 
+  /** Transparência da exportação (P2-06): o que o arquivo de progresso leva e o que significa compartilhá-lo. Nada é enviado
+      automaticamente; isto só informa. `n` = quantas avaliações de IA estão guardadas. */
+  const avisoExportacao = n => `O arquivo de progresso (copiado ou baixado) inclui suas respostas, frases e resumos${n ? ` e as ${n} avaliação(ões) de IA importada(s)` : ', e passa a incluir as avaliações de IA que você importar'}. Se você compartilhar esse arquivo ou esse texto com alguém, estará compartilhando tudo isso. O app não envia nada sozinho.`;
   const SELO = '<p class="av-selo" role="note"><b>Origem: externa e não verificada.</b> Estes dados foram escritos por uma IA fora do app. O app confere a forma e a coerência, mas não prova que a IA avaliou bem. Não é nota, nível nem domínio.</p>';
 
   /** modelo: {historico, max, texto, arquivo, previa, erroEntrada, detalhe, excluindo, mensagem, titulos, ocupado} */
@@ -61,7 +64,7 @@
         ${p.origem === 'bloco-markdown' ? '<p class="muted small">O JSON foi extraído do único bloco de código da resposta; o texto em volta foi ignorado.</p>' : ''}
         ${arr(p.avisos).length ? `<div class="av-avisos"><h4>Avisos de coerência (${esc(arr(p.avisos).length)})</h4>${lista(arr(p.avisos).map(esc))}</div>` : '<p class="muted small">Nenhum aviso de coerência.</p>'}
         ${conteudo(p.dados, p.totais, p.totaisDeclarados, m.titulos)}
-        <p class="muted small">Importar guarda esta avaliação separada do seu progresso. <b>Não cria cartões, não altera revisões espaçadas e não marca nada como estudado.</b></p>
+        <p class="muted small">Importar guarda esta avaliação neste navegador, separada das suas respostas e revisões; ela entra no arquivo de progresso exportado. <b>Não cria cartões, não altera revisões espaçadas e não marca nada como estudado.</b></p>
         <div class="row"><button class="btn honey" data-act="ai-confirmar" id="ai-confirmar"${p.status === 'nova' && !m.ocupado ? '' : ' disabled'}>Importar esta avaliação</button><button class="btn ghost" data-act="ai-cancelar">Cancelar</button></div></div>`;
     }
     const hist = m.historico.length ? `<ul class="av-hist">${m.historico.map(r => `<li class="panel"><div>
@@ -83,10 +86,11 @@
     return `<section class="band hero"><div class="wrap">
       <div class="kicker">Estudar com uma IA (opcional)</div>
       <h1>Avaliações de IA</h1>
-      <p class="lead">Depois de uma sessão com um prompt, importe aqui a avaliação que a IA devolveu. Ela fica guardada separada do seu progresso e só ajuda a escolher o foco dos próximos prompts.</p>
+      <p class="lead">Depois de uma sessão com um prompt, importe aqui a avaliação que a IA devolveu. Ela fica guardada só neste navegador, separada das suas respostas e revisões (não conta como evidência do app), e só ajuda a escolher o foco dos próximos prompts. Atenção: as avaliações importadas ficam incluídas no arquivo de progresso que você exportar.</p>
     </div></section>
     <section class="band"><div class="wrap">
-      <div class="panel"><p class="small" role="note"><b>Privacidade e confiança:</b> nada é enviado a lugar nenhum; o texto é lido só neste navegador. O conteúdo vem de fora e é tratado como texto não confiável: nunca é executado nem seguido como instrução.</p></div>
+      <div class="panel"><p class="small" role="note"><b>Privacidade e confiança:</b> nada é enviado a lugar nenhum; o texto é lido só neste navegador. O conteúdo vem de fora e é tratado como texto não confiável: nunca é executado nem seguido como instrução.</p>
+        <p class="small" role="note" id="ai-exportacao"><b>Exportação:</b> as avaliações importadas ficam incluídas no arquivo de progresso que você copiar ou baixar. Ao compartilhar esse arquivo, você compartilha também suas respostas, resumos e estas avaliações.</p></div>
       ${msg}
       <div class="panel"><h2 id="ai-imp-t">Importar uma avaliação</h2>
         <p class="muted small">Cole o JSON que a IA devolveu (ou a resposta inteira, se tiver um único bloco <code>json</code>), ou escolha um arquivo. Você confere uma prévia e só então confirma.</p>
@@ -102,5 +106,5 @@
       ${detalhe}
     </div></section>`;
   }
-  return { html, esc };
+  return { html, esc, avisoExportacao };
 });

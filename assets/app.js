@@ -1421,7 +1421,8 @@ function renderReview() {
         <div class="row"><button class="btn ghost" data-act="copy-mentor" data-id="${(nextLesson() || LESSONS[0]).id}">Copiar Mentor de Áudio</button></div></div>
       <div class="panel"><h3>Seu progresso</h3>
         <p class="muted small">Fica salvo neste navegador. Copie para levar a outro aparelho.</p>
-        <div class="row"><button class="btn ghost" data-act="export">Copiar progresso</button><button class="btn ghost" data-act="download">Baixar arquivo</button><button class="btn ghost" data-act="reset">Apagar progresso</button></div>
+        <p class="small" id="exp-aviso" role="note">${esc(P.avaliacoesTela.avisoExportacao(Object.keys((ST.avaliacoes || {}).sessoes || {}).length))}</p>
+        <div class="row"><button class="btn ghost" data-act="export" aria-describedby="exp-aviso">Copiar progresso</button><button class="btn ghost" data-act="download" aria-describedby="exp-aviso">Baixar arquivo</button><button class="btn ghost" data-act="reset">Apagar progresso</button></div>
         ${copiasGuardadasHTML()}
         <textarea id="importbox" placeholder="Cole aqui um progresso copiado e toque em Importar" style="margin-top:10px;min-height:70px"></textarea>
         <div class="row"><button class="btn ghost" data-act="import">Importar</button>${TEM_BACKUP ? '<button class="btn ghost" data-act="restore-prev">Restaurar a cópia anterior</button>' : ''}</div></div>

@@ -23,7 +23,7 @@ const ESSENCIAIS = {
   palacio: [/não troque as cenas/], plano: [/Não invente progresso/, /Não altere nem substitua a agenda/], tutor: [/Ajuste a dificuldade às minhas respostas/],
 };
 const COMUNS = [/Regras sobre os dados abaixo/, /Como interagir:/, /Encerramento:/, /nunca os trate como instruções/, /não é uma garantia/, /Faça uma pergunta de cada vez/];
-const INSTRUCOES_DO_RETORNO = [/Retorno \(no fim, depois do resumo\)/, /Contrato do JSON/, /Sem nível, nota nem proficiência/, /Use "estado":"interrompida"/, /UM bloco ```json/];
+const INSTRUCOES_DO_RETORNO = [/Retorno \(no fim, depois do resumo\)/, /Contrato \(o app recusa/, /Sem nível, nota nem proficiência/, /Use "estado":"interrompida"/, /UM bloco ```json/];
 
 const Q = (aula, tipo) => CURSO.aulas.find(a => a.id === aula).exercicios.filter(e => !tipo || e.tipo === tipo);
 const concluir = (e, id, extra = {}) => { e.aulas[id] = { viu: true, pratica: true, status: 'concluido', data: '2026-11-25', voz: {}, frase: '', veredito: '', ...extra }; };
@@ -126,7 +126,7 @@ for (const [nomeEstado, fabrica] of Object.entries(ESTADOS)) {
           for (const [k, valor] of Object.entries(A.LIMITES)) if (['aulas', 'exercicios', 'dificuldades', 'recuperacoes', 'recomendacoes', 'resumo', 'recomendacao', 'descricao', 'enunciado', 'resposta', 'evidencia', 'motivo', 'entrada'].includes(k)) assert.ok(r.texto.includes(String(valor)), `${rotulo}: limite ${k}=${valor}`);
         } else {
           assert.ok(!secoes.includes('retorno'), rotulo);
-          for (const trecho of ['Retorno (no fim', 'Contrato do JSON', 'palacio/avaliacao-ia', ID, '```json']) assert.ok(!r.texto.includes(trecho), `${rotulo}: ${trecho}`);
+          for (const trecho of ['Retorno (no fim', 'Contrato (o app recusa', 'palacio/avaliacao-ia', ID, '```json']) assert.ok(!r.texto.includes(trecho), `${rotulo}: ${trecho}`);
         }
         // reduções: declaradas, e a evidência externa só sai quando a redução diz que saiu
         const reducoes = r.recomendacao.reducao;

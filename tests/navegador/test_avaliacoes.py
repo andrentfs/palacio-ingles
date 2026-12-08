@@ -334,9 +334,12 @@ def test_historico_detalhe_e_exclusao_com_confirmacao(pagina):
 
 
 # ---------------------------------------------------------------- integração com os prompts
-def gerar_prompt(p, **ajustes):
+def gerar_prompt(p, retorno=True):
+    """Gera o prompt. Com `retorno=False` o pedido de JSON (e o contrato, que ocupa espaço) fica de fora: serve aos testes que
+    olham o resto do prompt, p.ex. a evidência externa, que é o primeiro conteúdo secundário reduzido quando falta espaço."""
     p.evaluate("location.hash = '#prompts'")
     p.wait_for_selector('#pr-form')
+    (p.check if retorno else p.uncheck)('#pr-retorno')
     p.click('#pr-gerar')
     p.wait_for_selector('#pr-texto')
     return p.input_value('#pr-texto')
@@ -344,11 +347,11 @@ def gerar_prompt(p, **ajustes):
 
 def test_prompt_usa_avaliacao_importada_e_deixa_de_usar_ao_excluir(pagina):
     pg, p = abrir_av(pagina)
-    sem = gerar_prompt(p)
+    sem = gerar_prompt(p, retorno=False)
     assert 'Avaliações de IA importadas' not in sem
     p.evaluate("location.hash = '#avaliacoes'"); p.wait_for_selector('#ai-texto')
     importar_ok(p)
-    com = gerar_prompt(p)
+    com = gerar_prompt(p, retorno=False)
     assert 'Avaliações de IA importadas (relato externo NÃO verificado' in com
     assert '1 erro(s), 1 acerto(s) com ajuda, 1 acerto(s) independente(s)' in com
     assert 'SEGREDO' not in com and 'terceira pessoa' not in com           # nenhum texto livre da IA volta ao prompt
@@ -356,7 +359,7 @@ def test_prompt_usa_avaliacao_importada_e_deixa_de_usar_ao_excluir(pagina):
     p.evaluate("location.hash = '#avaliacoes'"); p.wait_for_selector('.av-hist li')
     p.click('[data-act=ai-excluir]'); p.wait_for_selector('#ai-excluir-painel'); p.click('[data-act=ai-excluir-ok]')
     p.wait_for_selector('#ai-vazio')
-    assert 'Avaliações de IA importadas' not in gerar_prompt(p)
+    assert 'Avaliações de IA importadas' not in gerar_prompt(p, retorno=False)
 
 
 def test_prompt_traz_retorno_com_id_opaco_e_pode_ser_desligado(pagina):
@@ -386,8 +389,10 @@ def test_fluxo_completo_gerar_prompt_receber_retorno_e_importar(pagina):
     conferir(p, resposta)
     confirmar(p)
     assert sid in sessoes(pg)
-    novo = gerar_prompt(p)
-    assert 'Avaliações de IA importadas' in novo and sid not in novo.replace(re.search(r'"id":"(ia-[a-z0-9]{12})"', novo).group(1), '')
+    novo = gerar_prompt(p, retorno=False)
+    assert 'Avaliações de IA importadas' in novo and sid not in novo         # o id da avaliação importada não volta ao prompt
+    novo2 = gerar_prompt(p)                                                  # com o pedido de retorno: id novo, e o limite vale
+    assert re.search(r'"id":"(ia-[a-z0-9]{12})"', novo2).group(1) != sid and len(novo2) <= 7000
 
 
 def test_avaliacao_contraditoria_nao_sobrescreve_historico_nativo(pagina):
@@ -396,7 +401,7 @@ def test_avaliacao_contraditoria_nao_sobrescreve_historico_nativo(pagina):
     bom = [{'ordem': i, 'aula': 2, 'questao': 'a002-x1', 'resultado': 'independente'} for i in (1, 2, 3)]
     importar_ok(p, texto(exercicios=bom, dificuldades=[], recomendacoes=[]))
     assert nativo(pg.estado()) == antes
-    t = gerar_prompt(p)
+    t = gerar_prompt(p, retorno=False)
     assert 'erro ×2 → acerto independente ×1' in t                          # a trajetória nativa continua descrita, sem os acertos externos
     assert '3 acerto(s) independente(s)' in t                               # os acertos externos aparecem só como relato separado
     assert 'separado das respostas do app' in t

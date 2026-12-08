@@ -219,12 +219,12 @@
     const contratoDoRetorno = () => {
       const L = avaliacoes.LIMITES;
       return [
-        'Contrato do JSON (o app recusa o que fugir dele e nunca corta texto):',
-        `- Obrigatórios: schema, versao, sessao{id, modalidade, estado, aulas: 1 a ${L.aulas} aulas, sem repetir} e exercicios (lista, pode ser []). Opcionais: sessao.encerradaEm (ISO 8601 com fuso), sessao.motivoInterrupcao (até ${L.motivo}), totaisDeclarados{independentes, assistidos, erros, naoAvaliados}, dificuldades, recuperacoes, resumo, recomendacoes.`,
-        `- exercicios: até ${L.exercicios}; "ordem" 1 a ${L.exercicios} sem repetir; "aula" entre as de sessao.aulas; "resultado" obrigatório: ${avaliacoes.RESULTADOS.join(' | ')}; opcionais: "tipo" (${avaliacoes.TIPOS.join(' | ')}), "questao" (id da questão do curso), "enunciado" (até ${L.enunciado}), "resposta" (até ${L.resposta}), "evidencia" (até ${L.evidencia}).`,
-        `- dificuldades (até ${L.dificuldades}) e recuperacoes (até ${L.recuperacoes}): {"aula", "questao" opcional, "descricao" até ${L.descricao}}. resumo: até ${L.resumo}. recomendacoes: até ${L.recomendacoes} textos de até ${L.recomendacao}. O JSON inteiro tem de ter menos de ${L.entrada} caracteres.`,
-        '- Todo texto é de uma linha, sem "\\n" (só o resumo aceita "\\n", e nunca no começo nem no fim; jamais retorno de carro), sem HTML, links, caracteres de controle nem texto invisível. Acima do limite, o app recusa tudo.',
-        '- Sem nível, nota nem proficiência: nenhum campo de nível, nota, score, CEFR ou proficiência, e nenhum campo fora deste contrato.',
+        'Contrato (o app recusa o que fugir dele e nunca corta texto):',
+        `- Obrigatórios: schema, versao, sessao{id, modalidade, estado, aulas (1 a ${L.aulas}, sem repetir)}, exercicios (lista). Opcionais: sessao.encerradaEm (ISO 8601 com fuso), sessao.motivoInterrupcao (até ${L.motivo}), totaisDeclarados, dificuldades, recuperacoes, resumo, recomendacoes.`,
+        `- exercicios (até ${L.exercicios}): ordem 1 a ${L.exercicios} sem repetir; aula (das de sessao.aulas); resultado ${avaliacoes.RESULTADOS.join('|')} ("assistido" = acerto com ajuda); opcionais: tipo (${avaliacoes.TIPOS.join('|')}), questao (id do curso), enunciado (até ${L.enunciado}), resposta (até ${L.resposta}), evidencia (até ${L.evidencia}).`,
+        `- dificuldades (até ${L.dificuldades}) e recuperacoes (até ${L.recuperacoes}): {aula, questao opcional, descricao até ${L.descricao}}. resumo até ${L.resumo}. recomendacoes: até ${L.recomendacoes} de até ${L.recomendacao}. JSON inteiro com menos de ${L.entrada} caracteres.`,
+        '- Textos de uma linha, sem "\\n" (só o resumo aceita, nunca no começo nem no fim; jamais retorno de carro), HTML, links, controles ou texto invisível.',
+        '- Sem nível, nota nem proficiência (nem score ou CEFR) e sem campos fora do contrato.',
       ];
     };
 
@@ -239,9 +239,8 @@
         `- Copie o id "${sessaoId}" sem alterar. Use "estado":"interrompida" se eu parar antes do fim e, nesse caso, inclua só o que foi realmente observado.`,
         mod === 'plano'
           ? '- Aqui não há exercícios realizados: deixe "exercicios":[] e não invente resultados.'
-          : '- "exercicios": um item por exercício que eu realmente fiz ("ordem" 1, 2…; "aula" entre as do foco; "resultado": "independente", "assistido" para acerto com ajuda, "erro" ou "nao_avaliado"). Não invente exercícios, respostas nem desempenho.',
+          : '- Um item em "exercicios" para cada exercício que eu realmente fiz. Não invente exercícios, respostas nem desempenho.',
         ...contratoDoRetorno(),
-        'O app confere o JSON e eu confirmo a prévia antes de importar.',
       ].join('\n');
     };
 
