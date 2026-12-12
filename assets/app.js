@@ -1068,7 +1068,7 @@ function renderPalace(dia) {
       <div class="panel"><h3>Como cada aula funciona</h3>
         <p><b>1. Assistir:</b> o vídeo e a cena do palácio lado a lado.</p>
         <p><b>2. Praticar:</b> 10 exercícios, 6 da aula e 4 de revisão. O que você errar volta no fim da rodada.</p>
-        <p><b>3. Sua frase:</b> você escreve e recebe o veredito (correta, pouco natural ou incorreta).</p>
+        <p><b>3. Sua frase:</b> verifique a estrutura no app ou peça uma análise aprofundada à IA.</p>
         <p><b>4. Falar:</b> ouça os exemplos, repita no microfone e veja o que bateu.</p></div>
       <div class="panel"><h3>Seus prompts</h3>
         <p class="muted small">Prontos para colar no Claude ou no ChatGPT, já com as aulas deste dia.</p>
@@ -1226,14 +1226,14 @@ function stepAllowed(l, n) {
   if (n === 1) return true;
   if (n === 2) return s.viu;
   if (n === 3) return s.viu && s.pratica;
-  return s.viu && s.pratica && (s.veredito === 'correta' || s.veredito === 'pouco_natural');
+  return s.viu && s.pratica && ['correta','pouco_natural','nao_avaliada'].includes(s.veredito);
 }
 function firstOpenStep(l) { if (done(l.id)) return 1; for (let n = 4; n >= 1; n--) if (stepAllowed(l, n)) return n; return 1; }
 
 const STEP_NAMES = ['Assistir', 'Praticar', 'Sua frase', 'Falar'];
 const STEP_FNS = () => [stepWatch, stepPractice, stepSentence, stepSpeak];
 function stepsBar(l, s, step) {
-  const okStep = n => n === 1 ? s.viu : n === 2 ? s.pratica : n === 3 ? (s.veredito === 'correta' || s.veredito === 'pouco_natural') : done(l.id);
+  const okStep = n => n === 1 ? s.viu : n === 2 ? s.pratica : n === 3 ? ['correta','pouco_natural','nao_avaliada'].includes(s.veredito) : done(l.id);
   return `<ol class="steps">${STEP_NAMES.map((nm, i) => `<li><button data-act="step" data-n="${i + 1}" class="${step === i + 1 ? 'on' : ''} ${okStep(i + 1) ? 'ok' : ''}" ${stepAllowed(l, i + 1) ? '' : 'disabled'} aria-current="${step === i + 1 ? 'step' : 'false'}"><span class="badge">${okStep(i + 1) ? '✓' : i + 1}</span>${nm}</button></li>`).join('')}</ol>`;
 }
 /* troca só a etapa da aula, sem redesenhar a página */
@@ -1472,8 +1472,17 @@ function stepSentence(l, s) {
     ${ai.dica_palacio ? `<p>${esc(ai.dica_palacio)}</p>` : ''}</div>` : '';
   return `<div class="panel correcao"><h2>Sua frase</h2>
     <p><label for="frase"><b>${esc(l.tarefa)}</b></label></p>
+    ${l.id===1 ? '<p class="muted small">Escreva uma declaração negativa sobre a rotina.</p>' : ''}
     <textarea id="frase" aria-describedby="frase-aviso" placeholder="Write your sentence in English…">${esc(s.frase)}</textarea>
-    <div id="frase-aviso" role="status">${s.frase && !v ? esc(P.correcao.falta(l.id,s.frase)) : ''}</div>
+    <div id="frase-aviso" role="status"></div>
+    <div class="row"><button class="btn honey" data-act="eval-local" ${v?'hidden':''}>Verificar resposta</button></div>
+    <div id="evalout" tabindex="-1" role="status">${avaliacao || retornoLocal(l,s)}</div>
+    <div id="frase-proximo">
+      ${['correta','pouco_natural'].includes(v) && s.correcoes?.at(-1)?.assistida ? '<p>Acerto com ajuda. Tente outra frase sem consultar o modelo.</p>':''}
+      ${v ? '<div class="row"><button class="btn ghost" data-act="eval-retry">Tentar de novo sem o modelo</button></div>' : ''}
+      ${['correta','pouco_natural','nao_avaliada'].includes(v) ? '<div class="row"><button class="btn honey" data-act="step" data-n="4">Próximo: falar →</button></div>' : ''}
+    </div>
+    <h3>Análise aprofundada com IA</h3>
     <div class="row">
       <button class="btn ghost" data-act="eval-copy">Copiar prompt de correção</button>
       ${cap.sample ? '<button class="btn" data-act="eval">Avaliar com o Claude</button>' :
@@ -1487,29 +1496,49 @@ function stepSentence(l, s) {
         <button class="btn honey" data-act="eval-import">Aplicar correção</button></div>
       <p id="frase-erro" role="alert"></p>
     </details>
-    <div id="evalout" role="status">${avaliacao}</div>
-    <p class="muted small">Se preferir, confira a tarefa e marque o resultado você mesmo.</p>
-    <div class="verdict">${Object.entries(labels).map(([k,t])=>`<button data-act="verdict" data-v="${k}" aria-pressed="${!ai && k===v}" class="${!ai && v===k?'sel':''}">${t}</button>`).join('')}</div>
-    <div id="frase-proximo">${v==='incorreta' ? '<p>Revise a tarefa e tente novamente.</p>' : ''}
-    ${v ? '<div class="row"><button class="btn ghost" data-act="eval-retry">Tentar de novo sem o modelo</button></div>' : ''}
-    ${v==='correta'||v==='pouco_natural' ? '<div class="row"><button class="btn honey" data-act="step" data-n="4">Próximo: falar →</button></div>' : ''}</div>
   </div>`;
 }
 
-function registrarFrase(l, s, resultado, ai = null) {
+function retornoLocal(l,s) {
+  if (!s.veredito || s.ai) return '';
+  const ultimo = s.correcoes?.at(-1);
+  if (s.veredito==='nao_avaliada') return '<p>Frase não avaliada · nenhum acerto registrado.</p>';
+  if (s.veredito!=='inconclusiva' && ultimo?.origem!=='local') return '<p>Resultado anterior preservado. Edite a frase para verificar novamente.</p>';
+  const r = P.correcao.verificar(l.id,s.frase);
+  const titulo = { correta:'Estrutura correta', incorreta:'Revise sua frase', inconclusiva:'Verificação parcial' };
+  return `<div class="ai"><b>${titulo[r.resultado]} · verificação local</b>
+    ${r.avisos.map(a=>`<p>${esc(a)}</p>`).join('')}
+    ${r.resultado==='inconclusiva'?'<button class="btn ghost" data-act="eval-skip">Continuar sem avaliação</button>':''}
+    ${r.modelo?`<button class="btn ghost" data-act="eval-example">Ver exemplo de resposta</button><p hidden lang="en" id="frase-modelo">${esc(r.modelo)}</p>`:''}
+
+  </div>`;
+}
+
+function registrarFrase(l, s, resultado, ai = null, local = null) {
   if (s.veredito === resultado && JSON.stringify(s.ai || null) === JSON.stringify(ai)) return;
-  const motivo = ai?.cumpriu_tarefa === false || P.correcao.falta(l.id,s.frase) ? 'tarefa' :
+  const motivo = local?.motivo || (resultado==='nao_avaliada' ? 'sem_avaliacao' :
+    ai?.cumpriu_tarefa === false || P.correcao.falta(l.id,s.frase) ? 'tarefa' :
     ai?.gramatica_correta === false ? 'gramatica' : resultado === 'pouco_natural' ? 'naturalidade' :
-    resultado === 'incorreta' ? 'rever' : 'ok';
+    resultado === 'incorreta' ? 'rever' : 'ok');
   s.correcoes ||= [];
-  const registro = { t:agoraIso(), origem:ai?'ia':'manual', motivo };
-  if (s.veredito && s.correcoes.length) s.correcoes[s.correcoes.length-1] = registro;
-  else s.correcoes.push(registro);
+  // A análise aprofundada da mesma tentativa substitui a classificação provisória.
+  const substitui = s.veredito && s.veredito!=='inconclusiva' && s.correcoes.length;
+  const assistida = substitui ? !!s.correcoes.at(-1).assistida : !!s.ajudaFrase || P.correcao.mesmoModelo(s.frase,s.modeloFrase);
+  if (resultado!=='inconclusiva') {
+    const registro = { t:agoraIso(), origem:ai?'ia':'local', motivo, assistida };
+    if (substitui) s.correcoes[s.correcoes.length-1] = registro;
+    else s.correcoes.push(registro);
+    if (ai && resultado!=='correta') s.modeloFrase=ai.versao_nativa;
+    if (resultado==='incorreta' || resultado==='pouco_natural') s.ajudaFrase=true;
+    else if (resultado!=='nao_avaliada') s.ajudaFrase=false;
+  }
   s.ai = ai;
   s.veredito = resultado;
   save();
   rerenderStep(l);
+  $('#evalout')?.focus({preventScroll:true});
 }
+
 function editarFrase(l, valor) {
   const s = S(l.id);
   if (valor === s.frase) return;
@@ -1520,11 +1549,9 @@ function editarFrase(l, valor) {
   $('#frase-proximo').replaceChildren();
   $('#frase-json').value = '';
   $('#frase-erro').textContent = '';
-  $('#frase-aviso').textContent = valor.trim() ? P.correcao.falta(l.id,valor) : '';
+  $('#frase-aviso').textContent = '';
+  $('[data-act=eval-local]').hidden = false;
   $('.steps').outerHTML = stepsBar(l,s,3);
-  document.querySelectorAll('.verdict button').forEach(b=>{
-    b.classList.remove('sel'); b.setAttribute('aria-pressed','false');
-  });
   save();
 }
 
@@ -2154,7 +2181,7 @@ document.addEventListener('click', async ev => {
     if (ST.erros[ref]) { ST.erros[ref]--; if (!ST.erros[ref]) delete ST.erros[ref]; }
     s.primeira++; answered[l.id].ok = true; save(); rerenderStep(l);
   } else if (act === 'redo') { s.fila = null; s.pratica = false; delete answered[l.id]; save(); rerenderStep(l); }
-  else if (act === 'verdict' || act === 'eval' || act.startsWith('eval-')) {
+  else if (act === 'eval' || act.startsWith('eval-')) {
     const campo = $('#frase');
     if (!l || !campo || !b.isConnected) return;
     if (act === 'eval-retry') {
@@ -2178,14 +2205,23 @@ document.addEventListener('click', async ev => {
       window.open(url,'_blank','noopener,noreferrer');
       return;
     }
-    if (act === 'verdict') {
-      const falta = P.correcao.falta(l.id,frase);
-      if (falta && b.dataset.v!=='incorreta') {
-        $('#frase-aviso').textContent = falta;
-        campo.focus();
-        return;
-      }
-      return registrarFrase(l,s,b.dataset.v);
+    if (act === 'eval-local' && !s.veredito) {
+      const r = P.correcao.verificar(l.id,frase);
+      return registrarFrase(l,s,r.resultado,null,r);
+    }
+    if (act === 'eval-example') {
+      s.ajudaFrase = true;
+      s.modeloFrase = $('#frase-modelo').textContent;
+      $('#frase-modelo').hidden = false;
+      b.hidden = true;
+      save();
+      return;
+    }
+    if (act === 'eval-skip' && s.veredito==='inconclusiva') {
+      registrarFrase(l,s,'nao_avaliada');
+      curStep[l.id]=4;
+      patchLesson(l,true);
+      return;
     }
     if (act === 'eval-paste') {
       const caixa = $('#frase-json'), antes = caixa.value;

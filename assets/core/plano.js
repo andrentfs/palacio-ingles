@@ -65,7 +65,7 @@
       const dur = catalogo[a.video.id] || 600;
       if (!s.viu) adicionar(a,1,dur*(1-(s.pct||0)/100)*medias[0]/60/c.velocidade);
       if (!s.pratica) adicionar(a,2,medias[1]*(s.fila?.length ? 1-(s.pos||0)/s.fila.length : 1));
-      if (!['correta','pouco_natural'].includes(s.veredito)) adicionar(a,3,medias[2]);
+      if (!['correta','pouco_natural','nao_avaliada'].includes(s.veredito)) adicionar(a,3,medias[2]);
       adicionar(a,4,medias[3]);
     }
     return { lista, medias };

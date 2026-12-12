@@ -475,6 +475,8 @@ textarea.wide.grow{display:block;resize:none;overflow:hidden;line-height:1.45;fo
 .vtaxa :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 .vwrap:fullscreen:has(.vpt[hidden]),.vwrap:fullscreen:not(:has(.vpt)){--controles:172px}
 
+.correcao [hidden]{display:none}
+.correcao h3{margin-top:22px}
 .correcao .ai{white-space:normal;overflow-wrap:anywhere}
 .correcao .ai .tag{margin:0 8px}
 .correcao details{margin-block:16px;border-block:1px solid var(--line);padding-block:12px}

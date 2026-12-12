@@ -19,7 +19,9 @@ Na seção **Prompts** (`#prompts`) o app gera, a partir do que você já estudo
 
 ## Corrigir uma frase
 
-Em **Sua frase**, confira o enunciado antes de marcar sua autoavaliação. Nas aulas 1 a 6, o aplicativo procura palavras exigidas na tarefa. Por exemplo, na aula 1 a frase “She sings.” é uma afirmativa gramaticalmente correta e falta usar “doesn’t”. A presença das palavras não comprova que a construção está correta.
+Em **Sua frase**, escolha **Verificar resposta**. O app confere padrões conhecidos no próprio navegador. Nas aulas 1 a 6 há regras específicas da tarefa. Na aula 1, por exemplo, a verificação procura uma declaração negativa com *he* ou *she*, *doesn’t* e verbo na forma base. Se houver erro, revise a orientação e tente outra vez. O app registra quando você usou ajuda.
+
+Para frases fora dos padrões conhecidos, escolha a análise externa ou **Continuar sem avaliação**. Você pode seguir para a fala sem registrar acerto. Veja a [ADR 0028](docs/adr/0028-motor-local-correcao.md).
 
 Para pedir uma correção opcional, use **Copiar prompt de correção** ou escolha **Abrir no Claude** ou **Abrir no ChatGPT**. Ao confirmar a abertura, a frase e o enunciado seguem no endereço e podem ficar no histórico. Dependendo do serviço e da sessão, a mensagem pode ser enviada automaticamente. Se o preenchimento falhar ou se a frase for sensível, prefira copiar e colar manualmente.
 

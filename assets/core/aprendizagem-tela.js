@@ -79,11 +79,21 @@
 
   function producao(frases) {
     const motivos = { tarefa:'Rever a tarefa', gramatica:'Gramática', naturalidade:'Naturalidade', rever:'Rever a frase' };
+    function situacao(f) {
+      if (f.atual==='sem_avaliacao') return 'Não avaliada';
+      if (f.origem==='manual') return 'Autoavaliação anterior';
+      if (f.origem==='ia') return 'IA externa · não verificada';
+      if (f.atual!=='ok') return 'Praticar';
+      if (f.assistida) return 'Acerto com ajuda';
+      return f.quantidade ? 'Recuperação sem ajuda' : 'Acerto sem ajuda';
+    }
     return `<section class="panel"><h2>Produção de frases</h2>
-      <p class="muted">Dificuldades no período, separadas dos acertos e da revisão espaçada.</p>
+      <p class="muted">Verificações locais e análises externas no período. Não entram na taxa dos exercícios nem na revisão espaçada.</p>
       <ul class="ap-lista">${frases.map(f=>`<li><div>${aula(f.id,f.id+'. '+f.titulo)}
-        <p>${motivos[f.motivo]} · ${f.origem==='ia'?'IA externa, não verificada':'autoavaliação'} · ${qtd(f.quantidade,'registro','registros')}</p>
-        </div><b>${f.refeita?'Refeita com avaliação positiva':'Praticar'}</b></li>`).join('')}</ul></section>`;
+        <p>Acertos locais · ${f.independentes} sem ajuda · ${f.assistidos} com ajuda</p>
+        <p>${qtd(f.externas,'análise externa','análises externas')} · ${f.semAvaliacao} sem avaliação</p>
+        ${f.motivo?`<p>Última dificuldade · ${motivos[f.motivo]}</p>`:''}
+        </div><b>${situacao(f)}</b></li>`).join('')}</ul></section>`;
   }
   function html(m, ui) {
     const externa = ui.fonte === 'ia', x = m[ui.fonte], r = m.resumo;

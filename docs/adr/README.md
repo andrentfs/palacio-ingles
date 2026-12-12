@@ -33,6 +33,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0025](0025-experiencia-mobile.md) | Navegação no celular | Proposto |
 | [0026](0026-lembretes-de-estudo.md) | Lembretes de estudo e revisão | Proposto |
 | [0027](0027-sincronizacao-workers-d1.md) | Sincronização opcional entre dispositivos com Cloudflare Workers e D1 | Aceito · implementação pendente |
+| [0028](0028-motor-local-correcao.md) | Motor local de correção de frases | Implementado localmente |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);

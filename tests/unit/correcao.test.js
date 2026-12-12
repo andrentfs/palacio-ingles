@@ -51,3 +51,30 @@ test('valida o histórico sem persistir a frase entre os indicadores',()=>{
   estado.aulas[1].correcoes[0].motivo='inválido';
   assert.ok(E.validarCompleto(estado).length);
 });
+
+test('ADR 0028 separa ordem, verbo e falta de cobertura',()=>{
+  const r=C.verificar(1,"Doesn't he works at night every day");
+  assert.equal(r.resultado,'incorreta');
+  assert.equal(r.avisos.length,2);
+  for (const frase of ["He doesn't works.", "She doesn't has lunch.", "He doesn't working.", "He don't read.", "Doesn’t she work?"]) {
+    assert.equal(C.verificar(1,frase).resultado,'incorreta',frase);
+    assert.throws(()=>C.ler({...resposta,frase},1,frase));
+  }
+  for (const frase of ["She doesn’t work at night.", "He doesn't study English every day.", "He doesn't have breakfast."])
+    assert.equal(C.verificar(1,frase).resultado,'correta',frase);
+  for (const frase of ["He doesn't xyz.", "He doesn't run every days.", "She doesn't go cycling."])
+    assert.equal(C.verificar(1,frase).resultado,'inconclusiva',frase);
+  assert.equal(C.verificar(100,'A free sentence.').resultado,'inconclusiva');
+  assert.equal(C.verificar(100,"They doesn't eat.").resultado,'incorreta');
+});
+
+test('modelos locais são válidos na própria aula e não bastam palavras soltas',()=>{
+  for(let i=1;i<=6;i++){
+    const {modelo}=C.verificar(i,'Example.');
+    assert.equal(C.verificar(i,modelo).resultado,'correta');
+    assert.ok(C.mesmoModelo(modelo.toUpperCase().replace(/\.$/,''),modelo));
+  }
+  assert.equal(C.verificar(3,'a an the').resultado,'inconclusiva');
+  assert.ok(C.mesmoModelo("She doesn’t run!", "She doesn't run."));
+  assert.ok(!C.mesmoModelo("She doesn't sing.", "She doesn't run."));
+});

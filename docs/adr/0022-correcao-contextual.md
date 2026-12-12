@@ -2,6 +2,8 @@
 
 **Status** — Proposto em 12/12/2026 e implementado na branch local.
 
+A [ADR 0028](0028-motor-local-correcao.md) substitui a autoavaliação manual descrita abaixo por uma verificação local com três resultados possíveis.
+
 ## Contexto
 
 Uma afirmativa gramaticalmente correta não satisfaz um pedido de negativa. A etapa Sua frase precisa separar o cumprimento da tarefa da gramática e da naturalidade.
