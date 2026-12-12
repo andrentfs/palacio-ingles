@@ -13,14 +13,17 @@
      só acertos com ajuda depois do último erro → "recuperacao_assistida" (2);
    - ordem dos resultados DESCONHECIDA (erros e acertos no mesmo instante, sem como saber a sequência) → "ordem_desconhecida" (2):
      nem recuperação nem dificuldade recente são afirmadas (o id do evento não prova cronologia; ver evidencias.js);
-   - sem erros e só acertos com ajuda → "assistido" (2). */
+   - sem erros e só acertos com ajuda → "assistido" (2).
+   Avaliações de IA importadas (F3, ADR 0012) entram SEPARADAS e com o menor peso: só a sessão externa mais recente da aula conta,
+   e só se declarou erro nela e só em aula já iniciada no app ("externa_erro", 1, no máximo um por aula). Acerto externo, com ou sem ajuda, nunca reduz prioridade,
+   nunca vira recuperação nem domínio e nunca altera a classificação das tentativas nativas. */
 (function (raiz, nome, fabrica) {
   const m = fabrica();
   if (typeof module === 'object' && module.exports) module.exports = m;
   else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
 })(typeof globalThis !== 'undefined' ? globalThis : this, 'dificuldades', function () {
   // pesos: usados só para ORDENAR o foco; não são nota nem nível
-  const PESO = { recorrente: 5, legado_recorrente: 3, ordem_desconhecida: 2, isolado: 2, legado_isolado: 1, recuperacao_assistida: 2, recuperacao_independente: 1, assistido: 2, fsrs_vencida: 3, fsrs_lapso: 2, fsrs_pendente: 1, sem_evidencia: 0 };
+  const PESO = { recorrente: 5, legado_recorrente: 3, ordem_desconhecida: 2, isolado: 2, legado_isolado: 1, recuperacao_assistida: 2, recuperacao_independente: 1, assistido: 2, fsrs_vencida: 3, fsrs_lapso: 2, fsrs_pendente: 1, externa_erro: 1, sem_evidencia: 0 };
 
   /** Sinais de uma questão. Devolve lista de {tipo, peso, motivo}. */
   function daQuestao(q) {
@@ -53,7 +56,7 @@
   }
 
   /** Analisa tudo: para cada aula, seus sinais, os das questões e a pontuação de ordenação. */
-  function classificar(ev) {
+  function classificar(ev, externo) {
     const porAula = new Map();
     for (const q of ev.questoes.values()) {
       const l = porAula.get(q.aula) || []; l.push({ q, sinais: daQuestao(q) }); porAula.set(q.aula, l);
@@ -62,8 +65,10 @@
     for (const a of ev.aulas.values()) {
       const qs = (porAula.get(a.id) || []).sort((x, y) => x.q.id.localeCompare(y.q.id));
       const sa = daAula(a, qs);
+      const ext = externo && externo.aulas ? externo.aulas.get(a.id) || null : null;
+      if (ext && a.iniciada && ext.ultima && ext.ultima.erros > 0) sa.sinais.push({ tipo: 'externa_erro', peso: PESO.externa_erro, motivo: 'a avaliação de IA importada mais recente desta aula declarou erro (relato externo, não verificado)' });
       const pontos = sa.sinais.reduce((t, x) => t + x.peso, 0) + qs.reduce((t, x) => t + x.sinais.reduce((u, y) => u + y.peso, 0), 0);
-      aulas.set(a.id, { aula: a, questoes: qs, sinais: sa.sinais, pontos, tipos: new Set([...sa.sinais, ...qs.flatMap(x => x.sinais)].map(x => x.tipo)) });
+      aulas.set(a.id, { aula: a, questoes: qs, sinais: sa.sinais, pontos, externo: ext, tipos: new Set([...sa.sinais, ...qs.flatMap(x => x.sinais)].map(x => x.tipo)) });
     }
     return aulas;
   }

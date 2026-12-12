@@ -29,7 +29,8 @@ def concluir(p, base, n):
     p.wait_for_selector('[data-act=step][data-n="4"]')
     p.click('[data-act=step][data-n="4"]')
     p.click('[data-act=done]')
-    p.wait_for_function(f"location.hash !== '#aula-{n}'")
+    # A aba pode estar em segundo plano, sem quadros de animação para wait_for_function.
+    p.wait_for_url(lambda url: not url.endswith(f'#aula-{n}'))
 
 
 def esperar(p, ms=400):
@@ -521,5 +522,14 @@ def test_P2_ajuda_na_pratica_vale_so_para_aquela_tentativa(pagina):
     p.fill('#ans', 'an')
     p.click('[data-act=check]')
     p.wait_for_selector('.fb.ok')
-    evs = [e for e in pg.estado()['eventos'] if e['q'] == 'a003-x1']
+    leitura = p.evaluate("Palacio.depuracao.lerPrincipal()")
+    salvo = leitura.pop('estado', None)
+    assert salvo is not None, f'Progresso ausente após a segunda tentativa: {leitura}'
+    evs = [e for e in salvo['eventos'] if e['q'] == 'a003-x1']
     assert len(evs) == 2 and evs[0]['assist'] is True and evs[1]['assist'] is False, evs
+    p.reload()
+    p.wait_for_selector('[data-act=step]')
+    recarga = p.evaluate("Palacio.depuracao.lerPrincipal()")
+    persistido = recarga.pop('estado', None)
+    assert persistido is not None, f'Progresso ausente após recarregar: {recarga}'
+    assert persistido['eventos'] == salvo['eventos']

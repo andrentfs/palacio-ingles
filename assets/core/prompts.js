@@ -1,15 +1,18 @@
 /* Palácio do Inglês — prompts: monta o texto que o estudante pode copiar para uma IA externa (F2, ADR 0011).
    Função pura: `gerar(estado, curso, configBruta, agora)` só LÊ o estado (nunca altera progresso, cartões FSRS
    ou histórico), não usa rede, relógio nem aleatoriedade e devolve sempre o mesmo texto para as mesmas entradas.
-   Privacidade: não inclui o JSON do progresso, ids de eventos ou de sessão, datas e horários exatos, nem
-   metadados internos. Textos do estudante entram só como dados entre aspas (JSON), nunca como instrução. */
+   Privacidade: não inclui o JSON do progresso, ids de eventos, datas e horários exatos, nem metadados internos.
+   Textos do estudante entram só como dados entre aspas (JSON), nunca como instrução.
+   F3 (ADR 0012): o único identificador que sai é o id OPACO da sessão (`ia-` e 12 letras/números), sorteado fora do motor e
+   injetado em `extras.sessaoId`; sem ele (ou com `retorno` desligado) o pedido de JSON não entra. Avaliações de IA importadas
+   entram só como contagens resumidas, em linha própria, marcadas como relato externo não verificado. */
 (function (raiz, nome, fabrica) {
   const m = fabrica(raiz);
   if (typeof module === 'object' && module.exports) module.exports = m;
   else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
 })(typeof globalThis !== 'undefined' ? globalThis : this, 'prompts', function (raiz) {
   const dep = n => (typeof module === 'object' && module.exports) ? require(`./${n}.js`) : raiz.Palacio[n];
-  const sessao = dep('sessao'), evidencias = dep('evidencias'), dificuldades = dep('dificuldades'), estrategia = dep('estrategia'), dados = dep('dados');
+  const sessao = dep('sessao'), evidencias = dep('evidencias'), dificuldades = dep('dificuldades'), estrategia = dep('estrategia'), dados = dep('dados'), avaliacoes = dep('avaliacoes');
 
   const MAX_CARACTERES = 7000;
   const citar = dados.citar;         // política única para qualquer texto livre (ver dados.js)
@@ -77,12 +80,18 @@
   }
 
   /** Bloco de conteúdo de uma aula do foco. `o` = o que entra (a redução de tamanho só mexe em `o`, nunca no que é essencial). */
-  function blocoAula(f, aula, amb, qs, o) {
+  /** Relato externo (F3): contagens declaradas por uma IA em sessões importadas, SEPARADAS das tentativas do app. */
+  function linhaExterna(e) {
+    const ult = e.ultima;
+    return `Avaliações de IA importadas (relato externo NÃO verificado, separado das respostas do app; não é nota nem domínio): ${plural(e.sessoes, 'sessão', 'sessões')}; declarado: ${e.erros} erro(s), ${e.assistidos} acerto(s) com ajuda, ${e.independentes} acerto(s) independente(s)${e.naoAvaliados ? `, ${e.naoAvaliados} não avaliado(s)` : ''}; na mais recente: ${ult.erros} erro(s), ${ult.assistidos} com ajuda, ${ult.independentes} independente(s).`;
+  }
+  function blocoAula(f, aula, amb, qs, o, ext) {
     const L = [];
     L.push(`### Aula ${aula.id} — ${aula.titulo} (Dia ${aula.dia}${amb ? `, ambiente "${amb.nome}"` : ''})`);
     L.push(`Regra: ${dados.cortar(aula.regra.map(r => r.join(': ')).join('; '), o.regraMax)}`);
     if (o.exemplos > 0) L.push(`Exemplos do curso: ${(aula.exemplos || []).slice(0, o.exemplos).join(' | ')}`);
     L.push(`Evidências: ${linhaEvidencia(f, qs).join('; ')}.`);
+    if (o.externas && ext) L.push(linhaExterna(ext));
     const hist = o.hist > 0 ? historicos(qs, o.hist) : [];
     if (hist.length) { L.push('Histórico por questão (resultados do mais antigo ao mais recente):'); L.push(...hist); }
     if (o.questoes > 0 && f.questoes.length) {
@@ -149,11 +158,12 @@
       exemplos: 4, questoes: mod === 'revisao' || mod === 'tutor' ? nQuest : 0,
       cena: mod === 'palacio' || mod === 'tutor' || mod === 'revisao', frase: mod === 'revisao' || mod === 'conversacao' || mod === 'tutor',
       fraseMax: dados.MAX_TEXTO, hist: 3, histFrase: mod !== 'avaliacao',     // na avaliação a frase da questão pode conter a resposta
-      regraMax: Infinity,
+      regraMax: Infinity, externas: true,
     };
   }
   /** Reduções do conteúdo secundário, da menos para a mais importante. `quando` evita declarar uma redução que não mudaria nada. */
   const PASSOS = [
+    { quando: (o, c) => o.externas && c.foco.some(f => c.ext.aulas.has(f.aula)), aplica: o => { o.externas = false; }, texto: 'avaliações de IA importadas omitidas' },
     { quando: (o, c) => o.cena && c.mod !== 'palacio' && c.aulas.some(a => a.cena), aplica: o => { o.cena = false; }, texto: 'cenas do Palácio da Memória omitidas' },
     { quando: (o, c) => o.exemplos > 2 && c.aulas.some(a => (a.exemplos || []).length > 2), aplica: o => { o.exemplos = 2; }, texto: 'exemplos do curso reduzidos a 2 por aula' },
     { quando: (o, c) => o.questoes > 1 && c.foco.some(f => f.questoes.length > 1), aplica: o => { o.questoes = 1; }, texto: 'questões de referência reduzidas a 1 por aula' },
@@ -166,10 +176,13 @@
     { quando: (o, c) => o.regraMax > 400 && c.aulas.some(a => a.regra.map(r => r.join(': ')).join('; ').length > 400), aplica: o => { o.regraMax = 400; }, texto: 'regra da aula resumida a 400 caracteres' },
   ];
 
-  function gerar(estado, curso, configBruta, agora) {
+  /** `extras.sessaoId`: id opaco da sessão (ver avaliacoes.idDeBytes), sorteado por quem chama; o motor continua puro. */
+  function gerar(estado, curso, configBruta, agora, extras) {
     const { config, problemas } = sessao.normalizar(configBruta);
+    const sessaoId = extras && typeof extras.sessaoId === 'string' && avaliacoes.ID_SESSAO.test(extras.sessaoId) ? extras.sessaoId : null;
     const ev = evidencias.construir(estado, curso, agora);
-    const classes = dificuldades.classificar(ev);
+    const ext = avaliacoes.resumir(estado);
+    const classes = dificuldades.classificar(ev, ext);
     const rec = estrategia.recomendar(ev, classes, curso, config, agora);
     const mod = config.modalidade;
     const nTrocas = Math.max(4, Math.round(config.duracao * 0.8));
@@ -193,12 +206,43 @@
       '- Faça uma pergunta de cada vez e espere minha resposta antes de continuar.',
       '- Ao corrigir, seja gentil e específico: mostre a forma correta, explique em uma frase e peça que eu tente de novo quando fizer sentido.',
       '- Não me dê a resposta antes de eu tentar. Se eu pedir ajuda, dê uma dica antes de revelar.',
+      ...(mod === 'plano' ? [] : [`- Numere cada troca no início da sua mensagem ("Troca 1 de ${nTrocas}", "Troca 2 de ${nTrocas}"…): uma troca é uma pergunta sua e a minha resposta.`]),
     ].join('\n');
     const encerramento = [
       'Encerramento:',
       `- Encerre ao completar cerca de ${nTrocas} trocas ou se eu disser que quero parar.`,
       '- No fim, resuma em poucas linhas: o que fiz sem ajuda, o que ainda pede reforço e uma sugestão de próximo passo. Não atribua nota nem nível.',
     ].join('\n');
+
+    /** Contrato compacto do JSON para a IA: campos, enumerações e limites vêm das MESMAS constantes que o validador usa
+        (avaliacoes.LIMITES, RESULTADOS, TIPOS), então os dois nunca divergem (há um teste de deriva). */
+    const contratoDoRetorno = () => {
+      const L = avaliacoes.LIMITES;
+      return [
+        'Contrato (o app recusa o que fugir dele e nunca corta texto):',
+        `- Obrigatórios: schema, versao, sessao{id, modalidade, estado, aulas (1 a ${L.aulas}, sem repetir)}, exercicios (lista). Opcionais: sessao.encerradaEm (ISO 8601 com fuso), sessao.motivoInterrupcao (até ${L.motivo}), totaisDeclarados, dificuldades, recuperacoes, resumo, recomendacoes.`,
+        `- exercicios (até ${L.exercicios}): ordem 1 a ${L.exercicios} sem repetir; aula (das de sessao.aulas); resultado ${avaliacoes.RESULTADOS.join('|')} ("assistido" = acerto com ajuda); opcionais: tipo (${avaliacoes.TIPOS.join('|')}), questao (id do curso), enunciado (até ${L.enunciado}), resposta (até ${L.resposta}), evidencia (até ${L.evidencia}).`,
+        `- dificuldades (até ${L.dificuldades}) e recuperacoes (até ${L.recuperacoes}): {aula, questao opcional, descricao até ${L.descricao}}. resumo até ${L.resumo}. recomendacoes: até ${L.recomendacoes} de até ${L.recomendacao}. JSON inteiro com menos de ${L.entrada} caracteres.`,
+        '- Textos de uma linha, sem "\\n" (só o resumo aceita, nunca no começo nem no fim; jamais retorno de carro), HTML, links, controles ou texto invisível.',
+        '- Sem nível, nota nem proficiência (nem score ou CEFR) e sem campos fora do contrato.',
+      ];
+    };
+
+    /** Pedido opcional do retorno estruturado (F3). Só entra com `retorno` ligado E com o id da sessão injetado por quem chama. */
+    const retornoDe = foco => {
+      if (!config.retorno || !sessaoId) return '';
+      const aulasF = foco.map(f => f.aula).sort((a, b) => a - b);
+      const ex = mod === 'plano' ? '[]' : `[{"ordem":1,"aula":${aulasF[0]},"resultado":"erro","resposta":"…"}]`;
+      return [
+        'Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloco ```json para eu colar no app, assim:',
+        `{"schema":"palacio/avaliacao-ia","versao":1,"sessao":{"id":"${sessaoId}","modalidade":"${mod}","estado":"concluida","aulas":[${aulasF.join(',')}]},"exercicios":${ex},"dificuldades":[{"aula":${aulasF[0]},"descricao":"…"}],"resumo":"…","recomendacoes":["…"]}`,
+        `- Copie o id "${sessaoId}" sem alterar. Use "estado":"interrompida" se eu parar antes do fim e, nesse caso, inclua só o que foi realmente observado.`,
+        mod === 'plano'
+          ? '- Aqui não há exercícios realizados: deixe "exercicios":[] e não invente resultados.'
+          : '- Um item em "exercicios" para cada exercício que eu realmente fiz. Não invente exercícios, respostas nem desempenho.',
+        ...contratoDoRetorno(),
+      ].join('\n');
+    };
 
     // início sem histórico: a proficiência anterior é DESCONHECIDA; a aula de partida é só um ponto de partida configurável
     const partida = !rec.semProgresso ? '' : [
@@ -230,7 +274,7 @@
         `Idioma das explicações: ${IDIOMA[config.idioma]}`,
         `Dificuldade desejada: ${NIVEL[config.nivel]}`,
       ].join('\n');
-      let dadosTexto = [`Conteúdo e evidências do foco desta sessão (${rec.criterio}):`, ...foco.map(f => blocoAula(f, aulaDe(f.aula), (curso.ambientes || []).find(a => a.n === aulaDe(f.aula).semana) || null, qsDe(f.aula), o))].join('\n\n');
+      let dadosTexto = [`Conteúdo e evidências do foco desta sessão (${rec.criterio}):`, ...foco.map(f => blocoAula(f, aulaDe(f.aula), (curso.ambientes || []).find(a => a.n === aulaDe(f.aula).semana) || null, qsDe(f.aula), o, ext.aulas.get(f.aula) || null))].join('\n\n');
       if (cortarDados > 0) dadosTexto = dadosTexto.slice(0, Math.max(0, dadosTexto.length - cortarDados - 1)).trimEnd() + '…';
       const avisosAll = reducao.length ? [...rec.avisos, `Prompt reduzido para caber no limite de tamanho: ${reducao.join('; ')}.`] : rec.avisos;
       const secoes = [
@@ -238,7 +282,7 @@
         { id: 'partida', texto: partida }, { id: 'panorama', texto: panorama },
         { id: 'avisos', texto: rec.avisos.length ? 'Observações sobre os dados: ' + rec.avisos.join(' ') : '' },
         { id: 'reducao', texto: reducao.length ? `Observação sobre o tamanho: para caber no limite de tamanho (${MAX_CARACTERES} caracteres), ${reducao.join('; ')}.` : '' },
-        { id: 'estrategia', texto: estrat }, { id: 'interacao', texto: interacao }, { id: 'encerramento', texto: encerramento },
+        { id: 'estrategia', texto: estrat }, { id: 'interacao', texto: interacao }, { id: 'encerramento', texto: encerramento }, { id: 'retorno', texto: retornoDe(foco) },
       ].filter(x => x.texto);
       const texto = secoes.map(x => x.texto).join('\n\n');
       return { texto, secoes: secoes.map(x => x.id), foco, reducao, avisos: avisosAll };
@@ -250,7 +294,7 @@
     let n = rec.foco.length, passo = 0, final = 0, cortar = 0;
     const aplicados = [];
     let r = montar(n, o, aplicados, 0);
-    const ctx = () => { const foco = rec.foco.slice(0, n); return { mod, foco, aulas: foco.map(f => aulaDe(f.aula)), qs: foco.map(f => qsDe(f.aula)) }; };
+    const ctx = () => { const foco = rec.foco.slice(0, n); return { mod, ext, foco, aulas: foco.map(f => aulaDe(f.aula)), qs: foco.map(f => qsDe(f.aula)) }; };
     while (r.texto.length > MAX_CARACTERES) {
       let mudou = false;
       while (!mudou && passo < PASSOS.length) { const p = PASSOS[passo++]; if (p.quando(o, ctx())) { p.aplica(o); aplicados.push(p.texto); mudou = true; } }

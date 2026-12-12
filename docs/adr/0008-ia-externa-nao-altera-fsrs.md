@@ -12,3 +12,6 @@ Ele não cria revisão FSRS, não muda datas e pode ser apagado.
 
 ## Consequências
 A agenda depende só do que o aluno fez dentro do app.
+
+
+**Implementação (F3):** a importação de avaliações externas está no [ADR 0012](0012-avaliacoes-externas-de-ia.md); ela não cria cartões nem altera nota, vencimento, estabilidade, dificuldade ou revlog, e há testes que comparam o FSRS antes e depois.

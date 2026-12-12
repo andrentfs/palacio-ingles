@@ -11,15 +11,17 @@
      sem nota retroativa;
    - migrar duas vezes dá o mesmo resultado. */
 (function (raiz, nome, fabrica) {
-  const m = fabrica();
+  const m = fabrica(raiz);
   if (typeof module === 'object' && module.exports) module.exports = m;
   else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
-})(typeof globalThis !== 'undefined' ? globalThis : this, 'estado', function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, 'estado', function (raiz) {
   const VERSAO = 2;
+  // avaliações externas (F3, ADR 0012): carregadas só quando precisam validar a coleção
+  const avaliacoes = () => (typeof module === 'object' && module.exports) ? require('./avaliacoes.js') : raiz.Palacio.avaliacoes;
   const clonar = o => JSON.parse(JSON.stringify(o));
 
   function vazio() {
-    return { v: VERSAO, aulas: {}, videos: {}, erros: {}, eventos: [], fsrs: { cartoes: {}, revlog: [] }, revisaoAtual: null };
+    return { v: VERSAO, aulas: {}, videos: {}, erros: {}, eventos: [], fsrs: { cartoes: {}, revlog: [] }, revisaoAtual: null, avaliacoes: { v: 1, sessoes: {} } };
   }
 
   /** 'v2', 'v1', 'futura' (salvo por uma versão mais nova do site) ou 'invalido', sem lançar erro. */
@@ -67,6 +69,8 @@
     }
     campo(b, 'revisaoAtual', x => x === null || OBJETO(x), 'revisaoAtual', 'nula ou um objeto');
     campo(b, 'quarentena', OBJETO, 'quarentena', 'um objeto');
+    campo(b, 'avaliacoes', OBJETO, 'avaliacoes', 'um objeto');
+    if (OBJETO(b.avaliacoes)) { campo(b.avaliacoes, 'v', x => x === 1, 'avaliacoes.v', 'o número 1'); campo(b.avaliacoes, 'sessoes', OBJETO, 'avaliacoes.sessoes', 'um objeto'); }
     campo(b, 'legado', OBJETO, 'legado', 'um objeto');
     campo(b, 'seq', x => Number.isInteger(x) && x >= 0, 'seq', 'um inteiro');
     campo(b, 'pausaRevisao', x => x === null || OBJETO(x), 'pausaRevisao', 'nula ou um objeto');
@@ -95,6 +99,9 @@
     e.fsrs.cartoes = e.fsrs.cartoes && typeof e.fsrs.cartoes === 'object' ? e.fsrs.cartoes : {};
     e.fsrs.revlog = Array.isArray(e.fsrs.revlog) ? e.fsrs.revlog : [];
     if (e.revisaoAtual === undefined) e.revisaoAtual = null;
+    // F3 — migração explícita e aditiva (ADR 0012): a coleção de avaliações externas nasce vazia; nada mais muda
+    if (!e.avaliacoes || typeof e.avaliacoes !== 'object') e.avaliacoes = { v: 1, sessoes: {} };
+    else if (!e.avaliacoes.sessoes || typeof e.avaliacoes.sessoes !== 'object' || Array.isArray(e.avaliacoes.sessoes)) e.avaliacoes.sessoes = {};
     return e;
   }
 
@@ -142,6 +149,7 @@
       if (a && a.status === 'concluido') e.fsrs.cartoes[id] = { pendente: true, desde: a.data || null, origem: 'legado' };
     }
     e.revisaoAtual = null;
+    e.avaliacoes = { v: 1, sessoes: {} };
     e.v = VERSAO;
     ligarApostas(e, mapa);
     return { estado: e, migrou: true, avisos };
@@ -339,6 +347,7 @@
       if (e.fsrs.configs !== undefined && !OBJ(e.fsrs.configs)) p.push('fsrs.configs inválido');
     }
     problemasSessao(e.revisaoAtual).forEach(x => p.push(`revisaoAtual: ${x}`));
+    avaliacoes().problemas(e).forEach(x => p.push(x));
     if (e.pausaRevisao !== undefined && e.pausaRevisao !== null && !(OBJ(e.pausaRevisao) && DIA(e.pausaRevisao.dia) && INT(e.pausaRevisao.base))) p.push('pausaRevisao inválida');
     if (!p.length) p.push(...problemasVinculos(e));
     return p;
@@ -352,7 +361,14 @@
     const guardar = (onde, chave, valor, motivo) => {
       problemas.push(`${onde}${chave !== null ? '.' + chave : ''}: ${motivo}`);
       if (chave === null) (q[onde] = Array.isArray(q[onde]) ? q[onde] : []).push(valor);
-      else (q[onde] = OBJ(q[onde]) ? q[onde] : {})[chave] = valor;
+      else {
+        const caixa = (q[onde] = OBJ(q[onde]) ? q[onde] : {});
+        // defineProperty: uma chave como "__proto__" vira propriedade própria (e fica guardada) em vez de trocar o protótipo;
+        // se a chave já está na quarentena, a anterior é preservada e esta ganha um sufixo (nada é sobrescrito)
+        let k = String(chave), n = 1;
+        while (Object.prototype.hasOwnProperty.call(caixa, k)) k = `${chave}#${++n}`;
+        Object.defineProperty(caixa, k, { value: valor, enumerable: true, writable: true, configurable: true });
+      }
     };
     for (const [k, a] of Object.entries(e.aulas)) {
       const x = idValido(k) ? problemasAula(a) : ['número de aula inválido'];
@@ -365,6 +381,12 @@
       if (x.length) { guardar('cartoes', k, c, x.join(', ')); delete e.fsrs.cartoes[k]; }
     }
     e.fsrs.revlog = e.fsrs.revlog.filter(r => { const x = problemasRevlog(r); if (x.length) guardar('revlog', null, r, x.join(', ')); return !x.length; });
+    if (OBJ(e.avaliacoes) && OBJ(e.avaliacoes.sessoes)) {
+      for (const [k, r] of Object.entries(e.avaliacoes.sessoes)) {
+        const x = avaliacoes().problemasRegistro(r, k);
+        if (x.length) { guardar('avaliacoes', k, r, x.join(', ')); delete e.avaliacoes.sessoes[k]; }
+      }
+    }
     const xs = problemasSessao(e.revisaoAtual);
     if (xs.length) { guardar('sessoes', null, e.revisaoAtual, xs.join(', ')); e.revisaoAtual = null; }
     if (problemas.length || OBJ(e.quarentena)) e.quarentena = q;

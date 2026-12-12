@@ -4,7 +4,7 @@ Gerados por `node scripts/exemplos_prompts.js` com um progresso **sintético** (
 
 ## Revisão de dificuldades
 
-Configuração: 10 minutos. 5761 caracteres.
+Configuração: 10 minutos. 5891 caracteres.
 
 ```text
 Você será meu tutor de inglês nesta sessão. Sou brasileiro, estou aprendendo inglês com o curso "Palácio do Inglês" e uso este prompt de forma opcional.
@@ -57,6 +57,7 @@ Como interagir:
 - Faça uma pergunta de cada vez e espere minha resposta antes de continuar.
 - Ao corrigir, seja gentil e específico: mostre a forma correta, explique em uma frase e peça que eu tente de novo quando fizer sentido.
 - Não me dê a resposta antes de eu tentar. Se eu pedir ajuda, dê uma dica antes de revelar.
+- Numere cada troca no início da sua mensagem ("Troca 1 de 8", "Troca 2 de 8"…): uma troca é uma pergunta sua e a minha resposta.
 
 Encerramento:
 - Encerre ao completar cerca de 8 trocas ou se eu disser que quero parar.
@@ -65,7 +66,7 @@ Encerramento:
 
 ## Conversação guiada
 
-Configuração: 10 minutos, contexto viagem. 4638 caracteres.
+Configuração: 10 minutos, contexto viagem. 4768 caracteres.
 
 ```text
 Você será meu tutor de inglês nesta sessão. Sou brasileiro, estou aprendendo inglês com o curso "Palácio do Inglês" e uso este prompt de forma opcional.
@@ -110,6 +111,7 @@ Como interagir:
 - Faça uma pergunta de cada vez e espere minha resposta antes de continuar.
 - Ao corrigir, seja gentil e específico: mostre a forma correta, explique em uma frase e peça que eu tente de novo quando fizer sentido.
 - Não me dê a resposta antes de eu tentar. Se eu pedir ajuda, dê uma dica antes de revelar.
+- Numere cada troca no início da sua mensagem ("Troca 1 de 8", "Troca 2 de 8"…): uma troca é uma pergunta sua e a minha resposta.
 
 Encerramento:
 - Encerre ao completar cerca de 8 trocas ou se eu disser que quero parar.
@@ -118,7 +120,7 @@ Encerramento:
 
 ## Avaliação de conhecimento
 
-Configuração: 10 minutos. 4659 caracteres.
+Configuração: 10 minutos. 4789 caracteres.
 
 ```text
 Você será meu tutor de inglês nesta sessão. Sou brasileiro, estou aprendendo inglês com o curso "Palácio do Inglês" e uso este prompt de forma opcional.
@@ -163,6 +165,7 @@ Como interagir:
 - Faça uma pergunta de cada vez e espere minha resposta antes de continuar.
 - Ao corrigir, seja gentil e específico: mostre a forma correta, explique em uma frase e peça que eu tente de novo quando fizer sentido.
 - Não me dê a resposta antes de eu tentar. Se eu pedir ajuda, dê uma dica antes de revelar.
+- Numere cada troca no início da sua mensagem ("Troca 1 de 8", "Troca 2 de 8"…): uma troca é uma pergunta sua e a minha resposta.
 
 Encerramento:
 - Encerre ao completar cerca de 8 trocas ou se eu disser que quero parar.
@@ -171,7 +174,7 @@ Encerramento:
 
 ## Palácio da Memória
 
-Configuração: 10 minutos. 5090 caracteres.
+Configuração: 10 minutos. 5220 caracteres.
 
 ```text
 Você será meu tutor de inglês nesta sessão. Sou brasileiro, estou aprendendo inglês com o curso "Palácio do Inglês" e uso este prompt de forma opcional.
@@ -218,6 +221,7 @@ Como interagir:
 - Faça uma pergunta de cada vez e espere minha resposta antes de continuar.
 - Ao corrigir, seja gentil e específico: mostre a forma correta, explique em uma frase e peça que eu tente de novo quando fizer sentido.
 - Não me dê a resposta antes de eu tentar. Se eu pedir ajuda, dê uma dica antes de revelar.
+- Numere cada troca no início da sua mensagem ("Troca 1 de 8", "Troca 2 de 8"…): uma troca é uma pergunta sua e a minha resposta.
 
 Encerramento:
 - Encerre ao completar cerca de 8 trocas ou se eu disser que quero parar.
@@ -290,7 +294,7 @@ Encerramento:
 
 ## Tutor adaptativo
 
-Configuração: 10 minutos. 5771 caracteres.
+Configuração: 10 minutos. 5901 caracteres.
 
 ```text
 Você será meu tutor de inglês nesta sessão. Sou brasileiro, estou aprendendo inglês com o curso "Palácio do Inglês" e uso este prompt de forma opcional.
@@ -344,6 +348,7 @@ Como interagir:
 - Faça uma pergunta de cada vez e espere minha resposta antes de continuar.
 - Ao corrigir, seja gentil e específico: mostre a forma correta, explique em uma frase e peça que eu tente de novo quando fizer sentido.
 - Não me dê a resposta antes de eu tentar. Se eu pedir ajuda, dê uma dica antes de revelar.
+- Numere cada troca no início da sua mensagem ("Troca 1 de 8", "Troca 2 de 8"…): uma troca é uma pergunta sua e a minha resposta.
 
 Encerramento:
 - Encerre ao completar cerca de 8 trocas ou se eu disser que quero parar.
@@ -352,7 +357,7 @@ Encerramento:
 
 ## Sem progresso registrado (Revisão de dificuldades)
 
-Configuração: 10 minutos. 4563 caracteres.
+Configuração: 10 minutos. 4693 caracteres.
 
 ```text
 Você será meu tutor de inglês nesta sessão. Sou brasileiro, estou aprendendo inglês com o curso "Palácio do Inglês" e uso este prompt de forma opcional.
@@ -396,6 +401,7 @@ Como interagir:
 - Faça uma pergunta de cada vez e espere minha resposta antes de continuar.
 - Ao corrigir, seja gentil e específico: mostre a forma correta, explique em uma frase e peça que eu tente de novo quando fizer sentido.
 - Não me dê a resposta antes de eu tentar. Se eu pedir ajuda, dê uma dica antes de revelar.
+- Numere cada troca no início da sua mensagem ("Troca 1 de 8", "Troca 2 de 8"…): uma troca é uma pergunta sua e a minha resposta.
 
 Encerramento:
 - Encerre ao completar cerca de 8 trocas ou se eu disser que quero parar.

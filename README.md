@@ -17,6 +17,16 @@ Depois de concluída, a aula entra na **revisão espaçada** a partir do dia seg
 
 Na seção **Prompts** (`#prompts`) o app gera, a partir do que você já estudou, um prompt para colar em uma IA (ChatGPT, Claude, Gemini ou outra), de forma opcional: seis modalidades, tudo calculado no seu navegador, sem enviar nada. Você lê e decide se copia. Ver o [ADR 0011](docs/adr/0011-gerador-adaptativo-de-prompts.md).
 
+### Testar uma avaliação de IA
+
+Em **Prompts**, deixe marcada a opção de pedir um resumo e um JSON. Ao terminar a sessão com a IA, copie o JSON e cole em **Avaliações de IA** (`#avaliacoes`). Para testar sem usar uma IA, use o [exemplo fictício da aula 1](tests/fixtures/avaliacao-ia.json).
+
+1. Clique em **Conferir** e revise a prévia. Até aqui nada foi gravado.
+2. Clique em **Importar esta avaliação**. Recarregue a página e abra o histórico para conferir.
+3. Exclua o exemplo depois do teste. As avaliações entram no arquivo de progresso exportado e podem influenciar os próximos prompts. A agenda de revisão e as notas FSRS permanecem iguais.
+
+O app trata o relato externo como não verificado. Consulte a [ADR 0012](docs/adr/0012-avaliacoes-externas-de-ia.md) para ver o formato aceito, os limites e as regras de privacidade.
+
 ## Rodar localmente (Docker)
 
 ```bash
@@ -33,7 +43,7 @@ Não abra o `index.html` direto do disco: o navegador bloqueia a leitura do JSON
 index.html                    casca da página
 assets/style.css              visual (claro e escuro)
 assets/app.js                 app: telas e eventos (palácio, aulas, exercícios, voz, revisão)
-assets/core/*.js              núcleo sem DOM: estado e migração, armazém, classificação, revisão, adaptador FSRS, gerador de prompts (F2)
+assets/core/*.js              núcleo sem DOM: estado e migração, armazém, classificação, revisão, adaptador FSRS, gerador de prompts (F2) e avaliações externas (F3)
 assets/vendor/ts-fsrs-6.0.1/  biblioteca FSRS copiada (MIT), com licenças e origem
 conteudo/ids-questoes.tsv     IDs permanentes de exercícios e pausas (gerado e mantido pelo build)
 docs/adr/                     decisões de arquitetura
