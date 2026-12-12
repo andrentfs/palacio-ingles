@@ -17,9 +17,19 @@ Depois de concluída, a aula entra na **revisão espaçada** a partir do dia seg
 
 Na seção **Prompts** (`#prompts`) o app gera, a partir do que você já estudou, um prompt para colar em uma IA (ChatGPT, Claude, Gemini ou outra), de forma opcional: seis modalidades, tudo calculado no seu navegador, sem enviar nada. Você lê e decide se copia. Ver o [ADR 0011](docs/adr/0011-gerador-adaptativo-de-prompts.md).
 
+## Acompanhar a aprendizagem
+
+Abra **Progresso** (`#progresso`) e escolha 7 dias, 30 dias ou todo o histórico. Alterne entre **No aplicativo** e **Avaliações de IA** para ver os resultados por dia, aula e habilidade. A porcentagem indica acertos sem ajuda entre respostas avaliadas. Os cartões e as aulas concluídas no topo mostram o estado atual.
+
+Em **Avaliações de IA**, escolha duas sessões para comparar. O mapa destaca temas recorrentes e recuperações relatadas. Os temas sugeridos por palavras-chave podem estar errados. Confira a evidência em **Ver detalhes**. O painel funciona sem avaliações importadas e não muda a agenda de revisões.
+
+Veja a [regra dos indicadores](docs/adr/0013-painel-de-aprendizagem.md) e os [limites das classificações](docs/adr/0014-mapa-de-habilidades.md).
+
 ### Testar uma avaliação de IA
 
 Em **Prompts**, deixe marcada a opção de pedir um resumo e um JSON. Ao terminar a sessão com a IA, copie o JSON e cole em **Avaliações de IA** (`#avaliacoes`). Para testar sem usar uma IA, use o [exemplo fictício da aula 1](tests/fixtures/avaliacao-ia.json).
+
+Para experimentar a classificação e comparar duas sessões, importe também o [exemplo com oito exercícios](tests/fixtures/avaliacao-habilidades.json). Faça isso em uma janela privativa se quiser manter os exemplos separados do seu histórico.
 
 1. Clique em **Conferir** e revise a prévia. Até aqui nada foi gravado.
 2. Clique em **Importar esta avaliação**. Recarregue a página e abra o histórico para conferir.
