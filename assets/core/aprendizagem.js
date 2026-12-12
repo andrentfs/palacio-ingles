@@ -129,7 +129,21 @@
     }
     const habilidades = [...mapa.values()].map(h => ({ ...h, aulas: [...h.aulas] }))
       .sort((a, b) => b.abertas - a.abertas || b.erros - a.erros);
-    return { dias, app, ia, resumo, revisoes: revisoes.length, concluidas: curso.aulas.filter(a => estado.aulas[a.id]?.status === 'concluido').length,
+    const frases = [];
+    for (const a of curso.aulas) {
+      const resultados = (estado.aulas[a.id]?.correcoes || []).filter(r=>dentro(r.t));
+      if (!resultados.length) continue;
+      const dificuldades = resultados.filter(r=>!['ok','sem_avaliacao'].includes(r.motivo));
+      const ultima = dificuldades.at(-1);
+      const atual = resultados.at(-1);
+      const acertos = resultados.filter(r=>r.motivo==='ok' && r.origem==='local');
+      frases.push({ id:a.id, titulo:a.titulo, motivo:ultima?.motivo, origem:atual.origem,
+        independentes:acertos.filter(r=>!r.assistida).length, assistidos:acertos.filter(r=>r.assistida).length,
+        externas:resultados.filter(r=>r.origem==='ia').length,
+        semAvaliacao:resultados.filter(r=>r.motivo==='sem_avaliacao').length,
+        quantidade:dificuldades.length, atual:atual.motivo, assistida:atual.assistida });
+    }
+    return { dias, app, ia, resumo, frases, revisoes: revisoes.length, concluidas: curso.aulas.filter(a => estado.aulas[a.id]?.status === 'concluido').length,
       total: aulas.size, sessoes, habilidades, externas: mapaExterno(sessoes),
       aulas: [...aulas.values()].filter(a => avaliados(a.app) || avaliados(a.ia) || a.ia.naoAvaliados),
       atividade: [...atividade.values()].sort((a, b) => a.data.localeCompare(b.data)) };

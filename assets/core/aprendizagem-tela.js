@@ -77,6 +77,24 @@
       <p role="status" class="muted">${lista.length === 1 ? 'Importe outra avaliação para comparar sessões.' : a === b ? 'Selecione duas sessões diferentes.' : delta}</p>`;
   }
 
+  function producao(frases) {
+    const motivos = { tarefa:'Rever a tarefa', gramatica:'Gramática', naturalidade:'Naturalidade', rever:'Rever a frase' };
+    function situacao(f) {
+      if (f.atual==='sem_avaliacao') return 'Não avaliada';
+      if (f.origem==='manual') return 'Autoavaliação anterior';
+      if (f.origem==='ia') return 'IA externa · não verificada';
+      if (f.atual!=='ok') return 'Praticar';
+      if (f.assistida) return 'Acerto com ajuda';
+      return f.quantidade ? 'Recuperação sem ajuda' : 'Acerto sem ajuda';
+    }
+    return `<section class="panel"><h2>Produção de frases</h2>
+      <p class="muted">Verificações locais e análises externas no período. Não entram na taxa dos exercícios nem na revisão espaçada.</p>
+      <ul class="ap-lista">${frases.map(f=>`<li><div>${aula(f.id,f.id+'. '+f.titulo)}
+        <p>Acertos locais · ${f.independentes} sem ajuda · ${f.assistidos} com ajuda</p>
+        <p>${qtd(f.externas,'análise externa','análises externas')} · ${f.semAvaliacao} sem avaliação</p>
+        ${f.motivo?`<p>Última dificuldade · ${motivos[f.motivo]}</p>`:''}
+        </div><b>${situacao(f)}</b></li>`).join('')}</ul></section>`;
+  }
   function html(m, ui) {
     const externa = ui.fonte === 'ia', x = m[ui.fonte], r = m.resumo;
     const alvo = m.habilidades.find(h => h.abertas)?.retomar;
@@ -106,6 +124,7 @@
       </div>
       <div class="ap-fontes" role="group" aria-label="Origem dos resultados">${[['app','No aplicativo'],['ia','Avaliações de IA']].map(([k, nome]) => `<button data-fonte-ap="${k}" aria-pressed="${ui.fonte === k}">${nome}</button>`).join('')}</div>
       <p class="muted" role="status">${externa ? `${qtd(m.sessoes.length,'sessão importada','sessões importadas')} no período · Relatos externos não verificados, por data de importação. Não alteram a revisão.` : `${qtd(m.revisoes,'revisão espaçada','revisões espaçadas')} no período · Cada tentativa conta. Pulos contam como erros, exceto por falta de voz.`}</p>
+      ${m.frases?.length ? producao(m.frases) : ''}
       ${!A.avaliados(x) && (!externa || !m.sessoes.length) ? `<section class="panel ap-vazio">
         <h2>${externa ? 'Nenhuma avaliação neste período' : 'Nenhuma resposta neste período'}</h2>
         <p>${externa ? 'Importe o JSON de uma sessão para ver os resultados e comparar suas avaliações.' : 'As respostas dos exercícios e das revisões vão mostrar sua evolução aqui.'}</p>

@@ -426,7 +426,7 @@ const videoId = l => l.video.id;
 /* ---------- utilidades ---------- */
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
 async function copy(text, btn) {
-  try { await navigator.clipboard.writeText(text); toast('Copiado! Agora é só colar.'); }
+  try { await navigator.clipboard.writeText(text); toast('Copiado! Agora é só colar.'); return true; }
   catch (e) {
     toast('Não deu para copiar direto: selecione o texto abaixo.');
     if (btn) {
@@ -448,8 +448,15 @@ function perm(n, seed) {
   if (n > 1 && a.every((v, i) => v === i)) a.push(a.shift());
   return a;
 }
+// O reconhecedor pode escrever “at six” como “at 6:00”. Normalizar antes
+// de remover a pontuação e apenas na comparação de fala.
+const horasFaladas = ['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven'];
+function textoFalado(texto) {
+  return canon(texto.replace(/\bat\s+(0?[1-9]|1[0-2])(?::00)?\b(?![:.,]\d)/gi,
+    (_, hora) => 'at ' + horasFaladas[Number(hora) % 12]));
+}
 function compareWords(target, heard) {
-  const t = canon(target).split(' '), h = canon(heard).split(' ').filter(Boolean);
+  const t = textoFalado(target).split(' '), h = textoFalado(heard).split(' ').filter(Boolean);
   const L = Array.from({ length: t.length + 1 }, () => Array(h.length + 1).fill(0));
   for (let i = t.length - 1; i >= 0; i--) for (let j = h.length - 1; j >= 0; j--) L[i][j] = t[i] === h[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
   const hit = new Set(); let i = 0, j = 0;
@@ -484,12 +491,11 @@ function finishRec() {
   const row = recRow; recRow = null; browserRec = null; paintRecButtons();
   if (row == null) return;
   const [lid, idx] = row.split('-').map(Number); const l = BYID.get(lid); if (!l) return;
-  const h = $(`#heard-${row}`), sc = $(`#score-${row}`);
+  const h = $(`#heard-${row}`);
   if (!recText.trim()) { if (h) h.textContent = 'Não captei nada. Tente de novo, mais perto do microfone.'; return; }
   const r = compareWords(l.exemplos[idx], recText);
   const s = S(lid); s.voz[idx] = Math.max(s.voz[idx] || 0, r.score); save();
-  if (h) h.innerHTML = `Você disse: “${esc(recText)}”<br>${r.html}`;
-  if (sc) sc.textContent = `${r.score}%`;
+  if (h) h.innerHTML = `<span class="score" id="score-${row}">${r.score}%</span> Transcrição: “${esc(recText)}”<br>${r.html}`;
 }
 const ICON = {
   pause: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
@@ -533,14 +539,6 @@ function superPrompt(dia) {
   const lista = ls.map(l => `Aula ${l.id} | Ponto ${l.ponto} (${l.movel}) | ${l.titulo} | https://www.youtube.com/watch?v=${videoId(l)} | Cena: ${l.cena} | Status: ${done(l.id) ? 'Concluído' : 'Pendente'}`).join('\n');
   return `${SUPER_PROMPT}\n\nDia ${dia} — ${envOfDay(dia).nome}\n${lista}`;
 }
-function evalPrompt(l, frase) {
-  return `Você é um professor de inglês nativo corrigindo um aluno brasileiro.
-Aula: ${l.titulo}. Regra: ${regraTxt(l)}.
-Tarefa: ${l.tarefa}
-Frase do aluno: "${frase}"
-Avalie a frase como "correta", "pouco_natural" (compreensível mas pouco natural) ou "incorreta".
-Responda somente com JSON: {"veredito":"correta|pouco_natural|incorreta","explicacao":"1 a 2 frases em português","versao_nativa":"como um nativo diria","dica_palacio":"1 frase ligando o erro ou acerto a esta cena: ${l.cena}"}`;
-}
 function askPrompt(l, q) {
   return `Você é meu tutor de inglês. Estou estudando a aula "${l.titulo}" (vídeo: https://www.youtube.com/watch?v=${videoId(l)}).
 Regra: ${regraTxt(l)}. Exemplos: ${l.exemplos.join(' | ')}. Cena do meu Palácio da Memória: ${l.cena}
@@ -549,7 +547,7 @@ Responda em português, em até 6 linhas, com 1 ou 2 exemplos em inglês. Se fiz
 }
 
 /* ---------- prompts adaptativos (F2, ADR 0011) ----------
-   Só LÊ o progresso (ST) e gera texto para o aluno copiar: nada é gravado, nada é enviado, nenhum
+   Só LÊ o progresso (ST). Gerar não envia o texto. Compartilhar exige ação explícita. Nenhum
    evento é registrado e o FSRS não é tocado. A lógica fica em assets/core/{sessao,evidencias,
    dificuldades,estrategia,prompts,prompts-tela}.js; aqui só há a ligação com a tela. */
 /* A prévia (PR.texto) só vale enquanto o progresso, as opções e o dia forem os de quando ela foi gerada.
@@ -681,17 +679,44 @@ async function promptsCopiar(b) {
   if (t === null) { recusar(new Error('prompt não conferido')); return; }
   entregar(new Blob([t], { type: 'text/plain' }));
   if (escrita) {
-    try { await Promise.race([escrita, new Promise((_, no) => setTimeout(() => no(new Error('tempo esgotado')), 4000))]); toast('Copiado! Agora é só colar.'); return; }
+    try { await Promise.race([escrita, new Promise((_, no) => setTimeout(() => no(new Error('tempo esgotado')), 4000))]); toast('Copiado! Agora é só colar.'); return true; }
     catch (e) { /* cai para writeText e, se preciso, para a caixa de contingência */ }
   }
-  await copy(t, b);
+  return copy(t, b);
 }
 async function promptsBaixar() {
   const t = await promptsVerificar();
   if (t !== null) { baixar(`palacio-ingles-prompt-${PR.config.modalidade || 'revisao'}-${today()}.txt`, t, 'text/plain;charset=utf-8'); toast('Arquivo baixado.'); }
 }
+// Só a ação escolhida recebe o texto. Nunca colocar uma prévia em href ou data-*.
+async function abrirPrompt(b, texto, privado = false) {
+  const servico = b.dataset.servico;
+  const nome = { chatgpt:'ChatGPT', claude:'Claude' }[servico];
+  if (!nome || !texto) return;
+  const gerado = b.dataset.act === 'pr-abrir';
+  const url = P.correcao.endereco(servico, texto);
+  if (!url) {
+    if (!confirm(`O prompt é longo demais para o link. Copiar o texto completo e abrir o ${nome} para você colar?`)) return;
+    const copiado = gerado ? await promptsCopiar(b) : await copy(texto,b);
+    if (!copiado) return;
+    window.open(servico === 'claude' ? 'https://claude.ai/new' : 'https://chatgpt.com/', '_blank', 'noopener,noreferrer');
+    return;
+  }
+  if (privado && !confirm(`Enviar este prompt ao ${nome}? O texto vai no endereço, pode ficar no histórico do navegador e pode ser enviado automaticamente pelo site. Se preferir, cancele e copie manualmente.`)) return;
+  if (gerado && (await promptsVerificar() !== texto || !b.isConnected)) return;
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+function atalhosPrompt(tipo, id, titulo) {
+  const dados = tipo === 'super' ? `data-dia="${id}"` : `data-id="${id}"`;
+  return `<h4>${esc(titulo)}</h4><div class="row">
+    ${P.promptsTela.destinos('open-'+tipo, 'Enviar para', dados)}
+    <button class="btn ghost" data-act="copy-${tipo}" ${dados}>Copiar prompt</button></div>`;
+}
+
 function promptsAcao(act, b) {
   if (act === 'pr-gerar') promptsGerar();
+  else if (act === 'pr-abrir') abrirPrompt(b, PR.texto, true);
   else if (act === 'pr-copiar') promptsCopiar(b);
   else if (act === 'pr-baixar') promptsBaixar();
 }
@@ -1011,7 +1036,7 @@ function roomSVG(dia) {
 function renderMeta() {
   const d = currentDay(), env = envOfDay(d), feitas = dayLessons(d).filter(l => done(l.id)).length;
   $('#meta').innerHTML = `<span>Dia <b>${d}</b> de ${DAYS} · ${esc(env.nome)}</span><span>Hoje: <b>${feitas}/${dayLessons(d).length}</b></span><span>Total: <b>${doneCount()}/${DATA.total}</b></span><span>Sequência: <b>${streak()}</b> ${streak() === 1 ? 'dia' : 'dias'}</span>`;
-  const h = location.hash.replace('#', '') || 'palacio';
+  const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
   const secao = h.startsWith('dia-') ? 'palacio' : h === 'revisar' ? 'revisao' : h;
   document.querySelectorAll('[data-nav]').forEach(a => {
     const ativa = a.dataset.nav === secao;
@@ -1019,8 +1044,22 @@ function renderMeta() {
     if (ativa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 }
+function contextoPlano(p, agora) {
+  const A = P.plano, chave = A.data(agora);
+  const m = P.aprendizagem.analisar(ST,DATA,agora,30);
+  const aberto = m.habilidades.find(h=>h.abertas)?.retomar;
+  const alvo = aberto || m.aulas.find(a=>a.ia.erros)?.id;
+  const sinais = { revisoes:m.resumo.disponiveis, parcial:ST.revisaoAtual ? A.dia(p,chave).revisao : 0, alvo, externo:!aberto, concluidas:m.concluidas };
+  const calcular = (plano,sim) => A.montar(plano,LESSONS,ST.aulas,P.duracoes.segundos,agora,sinais,sim);
+  return { sinais, calcular };
+}
 function checkinsHTML() {
   const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+  if (ST.plano) {
+    const { calcular } = contextoPlano(ST.plano, now);
+    const hoje = calcular(ST.plano).semana[0];
+    return P.planoTela.resumoDia(hoje, mins);
+  }
   let idx = DATA.checkins.findIndex(c => { const [h, m] = c.hora.split(':').map(Number); return h * 60 + m > mins; });
   idx = idx === -1 ? DATA.checkins.length - 1 : Math.max(0, idx - 1);
   return `<div class="checkins" aria-label="Check-ins do dia">${DATA.checkins.map((c, i) => `<div class="ck${i === idx ? ' now' : ''}"><b>${esc(c.hora)}</b>${esc(c.acao)}</div>`).join('')}</div>`;
@@ -1062,12 +1101,11 @@ function renderPalace(dia) {
       <div class="panel"><h3>Como cada aula funciona</h3>
         <p><b>1. Assistir:</b> o vídeo e a cena do palácio lado a lado.</p>
         <p><b>2. Praticar:</b> 10 exercícios, 6 da aula e 4 de revisão. O que você errar volta no fim da rodada.</p>
-        <p><b>3. Sua frase:</b> você escreve e recebe o veredito (correta, pouco natural ou incorreta).</p>
+        <p><b>3. Sua frase:</b> verifique a estrutura no app ou peça uma análise aprofundada à IA.</p>
         <p><b>4. Falar:</b> ouça os exemplos, repita no microfone e veja o que bateu.</p></div>
       <div class="panel"><h3>Seus prompts</h3>
-        <p class="muted small">Prontos para colar no Claude ou no ChatGPT, já com as aulas deste dia.</p>
-        <div class="row"><button class="btn ghost" data-act="copy-super" data-dia="${dia}">Copiar Super Prompt 3.0</button></div>
-        ${prox ? `<div class="row"><button class="btn ghost" data-act="copy-mentor" data-id="${prox.id}">Copiar Mentor de Áudio (ponto ${prox.ponto})</button></div>` : ''}
+        ${atalhosPrompt('super',dia,'Super Prompt 3.0')}
+        ${prox ? atalhosPrompt('mentor',prox.id,'Mentor de Áudio · ponto '+prox.ponto) : ''}
       </div>
     </div>
   </div></section>`;
@@ -1220,14 +1258,14 @@ function stepAllowed(l, n) {
   if (n === 1) return true;
   if (n === 2) return s.viu;
   if (n === 3) return s.viu && s.pratica;
-  return s.viu && s.pratica && (s.veredito === 'correta' || s.veredito === 'pouco_natural');
+  return s.viu && s.pratica && ['correta','pouco_natural','nao_avaliada'].includes(s.veredito);
 }
 function firstOpenStep(l) { if (done(l.id)) return 1; for (let n = 4; n >= 1; n--) if (stepAllowed(l, n)) return n; return 1; }
 
 const STEP_NAMES = ['Assistir', 'Praticar', 'Sua frase', 'Falar'];
 const STEP_FNS = () => [stepWatch, stepPractice, stepSentence, stepSpeak];
 function stepsBar(l, s, step) {
-  const okStep = n => n === 1 ? s.viu : n === 2 ? s.pratica : n === 3 ? (s.veredito === 'correta' || s.veredito === 'pouco_natural') : done(l.id);
+  const okStep = n => n === 1 ? s.viu : n === 2 ? s.pratica : n === 3 ? ['correta','pouco_natural','nao_avaliada'].includes(s.veredito) : done(l.id);
   return `<ol class="steps">${STEP_NAMES.map((nm, i) => `<li><button data-act="step" data-n="${i + 1}" class="${step === i + 1 ? 'on' : ''} ${okStep(i + 1) ? 'ok' : ''}" ${stepAllowed(l, i + 1) ? '' : 'disabled'} aria-current="${step === i + 1 ? 'step' : 'false'}"><span class="badge">${okStep(i + 1) ? '✓' : i + 1}</span>${nm}</button></li>`).join('')}</ol>`;
 }
 /* troca só a etapa da aula, sem redesenhar a página */
@@ -1277,9 +1315,78 @@ function askHTML(l) {
   return `<div class="panel" style="margin-top:14px"><h3>Dúvida sobre o vídeo?</h3>
     <p class="muted small">Pergunte o que ficou confuso. ${cap.sample ? 'O Claude responde aqui mesmo.' : 'O prompt já vai com a aula e a cena.'}</p>
     <textarea id="ask" placeholder="Escreva sua dúvida em português…"></textarea>
-    <div class="row">${cap.sample ? `<button class="btn" data-act="ask">Perguntar ao Claude</button>` : `<button class="btn ghost" data-act="ask-copy">Copiar pergunta</button><a class="btn ghost" id="ask-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a>`}</div><p class="muted small">Copie, abra o Claude (ou outra IA) e cole a pergunta você mesmo. Nada é enviado automaticamente.</p>
+    <div class="row">${P.promptsTela.destinos('ask-open')}
+      <button class="btn ghost" data-act="ask-copy">Copiar prompt</button>
+      ${cap.sample ? '<button class="btn" data-act="ask">Perguntar aqui</button>' : ''}</div>
     <div class="ai" id="ask-out" hidden></div></div>`;
 }
+const taxaTexto = n => n.toLocaleString('pt-BR') + '×';
+function controleVelocidade() {
+  const plano = ST.plano?.config.velocidade;
+  const taxas = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+  return `<div class="vtaxa">
+    <label for="vtaxa">Velocidade</label>
+    <select id="vtaxa" aria-describedby="vtaxa-info" disabled>
+      ${taxas.map(n => `<option value="${n}" ${n === (plano || 1) ? 'selected' : ''}>${taxaTexto(n)}</option>`).join('')}
+    </select>
+    <span id="vtaxa-info" class="small" role="status">${plano ? 'Seu plano prevê ' + taxaTexto(plano) + '.' : ''}</span>
+    <button type="button" id="vtaxa-voltar" hidden></button>
+  </div>`;
+}
+
+// O player pode recusar uma taxa ou mudá-la por conta própria.
+function vincularVelocidade(seletor, plano) {
+  const info = $('#vtaxa-info'), voltar = $('#vtaxa-voltar');
+  let yt, atual = Number(seletor.value), espera;
+  function mostrar(taxa, recusada = false) {
+    if (!seletor.isConnected || !Number.isFinite(taxa) || taxa <= 0) return;
+    atual = taxa;
+    if (![...seletor.options].some(o => Number(o.value) === taxa)) {
+      seletor.add(new Option(taxaTexto(taxa), String(taxa)));
+    }
+    seletor.value = String(taxa);
+    const diferente = plano && taxa !== plano;
+    const planejada = plano && [...seletor.options].find(o => Number(o.value) === plano);
+    voltar.hidden = !diferente || planejada.disabled;
+    if (diferente) voltar.textContent = 'Voltar a ' + taxaTexto(plano);
+    const aviso = diferente ? 'Seu plano prevê ' + taxaTexto(plano) + '. O tempo de estudo pode mudar.' :
+      plano ? 'Seu plano prevê ' + taxaTexto(plano) + '.' : '';
+    info.textContent = (recusada ? 'Velocidade indisponível neste vídeo. ' : '') + aviso;
+  }
+  function aplicar(taxa) {
+    clearTimeout(espera);
+    yt.setPlaybackRate(taxa);
+    // Se a solicitação for ignorada, o YouTube pode não emitir o evento de mudança.
+    espera = setTimeout(() => {
+      if (!seletor.isConnected) return;
+      const real = yt.getPlaybackRate();
+      if (real !== taxa) mostrar(real, true);
+    }, 1200);
+  }
+  seletor.onchange = () => {
+    const taxa = Number(seletor.value);
+    if (plano && taxa !== plano && !confirm(`Seu plano prevê assistir a ${taxaTexto(plano)}. Mudar para ${taxaTexto(taxa)} pode alterar seu cronograma. Usar essa velocidade só neste vídeo?`)) {
+      seletor.value = String(atual);
+      return;
+    }
+    aplicar(taxa);
+  };
+  voltar.onclick = () => { aplicar(plano); seletor.focus(); };
+  return {
+    pronto(alvo) {
+      if (!seletor.isConnected) return;
+      yt = alvo;
+      const taxas = yt.getAvailablePlaybackRates?.() || [];
+      for (const o of seletor.options) o.disabled = taxas.length > 0 && !taxas.includes(Number(o.value));
+      seletor.disabled = false;
+      if (plano && !seletor.selectedOptions[0].disabled) aplicar(plano);
+      else mostrar(yt.getPlaybackRate(), !!plano);
+    },
+    mudou(taxa) { mostrar(taxa); }
+  };
+}
+
+
 function stepWatch(l, s) {
   const url = `https://www.youtube.com/watch?v=${videoId(l)}`;
   const vbox = inArtifact
@@ -1296,6 +1403,7 @@ function stepWatch(l, s) {
           ${l.video.legenda ? `<button class="icon cc ${ccOn() ? 'on' : ''}" data-act="cc" aria-pressed="${ccOn()}" aria-label="Legenda em inglês" title="Legenda em inglês no vídeo">CC</button>` : ''}
           ${l.video.traducao ? `<button class="icon cc pt ${ptOn() ? 'on' : ''}" data-act="pt" aria-pressed="${ptOn()}" aria-label="Tradução em português" title="Tradução em português embaixo do vídeo">${FLAG_BR}PT</button>` : ''}
           <button class="icon" data-act="vfull" aria-label="Tela cheia" title="Tela cheia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        ${controleVelocidade()}
         ${(l.paradas || []).length ? '<div class="parada" id="parada" hidden></div>' : ''}
       </div>`;
   return `${vbox}
@@ -1388,21 +1496,99 @@ function pzWatch(l) {
 }
 
 function stepSentence(l, s) {
-  const v = s.veredito, labels = { correta: 'Correta', pouco_natural: 'Compreensível, mas pouco natural', incorreta: 'Incorreta' };
-  const ai = s.ai ? `<div class="ai"><span class="tag ${esc(s.ai.veredito)}">${esc(labels[s.ai.veredito] || s.ai.veredito)}</span>
-      <div>${esc(s.ai.explicacao)}</div>${s.ai.versao_nativa ? `<div style="margin-top:6px"><b>Como um nativo diria:</b> ${esc(s.ai.versao_nativa)}</div>` : ''}${s.ai.dica_palacio ? `<div class="muted small" style="margin-top:6px">${esc(s.ai.dica_palacio)}</div>` : ''}</div>` : '';
-  return `<div class="panel"><h2>Sua frase</h2>
-    <p><b>${esc(l.tarefa)}</b></p>
-    <textarea id="frase" placeholder="Write your sentence in English…">${esc(s.frase)}</textarea>
-    ${cap.sample
-      ? `<div class="row"><button class="btn" data-act="eval">Avaliar com o Claude</button></div><div id="evalout">${ai}</div>`
-      : `<p class="muted small" style="margin-top:10px">Copie o prompt, cole no Claude ou no ChatGPT e marque abaixo o veredito que recebeu.</p>
-         <div class="row"><button class="btn ghost" data-act="eval-copy">Copiar prompt de correção</button><a class="btn ghost" id="eval-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a></div><p class="muted small">Copie, abra o Claude (ou outra IA) e cole o prompt você mesmo. Nada é enviado automaticamente.</p>
-         <div class="verdict">${Object.entries(labels).map(([k, t]) => `<button data-act="verdict" data-v="${k}" class="${v === k ? 'sel' : ''}">${t}</button>`).join('')}</div>`}
-    ${v === 'incorreta' ? '<div class="fb no">Reescreva usando a versão do nativo como modelo e avalie de novo. Só avança quando dominar.</div>' : ''}
-    ${v === 'correta' || v === 'pouco_natural' ? `<div class="row"><button class="btn honey" data-act="step" data-n="4">Próximo: falar →</button></div>` : ''}
+  const v = s.veredito, labels = P.correcao.rotulos, ai = s.ai;
+  const criterio = (texto, ok) => `<li>${texto} · <b>${ok ? 'Sim' : 'Não'}</b></li>`;
+  const avaliacao = ai ? `<div class="ai"><b>Correção externa · não verificada</b>
+    <span class="tag ${Object.hasOwn(labels,v)?v:''}">${esc(labels[v] || v)}</span>
+    ${typeof ai.cumpriu_tarefa === 'boolean' ? `<ul>${criterio('Cumpriu a tarefa',ai.cumpriu_tarefa)}${criterio('Gramática correta',ai.gramatica_correta)}${criterio('Soa natural',ai.natural)}</ul>` : ''}
+    <p>${esc(ai.explicacao)}</p>
+    ${ai.versao_nativa ? `<p><b>Exemplo em inglês</b><br><span lang="en">${esc(ai.versao_nativa)}</span></p>` : ''}
+    ${ai.dica_palacio ? `<p>${esc(ai.dica_palacio)}</p>` : ''}</div>` : '';
+  return `<div class="panel correcao"><h2>Sua frase</h2>
+    <p><label for="frase"><b>${esc(l.tarefa)}</b></label></p>
+    ${l.id===1 ? '<p class="muted small">Escreva uma declaração negativa sobre a rotina.</p>' : ''}
+    <textarea id="frase" aria-describedby="frase-aviso" placeholder="Write your sentence in English…">${esc(s.frase)}</textarea>
+    <div id="frase-aviso" role="status"></div>
+    <div class="row"><button class="btn honey" data-act="eval-local" ${v?'hidden':''}>Verificar resposta</button></div>
+    <div id="evalout" tabindex="-1" role="status">${avaliacao || retornoLocal(l,s)}</div>
+    <div id="frase-proximo">
+      ${['correta','pouco_natural'].includes(v) && s.correcoes?.at(-1)?.assistida ? '<p>Acerto com ajuda. Tente outra frase sem consultar o modelo.</p>':''}
+      ${v ? '<div class="row"><button class="btn ghost" data-act="eval-retry">Tentar de novo sem o modelo</button></div>' : ''}
+      ${['correta','pouco_natural','nao_avaliada'].includes(v) ? '<div class="row"><button class="btn honey" data-act="step" data-n="4">Próximo: falar →</button></div>' : ''}
+    </div>
+    <h3>Análise aprofundada com IA</h3>
+    <div class="row">
+      ${P.promptsTela.destinos('eval-open')}
+      <button class="btn ghost" data-act="eval-copy">Copiar prompt de correção</button>
+      ${cap.sample ? '<button class="btn" data-act="eval">Avaliar com o Claude aqui</button>' : ''}
+    </div>
+    <p class="muted small">A IA é opcional. Para evitar sua frase no histórico de endereços, copie e cole o prompt manualmente.</p>
+    <details id="frase-importar"><summary>Colar correção da IA</summary>
+      <label for="frase-json">Cole a resposta em JSON gerada para esta frase.</label>
+      <textarea id="frase-json" maxlength="12000" spellcheck="false"></textarea>
+      <div class="row"><button class="btn ghost" data-act="eval-paste">Colar da área de transferência</button>
+        <button class="btn honey" data-act="eval-import">Aplicar correção</button></div>
+      <p id="frase-erro" role="alert"></p>
+    </details>
   </div>`;
 }
+
+function retornoLocal(l,s) {
+  if (!s.veredito || s.ai) return '';
+  const ultimo = s.correcoes?.at(-1);
+  if (s.veredito==='nao_avaliada') return '<p>Frase não avaliada · nenhum acerto registrado.</p>';
+  if (s.veredito!=='inconclusiva' && ultimo?.origem!=='local') return '<p>Resultado anterior preservado. Edite a frase para verificar novamente.</p>';
+  const r = P.correcao.verificar(l.id,s.frase);
+  const titulo = { correta:'Estrutura correta', incorreta:'Revise sua frase', inconclusiva:'Verificação parcial' };
+  return `<div class="ai"><b>${titulo[r.resultado]} · verificação local</b>
+    ${r.avisos.map(a=>`<p>${esc(a)}</p>`).join('')}
+    ${r.resultado==='inconclusiva'?'<button class="btn ghost" data-act="eval-skip">Continuar sem avaliação</button>':''}
+    ${r.modelo?`<button class="btn ghost" data-act="eval-example">Ver exemplo de resposta</button><p hidden lang="en" id="frase-modelo">${esc(r.modelo)}</p>`:''}
+
+  </div>`;
+}
+
+function registrarFrase(l, s, resultado, ai = null, local = null) {
+  if (s.veredito === resultado && JSON.stringify(s.ai || null) === JSON.stringify(ai)) return;
+  const motivo = local?.motivo || (resultado==='nao_avaliada' ? 'sem_avaliacao' :
+    ai?.cumpriu_tarefa === false || P.correcao.falta(l.id,s.frase) ? 'tarefa' :
+    ai?.gramatica_correta === false ? 'gramatica' : resultado === 'pouco_natural' ? 'naturalidade' :
+    resultado === 'incorreta' ? 'rever' : 'ok');
+  s.correcoes ||= [];
+  // A análise aprofundada da mesma tentativa substitui a classificação provisória.
+  const substitui = s.veredito && s.veredito!=='inconclusiva' && s.correcoes.length;
+  const assistida = substitui ? !!s.correcoes.at(-1).assistida : !!s.ajudaFrase || P.correcao.mesmoModelo(s.frase,s.modeloFrase);
+  if (resultado!=='inconclusiva') {
+    const registro = { t:agoraIso(), origem:ai?'ia':'local', motivo, assistida };
+    if (substitui) s.correcoes[s.correcoes.length-1] = registro;
+    else s.correcoes.push(registro);
+    if (ai && resultado!=='correta') s.modeloFrase=ai.versao_nativa;
+    if (resultado==='incorreta' || resultado==='pouco_natural') s.ajudaFrase=true;
+    else if (resultado!=='nao_avaliada') s.ajudaFrase=false;
+  }
+  s.ai = ai;
+  s.veredito = resultado;
+  save();
+  rerenderStep(l);
+  $('#evalout')?.focus({preventScroll:true});
+}
+
+function editarFrase(l, valor) {
+  const s = S(l.id);
+  if (valor === s.frase) return;
+  s.frase = valor;
+  s.veredito = '';
+  s.ai = null;
+  $('#evalout').replaceChildren();
+  $('#frase-proximo').replaceChildren();
+  $('#frase-json').value = '';
+  $('#frase-erro').textContent = '';
+  $('#frase-aviso').textContent = '';
+  $('[data-act=eval-local]').hidden = false;
+  $('.steps').outerHTML = stepsBar(l,s,3);
+  save();
+}
+
 function stepSpeak(l, s) {
   const rec = canRecord();
   return `<div class="panel"><h2>Fale em voz alta</h2>
@@ -1413,7 +1599,10 @@ function stepSpeak(l, s) {
       ${rec ? `<button class="icon" data-act="rec" data-row="${row}" aria-label="Gravar minha voz">${ICON.mic}</button>` : '<span></span>'}
       <div class="heard" id="heard-${row}">${best ? `Melhor resultado: <span class="score" id="score-${row}">${best}%</span>` : `<span class="score" id="score-${row}"></span>`}</div>
     </div>`; }).join('')}</div>
-    <div class="row"><button class="btn ghost" data-act="copy-mentor" data-id="${l.id}">Copiar prompt do Mentor de Áudio</button></div>
+    <div class="row mentor-actions">
+      ${P.promptsTela.destinos('open-mentor','Mentor de Áudio com')}
+      <button class="btn ghost" data-act="copy-mentor" data-id="${l.id}">Copiar prompt</button>
+    </div>
     <div class="row">${done(l.id) ? `<span class="fb ok">Aula concluída em ${fmtDate(s.data)}.</span>` : `<button class="btn honey" data-act="done">Concluir aula</button>`}</div>
   </div>`;
 }
@@ -1451,8 +1640,8 @@ function renderReview() {
     ${erros.length ? `<h2 style="margin-top:24px">Pontos fracos</h2><div class="panel">${erros.map(x => `<p><b>${esc(expected(x.ex))}</b> <span class="muted small">· aula ${x.src.id}, ${esc(x.src.titulo)} · errou ${x.n}x</span></p>`).join('')}</div>` : ''}
     <div class="cols2" style="margin-top:18px">
       <div class="panel"><h3>Prompts</h3>
-        <div class="row"><button class="btn ghost" data-act="copy-super" data-dia="${currentDay()}">Copiar Super Prompt 3.0 (Dia ${currentDay()})</button></div>
-        <div class="row"><button class="btn ghost" data-act="copy-mentor" data-id="${(nextLesson() || LESSONS[0]).id}">Copiar Mentor de Áudio</button></div></div>
+        ${atalhosPrompt('super',currentDay(),'Super Prompt 3.0 · dia '+currentDay())}
+        ${atalhosPrompt('mentor',(nextLesson() || LESSONS[0]).id,'Mentor de Áudio')}</div>
       <div class="panel"><h3>Seu progresso</h3>
         <p class="muted small">Fica salvo neste navegador. Copie para levar a outro aparelho.</p>
         <p class="small" id="exp-aviso" role="note">${esc(P.avaliacoesTela.avisoExportacao(Object.keys((ST.avaliacoes || {}).sessoes || {}).length))}</p>
@@ -1753,6 +1942,7 @@ async function finalizarCartao() {
     RV().aplicarRevisao(ST, sx, nota, saida, ag.descricao, agora.toISOString(), antes);
     const resultado = { aula: sx.aula, nota, dueAt: saida.cartao.dueAt, resultados: RV().resultados(sx), questoes: sx.questoes };
     ST.revisaoAtual = null; REV.fb = null;
+    if (ST.plano) ST.plano.hoje.revisao=0;
     // o resultado só aparece depois de a revisão estar gravada (transação confirmada)
     if (await save()) { REV.resultado = resultado; REV.feitas++; }
     else REV.naoSalvo = resultado;
@@ -1859,7 +2049,11 @@ function playGuarded() {
 function guardTick() {
   if (!guard || performance.now() < guard.until) return;
   const g = guard; guard = null;
-  if (g.first && player) { player.seekTo(0, true); try { player.unMute(); } catch (e) { /* ok */ } }
+  if (g.first && player) {
+    const l = currentLesson(), a = l && ST.aulas[l.id];
+    player.seekTo(ST.plano ? P.plano.retomar(a, player.getDuration()) : 0, true);
+    try { player.unMute(); } catch (e) { /* ok */ }
+  }
   vcover(player ? player.getPlayerState() : 1);
 }
 function vcover(state) {
@@ -1880,20 +2074,28 @@ function mountPlayer(l) {
     return;
   }
   const s = S(l.id);
+  const velocidade = vincularVelocidade($('#vtaxa'), ST.plano?.config.velocidade);
   player = new YT.Player('yt', {
     videoId: videoId(l), playerVars: { rel: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, cc_load_policy: l.video.legenda ? 0 : 1, cc_lang_pref: 'en', hl: 'pt-BR', playsinline: 1 },
     events: {
-      onError: () => { const box = $('.video'); if (box) box.outerHTML = `<div class="vlink"><h3>${esc(l.video.nome)}</h3><p>Este vídeo não pôde ser carregado agora. Recarregue a página para tentar de novo.</p></div>`; },
-      onReady: () => { if (l.video.legenda) ytCaptionsOff(); },
+      onError: () => { const box = $('.video'); if (box) box.outerHTML = `<div class="vlink"><h3>${esc(l.video.nome)}</h3><p>Este vídeo não pôde ser carregado agora. <a href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId(l))}" target="_blank" rel="noopener noreferrer">Tentar no YouTube ↗</a></p></div>`; },
+      onReady: e => {
+        if (l.video.legenda) ytCaptionsOff();
+        velocidade.pronto(e.target);
+      },
+      onPlaybackRateChange: e => velocidade.mudou(e.data),
       onStateChange: e => { if (e.data === 1 && l.video.legenda) ytCaptionsOff(); vcover(e.data); }
     }
   });
   pzWatch(l);
+  let ultimoTempo = null;
   const seen = (s.seen || '').padEnd(100, '0').split('');
   tick = setInterval(() => {
-    if (!player || typeof player.getPlayerState !== 'function' || player.getPlayerState() !== 1) return;
+    if (!player || player.getPlayerState?.() !== 1 || guard) { ultimoTempo = null; return; }
     const dur = player.getDuration(), t = player.getCurrentTime(); if (!dur) return;
-    seen[Math.min(99, Math.floor(t / dur * 100))] = '1';
+    const pctAnterior = s.pct || 0;
+    P.plano.marcarTrecho(seen, dur, ultimoTempo, t, player.getPlaybackRate?.() || 1);
+    ultimoTempo = t;
     s.seen = seen.join(''); s.pct = seen.filter(x => x === '1').length;
     const bar = $('#pct'), txt = $('#pcttxt'); if (bar) bar.style.width = s.pct + '%'; if (txt) txt.textContent = s.pct + '% assistido';
     if (s.pct >= 80 && !s.viu) {
@@ -1903,7 +2105,7 @@ function mountPlayer(l) {
       const s2 = $('[data-act=step][data-n="2"]'); if (s2) s2.disabled = false;
       return;
     }
-    if (s.pct % 5 === 0) save();
+    if (Math.floor(s.pct / 5) > Math.floor(pctAnterior / 5)) save();
   }, 1000);
 }
 function currentLesson() { const m = location.hash.match(/^#aula-(\d+)$/); return m ? BYID.get(+m[1]) : null; }
@@ -2016,22 +2218,84 @@ document.addEventListener('click', async ev => {
     if (ST.erros[ref]) { ST.erros[ref]--; if (!ST.erros[ref]) delete ST.erros[ref]; }
     s.primeira++; answered[l.id].ok = true; save(); rerenderStep(l);
   } else if (act === 'redo') { s.fila = null; s.pratica = false; delete answered[l.id]; save(); rerenderStep(l); }
-  else if (act === 'verdict') { s.veredito = b.dataset.v; save(); rerenderStep(l); }
-  else if (act === 'eval-copy') { s.frase = $('#frase').value; save(); if (!s.frase.trim()) return toast('Escreva sua frase primeiro.'); copy(evalPrompt(l, s.frase), b); }   // o prompt vai só para a área de transferência: nada do aluno no endereço da IA
-  else if (act === 'eval') {
-    s.frase = $('#frase').value; save(); if (!s.frase.trim()) return toast('Escreva sua frase primeiro.');
+  else if (act === 'eval' || act.startsWith('eval-')) {
+    const campo = $('#frase');
+    if (!l || !campo || !b.isConnected) return;
+    if (act === 'eval-retry') {
+      campo.value = '';
+      editarFrase(l,'');
+      campo.focus();
+      return;
+    }
+    editarFrase(l,campo.value);
+    const frase = s.frase, epoca = EPOCA;
+    const vigente = () => b.isConnected && epoca===EPOCA && s===ST.aulas[l.id] && s.frase===frase && campo.value===frase;
+    if (!frase.trim()) { $('#frase-aviso').textContent='Escreva sua frase primeiro.'; campo.focus(); return; }
+    const prompt = P.correcao.prompt(l,regraTxt(l),frase);
+    if (act === 'eval-copy') return copy(prompt,b);
+    if (act === 'eval-open') return abrirPrompt(b,prompt,true);
+    if (act === 'eval-local' && !s.veredito) {
+      const r = P.correcao.verificar(l.id,frase);
+      return registrarFrase(l,s,r.resultado,null,r);
+    }
+    if (act === 'eval-example') {
+      s.ajudaFrase = true;
+      s.modeloFrase = $('#frase-modelo').textContent;
+      $('#frase-modelo').hidden = false;
+      b.hidden = true;
+      save();
+      return;
+    }
+    if (act === 'eval-skip' && s.veredito==='inconclusiva') {
+      registrarFrase(l,s,'nao_avaliada');
+      curStep[l.id]=4;
+      patchLesson(l,true);
+      return;
+    }
+    if (act === 'eval-paste') {
+      const caixa = $('#frase-json'), antes = caixa.value;
+      try {
+        const texto = await navigator.clipboard.readText();
+        if (!vigente() || caixa.value !== antes) return;
+        if (texto.length>12000) throw Error();
+        caixa.value = texto;
+        $('#frase-erro').textContent = '';
+      } catch {
+        if (!vigente()) return;
+        $('#frase-erro').textContent = 'Cole apenas o JSON manualmente no campo acima.';
+      }
+      caixa.focus();
+      return;
+    }
+    if (act === 'eval-import') {
+      let ai;
+      try { ai = P.correcao.ler($('#frase-json').value,l.id,frase); }
+      catch (erro) { $('#frase-erro').textContent=erro.message; return; }
+      return registrarFrase(l,s,ai.veredito,ai);
+    }
     b.disabled = true; b.textContent = 'Avaliando…';
     try {
-      let r; try { r = await cap.sample.json(evalPrompt(l, s.frase), { modelTier: 'quick' }); }
-      catch (e) { if (e && (e.code === 'not_granted' || e.code === 'rate_limited')) throw e; const t = await cap.sample(evalPrompt(l, s.frase), { modelTier: 'quick' }); r = JSON.parse(t.text.slice(t.text.indexOf('{'), t.text.lastIndexOf('}') + 1)); }
-      const vv = ['correta', 'pouco_natural', 'incorreta'].includes(r.veredito) ? r.veredito : 'incorreta';
-      s.ai = { veredito: vv, explicacao: String(r.explicacao || ''), versao_nativa: String(r.versao_nativa || ''), dica_palacio: String(r.dica_palacio || '') };
-      s.veredito = vv; save(); rerenderStep(l);
+      let r;
+      try { r = await cap.sample.json(prompt, { modelTier:'quick' }); }
+      catch (e) {
+        if (!vigente() || ['not_granted','rate_limited'].includes(e?.code)) throw e;
+        r = await cap.sample(prompt,{ modelTier:'quick' });
+      }
+      if (!vigente()) return;
+      const ai = P.correcao.ler(r,l.id,frase);
+      registrarFrase(l,s,ai.veredito,ai);
     } catch (e) {
-      b.disabled = false; b.textContent = 'Avaliar com o Claude';
-      if (e && e.code === 'not_granted') { cap.sample = null; render(); toast('Sem permissão para usar o Claude aqui. Use o prompt copiado.'); }
-      else toast(e && e.code === 'rate_limited' ? 'Muitas avaliações seguidas. Espere um pouco.' : 'Não consegui avaliar agora. Tente de novo.');
+      if (!vigente()) return;
+      if (e?.code==='not_granted') { cap.sample=null; render(); }
+      toast('Não consegui confirmar a correção. Tente novamente ou use a avaliação manual.');
+    } finally {
+      b.disabled=false; b.textContent='Avaliar com o Claude';
     }
+
+  } else if (act === 'ask-open') {
+    const q = $('#ask').value.trim();
+    if (!q) return toast('Escreva sua dúvida primeiro.');
+    return abrirPrompt(b,askPrompt(l,q),true);
   } else if (act === 'ask-copy') { const q = $('#ask').value.trim(); if (!q) return toast('Escreva sua dúvida primeiro.'); copy(askPrompt(l, q), b); }
   else if (act === 'ask') {
     const q = $('#ask').value.trim(); if (!q) return toast('Escreva sua dúvida primeiro.');
@@ -2044,6 +2308,7 @@ document.addEventListener('click', async ev => {
     s.status = 'concluido'; s.data = today(); P.estado.marcarParaRevisao(ST, l.id, s.data);
     // anuncia a conclusão só depois de gravada
     if (!(await save())) { rerenderStep(l); return toast('A aula foi marcada nesta aba, mas não consegui salvar. Veja o aviso no topo.'); }
+    if (ST.plano) { toast('Aula concluída! Plano atualizado.'); location.hash='plano'; return; }
     const nx = nextLesson();
     if (!nx) { toast('Curso completo! As 264 aulas estão no palácio.'); location.hash = 'revisao'; return; }
     const diaOk = dayLessons(l.dia).every(x => done(x.id));
@@ -2051,6 +2316,8 @@ document.addEventListener('click', async ev => {
     location.hash = diaOk ? `dia-${nx.dia}` : `aula-${nx.id}`;
   }
   else if (act === 'copy-super') copy(superPrompt(+b.dataset.dia || currentDay()), b);
+  else if (act === 'open-super') abrirPrompt(b,superPrompt(+b.dataset.dia),true);
+  else if (act === 'open-mentor') abrirPrompt(b,mentorPrompt(b.dataset.id ? BYID.get(+b.dataset.id) : l));
   else if (act === 'copy-mentor') copy(mentorPrompt(BYID.get(+b.dataset.id)), b);
   else if (act === 'flip') { const c = $(`#flash-${b.dataset.id}`); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? 'Esconder' : 'Revelar'; }
   else if (act === 'export') copy(JSON.stringify(ST), b);
@@ -2073,7 +2340,7 @@ function growAll() { document.querySelectorAll('textarea.grow').forEach(growBox)
 new MutationObserver(() => growAll()).observe(document.getElementById('app'), { childList: true, subtree: true });
 addEventListener('resize', growAll);
 document.addEventListener('input', ev => { if (ev.target.classList && ev.target.classList.contains('grow')) growBox(ev.target); });
-document.addEventListener('input', ev => { if (ev.target.id === 'frase') { const l = currentLesson(); if (l) { S(l.id).frase = ev.target.value; save(); } } });
+document.addEventListener('input', ev => { if (ev.target.id === 'frase') { const l = currentLesson(); if (l) editarFrase(l,ev.target.value); } });
 document.addEventListener('keydown', ev => {
   if (ev.key !== 'Enter' || ev.shiftKey || ev.target.id !== 'ans') return;
   ev.preventDefault(); const btn = $('[data-act=check]') || $('[data-act=rv-check]'); if (btn) btn.click();
@@ -2133,27 +2400,146 @@ function renderProgresso() {
   };
 }
 
+/* Plano opcional. As simulações usam cópias e nunca alteram a fila de revisão. */
+function renderPlano(editar = false, indice = 0) {
+  const A = P.plano, T = P.planoTela, agora = new Date(), chave = A.data(agora);
+  const p = ST.plano || { v:1, config:A.padrao(), hoje:A.novoDia(chave), tempos:{} };
+  const { sinais, calcular } = contextoPlano(p,agora);
+  const raiz = document.createElement('section');
+  raiz.className = 'wrap pl';
+  app.replaceChildren(raiz);
+  const epoca = EPOCA;
+  async function guardar(novo) {
+    if (epoca!==EPOCA || chave!==today() || GRAVAR_BLOQUEADO) {
+      render(); toast('O dia ou o progresso mudou. Confira o plano novamente.'); return;
+    }
+    if (novo) ST.plano = novo;
+    else delete ST.plano;
+    if (!await save()) return toast('Não consegui salvar o plano. Veja o aviso no topo.');
+    if (raiz.isConnected) { renderPlano(); renderMeta(); }
+  }
+  if (editar || !ST.plano) {
+    raiz.innerHTML = '<h1>Meu plano de estudos</h1>'+T.formulario(p.config,!!ST.plano);
+    const form = $('#pl-form');
+    function previa() {
+      const novo = { ...p, config:T.ler(form), hoje:{...A.dia(p,chave),meta:null} };
+      const saida = $('#pl-previa');
+      if (!A.valido(novo)) {
+        saida.textContent='Informe o horário e reserve de 1 a 720 minutos em pelo menos um dia.';
+        return null;
+      }
+      const r=calcular(novo);
+      saida.textContent = T.dur(novo.config.dias.reduce((a,b)=>a+b,0))+' por semana · '+
+        (r.carga?'Conclusão estimada em '+T.data(r.fim):'Curso concluído');
+      return novo;
+    }
+    function aplicar() {
+      const base = form.elements.base;
+      if (!base.value || !base.reportValidity()) return;
+      const campos = Array.from(form.querySelectorAll('[name^=dia]'));
+      const todos = campos.every(x=>!+x.value);
+      campos.forEach(x=>{ if (+x.value || todos) x.value=base.value; });
+      previa();
+    }
+    $('#pl-aplicar').onclick = aplicar;
+    form.elements.base.onchange = aplicar;
+    form.oninput = previa;
+    form.onsubmit = e=>{ e.preventDefault(); const novo=previa(); if (novo) guardar(novo); };
+    if (ST.plano) {
+      $('#pl-cancelar').onclick = ()=>renderPlano();
+      $('#pl-desativar').onclick = ()=>{
+        if (confirm('Remover a rotina e seus tempos medidos? As aulas e revisões serão mantidas.')) guardar(null);
+      };
+    }
+    previa();
+    return;
+  }
+  const r=calcular(p);
+  const sim=[30,60,120,180,240].map(n=>[n,calcular(p,n).fim]);
+  raiz.innerHTML=T.html(p,r,sinais,BYID,esc,indice,sim);
+  $('#pl-editar').onclick=()=>renderPlano(true);
+  if (!indice) $('#pl-hoje').onsubmit=e=>{
+    e.preventDefault();
+    guardar({...p, hoje:{...A.dia(p,chave),meta:+e.target.elements.meta.value}});
+  };
+  raiz.onclick=e=>{
+    const b=e.target.closest('button,a');
+    if (!b) return;
+    const d=b.dataset;
+    if (d.plDia!=null) {
+      renderPlano(false,+d.plDia);
+      $('[data-pl-dia="'+d.plDia+'"]').focus({preventScroll:true});
+    }
+    const x = r.semana[0].itens[+d.plIr || 0];
+    if (d.plFinal && x.tipo===d.plFinal) {
+      const hoje={...A.dia(p,chave)};
+      const k=x.tipo==='pausa'?'intervalos':x.tipo;
+      hoje[k]+=60*x.min;
+      if (k!=='intervalos') hoje.ativo+=60*x.min;
+      guardar({...p,hoje});
+    }
+    if (d.plIr==null || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (x.tipo==='conversa') {
+      PR.config={...PR.config,modalidade:'conversacao',foco:'auto',duracao:x.min>=15?15:x.min>=10?10:5};
+      PR.texto=PR.gerada=null; PR.aviso='';
+    } else if (x.id) {
+      const l=BYID.get(x.id);
+      reforcoPlano=x.tipo==='reforco' ? {id:x.id,epoca:EPOCA} : null;
+      curStep[x.id]=reforcoPlano?1:firstOpenStep(l);
+    }
+  };
+}
+
+// Só conta a reprodução ou interação recente. Relógio monotônico evita somar suspensão do aparelho.
+let reforcoPlano=null;
+let ultimaAcao=performance.now(), ultimaMedicao=ultimaAcao;
+for (const evento of ['pointerdown','keydown','input','scroll','hashchange','focus']) {
+  window.addEventListener(evento,()=>{ ultimaAcao=performance.now(); },{passive:true});
+}
+setInterval(()=>{
+  const agora=performance.now(), segundos=Math.floor((agora-ultimaMedicao)/1000);
+  if (!segundos) return;
+  ultimaMedicao+=segundos*1000;
+  if (!ST.plano || GRAVAR_BLOQUEADO || document.hidden || segundos>5) return;
+  const l=currentLesson(), etapa=l && curStep[l.id];
+  if (!etapa && (location.hash!=='#revisar' || !ST.revisaoAtual)) return;
+  if (etapa===1 ? (!$('#yt') || player?.getPlayerState?.()!==1 || guard) : agora-ultimaAcao>90000) return;
+  const chave=today(), d=ST.plano.hoje;
+  if (d.data!==chave) ST.plano.hoje=P.plano.novoDia(chave);
+  const antes=ST.plano.hoje.ativo;
+  const reforco=reforcoPlano?.epoca===EPOCA && reforcoPlano.id===l?.id;
+  P.plano.medir(ST.plano,chave,l?.id,reforco?'reforco':etapa,segundos);
+  const depois=ST.plano.hoje.ativo;
+  if (Math.floor(antes/30)!==Math.floor(depois/30)) save();
+  const c=ST.plano.config, meta=ST.plano.hoje.meta ?? c.dias[new Date().getDay()];
+  if (antes+ST.plano.hoje.intervalos<meta*60 && depois+ST.plano.hoje.intervalos>=meta*60) toast('Meta de hoje cumprida! Confira seu plano.');
+  else if (c.pausa && Math.floor(antes/(60*c.bloco))!==Math.floor(depois/(60*c.bloco))) toast('Hora de uma pausa de '+c.pausa+' minutos. Volte ao plano para registrar.');
+},1000);
+
+
 function render() {
   if (!DATA) return;
   if (recRow) { stopRec(); recRow = null; }
   clearInterval(tick);
-  const h = location.hash.replace('#', '') || 'palacio';
+  const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
   let m;
   if ((m = h.match(/^aula-(\d+)$/))) renderLesson(+m[1]);
   else if ((m = h.match(/^dia-(\d+)$/)) && dayLessons(+m[1]).length) renderPalace(+m[1]);
   else if (h === 'revisao') renderReview();
   else if (h === 'revisar') renderRevisar();
   else if (h === 'progresso') renderProgresso();
+  else if (h === 'plano') renderPlano();
   else if (h === 'prompts') renderPrompts();
   else if (h === 'avaliacoes') renderAvaliacoes();
   else renderPalace(currentDay());
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' || h === 'revisar' || h === 'prompts' || h === 'avaliacoes' || h === 'progresso' ? h : 'palacio';
-let lastHash = location.hash.replace('#', '') || 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' || h === 'revisar' || h === 'prompts' || h === 'avaliacoes' || h === 'progresso' || h === 'plano' ? h : 'palacio';
+let lastHash = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
 window.addEventListener('hashchange', () => {
-  const h = location.hash.replace('#', '') || 'palacio';
+  const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
+  if (h!=='aula-'+reforcoPlano?.id) reforcoPlano=null;
   const sameKind = viewKind(h) === viewKind(lastHash) && viewKind(h) === 'palacio';
   const dePainel = lastHash === 'progresso';
   lastHash = h;

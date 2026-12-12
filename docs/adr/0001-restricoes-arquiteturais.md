@@ -2,6 +2,8 @@
 
 **Status:** Aceito em 06/12/2026, definido pelo mantenedor.
 
+Parcialmente substituído em 12/12/2026 pela [ADR 0027](0027-sincronizacao-workers-d1.md). A exceção aos itens 2, 3 e 7 vale apenas para a sincronização opcional. O modo local permanece como padrão.
+
 ## Contexto
 O Palácio do Inglês é open source, gratuito e não tem orçamento para infraestrutura
 nem para inteligência artificial. Qualquer custo recorrente, chave ou serviço externo

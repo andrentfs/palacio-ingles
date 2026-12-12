@@ -1,6 +1,6 @@
 # 0014 — Mapa de habilidades e categorias de erro
 
-**Status** — Proposto em 12/12/2026 e implementado na branch da F4.
+**Status** — Aceito em 12/12/2026. Publicado na F4 pelo PR #5.
 
 ## Contexto
 
