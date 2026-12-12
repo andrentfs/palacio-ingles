@@ -1,6 +1,6 @@
 # 0012 — Avaliações de sessões externas de IA (F3)
 
-**Status:** Proposto em 07/12/2026 (candidato a merge depois de auditoria independente).
+**Status:** Proposto em 07/12/2026 · [segunda auditoria local em 11/12/2026](../f3-auditoria-2-antes-e-depois.md). Aguardando decisão de integração.
 
 ## Contexto
 A F2 gera prompts para a pessoa usar em uma IA externa (ChatGPT, Claude, Gemini ou outra), por copiar e colar. A F3 fecha o
@@ -151,6 +151,9 @@ invisível são recusados, **inclusive nas pontas**. O JSON inteiro pode ter CRL
   gravação. Editar o texto depois de conferir descarta a prévia (só se confirma o que foi conferido). Antes de gravar, a aba descarrega o que ainda não salvou; se não conseguir, **não importa**. Depois do commit, só
   a coleção `avaliacoes` é trocada na memória (o resto de `ST`, inclusive mudanças ainda não salvas, fica), a revisão da aba
   avança, a prévia de prompt é descartada e as outras abas são avisadas.
+- **Confirmação com a fila ocupada.** A autorização vale para a prévia e a versão em memória do progresso presentes no clique. Se a prévia for substituída ou o progresso trocado antes de a tarefa começar, a tarefa termina sem gravar. Se a gravação já começou, a conclusão preserva a nova entrada.
+- **Leituras de arquivo fora de ordem.** Cada seleção inicia uma nova leitura. Limpar, cancelar, editar, conferir ou escolher outro arquivo invalida resultados e erros das leituras anteriores.
+- **Limite da coleção.** A prévia calcula o tamanho do objeto de sessões já com a nova chave e os separadores JSON, usando a mesma representação da validação persistida. O limite de 3.000.000 de caracteres é inclusivo.
 - **Duas abas**: a segunda a confirmar encontra a revisão já avançada → `conflito`, **sem bloquear a aba** (diferente de uma
   gravação comum): o app adota o que está salvo, avisa "nada foi alterado, confira de novo", e a nova prévia mostra "Já importada".
   Reimportar o mesmo arquivo nunca infla indicadores.
