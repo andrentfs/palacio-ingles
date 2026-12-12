@@ -50,6 +50,7 @@
     if (t.has('ordem_desconhecida')) return 'mesmo horário, sem como saber a sequência: não indica recuperação nem dificuldade recente';
     if (t.has('recorrente') || t.has('isolado')) return 'dificuldade recente: o último resultado foi erro';
     if (t.has('recuperacao_independente')) return 'recuperação recente, que não prova domínio';
+    if (t.has('ajuda_apos_empate')) return 'erro e acerto independente em ordem desconhecida, depois acerto com ajuda';
     if (t.has('recuperacao_assistida')) return 'recuperação só com ajuda: ainda sem acerto independente depois do último erro';
     if (t.has('assistido')) return 'só acertos com ajuda, sem acerto independente';
     return 'sem erro registrado; isso não prova domínio';
@@ -222,6 +223,7 @@
         'Contrato (o app recusa o que fugir dele e nunca corta texto):',
         `- Obrigatórios: schema, versao, sessao{id, modalidade, estado, aulas (1 a ${L.aulas}, sem repetir)}, exercicios (lista). Opcionais: sessao.encerradaEm (ISO 8601 com fuso), sessao.motivoInterrupcao (até ${L.motivo}), totaisDeclarados, dificuldades, recuperacoes, resumo, recomendacoes.`,
         `- exercicios (até ${L.exercicios}): ordem 1 a ${L.exercicios} sem repetir; aula (das de sessao.aulas); resultado ${avaliacoes.RESULTADOS.join('|')} ("assistido" = acerto com ajuda); opcionais: tipo (${avaliacoes.TIPOS.join('|')}), questao (id do curso), enunciado (até ${L.enunciado}), resposta (até ${L.resposta}), evidencia (até ${L.evidencia}).`,
+        `- Para cada erro, informe habilidade (até ${L.habilidade}), tipoErro (${avaliacoes.ERROS.join('|')}) e explicacao (até ${L.explicacao}). Se couber, inclua esperada (resposta modelo, até ${L.esperada}) e acertoParcial (o que fiz bem, até ${L.acertoParcial}). Só use tipoErro e acertoParcial em erros.`,
         `- dificuldades (até ${L.dificuldades}) e recuperacoes (até ${L.recuperacoes}): {aula, questao opcional, descricao até ${L.descricao}}. resumo até ${L.resumo}. recomendacoes: até ${L.recomendacoes} de até ${L.recomendacao}. JSON inteiro com menos de ${L.entrada} caracteres.`,
         '- Textos de uma linha, sem "\\n" (só o resumo aceita, nunca no começo nem no fim; jamais retorno de carro), HTML, links, controles ou texto invisível.',
         '- Sem nível, nota nem proficiência (nem score ou CEFR) e sem campos fora do contrato.',
@@ -232,10 +234,10 @@
     const retornoDe = foco => {
       if (!config.retorno || !sessaoId) return '';
       const aulasF = foco.map(f => f.aula).sort((a, b) => a - b);
-      const ex = mod === 'plano' ? '[]' : `[{"ordem":1,"aula":${aulasF[0]},"resultado":"erro","resposta":"…"}]`;
+      const ex = mod === 'plano' ? '[]' : `[{"ordem":1,"aula":${aulasF[0]},"resultado":"erro","resposta":"…","habilidade":"…","tipoErro":"Outro","explicacao":"…"}]`;
       return [
         'Retorno (no fim, depois do resumo): entregue (1) o resumo legível e (2) UM bloco ```json para eu colar no app, assim:',
-        `{"schema":"palacio/avaliacao-ia","versao":1,"sessao":{"id":"${sessaoId}","modalidade":"${mod}","estado":"concluida","aulas":[${aulasF.join(',')}]},"exercicios":${ex},"dificuldades":[{"aula":${aulasF[0]},"descricao":"…"}],"resumo":"…","recomendacoes":["…"]}`,
+        `{"schema":"palacio/avaliacao-ia","versao":${avaliacoes.VERSAO},"sessao":{"id":"${sessaoId}","modalidade":"${mod}","estado":"concluida","aulas":[${aulasF.join(',')}]},"exercicios":${ex},"dificuldades":[{"aula":${aulasF[0]},"descricao":"…"}],"resumo":"…","recomendacoes":["…"]}`,
         `- Copie o id "${sessaoId}" sem alterar. Use "estado":"interrompida" se eu parar antes do fim e, nesse caso, inclua só o que foi realmente observado.`,
         mod === 'plano'
           ? '- Aqui não há exercícios realizados: deixe "exercicios":[] e não invente resultados.'

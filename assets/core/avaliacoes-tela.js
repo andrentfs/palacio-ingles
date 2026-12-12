@@ -24,6 +24,16 @@
   const arr = x => Array.isArray(x) ? x : [];            // nada daqui presume a forma do registro: defesa em profundidade além da validação
   const lista = itens => itens.length ? `<ul class="plist">${itens.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
 
+  function exerciciosV2(exercicios) {
+    const campo = (nome, valor) => valor ? `<dt>${nome}</dt><dd>${esc(valor)}</dd>` : '';
+    return `<h4>Exercícios avaliados pela IA</h4><ol class="av-exercicios">${exercicios.map(e =>
+      `<li><div><strong>Exercício ${esc(e.ordem)} · Aula ${esc(e.aula)}</strong> · ${esc(RESULTADO[e.resultado])}</div>
+      <dl>${campo('Atividade', e.tipo)}${campo('Enunciado', e.enunciado)}${campo('Sua resposta', e.resposta)}
+      ${campo('Resposta sugerida', e.esperada)}${campo('O que você acertou', e.acertoParcial)}
+      ${campo('Explicação', e.explicacao)}${campo('Habilidade', e.habilidade)}${campo('Tipo de erro', e.tipoErro)}
+      ${campo('Evidência', e.evidencia)}</dl></li>`).join('')}</ol>`;
+  }
+
   /** Conteúdo de uma sessão (prévia ou detalhe). `d` = dados normalizados; `totais`/`declarados` vêm do app, não da IA. */
   function conteudo(d, totais, declarados, titulos, detalhe = false) {
     function categorias(e) {
@@ -31,7 +41,7 @@
       const grupos = new Set(raiz.Palacio.aprendizagem.classificarErro(e).map(h => h.grupo));
       return `<small class="av-categoria">${grupos.size ? 'Sugestão · ' + esc([...grupos].join(', ')) : 'Sem classificação'}</small>`;
     }
-    const linhas = arr(d.exercicios).map(e => `<tr><td>${esc(e.ordem)}</td><td>${esc(e.aula)}</td><td>${esc(RESULTADO[e.resultado] || e.resultado)}${categorias(e)}</td><td>${esc(e.tipo || '—')}</td><td>${esc(e.resposta || '—')}</td><td>${esc(e.evidencia || '—')}</td></tr>`).join('');
+    const linhas = d.versao === 2 ? '' : arr(d.exercicios).map(e => `<tr><td>${esc(e.ordem)}</td><td>${esc(e.aula)}</td><td>${esc(RESULTADO[e.resultado] || e.resultado)}${categorias(e)}</td><td>${esc(e.tipo || '—')}</td><td>${esc(e.resposta || '—')}</td><td>${esc(e.evidencia || '—')}</td></tr>`).join('');
     return `<dl class="av-dl">
         <dt>Modalidade</dt><dd>${esc(NOME_MOD[d.modalidade] || d.modalidade)}</dd>
         <dt>Situação declarada</dt><dd>${esc(ESTADO[d.estado] || d.estado)}${d.motivoInterrupcao ? ` — ${esc(d.motivoInterrupcao)}` : ''}</dd>
@@ -41,7 +51,7 @@
         ${detalhe ? '' : `<dt>Resultados (contados pelo app)</dt><dd>${esc(totais.independentes)} acerto(s) independente(s) · ${esc(totais.assistidos)} com ajuda · ${esc(totais.erros)} erro(s) · ${esc(totais.naoAvaliados)} não avaliado(s)</dd>`}
         ${declarados ? `<dt>Totais declarados pela IA</dt><dd>${['independentes', 'assistidos', 'erros', 'naoAvaliados'].filter(k => declarados[k] !== undefined).map(k => `${{ independentes: 'independentes', assistidos: 'com ajuda', erros: 'erros', naoAvaliados: 'não avaliados' }[k]} ${esc(declarados[k])}`).join(' · ') || '—'}</dd>` : ''}
       </dl>
-      ${arr(d.exercicios).length ? `<div class="av-scroll" tabindex="0" role="region" aria-label="Exercícios desta sessão"><table class="av-tab"><caption class="sr-only">Exercícios informados pela IA</caption>
+      ${arr(d.exercicios).length ? d.versao === 2 ? exerciciosV2(d.exercicios) : `<div class="av-scroll" tabindex="0" role="region" aria-label="Exercícios desta sessão"><table class="av-tab"><caption class="sr-only">Exercícios informados pela IA</caption>
         <thead><tr><th scope="col">Nº</th><th scope="col">Aula</th><th scope="col">Resultado</th><th scope="col">Tipo</th><th scope="col">Resposta</th><th scope="col">Evidência</th></tr></thead><tbody>${linhas}</tbody></table></div>` : '<p class="muted small">Nenhum exercício informado.</p>'}
       ${arr(d.dificuldades).length ? `<h4>Dificuldades observadas (relato da IA)</h4>${lista(arr(d.dificuldades).map(x => `Aula ${esc(x.aula)}${x.questao ? ` · ${esc(x.questao)}` : ''}: ${esc(x.descricao)}`))}` : ''}
       ${arr(d.recuperacoes).length ? `<h4>Recuperações observadas (relato da IA)</h4>${lista(arr(d.recuperacoes).map(x => `Aula ${esc(x.aula)}${x.questao ? ` · ${esc(x.questao)}` : ''}: ${esc(x.descricao)}`))}<p class="muted small">Recuperação não é domínio.</p>` : ''}
@@ -60,7 +70,7 @@
     let previa = '';
     if (m.erroEntrada) previa = `<div class="panel av-erro" id="ai-previa" role="alert" tabindex="-1"><h3>Não foi possível ler</h3><p>${esc(m.erroEntrada)}</p><p class="muted small">Nada foi importado.</p></div>`;
     else if (m.previa && !m.previa.ok) previa = `<div class="panel av-erro" id="ai-previa" role="alert" tabindex="-1"><h3>Esta avaliação foi recusada</h3>
-        <p>O JSON não segue o contrato (palacio/avaliacao-ia, versão 1). Nada foi importado. Corrija na IA ou no texto e confira de novo.</p>
+        <p>O JSON não segue o contrato (palacio/avaliacao-ia, versões 1 e 2). Nada foi importado. Corrija na IA ou no texto e confira de novo.</p>
         <ul class="plist">${m.previa.erros.slice(0, 15).map(x => `<li>${esc(x)}</li>`).join('')}</ul>${m.previa.erros.length > 15 ? `<p class="muted small">… e mais ${esc(m.previa.erros.length - 15)} problema(s).</p>` : ''}</div>`;
     else if (m.previa) {
       const p = m.previa, st = STATUS_PREVIA[p.status] || STATUS_PREVIA.limite;

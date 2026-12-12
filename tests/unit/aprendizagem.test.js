@@ -97,3 +97,16 @@ test('relatório sintético: 1 de 8, quatro categorias, sem falsa recorrência',
   assert.equal(m.resumo.total, 0);
   assert.equal(A.avaliados(m.app), 0);
 });
+
+test('F6: no mapa externo o diagnóstico v2 prevalece sobre as palavras da evidência', () => {
+  const doc = require('../fixtures/avaliacao-ia-v2.json');
+  const v = IA.validar(doc, { curso, agora: agora.toISOString() });
+  assert.equal(v.ok, true, v.erros.join());
+  const r = IA.montarRegistro(v, agora.toISOString());
+  const erro = r.dados.exercicios[0];
+  erro.evidencia = 'Ortografia incorreta.';
+  assert.deepEqual(A.classificarErro(erro), [{ grupo:'Gramática', nome:'Do e does' }]);
+  r.dados.exercicios.push({ ...erro, ordem: 2 }, { ...erro, ordem: 3, tipoErro: 'Interpretação' });
+  const temas = A.mapaExterno([r]);
+  assert.deepEqual(temas.map(x => [x.grupo, x.dificuldades]), [['Gramática', 1], ['Interpretação', 1]]);
+});

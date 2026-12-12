@@ -1,6 +1,6 @@
 # 0022 — Correção contextual de frases
 
-**Status** — Proposto em 12/12/2026 e implementado na branch local.
+**Status** — Publicado em 12/12/2026.
 
 A [ADR 0028](0028-motor-local-correcao.md) substitui a autoavaliação manual descrita abaixo por uma verificação local com três resultados possíveis.
 

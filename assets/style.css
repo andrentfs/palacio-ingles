@@ -518,3 +518,13 @@ textarea.wide.grow{display:block;resize:none;overflow:hidden;line-height:1.45;fo
 .correcao summary{cursor:pointer;font-weight:750;color:var(--teal)}
 .correcao label{display:block;margin-block:10px}
 #frase-aviso:not(:empty),#frase-erro:not(:empty){padding:10px 12px;background:var(--bg2);border-radius:10px;margin-block:8px}
+
+.av-exercicios{list-style:none;margin:0;padding:0;overflow-wrap:anywhere}
+.av-exercicios li{padding:16px 0;border-top:1px solid var(--line)}
+.av-exercicios dl{display:grid;grid-template-columns:11rem 1fr;gap:6px 16px;margin:10px 0 0}
+.av-exercicios dt{font-weight:700;color:var(--muted)}
+.av-exercicios dd{margin:0}
+@media(max-width:640px){
+  .av-exercicios dl{grid-template-columns:1fr;gap:0}
+  .av-exercicios dt{font-size:14px;margin-top:8px}
+}

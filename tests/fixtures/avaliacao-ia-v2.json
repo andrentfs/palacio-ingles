@@ -1,0 +1,25 @@
+{
+  "schema": "palacio/avaliacao-ia",
+  "versao": 2,
+  "sessao": {
+    "id": "ia-exemplov2001",
+    "modalidade": "revisao",
+    "estado": "concluida",
+    "aulas": [1]
+  },
+  "exercicios": [
+    {
+      "ordem": 1,
+      "aula": 1,
+      "tipo": "traduzir",
+      "resultado": "erro",
+      "enunciado": "Seus amigos trabalham todos os dias?",
+      "resposta": "Does your friends work every day?",
+      "esperada": "Do your friends work every day?",
+      "habilidade": "Do e does",
+      "tipoErro": "Gramática",
+      "explicacao": "Your friends está no plural. Use do para fazer a pergunta.",
+      "acertoParcial": "Você usou o verbo work na forma base e escreveu every day corretamente."
+    }
+  ]
+}

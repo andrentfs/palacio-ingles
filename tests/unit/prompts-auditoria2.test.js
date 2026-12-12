@@ -143,3 +143,17 @@ test('P3: limites existentes preservados (tema 60, citar 160)', () => {
   assert.equal(sessao.normalizar({ foco: 'tema', tema: 'x'.repeat(100) }).config.tema.length, 60);
   assert.equal(JSON.parse(dados.citar('x'.repeat(500))).length, 161);
 });
+
+test('#3: {ei}a preserva os totais e o peso sem inventar ordem entre erro e acerto independente', () => {
+  const m = migrado(bruto([ev('e', T, 'e2'), ev('i', T, 'e1'), ev('a', '2026-12-04T10:00:00.000Z', 'e3')]));
+  const q = evidencias.construir(m, CURSO, AGORA).questoes.get(Q.id);
+  assert.equal(q.sequencia, '{ei}a');
+  assert.deepEqual([q.erros, q.acertosIndependentes, q.acertosAssistidos], [1, 1, 1]);
+  const sinal = classe(m).questoes.find(x => x.q.id === Q.id).sinais[0];
+  assert.equal(sinal.peso, 2);
+  const texto = gerar(m).texto;
+  assert.match(texto, /ordem desconhecida, depois acerto com ajuda/);
+  assert.doesNotMatch(texto, /recuperação só com ajuda|sem acerto independente depois/);
+  assert.equal(evidencias.situacao('{ei}ai'), 'recuperacao_independente');
+  assert.equal(evidencias.situacao('ea'), 'recuperacao_assistida');
+});

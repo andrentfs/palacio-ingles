@@ -23,7 +23,7 @@
   else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
 })(typeof globalThis !== 'undefined' ? globalThis : this, 'dificuldades', function () {
   // pesos: usados só para ORDENAR o foco; não são nota nem nível
-  const PESO = { recorrente: 5, legado_recorrente: 3, ordem_desconhecida: 2, isolado: 2, legado_isolado: 1, recuperacao_assistida: 2, recuperacao_independente: 1, assistido: 2, fsrs_vencida: 3, fsrs_lapso: 2, fsrs_pendente: 1, externa_erro: 1, sem_evidencia: 0 };
+  const PESO = { recorrente: 5, legado_recorrente: 3, ordem_desconhecida: 2, isolado: 2, legado_isolado: 1, ajuda_apos_empate: 2, recuperacao_assistida: 2, recuperacao_independente: 1, assistido: 2, fsrs_vencida: 3, fsrs_lapso: 2, fsrs_pendente: 1, externa_erro: 1, sem_evidencia: 0 };
 
   /** Sinais de uma questão. Devolve lista de {tipo, peso, motivo}. */
   function daQuestao(q) {
@@ -33,6 +33,7 @@
       const sit = q.situacao || 'erro';
       if (sit === 'desconhecida') add('ordem_desconhecida', `${q.erros} erro(s) e acerto(s) no mesmo horário, com a ordem desconhecida: não dá para dizer se houve recuperação ou se a dificuldade é recente`);
       else if (sit === 'recuperacao_independente') add('recuperacao_independente', `${q.erros} erro(s) no histórico, depois acerto independente: recuperação recente, que não prova domínio`);
+      else if (sit === 'ajuda_apos_empate') add(sit, 'Erro e acerto independente em ordem desconhecida, seguidos de acerto com ajuda');
       else if (sit === 'recuperacao_assistida') add('recuperacao_assistida', `${q.erros} erro(s) no histórico e depois só acertos com ajuda: ainda sem acerto independente depois do último erro`);
       else if (q.erros >= 2) add('recorrente', `${q.erros} erros registrados e o resultado mais recente foi erro (dificuldade recente)`);
       else add('isolado', '1 erro registrado (isolado), e foi o resultado mais recente');
@@ -75,7 +76,7 @@
 
   const GRUPOS = {
     recorrentes: ['recorrente', 'legado_recorrente'],
-    assistidos: ['assistido', 'recuperacao_assistida'],
+    assistidos: ['assistido', 'recuperacao_assistida', 'ajuda_apos_empate'],
     fsrs: ['fsrs_vencida', 'fsrs_lapso'],
     sem_evidencia: ['sem_evidencia'],
   };

@@ -86,7 +86,8 @@
     if (ult === -1) return '';
     if (ult === g.length - 1) return g[ult].ambiguo ? 'desconhecida' : 'erro';
     const depois = g.slice(ult + 1);
-    return depois.some(x => x.cont.i > 0) ? 'recuperacao_independente' : 'recuperacao_assistida';
+    if (depois.some(x => x.cont.i > 0)) return 'recuperacao_independente';
+    return g[ult].cont.i > 0 ? 'ajuda_apos_empate' : 'recuperacao_assistida';
   }
 
   /**

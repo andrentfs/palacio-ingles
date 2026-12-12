@@ -158,7 +158,7 @@ def test_cancelar_nao_grava_nada(pagina):
 # ---------------------------------------------------------------- recusas
 def test_contrato_invalido_e_recusado_sem_importar(pagina):
     pg, p = abrir_av(pagina)
-    for t, trecho in [(texto(schema='outro'), 'schema'), (texto(versao=2), 'mais nova'), (texto(nivel='C1'), 'nível, nota nem proficiência'),
+    for t, trecho in [(texto(schema='outro'), 'schema'), (texto(versao=3), 'mais nova'), (texto(nivel='C1'), 'nível, nota nem proficiência'),
                       (texto(sessao={**retorno()['sessao'], 'aulas': [99999]}), 'não é uma aula que existe'),
                       (texto(exercicios=[{'ordem': 1, 'aula': 2, 'resultado': 'dominado'}]), 'resultado'),
                       (texto(resumo='x' * 801), 'limite é 800')]:
@@ -575,3 +575,34 @@ def test_editar_o_texto_invalida_a_previa(pagina):
     p.focus('#ai-texto'); p.keyboard.press('End'); p.keyboard.type(' ')
     assert p.locator('#ai-previa').count() == 0 and p.locator('#ai-confirmar').count() == 0   # só se confirma o que foi conferido
     assert sessoes(pg) == {}
+
+
+def test_v2_previa_e_detalhe_preservam_parciais_sem_alterar_fsrs(pagina):
+    pg, p = abrir_av(pagina)
+    p.set_viewport_size({'width': 320, 'height': 720})
+    antes = nativo(pg.estado())
+    doc = retorno(versao=2)
+    doc['exercicios'][0].update(habilidade='Terceira pessoa', tipoErro='Gramática',
+        esperada='She works at a bank.', explicacao='Use works com she.', acertoParcial='Escolha do verbo.')
+    conferir(p, json.dumps(doc))
+    assert 'Escolha do verbo.' in p.inner_text('#ai-previa')
+    assert 'importada' in confirmar(p)
+    p.reload()
+    p.click('[data-act=ai-ver]')
+    p.wait_for_selector('#ai-detalhe .av-exercicios')
+    detalhe = p.inner_text('#ai-detalhe')
+    for valor in ['She works at a bank.', 'Use works com she.', 'Escolha do verbo.', 'Gramática']:
+        assert valor in detalhe
+    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert nativo(pg.estado()) == antes
+    assert sessoes(pg)[ID]['totais']['erros'] == 1
+    importar_ok(p, texto(sessao={**retorno()['sessao'], 'id': ID2}))
+    p.evaluate("location.hash = '#revisao'")
+    p.wait_for_selector('#importbox')
+    copia = texto_exportado(p)
+    assert json.loads(copia)['avaliacoes']['sessoes'][ID]['dados']['versao'] == 2
+    p.fill('#importbox', copia)
+    p.click('[data-act=import]')
+    p.wait_for_function("document.querySelector('#toast').textContent.includes('importado')")
+    assert set(sessoes(pg)) == {ID, ID2}
+    assert sessoes(pg)[ID]['dados']['exercicios'][0]['esperada'] == 'She works at a bank.'
