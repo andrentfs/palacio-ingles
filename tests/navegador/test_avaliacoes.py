@@ -3,8 +3,9 @@ Cobre: importação por texto e por arquivo, prévia e confirmação, cancelamen
 duas abas, backup e restauração, exclusão, prompts que usam a avaliação, evidência nativa e FSRS intocados, acessibilidade."""
 import json
 import re
+import sys
 
-from conftest import falha_gravacao, texto_exportado
+from conftest import MOTOR, falha_gravacao, texto_exportado
 from test_prompts import COM_ERROS, estado_v2, ev
 from test_revisao import TEXTO_V1
 
@@ -478,9 +479,11 @@ def test_acessibilidade_foco_rotulos_e_mensagens(pagina):
     pg, p = abrir_av(pagina)
     assert p.locator('label[for=ai-texto]').count() == 1 and p.locator('label[for=ai-arquivo]').count() == 1
     # tudo alcançável pelo teclado: Tab chega ao textarea, ao arquivo e aos botões
-    p.focus('#ai-texto'); p.keyboard.press('Tab')
+    # No WebKit do macOS, Option+Tab inclui controles além dos campos de texto.
+    tab = 'Alt+Tab' if MOTOR == 'webkit' and sys.platform == 'darwin' else 'Tab'
+    p.focus('#ai-texto'); p.keyboard.press(tab)
     assert p.evaluate("document.activeElement.id") == 'ai-arquivo'
-    p.keyboard.press('Tab')
+    p.keyboard.press(tab)
     assert p.evaluate("document.activeElement.id") == 'ai-conferir'
     p.fill('#ai-texto', texto())
     p.focus('#ai-conferir'); p.keyboard.press('Enter')

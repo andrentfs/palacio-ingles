@@ -29,7 +29,8 @@ def concluir(p, base, n):
     p.wait_for_selector('[data-act=step][data-n="4"]')
     p.click('[data-act=step][data-n="4"]')
     p.click('[data-act=done]')
-    p.wait_for_function(f"location.hash !== '#aula-{n}'")
+    # A aba pode estar em segundo plano, sem quadros de animação para wait_for_function.
+    p.wait_for_url(lambda url: not url.endswith(f'#aula-{n}'))
 
 
 def esperar(p, ms=400):

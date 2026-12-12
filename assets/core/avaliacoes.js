@@ -401,7 +401,7 @@
     if (atual) return { resultado: identidade(atual) === identidade(validada) ? 'duplicada' : 'conflito', estado, registro: atual };
     if (Object.keys(sessoes).length >= LIMITES.sessoesGuardadas) return { resultado: 'limite', motivo: 'quantidade', estado };
     const registro = montarRegistro(validada, agoraIso);
-    if (JSON.stringify(sessoes).length + JSON.stringify(registro).length > LIMITES.colecao) return { resultado: 'limite', motivo: 'tamanho', estado };
+    if (JSON.stringify({ ...sessoes, [id]: registro }).length > LIMITES.colecao) return { resultado: 'limite', motivo: 'tamanho', estado };
     const novo = clonar(estado);
     novo.avaliacoes = OBJ(novo.avaliacoes) ? novo.avaliacoes : vazia();
     novo.avaliacoes.sessoes = OBJ(novo.avaliacoes.sessoes) ? novo.avaliacoes.sessoes : {};

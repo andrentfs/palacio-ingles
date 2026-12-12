@@ -99,7 +99,7 @@
           <span class="muted small" id="ai-texto-d">Até 60.000 caracteres.</span></div>
         <div class="pfield"><label for="ai-arquivo">Ou escolha um arquivo (.json, .txt ou .md)</label>
           <input type="file" id="ai-arquivo" accept=".json,.txt,.md,application/json,text/plain,text/markdown" aria-describedby="ai-arquivo-d">
-          <span class="muted small" id="ai-arquivo-d">${m.arquivo ? `Arquivo lido: ${esc(m.arquivo)}. ` : ''}O arquivo é lido aqui no navegador, até 120 KB.</span></div>
+          <span class="muted small" id="ai-arquivo-d"><span id="ai-nome-arquivo">${m.arquivo ? `Arquivo lido: ${esc(m.arquivo)}. ` : ''}</span>O arquivo é lido aqui no navegador, até 120 KB.</span></div>
         <div class="row"><button class="btn honey" data-act="ai-conferir" id="ai-conferir">Conferir</button><button class="btn ghost" data-act="ai-limpar">Limpar</button></div></div>
       ${previa}${excluir}
       <div class="panel" aria-labelledby="ai-hist-t" style="margin-top:16px"><h2 id="ai-hist-t">Histórico (${esc(m.historico.length)} de ${esc(m.max)})</h2>${hist}</div>

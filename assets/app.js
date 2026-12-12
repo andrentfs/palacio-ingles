@@ -694,6 +694,8 @@ function promptsAcao(act, b) {
    avaliação nunca contam as duas: a segunda encontra a revisão já avançada ou a avaliação já salva. Nada aqui toca em
    eventos nativos, cartões ou histórico do FSRS. */
 const AV = { texto: '', arquivo: '', previa: null, erroEntrada: null, detalhe: null, excluindo: null, mensagem: null, ocupado: false };
+// Qualquer nova entrada invalida leituras de arquivo ainda em voo.
+let leituraAV = 0;
 const AV_ARQUIVO_MAX = 120000;
 function avMensagem(tipo, texto) { AV.mensagem = { tipo, texto }; }
 function avConferir() {
@@ -756,8 +758,10 @@ async function avGravar(aplicar, rotuloFalha) {
   return res;
 }
 function avImportar() {
+  // O clique autoriza apenas a prévia exibida neste progresso.
+  const pv = AV.previa, epoca = EPOCA;
   return enfileirar(async () => {
-    const pv = AV.previa;
+    if (pv !== AV.previa || epoca !== EPOCA) return false;
     if (!pv || !pv.ok || AV.ocupado) return false;
     AV.ocupado = true;
     try {
@@ -765,8 +769,8 @@ function avImportar() {
       if (!res) return false;
       if (res.resultado === 'nova') {
         avMensagem('ok', 'Avaliação importada como relato externo, não verificado. Nenhuma revisão espaçada foi criada ou alterada e o seu progresso de estudo não mudou.');
-        AV.previa = null; AV.texto = ''; AV.arquivo = ''; AV.erroEntrada = null;
-      } else if (res.resultado === 'duplicada') { avMensagem('aviso', 'Esta avaliação já estava importada, com o mesmo conteúdo. Nada mudou e nada foi contado de novo.'); AV.previa = null; }
+        if (pv === AV.previa) { AV.previa = null; AV.texto = ''; AV.arquivo = ''; AV.erroEntrada = null; }
+      } else if (res.resultado === 'duplicada') { avMensagem('aviso', 'Esta avaliação já estava importada, com o mesmo conteúdo. Nada mudou e nada foi contado de novo.'); if (pv === AV.previa) AV.previa = null; }
       else if (res.resultado === 'conflito') avMensagem('erro', 'Já existe uma avaliação com este id e conteúdo diferente. Nada foi alterado. Exclua a anterior no histórico se quiser importar esta.');
       else avMensagem('erro', `Limite de ${P.avaliacoes.LIMITES.sessoesGuardadas} avaliações guardadas atingido. Exclua alguma para importar outra. Nada foi alterado.`);
       return res.resultado === 'nova';
@@ -785,16 +789,25 @@ function avExcluir(id) {
   });
 }
 async function avLerArquivo(arq) {
+  const leitura = ++leituraAV;
   AV.mensagem = null; AV.previa = null; AV.erroEntrada = null;
   if (!arq) return;
-  AV.arquivo = arq.name.slice(0, 80);
+  AV.texto = ''; AV.arquivo = arq.name.slice(0, 80);
+  avRedesenhar();
   if (arq.size > AV_ARQUIVO_MAX) { AV.erroEntrada = `O arquivo tem ${arq.size} bytes; o limite é ${AV_ARQUIVO_MAX}. Uma avaliação não precisa de tanto.`; avRedesenhar('#ai-previa'); return; }
   let t;
-  try { t = await arq.text(); } catch (e) { AV.erroEntrada = 'Não consegui ler o arquivo.'; avRedesenhar('#ai-previa'); return; }
+  try { t = await arq.text(); } catch (e) {
+    if (leitura !== leituraAV) return;
+    AV.erroEntrada = 'Não consegui ler o arquivo.';
+    avRedesenhar('#ai-previa');
+    return;
+  }
+  if (leitura !== leituraAV) return;
   AV.texto = t.slice(0, P.avaliacoes.LIMITES.entrada + 1);
   avConferir(); avRedesenhar('#ai-previa');
 }
 function avaliacoesAcao(act, b) {
+  if (['ai-limpar', 'ai-cancelar', 'ai-conferir'].includes(act)) leituraAV++;
   if (act === 'ai-conferir') { avConferir(); avRedesenhar('#ai-previa'); }
   else if (act === 'ai-confirmar') avImportar();
   else if (act === 'ai-cancelar') { AV.previa = null; AV.erroEntrada = null; avMensagem('aviso', 'Importação cancelada. Nada foi guardado.'); avRedesenhar('#ai-texto'); }
@@ -807,6 +820,11 @@ function avaliacoesAcao(act, b) {
 }
 document.addEventListener('input', ev => {
   if (!ev.target || ev.target.id !== 'ai-texto') return;
+  leituraAV++;
+  if (AV.arquivo) {
+    AV.arquivo = '';
+    $('#ai-nome-arquivo').textContent = '';
+  }
   AV.texto = ev.target.value;
   // editar o texto invalida a prévia: o que se confirma é sempre o que foi conferido, nunca um texto diferente do que está na caixa
   if (AV.previa || AV.erroEntrada) { AV.previa = null; AV.erroEntrada = null; const pv = $('#ai-previa'); if (pv) pv.remove(); }

@@ -441,3 +441,28 @@ test('"a mais recente" é a última IMPORTADA: a data declarada pela IA não dec
   assert.deepEqual(A.listar(e).map(r => r.id), [ID, ID2]);
   assert.equal(A.resumir(e).aulas.get(2).ultima.erros, 1);
 });
+
+test('F3: a avaliação de exemplo pode ser importada', () => {
+  const v = A.validar(require('../fixtures/avaliacao-ia.json'), { curso: CURSO, agora: AGORA });
+  assert.ok(v.ok, v.erros.join(', '));
+  assert.equal(v.totais.erros, 1);
+  assert.equal(v.totais.independentes, 1);
+});
+
+test('F3: o limite inclui a chave da sessão e os separadores do JSON', t => {
+  const e = estado.vazio();
+  const validar = id => A.validar(base({ sessao: { ...base().sessao, id } }), { curso: CURSO, agora: AGORA });
+  const primeira = A.incorporar(e, validar(ID), AGORA).estado;
+  const segunda = validar(ID2);
+  const tamanho = JSON.stringify(A.incorporar(primeira, segunda, AGORA).estado.avaliacoes.sessoes).length;
+  // Reduz o limite apenas neste teste para verificar os dois lados da fronteira.
+  const original = A.LIMITES.colecao;
+  t.after(() => { A.LIMITES.colecao = original; });
+  A.LIMITES.colecao = tamanho;
+  assert.equal(A.incorporar(primeira, segunda, AGORA).resultado, 'nova');
+  A.LIMITES.colecao--;
+  const r = A.incorporar(primeira, segunda, AGORA);
+  assert.equal(r.resultado, 'limite');
+  assert.equal(r.motivo, 'tamanho');
+  assert.equal(r.estado, primeira);
+});
