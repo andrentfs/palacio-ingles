@@ -1599,7 +1599,7 @@ function stepSpeak(l, s) {
       ${rec ? `<button class="icon" data-act="rec" data-row="${row}" aria-label="Gravar minha voz">${ICON.mic}</button>` : '<span></span>'}
       <div class="heard" id="heard-${row}">${best ? `Melhor resultado: <span class="score" id="score-${row}">${best}%</span>` : `<span class="score" id="score-${row}"></span>`}</div>
     </div>`; }).join('')}</div>
-    <div class="row">
+    <div class="row mentor-actions">
       ${P.promptsTela.destinos('open-mentor','Mentor de Áudio com')}
       <button class="btn ghost" data-act="copy-mentor" data-id="${l.id}">Copiar prompt</button>
     </div>
