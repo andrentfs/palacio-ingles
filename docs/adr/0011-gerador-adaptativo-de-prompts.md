@@ -2,9 +2,11 @@
 
 **Status:** Aceito em 06/12/2026 (candidato a merge depois de auditoria independente).
 
+**Atualização de compartilhamento.** A prévia oferece ChatGPT, Claude, cópia e download de texto. Abrir a IA com texto do aluno requer confirmação do compartilhamento por endereço e nova conferência do banco, como na cópia. Se exceder o limite local do link, oferecer copiar o texto integral e abrir a conversa vazia. Sem permissão de cópia, manter o campo para seleção manual. Gerar não transmite a prévia.
+
 ## Contexto
-A F2 transforma as evidências de aprendizagem em prompts para uso opcional em ChatGPT, Claude, Gemini
-ou outra IA. Valem as restrições do ADR 0001 (GitHub Pages, sem backend, sem API de IA, sem chave,
+A F2 transforma as evidências de aprendizagem em prompts para uso opcional no ChatGPT, no Claude
+ou por cópia manual. Valem as restrições do ADR 0001 (GitHub Pages, sem backend, sem API de IA, sem chave,
 sem envio automático, custo zero) e o ADR 0002 (o app funciona plenamente sem IA). Não há template
 estático: o texto muda com o progresso.
 

@@ -10,6 +10,11 @@
   const sessao = dep('sessao');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  function destinos(acao, prefixo = 'Enviar para', dados = '') {
+    return ['ChatGPT', 'Claude'].map(nome =>
+      `<button type="button" class="btn" data-act="${acao}" data-servico="${nome.toLowerCase()}" ${dados}>${prefixo} ${nome}</button>`
+    ).join('');
+  }
   const opcoes = (lista, atual) => lista.map(x => { const id = x.id !== undefined ? x.id : x, nome = x.nome || `${x} minutos`; return `<option value="${esc(id)}"${String(id) === String(atual) ? ' selected' : ''}>${esc(nome)}</option>`; }).join('');
   const campo = (id, rotulo, corpo, dica) => `<div class="pfield"><label for="${id}">${esc(rotulo)}</label>${corpo}${dica ? `<span class="muted small" id="${id}-d">${esc(dica)}</span>` : ''}</div>`;
 
@@ -30,19 +35,19 @@
       ${r.avisos.length ? `<ul class="plist">${r.avisos.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
     const previa = modelo.texto ? `<div class="panel" id="pr-previa" tabindex="-1" aria-labelledby="pr-previa-t">
         <h3 id="pr-previa-t">Seu prompt (${modelo.caracteres} de ${modelo.max} caracteres)</h3>
-        <p class="muted small">Leia antes de copiar. Nada foi enviado: o texto só existe aqui, no seu navegador.</p>
+        <p class="muted small">Confira o texto antes de compartilhar. Se a conversa abrir vazia, use “Copiar prompt” e cole na IA.</p>
         <label for="pr-texto" class="sr-only">Texto do prompt</label>
         <textarea id="pr-texto" class="wide" readonly rows="14">${esc(modelo.texto)}</textarea>
-        <div class="row"><button class="btn honey" data-act="pr-copiar">Copiar prompt</button><button class="btn ghost" data-act="pr-baixar">Baixar como .txt</button></div>
+        <div class="row">${destinos('pr-abrir')}<button class="btn honey" data-act="pr-copiar">Copiar prompt</button><button class="btn ghost" data-act="pr-baixar">Baixar como .txt</button></div>
       </div>` : '';
     const desatualizado = !modelo.texto && modelo.aviso ? `<div class="panel" id="pr-desatualizado" role="status" tabindex="-1"><p class="small">${esc(modelo.aviso)}</p></div>` : '';
     return `<section class="band hero"><div class="wrap">
       <div class="kicker">Estudar com uma IA (opcional)</div>
       <h1>Gere um prompt feito para você</h1>
-      <p class="lead">O app monta o texto a partir do que você já estudou. Você lê, copia e cola no ChatGPT, Claude, Gemini ou outro. O estudo no app não depende de IA.</p>
+      <p class="lead">O app monta o texto a partir do que você já estudou. Você pode abrir no ChatGPT ou Claude, copiar ou baixar o texto. O estudo no app não depende de IA.</p>
     </div></section>
     <section class="band"><div class="wrap">
-      <div class="panel"><p class="small" role="note"><b>Privacidade:</b> o prompt é gerado aqui, no seu navegador, e não é enviado a lugar nenhum. Só você decide se copia. Ele não leva o seu arquivo de progresso, apenas um resumo do que é necessário para a sessão.</p></div>
+      <div class="panel"><p class="small" role="note"><b>Privacidade:</b> gerar, copiar e baixar mantêm o prompt no seu dispositivo. Ao enviar para uma IA, o texto pode incluir frases suas e um resumo do seu estudo. Você confirma antes de compartilhar.</p></div>
       <form id="pr-form" class="pform" onsubmit="return false">
         <fieldset class="panel"><legend><h2>1. Escolha a modalidade</h2></legend><div class="pmods">${mods}</div></fieldset>
         <fieldset class="panel"><legend><h2>2. Configure a sessão</h2></legend><div class="pgrid">
@@ -55,5 +60,5 @@
       ${previa}${desatualizado}
     </div></section>`;
   }
-  return { html, esc };
+  return { html, esc, destinos };
 });

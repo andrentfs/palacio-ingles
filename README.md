@@ -15,7 +15,7 @@ Cada aula tem 4 etapas: **Assistir** (vídeo + cena do palácio) → **Praticar*
 
 Depois de concluída, a aula entra na **revisão espaçada** a partir do dia seguinte. Na tela Revisão, a seção **Revisar hoje** mostra as aulas que venceram: para cada uma, até 3 perguntas sem ver a regra antes, e a nota vai para o algoritmo [FSRS](https://github.com/open-spaced-repetition/ts-fsrs), que marca a próxima data. Tudo roda no navegador, sem IA e sem servidor.
 
-Na seção **Prompts** (`#prompts`) o app gera, a partir do que você já estudou, um prompt para colar em uma IA (ChatGPT, Claude, Gemini ou outra), de forma opcional: seis modalidades, tudo calculado no seu navegador, sem enviar nada. Você lê e decide se copia. Ver o [ADR 0011](docs/adr/0011-gerador-adaptativo-de-prompts.md).
+Na seção **Prompts** (`#prompts`) o app gera, a partir do que você já estudou, um prompt em seis modalidades. A geração é local. Depois de conferir o texto, escolha **Enviar para ChatGPT**, **Enviar para Claude**, **Copiar prompt** ou **Baixar como .txt**. O envio abre uma nova aba e pode incluir dados do estudo na URL. Se o serviço não preencher o campo, copie e cole o prompt. Ver o [ADR 0011](docs/adr/0011-gerador-adaptativo-de-prompts.md).
 
 ## Corrigir uma frase
 
@@ -23,7 +23,7 @@ Em **Sua frase**, escolha **Verificar resposta**. O app confere padrões conheci
 
 Para frases fora dos padrões conhecidos, escolha a análise externa ou **Continuar sem avaliação**. Você pode seguir para a fala sem registrar acerto. Veja a [ADR 0028](docs/adr/0028-motor-local-correcao.md).
 
-Para pedir uma correção opcional, use **Copiar prompt de correção** ou escolha **Abrir no Claude** ou **Abrir no ChatGPT**. Ao confirmar a abertura, a frase e o enunciado seguem no endereço e podem ficar no histórico. Dependendo do serviço e da sessão, a mensagem pode ser enviada automaticamente. Se o preenchimento falhar ou se a frase for sensível, prefira copiar e colar manualmente.
+Para pedir uma correção opcional, use **Copiar prompt de correção** ou escolha **Enviar para Claude** ou **Enviar para ChatGPT**. Ao confirmar a abertura, a frase e o enunciado seguem no endereço e podem ficar no histórico. Dependendo do serviço e da sessão, a mensagem pode ser enviada automaticamente. Se o preenchimento falhar ou se a frase for sensível, prefira copiar e colar manualmente.
 
 Em **Colar correção da IA**, confira o JSON e escolha **Aplicar correção**. Use o retorno gerado para aquela frase, separado da importação de sessões. Editar a frase invalida o resultado. Em **Progresso**, as dificuldades de produção aparecem separadas das taxas de exercícios. Veja a [ADR 0022](docs/adr/0022-correcao-contextual.md).
 

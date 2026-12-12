@@ -119,7 +119,9 @@ Responda só com um objeto JSON. Copie a frase exatamente, substitua os exemplos
     if (!base) return null;
     const url = new URL(base);
     url.searchParams.set('q', texto);
-    return url.href.length <= 7000 ? url.href : null;
+    // O gerador admite 7 mil caracteres de texto. A codificação de acentos,
+    // aspas e quebras de linha aumenta o tamanho do endereço.
+    return texto.length <= 7000 && url.href.length <= 12000 ? url.href : null;
   }
   return { rotulos, falta, verificar, mesmoModelo, prompt, ler, endereco };
 });

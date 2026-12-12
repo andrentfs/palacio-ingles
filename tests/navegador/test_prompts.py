@@ -205,3 +205,25 @@ def test_nav_destaca_prompts_e_o_app_continua_sem_ia(pagina):
     p.wait_for_selector('#app section', state='attached')
     assert p.locator('#pr-form').count() == 0
     p.goto(pg.base + '/#revisao'); p.wait_for_selector('[data-act=export]')
+
+
+def test_destinos_recebem_previa_inteira_so_apos_confirmacao(pagina):
+    from urllib.parse import parse_qs, urlparse
+    pg, p = abrir(pagina, mobile=True)
+    p.evaluate("window.abertas=[]; window.open=(...args)=>window.abertas.push(args); void 0")
+    texto = gerar(p)
+    assert p.locator('#pr-previa button').count() == 4
+    p.once('dialog', lambda d: d.dismiss())
+    p.click('[data-act=pr-abrir][data-servico=chatgpt]')
+    assert p.evaluate('abertas') == []
+    for i, host in enumerate(['chatgpt.com', 'claude.ai']):
+        p.once('dialog', lambda d: d.accept())
+        p.locator('[data-act=pr-abrir]').nth(i).click()
+        p.wait_for_function(f'abertas.length === {i+1}', timeout=5000)
+        url, alvo, opts = p.evaluate('abertas.at(-1)')
+        assert urlparse(url).hostname == host
+        assert parse_qs(urlparse(url).query)['q'] == [texto]
+        assert alvo == '_blank' and 'noreferrer' in opts
+    assert not p.locator('#pr-previa a[href]').count()
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert pg.estado() is None

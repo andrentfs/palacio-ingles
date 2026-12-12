@@ -426,7 +426,7 @@ const videoId = l => l.video.id;
 /* ---------- utilidades ---------- */
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
 async function copy(text, btn) {
-  try { await navigator.clipboard.writeText(text); toast('Copiado! Agora é só colar.'); }
+  try { await navigator.clipboard.writeText(text); toast('Copiado! Agora é só colar.'); return true; }
   catch (e) {
     toast('Não deu para copiar direto: selecione o texto abaixo.');
     if (btn) {
@@ -547,7 +547,7 @@ Responda em português, em até 6 linhas, com 1 ou 2 exemplos em inglês. Se fiz
 }
 
 /* ---------- prompts adaptativos (F2, ADR 0011) ----------
-   Só LÊ o progresso (ST) e gera texto para o aluno copiar: nada é gravado, nada é enviado, nenhum
+   Só LÊ o progresso (ST). Gerar não envia o texto. Compartilhar exige ação explícita. Nenhum
    evento é registrado e o FSRS não é tocado. A lógica fica em assets/core/{sessao,evidencias,
    dificuldades,estrategia,prompts,prompts-tela}.js; aqui só há a ligação com a tela. */
 /* A prévia (PR.texto) só vale enquanto o progresso, as opções e o dia forem os de quando ela foi gerada.
@@ -679,17 +679,44 @@ async function promptsCopiar(b) {
   if (t === null) { recusar(new Error('prompt não conferido')); return; }
   entregar(new Blob([t], { type: 'text/plain' }));
   if (escrita) {
-    try { await Promise.race([escrita, new Promise((_, no) => setTimeout(() => no(new Error('tempo esgotado')), 4000))]); toast('Copiado! Agora é só colar.'); return; }
+    try { await Promise.race([escrita, new Promise((_, no) => setTimeout(() => no(new Error('tempo esgotado')), 4000))]); toast('Copiado! Agora é só colar.'); return true; }
     catch (e) { /* cai para writeText e, se preciso, para a caixa de contingência */ }
   }
-  await copy(t, b);
+  return copy(t, b);
 }
 async function promptsBaixar() {
   const t = await promptsVerificar();
   if (t !== null) { baixar(`palacio-ingles-prompt-${PR.config.modalidade || 'revisao'}-${today()}.txt`, t, 'text/plain;charset=utf-8'); toast('Arquivo baixado.'); }
 }
+// Só a ação escolhida recebe o texto. Nunca colocar uma prévia em href ou data-*.
+async function abrirPrompt(b, texto, privado = false) {
+  const servico = b.dataset.servico;
+  const nome = { chatgpt:'ChatGPT', claude:'Claude' }[servico];
+  if (!nome || !texto) return;
+  const gerado = b.dataset.act === 'pr-abrir';
+  const url = P.correcao.endereco(servico, texto);
+  if (!url) {
+    if (!confirm(`O prompt é longo demais para o link. Copiar o texto completo e abrir o ${nome} para você colar?`)) return;
+    const copiado = gerado ? await promptsCopiar(b) : await copy(texto,b);
+    if (!copiado) return;
+    window.open(servico === 'claude' ? 'https://claude.ai/new' : 'https://chatgpt.com/', '_blank', 'noopener,noreferrer');
+    return;
+  }
+  if (privado && !confirm(`Enviar este prompt ao ${nome}? O texto vai no endereço, pode ficar no histórico do navegador e pode ser enviado automaticamente pelo site. Se preferir, cancele e copie manualmente.`)) return;
+  if (gerado && (await promptsVerificar() !== texto || !b.isConnected)) return;
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+function atalhosPrompt(tipo, id, titulo) {
+  const dados = tipo === 'super' ? `data-dia="${id}"` : `data-id="${id}"`;
+  return `<h4>${esc(titulo)}</h4><div class="row">
+    ${P.promptsTela.destinos('open-'+tipo, 'Enviar para', dados)}
+    <button class="btn ghost" data-act="copy-${tipo}" ${dados}>Copiar prompt</button></div>`;
+}
+
 function promptsAcao(act, b) {
   if (act === 'pr-gerar') promptsGerar();
+  else if (act === 'pr-abrir') abrirPrompt(b, PR.texto, true);
   else if (act === 'pr-copiar') promptsCopiar(b);
   else if (act === 'pr-baixar') promptsBaixar();
 }
@@ -1077,9 +1104,8 @@ function renderPalace(dia) {
         <p><b>3. Sua frase:</b> verifique a estrutura no app ou peça uma análise aprofundada à IA.</p>
         <p><b>4. Falar:</b> ouça os exemplos, repita no microfone e veja o que bateu.</p></div>
       <div class="panel"><h3>Seus prompts</h3>
-        <p class="muted small">Prontos para colar no Claude ou no ChatGPT, já com as aulas deste dia.</p>
-        <div class="row"><button class="btn ghost" data-act="copy-super" data-dia="${dia}">Copiar Super Prompt 3.0</button></div>
-        ${prox ? `<div class="row"><button class="btn ghost" data-act="copy-mentor" data-id="${prox.id}">Copiar Mentor de Áudio (ponto ${prox.ponto})</button></div>` : ''}
+        ${atalhosPrompt('super',dia,'Super Prompt 3.0')}
+        ${prox ? atalhosPrompt('mentor',prox.id,'Mentor de Áudio · ponto '+prox.ponto) : ''}
       </div>
     </div>
   </div></section>`;
@@ -1289,7 +1315,9 @@ function askHTML(l) {
   return `<div class="panel" style="margin-top:14px"><h3>Dúvida sobre o vídeo?</h3>
     <p class="muted small">Pergunte o que ficou confuso. ${cap.sample ? 'O Claude responde aqui mesmo.' : 'O prompt já vai com a aula e a cena.'}</p>
     <textarea id="ask" placeholder="Escreva sua dúvida em português…"></textarea>
-    <div class="row">${cap.sample ? `<button class="btn" data-act="ask">Perguntar ao Claude</button>` : `<button class="btn ghost" data-act="ask-copy">Copiar pergunta</button><a class="btn ghost" id="ask-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a>`}</div><p class="muted small">Copie, abra o Claude (ou outra IA) e cole a pergunta você mesmo. Nada é enviado automaticamente.</p>
+    <div class="row">${P.promptsTela.destinos('ask-open')}
+      <button class="btn ghost" data-act="ask-copy">Copiar prompt</button>
+      ${cap.sample ? '<button class="btn" data-act="ask">Perguntar aqui</button>' : ''}</div>
     <div class="ai" id="ask-out" hidden></div></div>`;
 }
 const taxaTexto = n => n.toLocaleString('pt-BR') + '×';
@@ -1490,9 +1518,9 @@ function stepSentence(l, s) {
     </div>
     <h3>Análise aprofundada com IA</h3>
     <div class="row">
+      ${P.promptsTela.destinos('eval-open')}
       <button class="btn ghost" data-act="eval-copy">Copiar prompt de correção</button>
-      ${cap.sample ? '<button class="btn" data-act="eval">Avaliar com o Claude</button>' :
-      '<button class="btn" data-act="eval-open" data-servico="claude">Abrir no Claude</button><button class="btn" data-act="eval-open" data-servico="chatgpt">Abrir no ChatGPT</button>'}
+      ${cap.sample ? '<button class="btn" data-act="eval">Avaliar com o Claude aqui</button>' : ''}
     </div>
     <p class="muted small">A IA é opcional. Para evitar sua frase no histórico de endereços, copie e cole o prompt manualmente.</p>
     <details id="frase-importar"><summary>Colar correção da IA</summary>
@@ -1571,7 +1599,10 @@ function stepSpeak(l, s) {
       ${rec ? `<button class="icon" data-act="rec" data-row="${row}" aria-label="Gravar minha voz">${ICON.mic}</button>` : '<span></span>'}
       <div class="heard" id="heard-${row}">${best ? `Melhor resultado: <span class="score" id="score-${row}">${best}%</span>` : `<span class="score" id="score-${row}"></span>`}</div>
     </div>`; }).join('')}</div>
-    <div class="row"><button class="btn ghost" data-act="copy-mentor" data-id="${l.id}">Copiar prompt do Mentor de Áudio</button></div>
+    <div class="row">
+      ${P.promptsTela.destinos('open-mentor','Mentor de Áudio com')}
+      <button class="btn ghost" data-act="copy-mentor" data-id="${l.id}">Copiar prompt</button>
+    </div>
     <div class="row">${done(l.id) ? `<span class="fb ok">Aula concluída em ${fmtDate(s.data)}.</span>` : `<button class="btn honey" data-act="done">Concluir aula</button>`}</div>
   </div>`;
 }
@@ -1609,8 +1640,8 @@ function renderReview() {
     ${erros.length ? `<h2 style="margin-top:24px">Pontos fracos</h2><div class="panel">${erros.map(x => `<p><b>${esc(expected(x.ex))}</b> <span class="muted small">· aula ${x.src.id}, ${esc(x.src.titulo)} · errou ${x.n}x</span></p>`).join('')}</div>` : ''}
     <div class="cols2" style="margin-top:18px">
       <div class="panel"><h3>Prompts</h3>
-        <div class="row"><button class="btn ghost" data-act="copy-super" data-dia="${currentDay()}">Copiar Super Prompt 3.0 (Dia ${currentDay()})</button></div>
-        <div class="row"><button class="btn ghost" data-act="copy-mentor" data-id="${(nextLesson() || LESSONS[0]).id}">Copiar Mentor de Áudio</button></div></div>
+        ${atalhosPrompt('super',currentDay(),'Super Prompt 3.0 · dia '+currentDay())}
+        ${atalhosPrompt('mentor',(nextLesson() || LESSONS[0]).id,'Mentor de Áudio')}</div>
       <div class="panel"><h3>Seu progresso</h3>
         <p class="muted small">Fica salvo neste navegador. Copie para levar a outro aparelho.</p>
         <p class="small" id="exp-aviso" role="note">${esc(P.avaliacoesTela.avisoExportacao(Object.keys((ST.avaliacoes || {}).sessoes || {}).length))}</p>
@@ -2202,15 +2233,7 @@ document.addEventListener('click', async ev => {
     if (!frase.trim()) { $('#frase-aviso').textContent='Escreva sua frase primeiro.'; campo.focus(); return; }
     const prompt = P.correcao.prompt(l,regraTxt(l),frase);
     if (act === 'eval-copy') return copy(prompt,b);
-    if (act === 'eval-open') {
-      const servico = b.dataset.servico;
-      const nome = servico==='claude'?'Claude':'ChatGPT';
-      if (!confirm(`Abrir o ${nome} com a sua frase e a tarefa? O prompt vai no endereço, pode ficar no histórico do navegador e pode ser enviado automaticamente pelo site. Para evitar isso, cancele e use “Copiar prompt de correção”.`)) return;
-      const url = P.correcao.endereco(servico,prompt);
-      if (!url) return toast('O link ficaria longo demais. Use “Copiar prompt de correção”.');
-      window.open(url,'_blank','noopener,noreferrer');
-      return;
-    }
+    if (act === 'eval-open') return abrirPrompt(b,prompt,true);
     if (act === 'eval-local' && !s.veredito) {
       const r = P.correcao.verificar(l.id,frase);
       return registrarFrase(l,s,r.resultado,null,r);
@@ -2269,6 +2292,10 @@ document.addEventListener('click', async ev => {
       b.disabled=false; b.textContent='Avaliar com o Claude';
     }
 
+  } else if (act === 'ask-open') {
+    const q = $('#ask').value.trim();
+    if (!q) return toast('Escreva sua dúvida primeiro.');
+    return abrirPrompt(b,askPrompt(l,q),true);
   } else if (act === 'ask-copy') { const q = $('#ask').value.trim(); if (!q) return toast('Escreva sua dúvida primeiro.'); copy(askPrompt(l, q), b); }
   else if (act === 'ask') {
     const q = $('#ask').value.trim(); if (!q) return toast('Escreva sua dúvida primeiro.');
@@ -2289,6 +2316,8 @@ document.addEventListener('click', async ev => {
     location.hash = diaOk ? `dia-${nx.dia}` : `aula-${nx.id}`;
   }
   else if (act === 'copy-super') copy(superPrompt(+b.dataset.dia || currentDay()), b);
+  else if (act === 'open-super') abrirPrompt(b,superPrompt(+b.dataset.dia),true);
+  else if (act === 'open-mentor') abrirPrompt(b,mentorPrompt(b.dataset.id ? BYID.get(+b.dataset.id) : l));
   else if (act === 'copy-mentor') copy(mentorPrompt(BYID.get(+b.dataset.id)), b);
   else if (act === 'flip') { const c = $(`#flash-${b.dataset.id}`); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? 'Esconder' : 'Revelar'; }
   else if (act === 'export') copy(JSON.stringify(ST), b);
