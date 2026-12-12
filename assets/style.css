@@ -216,9 +216,9 @@ input.wide,textarea.wide{width:100%;min-height:48px;padding:10px 12px;border-rad
 @media (prefers-reduced-motion:reduce){.parada{transition:none}}
 
 /* ---------- controles próprios do vídeo ---------- */
-.vwrap:fullscreen{background:var(--bg);padding:16px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
-.vwrap:fullscreen .video{width:min(100%,calc((100vh - 200px) * 16 / 9));margin:0 auto}
-.vwrap:fullscreen .vctl,.vwrap:fullscreen .parada{width:min(100%,calc((100vh - 200px) * 16 / 9));margin-left:auto;margin-right:auto}
+.vwrap:fullscreen{background:var(--bg);padding:16px;display:flex;flex-direction:column;justify-content:safe center;overflow:auto}
+.vwrap:fullscreen .video{margin:0 auto}
+.vwrap:fullscreen :is(.video,.vctl,.parada,.vtaxa,.vpt){width:min(100%,max(320px,calc((100dvh - var(--controles,252px)) * 16 / 9)));margin-inline:auto;flex-shrink:0}
 .vshield{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:pointer;z-index:2}
 .vctl{display:flex;align-items:center;gap:12px;margin-top:10px}
 .vctl .btn{min-width:132px;justify-content:center}
@@ -264,12 +264,13 @@ input.wide,textarea.wide{width:100%;min-height:48px;padding:10px 12px;border-rad
 @media (prefers-reduced-motion:reduce){.vcover,.vcover-in{transition:none}}
 
 /* ---------- tradução em português, fora do vídeo ---------- */
-.vpt{display:flex;align-items:flex-start;gap:10px;margin-top:8px;padding:10px 14px;min-height:calc(2 * 1.45em + 20px);border-radius:12px;
+.vpt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;margin-top:8px;padding:10px 14px;min-height:calc(2 * 1.45em + 20px);border-radius:12px;
   background:var(--bg2);border:1px solid var(--line);font-size:clamp(14px,1.5vw,16px);line-height:1.45;color:var(--ink)}
+#vpt-t{max-width:100%;text-wrap:balance;overflow-wrap:anywhere}
 .vpt-tag{flex:none;display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 .flag{width:18px;height:13px;flex:none;border-radius:2px}
 .icon.cc.pt{display:inline-flex;align-items:center;gap:5px;width:auto;padding:0 12px;border-radius:999px}
-@media (max-width:560px){.vpt{flex-direction:column;gap:4px}.vctl{gap:8px}.vctl .btn{min-width:0}}
+@media (max-width:560px){.vctl{gap:8px}.vctl .btn{min-width:0}}
 
 /* ---------- tradução dos exemplos ---------- */
 .exrow{display:flex;align-items:center;gap:10px;margin:8px 0}
@@ -463,3 +464,12 @@ textarea.wide.grow{display:block;resize:none;overflow:hidden;line-height:1.45;fo
   .pl-semana{gap:4px;font-size:.9rem}
   .pl-agenda li{grid-template-columns:55px 1fr}
 }
+
+/* A velocidade acompanha o vídeo, inclusive em tela cheia. */
+.vtaxa{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-weight:700}
+.vtaxa select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-variant-numeric:tabular-nums;cursor:pointer}
+.vtaxa select:disabled{cursor:default}
+.vtaxa .small{color:var(--muted);font-weight:600;flex:1 1 150px}
+.vtaxa button{font:inherit;color:var(--teal);background:none;border:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.vtaxa :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.vwrap:fullscreen:has(.vpt[hidden]),.vwrap:fullscreen:not(:has(.vpt)){--controles:172px}

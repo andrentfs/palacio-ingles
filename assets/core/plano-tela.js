@@ -38,6 +38,19 @@
     return { dias:dias.map((_,i)=>Number(f.get('dia'+i))), inicio:h*60+m, velocidade:+f.get('velocidade'),
       bloco:+f.get('bloco'), pausa:+f.get('pausa'), objetivo:f.get('objetivo'), ritmo:f.get('ritmo'), conversa:f.has('conversa') };
   }
+  function titulo(x, esc) {
+    if (x.tipo==='aula') return nome[x.etapa]+' · Aula '+x.id+(esc?' — '+esc(x.titulo):'');
+    return {pausa:'Intervalo',revisao:'Revisão espaçada',reforco:'Reforçar a aula '+x.id,conversa:'Conversação com IA'}[x.tipo];
+  }
+  function resumoDia(d, minutos) {
+    const atual = d.itens.findIndex(x => x.inicio + x.min > minutos);
+    const inicio = Math.max(0, Math.min(atual, d.itens.length - 5));
+    const itens = d.itens.slice(inicio, inicio+5).map((x,i) =>
+      `<div class="ck${i+inicio===atual?' now':''}"><b>${hora(x.inicio)}${x.inicio>=1440?' (+1)':''}</b>${titulo(x)}</div>`).join('');
+    const vazio = !d.meta ? 'Dia de descanso' : d.usado>=d.meta ? 'Meta de hoje cumprida' : 'Sem atividades previstas';
+    return `<div class="checkins" aria-label="Agenda de hoje">${itens || `<div class="ck">${vazio}</div>`}
+      <a class="ck" href="#plano">Ver meu plano →</a></div>`;
+  }
   function html(p, m, sinais, aulas, esc, indice, sim) {
     const d=m.semana[indice], primeiro=d.itens[0], hoje=!indice;
     const inicio=p.config.inicio;
@@ -45,15 +58,11 @@
     function destino(x) {
       return x.tipo==='revisao'?'#revisao':x.tipo==='conversa'?'#prompts':x.tipo==='pausa'?'#plano':'#aula-'+x.id;
     }
-    function titulo(x) {
-      if (x.tipo==='aula') return nome[x.etapa]+' · Aula '+x.id+' — '+esc(x.titulo);
-      return {pausa:'Intervalo',revisao:'Revisão espaçada',reforco:'Reforçar a aula '+x.id,conversa:'Conversação com IA'}[x.tipo];
-    }
     function linha(x,i) {
       const fonte = x.etapa===1 && P.duracoes.estimativas[aulas.get(x.id).video.id];
       const aviso = fonte==='legenda'?' · tempo pela legenda':fonte?' · duração estimada, vídeo possivelmente indisponível':'';
       return `<li class="${x.tipo==='pausa'?'pl-pausa':''}"><time>${hora(x.inicio)}${x.inicio>=1440?' (+1)':''}</time>
-        <div><b>${hoje && x.tipo!=='pausa' ? `<a href="${destino(x)}" data-pl-ir="${i}">${titulo(x)}</a>` : titulo(x)}</b>
+        <div><b>${hoje && x.tipo!=='pausa' ? `<a href="${destino(x)}" data-pl-ir="${i}">${titulo(x,esc)}</a>` : titulo(x,esc)}</b>
         <small>${dur(x.min)}${x.continua?' · continua depois':''}${aviso}</small></div></li>`;
     }
     const feitas = sinais.concluidas;
@@ -63,7 +72,7 @@
       <div class="pl-semana">${m.semana.map((s,i)=>`<button data-pl-dia="${i}" aria-pressed="${i===indice}"><small>${i?dias[new Date(s.data+'T12:00').getDay()]:'Hoje'}</small><b>${s.data.slice(8)}</b></button>`).join('')}</div>
       <div class="pl-grid"><div>
         <div class="panel pl-hoje"><small>${data(d.data)}${horario} · ${dur(d.meta)}${d.itens.some(x=>x.tipo==='pausa')?' com pausas':''}</small>
-          <h2>${primeiro?titulo(primeiro):!d.meta?'Dia de descanso':!m.carga?'Curso concluído':hoje && d.usado>=d.meta?'Meta de hoje cumprida':'Sem mais atividades previstas'}</h2>
+          <h2>${primeiro?titulo(primeiro,esc):!d.meta?'Dia de descanso':!m.carga?'Curso concluído':hoje && d.usado>=d.meta?'Meta de hoje cumprida':'Sem mais atividades previstas'}</h2>
           ${hoje?`<p>${dur(d.ativo)} de estudo · ${dur(Math.max(0,d.meta-d.usado))} disponíveis</p>
           <progress max="${d.meta||1}" value="${Math.min(d.meta,d.usado)}"></progress><div class="row">${acao}
           ${['reforco','conversa'].includes(primeiro?.tipo)?`<button class="btn ghost" data-pl-final="${primeiro.tipo}">Já fiz esta atividade</button>`:''}</div>
@@ -83,5 +92,5 @@
         ${sinais.alvo?`<p>Reforço da aula ${sinais.alvo} · ${sinais.externo?'sugestão da IA externa':'dificuldade na prática'}.</p>`:''}
         <a href="#progresso">Ver meu progresso →</a></div></aside></div>`;
   }
-  P.planoTela = { formulario, ler, html, dur, data };
+  P.planoTela = { resumoDia, formulario, ler, html, dur, data };
 })(window.Palacio);

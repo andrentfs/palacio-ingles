@@ -12,6 +12,8 @@ Exibir `#plano` na navegação. Após adesão, abrir a agenda quando não houver
 
 A ação principal abre a revisão, uma aula na etapa permitida ou a preparação de uma conversa. Retomar vídeo incompleto perto do primeiro trecho não visto. Permitir confirmar pausas e atividades opcionais. Ao concluir uma aula com a rotina ativa voltar ao plano.
 
+Com plano ativo, o Palácio mostra um resumo de até cinco atividades da agenda de hoje, com horários, destaque da atividade atual ou seguinte e acesso à agenda completa. O resumo usa a mesma projeção de Meu plano, inclusive a disponibilidade excepcional, os intervalos e as folgas. Os check-ins originais só aparecem sem plano ativo.
+
 ## Alternativas
 
 Uma agenda gravada com datas absolutas ficaria desatualizada após importar progresso ou adiantar atividades.

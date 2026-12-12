@@ -1019,8 +1019,22 @@ function renderMeta() {
     if (ativa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 }
+function contextoPlano(p, agora) {
+  const A = P.plano, chave = A.data(agora);
+  const m = P.aprendizagem.analisar(ST,DATA,agora,30);
+  const aberto = m.habilidades.find(h=>h.abertas)?.retomar;
+  const alvo = aberto || m.aulas.find(a=>a.ia.erros)?.id;
+  const sinais = { revisoes:m.resumo.disponiveis, parcial:ST.revisaoAtual ? A.dia(p,chave).revisao : 0, alvo, externo:!aberto, concluidas:m.concluidas };
+  const calcular = (plano,sim) => A.montar(plano,LESSONS,ST.aulas,P.duracoes.segundos,agora,sinais,sim);
+  return { sinais, calcular };
+}
 function checkinsHTML() {
   const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+  if (ST.plano) {
+    const { calcular } = contextoPlano(ST.plano, now);
+    const hoje = calcular(ST.plano).semana[0];
+    return P.planoTela.resumoDia(hoje, mins);
+  }
   let idx = DATA.checkins.findIndex(c => { const [h, m] = c.hora.split(':').map(Number); return h * 60 + m > mins; });
   idx = idx === -1 ? DATA.checkins.length - 1 : Math.max(0, idx - 1);
   return `<div class="checkins" aria-label="Check-ins do dia">${DATA.checkins.map((c, i) => `<div class="ck${i === idx ? ' now' : ''}"><b>${esc(c.hora)}</b>${esc(c.acao)}</div>`).join('')}</div>`;
@@ -1280,6 +1294,73 @@ function askHTML(l) {
     <div class="row">${cap.sample ? `<button class="btn" data-act="ask">Perguntar ao Claude</button>` : `<button class="btn ghost" data-act="ask-copy">Copiar pergunta</button><a class="btn ghost" id="ask-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a>`}</div><p class="muted small">Copie, abra o Claude (ou outra IA) e cole a pergunta você mesmo. Nada é enviado automaticamente.</p>
     <div class="ai" id="ask-out" hidden></div></div>`;
 }
+const taxaTexto = n => n.toLocaleString('pt-BR') + '×';
+function controleVelocidade() {
+  const plano = ST.plano?.config.velocidade;
+  const taxas = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+  return `<div class="vtaxa">
+    <label for="vtaxa">Velocidade</label>
+    <select id="vtaxa" aria-describedby="vtaxa-info" disabled>
+      ${taxas.map(n => `<option value="${n}" ${n === (plano || 1) ? 'selected' : ''}>${taxaTexto(n)}</option>`).join('')}
+    </select>
+    <span id="vtaxa-info" class="small" role="status">${plano ? 'Seu plano prevê ' + taxaTexto(plano) + '.' : ''}</span>
+    <button type="button" id="vtaxa-voltar" hidden></button>
+  </div>`;
+}
+
+// O player pode recusar uma taxa ou mudá-la por conta própria.
+function vincularVelocidade(seletor, plano) {
+  const info = $('#vtaxa-info'), voltar = $('#vtaxa-voltar');
+  let yt, atual = Number(seletor.value), espera;
+  function mostrar(taxa, recusada = false) {
+    if (!seletor.isConnected || !Number.isFinite(taxa) || taxa <= 0) return;
+    atual = taxa;
+    if (![...seletor.options].some(o => Number(o.value) === taxa)) {
+      seletor.add(new Option(taxaTexto(taxa), String(taxa)));
+    }
+    seletor.value = String(taxa);
+    const diferente = plano && taxa !== plano;
+    const planejada = plano && [...seletor.options].find(o => Number(o.value) === plano);
+    voltar.hidden = !diferente || planejada.disabled;
+    if (diferente) voltar.textContent = 'Voltar a ' + taxaTexto(plano);
+    const aviso = diferente ? 'Seu plano prevê ' + taxaTexto(plano) + '. O tempo de estudo pode mudar.' :
+      plano ? 'Seu plano prevê ' + taxaTexto(plano) + '.' : '';
+    info.textContent = (recusada ? 'Velocidade indisponível neste vídeo. ' : '') + aviso;
+  }
+  function aplicar(taxa) {
+    clearTimeout(espera);
+    yt.setPlaybackRate(taxa);
+    // Se a solicitação for ignorada, o YouTube pode não emitir o evento de mudança.
+    espera = setTimeout(() => {
+      if (!seletor.isConnected) return;
+      const real = yt.getPlaybackRate();
+      if (real !== taxa) mostrar(real, true);
+    }, 1200);
+  }
+  seletor.onchange = () => {
+    const taxa = Number(seletor.value);
+    if (plano && taxa !== plano && !confirm(`Seu plano prevê assistir a ${taxaTexto(plano)}. Mudar para ${taxaTexto(taxa)} pode alterar seu cronograma. Usar essa velocidade só neste vídeo?`)) {
+      seletor.value = String(atual);
+      return;
+    }
+    aplicar(taxa);
+  };
+  voltar.onclick = () => { aplicar(plano); seletor.focus(); };
+  return {
+    pronto(alvo) {
+      if (!seletor.isConnected) return;
+      yt = alvo;
+      const taxas = yt.getAvailablePlaybackRates?.() || [];
+      for (const o of seletor.options) o.disabled = taxas.length > 0 && !taxas.includes(Number(o.value));
+      seletor.disabled = false;
+      if (plano && !seletor.selectedOptions[0].disabled) aplicar(plano);
+      else mostrar(yt.getPlaybackRate(), !!plano);
+    },
+    mudou(taxa) { mostrar(taxa); }
+  };
+}
+
+
 function stepWatch(l, s) {
   const url = `https://www.youtube.com/watch?v=${videoId(l)}`;
   const vbox = inArtifact
@@ -1296,6 +1377,7 @@ function stepWatch(l, s) {
           ${l.video.legenda ? `<button class="icon cc ${ccOn() ? 'on' : ''}" data-act="cc" aria-pressed="${ccOn()}" aria-label="Legenda em inglês" title="Legenda em inglês no vídeo">CC</button>` : ''}
           ${l.video.traducao ? `<button class="icon cc pt ${ptOn() ? 'on' : ''}" data-act="pt" aria-pressed="${ptOn()}" aria-label="Tradução em português" title="Tradução em português embaixo do vídeo">${FLAG_BR}PT</button>` : ''}
           <button class="icon" data-act="vfull" aria-label="Tela cheia" title="Tela cheia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        ${controleVelocidade()}
         ${(l.paradas || []).length ? '<div class="parada" id="parada" hidden></div>' : ''}
       </div>`;
   return `${vbox}
@@ -1885,14 +1967,16 @@ function mountPlayer(l) {
     return;
   }
   const s = S(l.id);
+  const velocidade = vincularVelocidade($('#vtaxa'), ST.plano?.config.velocidade);
   player = new YT.Player('yt', {
     videoId: videoId(l), playerVars: { rel: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, cc_load_policy: l.video.legenda ? 0 : 1, cc_lang_pref: 'en', hl: 'pt-BR', playsinline: 1 },
     events: {
       onError: () => { const box = $('.video'); if (box) box.outerHTML = `<div class="vlink"><h3>${esc(l.video.nome)}</h3><p>Este vídeo não pôde ser carregado agora. Recarregue a página para tentar de novo.</p></div>`; },
       onReady: e => {
         if (l.video.legenda) ytCaptionsOff();
-        if (ST.plano) e.target?.setPlaybackRate?.(ST.plano.config.velocidade);
+        velocidade.pronto(e.target);
       },
+      onPlaybackRateChange: e => velocidade.mudou(e.data),
       onStateChange: e => { if (e.data === 1 && l.video.legenda) ytCaptionsOff(); vcover(e.data); }
     }
   });
@@ -2146,11 +2230,7 @@ function renderProgresso() {
 function renderPlano(editar = false, indice = 0) {
   const A = P.plano, T = P.planoTela, agora = new Date(), chave = A.data(agora);
   const p = ST.plano || { v:1, config:A.padrao(), hoje:A.novoDia(chave), tempos:{} };
-  const m = P.aprendizagem.analisar(ST,DATA,agora,30);
-  const aberto = m.habilidades.find(h=>h.abertas)?.retomar;
-  const alvo = aberto || m.aulas.find(a=>a.ia.erros)?.id;
-  const sinais = { revisoes:m.resumo.disponiveis, parcial:ST.revisaoAtual ? A.dia(p,chave).revisao : 0, alvo, externo:!aberto, concluidas:m.concluidas };
-  const calcular = (plano,sim) => A.montar(plano,LESSONS,ST.aulas,P.duracoes.segundos,agora,sinais,sim);
+  const { sinais, calcular } = contextoPlano(p,agora);
   const raiz = document.createElement('section');
   raiz.className = 'wrap pl';
   app.replaceChildren(raiz);
