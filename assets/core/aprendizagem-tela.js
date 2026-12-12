@@ -38,7 +38,7 @@
         ${externa ? (h.dificuldades > 1 ? '<b class="ap-tag">Recorrente</b>' : '') : `<b>${percentual(h)}</b>`}</li>`;
     });
     return `<h2>Mapa de habilidades</h2>
-      <p class="muted">${externa ? 'Sugestões por palavras-chave no relato externo. Cada sessão conta uma vez por tema. Uma recuperação relatada não comprova domínio.' : 'Os temas indicam o que você praticou. Um novo acerto é contado quando você volta a acertar a mesma questão após errar.'}</p>
+      <p class="muted">${externa ? 'A IA informa os temas dos erros na versão 2. Para textos livres, o app sugere temas por palavras-chave. Cada sessão conta uma vez por tema. Uma recuperação relatada não comprova domínio.' : 'Os temas indicam o que você praticou. Um novo acerto é contado quando você volta a acertar a mesma questão após errar.'}</p>
       ${linhas.length ? `<ul class="ap-lista">${linhas.join('')}</ul>` : `<p>${externa ? 'Nenhuma habilidade identificada no relato. Consulte os detalhes das sessões.' : 'Responda a um exercício para começar o mapa.'}</p>`}`;
   }
 

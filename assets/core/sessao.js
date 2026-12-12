@@ -23,7 +23,7 @@
   const FOCOS = ['auto', 'aula', 'tema', 'dificuldade'];
   const DIFICULDADES = [
     { id: 'recorrentes', nome: 'Erros que se repetem' },
-    { id: 'assistidos', nome: 'Acertos só com ajuda' },
+    { id: 'assistidos', nome: 'Acertos com ajuda' },
     { id: 'fsrs', nome: 'Revisões vencidas ou com lapso' },
     { id: 'sem_evidencia', nome: 'Estudado, sem respostas registradas' },
   ];

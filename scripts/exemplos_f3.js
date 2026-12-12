@@ -25,7 +25,7 @@ function retornoDe(m, aulas) {
   const base = { schema: A.SCHEMA, versao: A.VERSAO, sessao: { id: ID, modalidade: m, estado: 'concluida', aulas, encerradaEm: '2026-12-07T16:10:00Z' } };
   if (m === 'plano') return { ...base, exercicios: [], resumo: 'Plano montado: revisões vencidas primeiro, depois um bloco curto de conversa. Nenhum exercício foi feito nesta sessão.', recomendacoes: ['Começar pela revisão vencida', 'Fazer uma verificação inicial curta na próxima sessão'] };
   const ex = [
-    { ordem: 1, aula: a, questao: q(a, 'lacuna'), tipo: 'lacuna', resultado: 'erro', resposta: 'She work at a bank.', evidencia: 'faltou o -s na terceira pessoa' },
+    { ordem: 1, aula: a, questao: q(a, 'lacuna'), tipo: 'lacuna', resultado: 'erro', resposta: 'She work at a bank.', habilidade: 'Terceira pessoa', tipoErro: 'Gramática', esperada: 'She works at a bank.', explicacao: 'Com she, work recebe -s.', acertoParcial: 'A expressão at a bank está correta.' },
     { ordem: 2, aula: a, questao: q(a, 'lacuna'), tipo: 'lacuna', resultado: 'independente', resposta: 'She works at a bank.' },
     ...(b ? [{ ordem: 3, aula: b, tipo: m === 'conversacao' ? 'conversa' : 'outro', resultado: 'assistido', evidencia: 'acertou depois de uma dica' }] : []),
   ];
@@ -60,7 +60,7 @@ const ruins = [
   ['Plano com resultados de desempenho', { ...retornoDe('revisao', [2]), sessao: { id: ID, modalidade: 'plano', estado: 'concluida', aulas: [2] } }],
   ['Aula que não existe no curso', { ...retornoDe('revisao', [2]), sessao: { id: ID, modalidade: 'revisao', estado: 'concluida', aulas: [99999] } }],
   ['HTML dentro de um texto', { ...retornoDe('revisao', [2]), resumo: '<img src=x onerror=alert(1)>' }],
-  ['Versão mais nova do que o site entende', { ...retornoDe('revisao', [2]), versao: 2 }],
+  ['Versão mais nova do que o site entende', { ...retornoDe('revisao', [2]), versao: 3 }],
 ];
 for (const [titulo, o] of ruins) {
   const v = A.validar(JSON.parse(JSON.stringify(o)), { curso, agora: agora.toISOString() });

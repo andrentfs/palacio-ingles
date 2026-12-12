@@ -49,6 +49,7 @@
 
   function classificarErro(e) {
     if (e.resultado !== 'erro') return [];
+    if (e.tipoErro) return [{ grupo: e.tipoErro, nome: e.habilidade }];
     // Em relatos mistos, não atribuir o erro ao trecho elogiado.
     const trechos = String(e.evidencia || '').split(/[.;,]|\bmas\b/i)
       .filter(t => !/\b(?:corret[ao]s?|adequad[ao]s?|sem erros?)\b/i.test(t))
@@ -70,8 +71,9 @@
       const d = s.dados;
       const marcar = (item, recuperacao, temas = classificar(item.descricao)) => {
         for (const { grupo, nome } of temas) {
-          if (!mapa.has(nome)) mapa.set(nome, { nome, grupo, aulas: new Set(), dificuldades: new Set(), recuperacoes: new Set() });
-          const h = mapa.get(nome);
+          const chave = JSON.stringify([grupo, nome]);
+          if (!mapa.has(chave)) mapa.set(chave, { nome, grupo, aulas: new Set(), dificuldades: new Set(), recuperacoes: new Set() });
+          const h = mapa.get(chave);
           h.aulas.add(item.aula);
           (recuperacao ? h.recuperacoes : h.dificuldades).add(s.id);
         }
@@ -111,7 +113,7 @@
       h.aulas.add(a.id);
       somar(h, cont);
       if (q.situacao === 'recuperacao_independente') h.recuperadas++;
-      if (q.situacao === 'recuperacao_assistida') h.comAjuda++;
+      if (q.situacao === 'recuperacao_assistida' || q.situacao === 'ajuda_apos_empate') h.comAjuda++;
       if (q.situacao === 'erro') { h.abertas++; h.retomar ??= a.id; }
     }
     for (const e of eventos) {

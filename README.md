@@ -47,6 +47,8 @@ Veja a [regra dos indicadores](docs/adr/0013-painel-de-aprendizagem.md) e os [li
 
 Em **Prompts**, deixe marcada a opção de pedir um resumo e um JSON. Ao terminar a sessão com a IA, copie o JSON e cole em **Avaliações de IA** (`#avaliacoes`). Para testar sem usar uma IA, use o [exemplo fictício da aula 1](tests/fixtures/avaliacao-ia.json).
 
+Os novos prompts pedem a avaliação v2. Em cada erro, a IA deve identificar a habilidade, a categoria e a explicação. Ela pode incluir uma resposta sugerida e destacar o que você acertou. O resultado continua contado como erro. As avaliações v1 continuam disponíveis. Veja a [ADR 0020](docs/adr/0020-avaliacao-estruturada-v2.md) e o [exemplo v2](tests/fixtures/avaliacao-ia-v2.json).
+
 Para experimentar a classificação e comparar duas sessões, importe também o [exemplo com oito exercícios](tests/fixtures/avaliacao-habilidades.json). Faça isso em uma janela privativa se quiser manter os exemplos separados do seu histórico.
 
 1. Clique em **Conferir** e revise a prévia. Até aqui nada foi gravado.

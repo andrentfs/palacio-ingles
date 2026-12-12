@@ -1,6 +1,6 @@
 # 0015 — Duração dos vídeos e tempo de estudo ativo
 
-**Status** — Proposto · implementação local em 12/12/2026.
+**Status** — Publicado em 12/12/2026.
 
 ## Contexto
 

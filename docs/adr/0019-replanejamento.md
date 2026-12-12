@@ -1,6 +1,6 @@
 # 0019 — Replanejamento e previsão de conclusão
 
-**Status** — Proposto · implementação local em 12/12/2026.
+**Status** — Publicado em 12/12/2026.
 
 ## Contexto
 

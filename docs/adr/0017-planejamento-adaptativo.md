@@ -1,6 +1,6 @@
 # 0017 — Motor de planejamento adaptativo
 
-**Status** — Proposto · implementação local em 12/12/2026.
+**Status** — Publicado em 12/12/2026.
 
 ## Contexto
 

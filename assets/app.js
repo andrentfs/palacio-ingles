@@ -403,7 +403,7 @@ function S(id) {
   return ST.aulas[id] || (ST.aulas[id] = { viu: false, pct: 0, seen: '', fila: null, pos: 0, primeira: 0, pratica: false, frase: '', veredito: '', ai: null, voz: {}, status: 'pendente', data: '' });
 }
 const done = id => S(id).status === 'concluido';
-function today() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function today(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 function fmtDate(s) { if (!s) return ''; const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; }
 function streak() {
   const days = new Set(Object.values(ST.aulas).filter(a => a.status === 'concluido').map(a => a.data));
@@ -558,10 +558,11 @@ Responda em português, em até 6 linhas, com 1 ou 2 exemplos em inglês. Se fiz
       com a prévia. Cobre qualquer outra mudança nas evidências (estudo, voz, revisão) sem depender de cada ponto do app.
    Prévia inválida nunca é copiada nem baixada: a pessoa precisa gerar de novo. */
 const PR = { config: {}, texto: null, gerada: null, aviso: '', rev: null };
-const PR_MSG_DESATUALIZADO = 'O seu progresso mudou depois que este prompt foi gerado, então ele foi descartado. Gere o prompt de novo para ver o texto atualizado.';
+const PR_MSG_DESATUALIZADO = 'O seu progresso mudou depois que este prompt foi gerado ou o dia virou. A prévia foi descartada. Gere o prompt de novo para ver o texto atualizado.';
 function promptsFresco() {
-  if (PR.texto === null || !PR.gerada) return false;
-  return P.prompts.gerar(ST, DATA, PR.gerada.config, new Date(), { sessaoId: PR.gerada.sessaoId }).texto === PR.texto;
+  const agora = new Date();
+  if (PR.texto === null || !PR.gerada || PR.gerada.dia !== today(agora)) return false;
+  return P.prompts.gerar(ST, DATA, PR.gerada.config, agora, { sessaoId: PR.gerada.sessaoId }).texto === PR.texto;
 }
 /** Descarta a prévia e avisa, inclusive se ela ainda estiver na tela (renderização adiada). Não desenha a tela inteira. */
 function promptsInvalidar(msg = PR_MSG_DESATUALIZADO) {
@@ -657,8 +658,9 @@ async function promptsGerar() {
   if (c.estado === 'divergiu') { PR.texto = null; PR.gerada = null; PR.aviso = PR_MSG_OUTRA_ABA; renderPrompts(); anunciar(PR.aviso); return; }
   promptsLerTema();
   const sessaoId = novoIdSessao();                               // sorteado AQUI, fora do motor puro, e guardado com a prévia
-  const r = P.prompts.gerar(ST, DATA, PR.config, new Date(), { sessaoId });   // síncrono a partir daqui: a revisão conferida é a do estado lido
-  PR.texto = r.texto; PR.gerada = { config: { ...PR.config }, sessaoId }; PR.aviso = ''; PR.rev = c.rev; renderPrompts();
+  const agora = new Date();
+  const r = P.prompts.gerar(ST, DATA, PR.config, agora, { sessaoId });   // síncrono a partir daqui: a revisão conferida é a do estado lido
+  PR.texto = r.texto; PR.gerada = { config: { ...PR.config }, sessaoId, dia: today(agora) }; PR.aviso = ''; PR.rev = c.rev; renderPrompts();
   const pv = $('#pr-previa'); if (pv) pv.focus();
   anunciar(`Prompt gerado com ${r.caracteres} caracteres. Leia antes de copiar.`);
 }

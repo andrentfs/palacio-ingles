@@ -14,7 +14,9 @@
   else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
 })(typeof globalThis !== 'undefined' ? globalThis : this, 'avaliacoes', function (raiz) {
   const SCHEMA = 'palacio/avaliacao-ia';
-  const VERSAO = 1;
+  const VERSAO = 2;
+  const ERROS = ['Gramática', 'Ortografia', 'Interpretação', 'Vocabulário', 'Outro'];
+  const CAMPOS_V2 = ['habilidade', 'tipoErro', 'esperada', 'explicacao', 'acertoParcial'];
   const MODALIDADES = ['revisao', 'conversacao', 'avaliacao', 'palacio', 'plano', 'tutor'];
   const ESTADOS = ['concluida', 'interrompida'];
   const RESULTADOS = ['independente', 'assistido', 'erro', 'nao_avaliado'];
@@ -33,6 +35,7 @@
   const LIMITES = {
     entrada: 60000, profundidade: 6, sessoesGuardadas: 200,
     aulas: 10, exercicios: 60, dificuldades: 20, recuperacoes: 20, recomendacoes: 8,
+    habilidade: 80, esperada: 200, explicacao: 240, acertoParcial: 160,
     resumo: 800, recomendacao: 200, descricao: 200, enunciado: 200, resposta: 160, evidencia: 240, motivo: 200,
     registro: 90000, colecao: 3000000, avisos: 100, aviso: 300, aulaMax: 99999,
   };
@@ -226,7 +229,7 @@
     if (obj.schema !== SCHEMA) ctx.erro('schema', `deveria ser "${SCHEMA}"`);
     if (!Number.isInteger(obj.versao)) ctx.erro('versao', 'deveria ser o número inteiro da versão do contrato');
     else if (obj.versao > VERSAO) ctx.erro('versao', `a versão ${obj.versao} é mais nova do que este site entende (${VERSAO}); atualize o site`);
-    else if (obj.versao !== VERSAO) ctx.erro('versao', `versão ${obj.versao} não suportada (a atual é ${VERSAO})`);
+    else if (obj.versao !== 1 && obj.versao !== VERSAO) ctx.erro('versao', `versão ${obj.versao} não suportada (a atual é ${VERSAO})`);
 
     // sessão
     const s = obj.sessao; let aulas = [];
@@ -264,7 +267,7 @@
     for (const [k, e] of lista(ctx, 'exercicios', obj.exercicios, LIMITES.exercicios, true).entries()) {
       const c = `exercicios[${k}]`;
       if (!OBJ(e)) { ctx.erro(c, 'deveria ser um objeto'); continue; }
-      soCampos(ctx, c, e, ['ordem', 'aula', 'questao', 'tipo', 'resultado', 'enunciado', 'resposta', 'evidencia']);
+      soCampos(ctx, c, e, camposExercicio(obj.versao));
       const x = { ordem: null, aula: null, questao: null, tipo: null, resultado: null, enunciado: null, resposta: null, evidencia: null };
       if (INT(e.ordem, 1, LIMITES.exercicios)) { if (ordens.has(e.ordem)) ctx.erro(`${c}.ordem`, `a ordem ${e.ordem} está repetida`); ordens.add(e.ordem); x.ordem = e.ordem; }
       else ctx.erro(`${c}.ordem`, `deveria ser um inteiro de 1 a ${LIMITES.exercicios}`);
@@ -282,6 +285,16 @@
       x.resposta = texto(ctx, `${c}.resposta`, e.resposta, LIMITES.resposta);
       x.evidencia = texto(ctx, `${c}.evidencia`, e.evidencia, LIMITES.evidencia);
       if (x.resultado === 'nao_avaliado' && x.resposta) ctx.aviso(`${c}: um exercício "nao_avaliado" tem resposta; a resposta não foi avaliada`);
+      if (obj.versao === 2) {
+        const erro = x.resultado === 'erro';
+        for (const campo of ['habilidade', 'esperada', 'explicacao', 'acertoParcial']) {
+          const obrigatorio = erro && (campo === 'habilidade' || campo === 'explicacao');
+          x[campo] = texto(ctx, `${c}.${campo}`, e[campo], LIMITES[campo], { obrigatorio });
+        }
+        x.tipoErro = e.tipoErro ?? null;
+        if (erro && !ERROS.includes(x.tipoErro)) ctx.erro(`${c}.tipoErro`, 'use uma categoria de erro: ' + ERROS.join(', '));
+        if (!erro && (x.tipoErro !== null || x.acertoParcial)) ctx.erro(c, 'tipoErro e acertoParcial só valem para resultado erro');
+      }
       exercicios.push(x);
     }
     exercicios.sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
@@ -350,7 +363,7 @@
       if (t) recomendacoes.push(t);
     }
     if (erros.length) return { ok: false, erros, avisos };
-    const v = { ok: true, erros, avisos, dados: { ...sessao, exercicios, dificuldades, recuperacoes, resumo, recomendacoes }, totais, totaisDeclarados };
+    const v = { ok: true, erros, avisos, dados: { ...sessao, ...(obj.versao === 2 ? { versao: 2 } : {}), exercicios, dificuldades, recuperacoes, resumo, recomendacoes }, totais, totaisDeclarados };
     // o mesmo teste da persistência, ANTES da prévia: o que aparece na prévia sempre cabe no que será guardado
     const tam = tamanhoDoRegistro(montarRegistro(v, PLACEHOLDER_INSTANTE));
     if (tam > LIMITES.registro) return { ok: false, erros: [`avaliação: depois de normalizada ocupa ${tam} caracteres; o limite por avaliação é ${LIMITES.registro}. Reduza o tamanho dos textos (nada é cortado em silêncio)`], avisos };
@@ -423,6 +436,8 @@
     observacao: ['aula', 'questao', 'descricao'],
     totais: ['independentes', 'assistidos', 'erros', 'naoAvaliados'],
   };
+  // Os registros v1 continuam sem o campo versao. Nenhuma regravação dos backups antigos.
+  const camposExercicio = versao => versao === 2 ? [...CHAVES.exercicio, ...CAMPOS_V2] : CHAVES.exercicio;
   function formaExata(ctx, caminho, o, chaves) {
     soCampos(ctx, caminho, o, chaves);
     for (const k of chaves) if (!own(o, k)) ctx.erro(`${caminho}.${k}`, 'campo obrigatório ausente no registro guardado');
@@ -447,7 +462,7 @@
     if (r.origem !== 'ia-externa' || r.verificada !== false) ctx.erro('origem', 'uma avaliação externa não pode constar como verificada nem de outra origem');
     const d = r.dados;
     if (!OBJ(d)) { ctx.erro('dados', 'ausentes ou malformados'); return erros; }
-    formaExata(ctx, 'dados', d, CHAVES.dados);
+    formaExata(ctx, 'dados', d, d.versao === 2 ? [...CHAVES.dados, 'versao'] : CHAVES.dados);
     if (d.id !== r.id) ctx.erro('dados.id', 'diferente do id do registro');
     // avisos: só a forma
     if (!Array.isArray(r.avisos)) ctx.erro('avisos', 'deveria ser uma lista');
@@ -463,12 +478,12 @@
       ctx.erro('dados', 'exercicios, dificuldades, recuperacoes e aulas deveriam ser listas'); return erros;
     }
     if (d.exercicios.length > LIMITES.exercicios || d.dificuldades.length > LIMITES.dificuldades || d.recuperacoes.length > LIMITES.recuperacoes) { ctx.erro('dados', 'listas acima do limite'); return erros; }
-    for (const [k, e] of d.exercicios.entries()) if (OBJ(e)) formaExata(ctx, `dados.exercicios[${k}]`, e, CHAVES.exercicio);
+    for (const [k, e] of d.exercicios.entries()) if (OBJ(e)) formaExata(ctx, `dados.exercicios[${k}]`, e, camposExercicio(d.versao));
     for (const campo of ['dificuldades', 'recuperacoes']) for (const [k, o] of d[campo].entries()) if (OBJ(o)) formaExata(ctx, `dados.${campo}[${k}]`, o, CHAVES.observacao);
     if (erros.length) return erros;
     // as mesmas regras da importação, sobre o documento reconstruído
     const orig = {
-      schema: SCHEMA, versao: VERSAO,
+      schema: SCHEMA, versao: d.versao ?? 1,
       sessao: { id: d.id, modalidade: d.modalidade, estado: d.estado, aulas: d.aulas, encerradaEm: d.encerradaEm === null ? undefined : d.encerradaEm, motivoInterrupcao: d.motivoInterrupcao === null ? undefined : d.motivoInterrupcao },
       exercicios: d.exercicios, dificuldades: d.dificuldades, recuperacoes: d.recuperacoes,
       resumo: d.resumo === null ? undefined : d.resumo, recomendacoes: d.recomendacoes,
@@ -527,5 +542,5 @@
     return s;
   }
 
-  return { SCHEMA, VERSAO, MODALIDADES, ESTADOS, RESULTADOS, TIPOS, LIMITES, ID_SESSAO, lerJson, extrairJson, validar, canonico, totaisDe, vazia, listar, incorporar, excluir, problemas, problemasRegistro, resumir, idDeBytes, identidade, montarRegistro, tamanhoDoRegistro };
+  return { SCHEMA, VERSAO, ERROS, MODALIDADES, ESTADOS, RESULTADOS, TIPOS, LIMITES, ID_SESSAO, lerJson, extrairJson, validar, canonico, totaisDe, vazia, listar, incorporar, excluir, problemas, problemasRegistro, resumir, idDeBytes, identidade, montarRegistro, tamanhoDoRegistro };
 });

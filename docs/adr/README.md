@@ -20,20 +20,20 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0012](0012-avaliacoes-externas-de-ia.md) | Avaliações de sessões externas de IA (F3) | Aceito · [segunda auditoria local](../f3-auditoria-2-antes-e-depois.md) |
 | [0013](0013-painel-de-aprendizagem.md) | Painel de aprendizagem (F4) | Aceito |
 | [0014](0014-mapa-de-habilidades.md) | Mapa de habilidades e categorias de erro (F4) | Aceito |
-| [0015](0015-duracoes-e-tempo-ativo.md) | Duração dos vídeos e tempo de estudo ativo | Proposto · implementação local |
-| [0016](0016-preferencias-de-estudo.md) | Preferências de estudo e disponibilidade semanal | Proposto · implementação local |
-| [0017](0017-planejamento-adaptativo.md) | Motor de planejamento adaptativo | Proposto · implementação local |
-| [0018](0018-agenda-diaria.md) | Agenda diária e calendário | Proposto · implementação local |
-| [0019](0019-replanejamento.md) | Replanejamento e previsão de conclusão | Proposto · implementação local |
-| [0020](0020-avaliacao-estruturada-v2.md) | Avaliações estruturadas de IA v2 | Proposto · futuro |
+| [0015](0015-duracoes-e-tempo-ativo.md) | Duração dos vídeos e tempo de estudo ativo | Publicado |
+| [0016](0016-preferencias-de-estudo.md) | Preferências de estudo e disponibilidade semanal | Publicado |
+| [0017](0017-planejamento-adaptativo.md) | Motor de planejamento adaptativo | Publicado |
+| [0018](0018-agenda-diaria.md) | Agenda diária e calendário | Publicado |
+| [0019](0019-replanejamento.md) | Replanejamento e previsão de conclusão | Publicado |
+| [0020](0020-avaliacao-estruturada-v2.md) | Avaliações estruturadas de IA v2 | Implementado localmente |
 | [0021](0021-treino-direcionado.md) | Treinamento direcionado por dificuldades | Proposto · futuro |
-| [0022](0022-correcao-contextual.md) | Correção contextual de frases | Proposto · implementação local |
+| [0022](0022-correcao-contextual.md) | Correção contextual de frases | Publicado |
 | [0023](0023-pwa-instalavel.md) | Instalação como aplicativo web | Proposto |
 | [0024](0024-offline-e-atualizacoes.md) | Uso offline e atualização segura | Proposto |
 | [0025](0025-experiencia-mobile.md) | Navegação no celular | Proposto |
 | [0026](0026-lembretes-de-estudo.md) | Lembretes de estudo e revisão | Proposto |
 | [0027](0027-sincronizacao-workers-d1.md) | Sincronização opcional entre dispositivos com Cloudflare Workers e D1 | Aceito · implementação pendente |
-| [0028](0028-motor-local-correcao.md) | Motor local de correção de frases | Implementado localmente |
+| [0028](0028-motor-local-correcao.md) | Motor local de correção de frases | Publicado |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);

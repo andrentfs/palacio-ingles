@@ -51,7 +51,7 @@ function estadoGrande() {
 /** Histórico + duas avaliações de IA importadas, cobrindo aulas 1 a 4 (erros, ajuda e acertos independentes declarados). */
 function estadoComExternas() {
   let e = estadoComHistorico();
-  const doc = (id, aulas, exs) => ({ schema: A.SCHEMA, versao: A.VERSAO, sessao: { id, modalidade: 'revisao', estado: 'concluida', aulas }, exercicios: exs, resumo: 'Resumo sintético.', recomendacoes: ['Revisar.'] });
+  const doc = (id, aulas, exs) => ({ schema: A.SCHEMA, versao: 1, sessao: { id, modalidade: 'revisao', estado: 'concluida', aulas }, exercicios: exs, resumo: 'Resumo sintético.', recomendacoes: ['Revisar.'] });
   const a = doc('ia-externa00001', [1, 2, 3], [{ ordem: 1, aula: 2, resultado: 'erro' }, { ordem: 2, aula: 2, resultado: 'erro' }, { ordem: 3, aula: 1, resultado: 'independente' }, { ordem: 4, aula: 3, resultado: 'assistido' }]);
   const b = doc('ia-externa00002', [2, 4], [{ ordem: 1, aula: 2, resultado: 'assistido' }, { ordem: 2, aula: 4, resultado: 'erro' }]);
   for (const [i, o] of [a, b].entries()) {

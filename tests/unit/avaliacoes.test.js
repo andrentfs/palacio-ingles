@@ -111,7 +111,7 @@ test('recusas estruturais: schema, versão, tipos, campos obrigatórios e descon
   const erros = o => val(o).erros.join(' | ');
   assert.equal(val(null).ok, false); assert.equal(val([]).ok, false); assert.equal(val('x').ok, false);
   assert.match(erros({ ...base(), schema: 'outro' }), /schema/);
-  assert.match(erros({ ...base(), versao: 2 }), /mais nova/);
+  assert.match(erros({ ...base(), versao: 3 }), /mais nova/);
   assert.match(erros({ ...base(), versao: 0 }), /não suportada/);
   assert.match(erros({ ...base(), versao: '1' }), /inteiro/);
   const sem = base(); delete sem.exercicios; assert.match(erros(sem), /exercicios: é obrigatória/);
@@ -343,7 +343,7 @@ test('retorno em cada modalidade: JSON do exemplo é válido; plano não inventa
     assert.ok(r.caracteres <= prompts.MAX_CARACTERES, m);
     const linha = r.texto.split('\n').find(l => l.startsWith('{"schema"'));
     const ex = A.lerJson(linha); assert.equal(ex.ok, true, m);
-    assert.equal(ex.valor.sessao.id, ID); assert.equal(ex.valor.sessao.modalidade, m);
+    assert.equal(ex.valor.versao, 2); assert.equal(ex.valor.sessao.id, ID); assert.equal(ex.valor.sessao.modalidade, m);
     const v = A.validar(JSON.parse(JSON.stringify(ex.valor)), { curso: CURSO, agora: AGORA });
     assert.equal(v.ok, true, `${m}: ${v.erros.join('|')}`);
     if (m === 'plano') { assert.deepEqual(ex.valor.exercicios, []); assert.match(r.texto, /deixe "exercicios":\[\]/); assert.equal(/Troca 1 de/.test(r.texto), false); }
@@ -465,4 +465,43 @@ test('F3: o limite inclui a chave da sessão e os separadores do JSON', t => {
   assert.equal(r.resultado, 'limite');
   assert.equal(r.motivo, 'tamanho');
   assert.equal(r.estado, primeira);
+});
+
+function retornoV2() {
+  const d = base({ versao: 2 });
+  Object.assign(d.exercicios[0], { habilidade: 'Terceira pessoa', tipoErro: 'Gramática',
+    esperada: 'works', explicacao: 'Use works com she.', acertoParcial: 'Escolha do verbo.' });
+  return d;
+}
+test('F6: v1 e v2 coexistem em backup e preservam totais e origem', () => {
+  const v = val(retornoV2()), antigo = val(base());
+  assert.equal(v.ok, true, v.erros.join());
+  assert.deepEqual(v.totais, antigo.totais);
+  assert.ok(!Object.hasOwn(antigo.dados, 'versao'));
+  const e = A.incorporar(comEstado(), v, AGORA).estado;
+  const misto = A.incorporar(e, val(base({ sessao: { ...base().sessao, id: ID2 } })), AGORA).estado;
+  const registros = JSON.parse(JSON.stringify(misto.avaliacoes.sessoes));
+  assert.equal(Object.keys(registros).length, 2);
+  for (const [id, r] of Object.entries(registros)) {
+    assert.deepEqual(A.problemasRegistro(r, id), []);
+    assert.equal(r.verificada, false);
+  }
+  assert.equal(registros[ID].dados.exercicios[0].esperada, 'works');
+  delete registros[ID].dados.versao;
+  assert.ok(A.problemasRegistro(registros[ID], ID).length);
+});
+test('F6: diagnóstico v2 exige textos válidos e só aponta erros em respostas erradas', () => {
+  for (const campos of [{tipoErro:'Nota'}, {habilidade:''}, {explicacao:null}, {esperada:'<script>'},
+    {acertoParcial:'x'.repeat(161)}, {habilidade:'x'.repeat(81)}, {nivel:'B2'}]) {
+    const d = retornoV2();
+    Object.assign(d.exercicios[0], campos);
+    assert.equal(val(d).ok, false, JSON.stringify(campos));
+  }
+  for (const resultado of ['independente','assistido','nao_avaliado']) {
+    const d = retornoV2();
+    d.exercicios.push({ ordem:4, aula:2, resultado, acertoParcial:'Verbo' });
+    delete d.totaisDeclarados;
+    assert.match(val(d).erros.join(), /acertoParcial/);
+  }
+  assert.equal(val({...retornoV2(), versao:1}).ok, false);
 });

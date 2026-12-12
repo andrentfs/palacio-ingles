@@ -1,6 +1,6 @@
 # 0028 — Motor local de correção de frases
 
-**Status** — Implementado localmente em 12/12/2026. Substitui a autoavaliação da [ADR 0022](0022-correcao-contextual.md) e mantém sua opção de análise externa.
+**Status** — Publicado em 12/12/2026. Substitui a autoavaliação da [ADR 0022](0022-correcao-contextual.md) e mantém sua opção de análise externa.
 
 ## Contexto
 
