@@ -48,8 +48,29 @@ foram repetidos em Chromium e Firefox. O Firefox também repetiu os 12 casos de 
 pelos ajustes finais. WebKit e Firefox usaram Linux local com Playwright 1.63.0. O Firefox do macOS falhou ao abrir
 o perfil temporário antes de executar os testes.
 
-Na execução adicional do WebKit no macOS, passaram 214 de 215 casos na última rodada completa.
+Na execução adicional do WebKit no macOS, passaram 214 de 215 casos na rodada anterior ao diagnóstico.
 Em `test_P2_ajuda_na_pratica_vale_so_para_aquela_tentativa`, a consulta ao progresso salvo retornou
 `None` depois da resposta. O teste passou em duas repetições isoladas, em rodadas anteriores e nos
 demais ambientes da tabela. A causa da leitura vazia permanece em aberto. Não foi possível concluir
 que houve perda de progresso. O teste mantém a exigência de consultar os eventos persistidos.
+
+## Reteste da leitura no WebKit do macOS
+
+Após a rodada de 214/215, a consulta de diagnóstico passou a distinguir banco indisponível,
+falha de leitura, registro ausente e leitura bem-sucedida. O teste mostra o motivo, a revisão
+e o estado da fila quando a leitura falha. A consulta faz uma única leitura do IndexedDB.
+O aplicativo mantém o mesmo mecanismo de gravação e a mesma interface de `depuracao.salvo()`.
+
+A suíte completa do WebKit no macOS passou nos 218 casos, incluindo os três novos testes de
+diagnóstico. Em dez perfis descartáveis do WebKit, o histórico de eventos antes e depois de
+recarregar a página foi idêntico. Essa comparação foi incorporada ao teste da ajuda e executada
+junto com os três testes de diagnóstico em Chromium e WebKit no macOS e Firefox no Linux.
+Os quatro casos passaram nos três motores. A falha original não voltou a ocorrer e sua causa
+continua indeterminada.
+
+Para repetir a verificação com o motor instalado, defina `PALACIO_NAVEGADOR` como
+`chromium`, `webkit` ou `firefox` e execute o comando abaixo.
+
+```sh
+python -m pytest -q tests/navegador/test_diagnostico.py tests/navegador/test_auditoria.py::test_P2_ajuda_na_pratica_vale_so_para_aquela_tentativa
+```

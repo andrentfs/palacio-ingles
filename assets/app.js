@@ -367,7 +367,17 @@ function progressoDeTexto(texto) {
 
 /* Leitura para os testes automatizados e para diagnóstico (só leitura). */
 P.depuracao = {
-  async salvo() { await P.ocioso(); if (!BANCO) return null; const r = await BANCO.ler([P.banco.PRINCIPAL]); return r.ok && r.lidos.principal ? r.lidos.principal.estado : null; },
+  async lerPrincipal() {
+    await P.ocioso();
+    const contexto = { bloqueio: GRAVAR_BLOQUEADO, revisao: REV_CONF, pendente: SUJO || AGENDADA };
+    if (!BANCO) return { ...contexto, situacao: 'sem-banco' };
+    const r = await BANCO.ler([P.banco.PRINCIPAL]);
+    if (!r.ok) return { ...contexto, situacao: 'falha-leitura', motivo: r.motivo };
+    const doc = r.lidos.principal;
+    if (!doc) return { ...contexto, situacao: 'sem-registro' };
+    return { ...contexto, situacao: 'salvo', revisaoSalva: doc.rev, estado: doc.estado };
+  },
+  async salvo() { return (await P.depuracao.lerPrincipal()).estado ?? null; },
   async registros() {
     await P.ocioso(); if (!BANCO) return {};
     const r = await BANCO.ler([P.banco.PRINCIPAL, P.banco.BACKUP, P.banco.META]), out = {};
