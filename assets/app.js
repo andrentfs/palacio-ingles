@@ -729,6 +729,7 @@ function renderAvaliacoes() {
     detalhe: historico.find(r => r.id === AV.detalhe) || null, excluindo: historico.find(r => r.id === AV.excluindo) || null,
     mensagem: AV.mensagem, titulos: new Map(LESSONS.map(l => [l.id, l.titulo])), ocupado: AV.ocupado,
   });
+  $('#av-progresso').onclick = () => { painel.fonte = 'ia'; painel.dias = 0; painel.escolha = [1, 0]; };
 }
 function avFocar(sel) { const el = $(sel); if (el) el.focus(); }
 function avRedesenhar(foco) {
@@ -1011,7 +1012,12 @@ function renderMeta() {
   const d = currentDay(), env = envOfDay(d), feitas = dayLessons(d).filter(l => done(l.id)).length;
   $('#meta').innerHTML = `<span>Dia <b>${d}</b> de ${DAYS} · ${esc(env.nome)}</span><span>Hoje: <b>${feitas}/${dayLessons(d).length}</b></span><span>Total: <b>${doneCount()}/${DATA.total}</b></span><span>Sequência: <b>${streak()}</b> ${streak() === 1 ? 'dia' : 'dias'}</span>`;
   const h = location.hash.replace('#', '') || 'palacio';
-  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === (h.startsWith('dia-') ? 'palacio' : h === 'revisar' ? 'revisao' : h)));
+  const secao = h.startsWith('dia-') ? 'palacio' : h === 'revisar' ? 'revisao' : h;
+  document.querySelectorAll('[data-nav]').forEach(a => {
+    const ativa = a.dataset.nav === secao;
+    a.classList.toggle('on', ativa);
+    if (ativa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
 }
 function checkinsHTML() {
   const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
@@ -2080,6 +2086,53 @@ function telaDaPraticaAtual(s) {
 }
 
 /* ---------- roteador ---------- */
+/* F4. Somente os filtros ficam em memória. Ao voltar, reler inclusive exclusões. */
+const painel = { dias: 30, fonte: null, escolha: [1, 0] };
+function renderProgresso() {
+  const a = P.aprendizagem;
+  const m = a.analisar(ST, DATA, new Date(), painel.dias);
+  const fonte = painel.fonte || (!a.avaliados(m.app) && m.sessoes.length ? 'ia' : 'app');
+  app.innerHTML = P.aprendizagemTela.html(m, { ...painel, fonte, proxima: LESSONS.find(l => ST.aulas[l.id]?.status !== 'concluido')?.id,
+    titulos: new Map(LESSONS.map(l => [l.id, l.titulo])) });
+  const raiz = $('.ap');
+  function atualizar(sel) {
+    renderProgresso();
+    $(sel)?.focus({ preventScroll: true });
+  }
+  $('#ap-periodo').onchange = e => {
+    painel.dias = +e.target.value;
+    painel.fonte = fonte;
+    painel.escolha = [1, 0];
+    atualizar('#ap-periodo');
+  };
+  raiz.querySelectorAll('[data-comparar]').forEach((el, i) => {
+    el.onchange = () => {
+      painel.escolha[i] = +el.value;
+      atualizar(`[data-comparar="${el.dataset.comparar}"]`);
+    };
+  });
+  const grafico = raiz.querySelector('.ap-grafico');
+  if (grafico) grafico.scrollLeft = grafico.scrollWidth;
+  raiz.onclick = e => {
+    const botao = e.target.closest('button, a');
+    if (!botao) return;
+    const d = botao.dataset;
+    if (d.fonteAp) {
+      painel.fonte = d.fonteAp;
+      atualizar(`[data-fonte-ap="${painel.fonte}"]`);
+    } else if (d.diaAp) {
+      grafico.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === botao)));
+      $('#ap-dia').textContent = botao.getAttribute('aria-label');
+    } else if (d.verAv) {
+      AV.detalhe = d.verAv; AV.excluindo = null;
+      location.hash = 'avaliacoes';
+    } else if (d.focoAp && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      PR.config = { ...PR.config, modalidade: 'revisao', foco: 'aula', aula: +d.focoAp };
+      PR.texto = PR.gerada = null; PR.aviso = '';
+    }
+  };
+}
+
 function render() {
   if (!DATA) return;
   if (recRow) { stopRec(); recRow = null; }
@@ -2090,20 +2143,27 @@ function render() {
   else if ((m = h.match(/^dia-(\d+)$/)) && dayLessons(+m[1]).length) renderPalace(+m[1]);
   else if (h === 'revisao') renderReview();
   else if (h === 'revisar') renderRevisar();
+  else if (h === 'progresso') renderProgresso();
   else if (h === 'prompts') renderPrompts();
   else if (h === 'avaliacoes') renderAvaliacoes();
   else renderPalace(currentDay());
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' || h === 'revisar' || h === 'prompts' || h === 'avaliacoes' ? h : 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' || h === 'revisar' || h === 'prompts' || h === 'avaliacoes' || h === 'progresso' ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || 'palacio';
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || 'palacio';
   const sameKind = viewKind(h) === viewKind(lastHash) && viewKind(h) === 'palacio';
+  const dePainel = lastHash === 'progresso';
   lastHash = h;
   const y = window.scrollY;
   render();
+  if (dePainel && h === 'avaliacoes' && $('#ai-detalhe')) {
+    avFocar('#ai-detalhe');
+    $('#ai-detalhe').scrollIntoView({ block: 'start' });
+    return;
+  }
   if (sameKind) { window.scrollTo(0, y); swapIn(['.hero .wrap', '.lessons', '.days']); }
   else { window.scrollTo(0, 0); swapIn(['#app']); }
 });

@@ -39,7 +39,7 @@ def test_pratica_erro_volta_para_a_fila_e_vira_ponto_fraco(pagina):
     assert 'com repetições' in total  # o erro voltou para o fim da fila
     p.goto(pg.base + '/#revisao')
     p.wait_for_selector('h2:has-text("Pontos fracos")')
-    fracos = p.inner_text('.panel:below(h2:has-text("Pontos fracos"))')
+    fracos = p.inner_text('h2:has-text("Pontos fracos") + .panel')
     assert 'It takes an hour to get there.' in fracos and 'errou 1x' in fracos
 
 

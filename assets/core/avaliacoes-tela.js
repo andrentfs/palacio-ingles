@@ -25,15 +25,20 @@
   const lista = itens => itens.length ? `<ul class="plist">${itens.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
 
   /** Conteúdo de uma sessão (prévia ou detalhe). `d` = dados normalizados; `totais`/`declarados` vêm do app, não da IA. */
-  function conteudo(d, totais, declarados, titulos) {
-    const linhas = arr(d.exercicios).map(e => `<tr><td>${esc(e.ordem)}</td><td>${esc(e.aula)}</td><td>${esc(RESULTADO[e.resultado] || e.resultado)}</td><td>${esc(e.tipo || '—')}</td><td>${esc(e.resposta || '—')}</td><td>${esc(e.evidencia || '—')}</td></tr>`).join('');
+  function conteudo(d, totais, declarados, titulos, detalhe = false) {
+    function categorias(e) {
+      if (!detalhe || e.resultado !== 'erro') return '';
+      const grupos = new Set(raiz.Palacio.aprendizagem.classificarErro(e).map(h => h.grupo));
+      return `<small class="av-categoria">${grupos.size ? 'Sugestão · ' + esc([...grupos].join(', ')) : 'Sem classificação'}</small>`;
+    }
+    const linhas = arr(d.exercicios).map(e => `<tr><td>${esc(e.ordem)}</td><td>${esc(e.aula)}</td><td>${esc(RESULTADO[e.resultado] || e.resultado)}${categorias(e)}</td><td>${esc(e.tipo || '—')}</td><td>${esc(e.resposta || '—')}</td><td>${esc(e.evidencia || '—')}</td></tr>`).join('');
     return `<dl class="av-dl">
         <dt>Modalidade</dt><dd>${esc(NOME_MOD[d.modalidade] || d.modalidade)}</dd>
         <dt>Situação declarada</dt><dd>${esc(ESTADO[d.estado] || d.estado)}${d.motivoInterrupcao ? ` — ${esc(d.motivoInterrupcao)}` : ''}</dd>
         <dt>Aulas relacionadas</dt><dd>${esc(aulasTxt(d.aulas, titulos))}</dd>
         ${d.encerradaEm ? `<dt>Encerrada em (declarado)</dt><dd>${esc(data(d.encerradaEm))}</dd>` : ''}
         <dt>Exercícios feitos</dt><dd>${esc(arr(d.exercicios).length)}</dd>
-        <dt>Resultados (contados pelo app)</dt><dd>${esc(totais.independentes)} acerto(s) independente(s) · ${esc(totais.assistidos)} com ajuda · ${esc(totais.erros)} erro(s) · ${esc(totais.naoAvaliados)} não avaliado(s)</dd>
+        ${detalhe ? '' : `<dt>Resultados (contados pelo app)</dt><dd>${esc(totais.independentes)} acerto(s) independente(s) · ${esc(totais.assistidos)} com ajuda · ${esc(totais.erros)} erro(s) · ${esc(totais.naoAvaliados)} não avaliado(s)</dd>`}
         ${declarados ? `<dt>Totais declarados pela IA</dt><dd>${['independentes', 'assistidos', 'erros', 'naoAvaliados'].filter(k => declarados[k] !== undefined).map(k => `${{ independentes: 'independentes', assistidos: 'com ajuda', erros: 'erros', naoAvaliados: 'não avaliados' }[k]} ${esc(declarados[k])}`).join(' · ') || '—'}</dd>` : ''}
       </dl>
       ${arr(d.exercicios).length ? `<div class="av-scroll" tabindex="0" role="region" aria-label="Exercícios desta sessão"><table class="av-tab"><caption class="sr-only">Exercícios informados pela IA</caption>
@@ -68,16 +73,20 @@
         <div class="row"><button class="btn honey" data-act="ai-confirmar" id="ai-confirmar"${p.status === 'nova' && !m.ocupado ? '' : ' disabled'}>Importar esta avaliação</button><button class="btn ghost" data-act="ai-cancelar">Cancelar</button></div></div>`;
     }
     const hist = m.historico.length ? `<ul class="av-hist">${m.historico.map(r => `<li class="panel"><div>
-        <b>${esc(NOME_MOD[r.dados.modalidade] || r.dados.modalidade)}</b> · ${esc(ESTADO[r.dados.estado])} · aula(s) ${esc(arr(r.dados.aulas).join(', '))}
-        <div class="muted small">Importada em ${esc(data(r.importadaEm))} · ${esc(arr(r.dados.exercicios).length)} exercício(s) · ${esc(r.totais.independentes)} indep. · ${esc(r.totais.assistidos)} c/ ajuda · ${esc(r.totais.erros)} erro(s)${arr(r.avisos).length ? ` · ${esc(arr(r.avisos).length)} aviso(s)` : ''} · <span class="av-tag">externa, não verificada</span></div></div>
+        <b>${esc(NOME_MOD[r.dados.modalidade] || r.dados.modalidade)}</b> · ${esc(ESTADO[r.dados.estado])} · ${r.dados.aulas.length === 1 ? 'Aula' : 'Aulas'} ${esc(arr(r.dados.aulas).join(', '))}
+        <div class="muted small">Importada em ${esc(data(r.importadaEm))} · ${esc(arr(r.dados.exercicios).length)} ${r.dados.exercicios.length === 1 ? 'exercício' : 'exercícios'} · ${esc(r.totais.independentes)} sem ajuda · ${esc(r.totais.assistidos)} com ajuda · ${esc(r.totais.erros)} ${r.totais.erros === 1 ? 'erro' : 'erros'}${arr(r.avisos).length ? ` · ${esc(arr(r.avisos).length)} aviso(s)` : ''} · <span class="av-tag">externa, não verificada</span></div></div>
         <div class="row"><button class="btn ghost" data-act="ai-ver" data-id="${esc(r.id)}" aria-label="Ver detalhes da avaliação de ${esc(NOME_MOD[r.dados.modalidade] || r.dados.modalidade)} importada em ${esc(data(r.importadaEm))}">Ver detalhes</button>
         <button class="btn ghost" data-act="ai-excluir" data-id="${esc(r.id)}" aria-label="Excluir a avaliação de ${esc(NOME_MOD[r.dados.modalidade] || r.dados.modalidade)} importada em ${esc(data(r.importadaEm))}">Excluir</button></div></li>`).join('')}</ul>`
       : '<div class="panel" id="ai-vazio"><p><b>Nenhuma avaliação importada ainda.</b></p><p class="muted small">Isso é normal: o estudo no app funciona sem IA. Quando você fizer uma sessão com um prompt da seção Prompts e a IA devolver o JSON, cole-o acima.</p></div>';
+    const painel = raiz.Palacio?.aprendizagemTela;
+    const mapa = m.detalhe && painel ? raiz.Palacio.aprendizagem.mapaExterno([m.detalhe]) : [];
     let detalhe = '';
     if (m.detalhe) detalhe = `<div class="panel" id="ai-detalhe" tabindex="-1" aria-labelledby="ai-detalhe-t"><h3 id="ai-detalhe-t">Detalhes da avaliação</h3>${SELO}
         <p class="muted small">Id da sessão: <code>${esc(m.detalhe.id)}</code> · importada em ${esc(data(m.detalhe.importadaEm))}</p>
         ${arr(m.detalhe.avisos).length ? `<div class="av-avisos"><h4>Avisos guardados na importação</h4>${lista(arr(m.detalhe.avisos).map(esc))}</div>` : ''}
-        ${conteudo(m.detalhe.dados, m.detalhe.totais, m.detalhe.totaisDeclarados, m.titulos)}
+        ${painel ? painel.placar(m.detalhe.totais) : ''}
+        ${mapa.length ? `<h4>Temas sugeridos pelo relato</h4><div class="ap-temas">${mapa.map(h => `<span>${esc(h.nome)}${h.recuperacoes ? ' · recuperação relatada' : ''}</span>`).join('')}</div>` : ''}
+        ${conteudo(m.detalhe.dados, m.detalhe.totais, m.detalhe.totaisDeclarados, m.titulos, !!painel)}
         <div class="row"><button class="btn ghost" data-act="ai-fechar">Fechar detalhes</button></div></div>`;
     let excluir = '';
     if (m.excluindo) excluir = `<div class="panel av-erro" id="ai-excluir-painel" role="alertdialog" aria-labelledby="ai-excluir-t" aria-describedby="ai-excluir-d" tabindex="-1"><h3 id="ai-excluir-t">Excluir esta avaliação?</h3>
@@ -86,6 +95,7 @@
     return `<section class="band hero"><div class="wrap">
       <div class="kicker">Estudar com uma IA (opcional)</div>
       <h1>Avaliações de IA</h1>
+      <p><a href="#progresso" id="av-progresso">Comparar sessões no painel →</a></p>
       <p class="lead">Depois de uma sessão com um prompt, importe aqui a avaliação que a IA devolveu. Ela fica guardada só neste navegador, separada das suas respostas e revisões (não conta como evidência do app), e só ajuda a escolher o foco dos próximos prompts. Atenção: as avaliações importadas ficam incluídas no arquivo de progresso que você exportar.</p>
     </div></section>
     <section class="band"><div class="wrap">

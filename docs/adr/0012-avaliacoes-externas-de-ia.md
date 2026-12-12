@@ -1,6 +1,6 @@
 # 0012 — Avaliações de sessões externas de IA (F3)
 
-**Status:** Proposto em 07/12/2026 · [segunda auditoria local em 11/12/2026](../f3-auditoria-2-antes-e-depois.md). Aguardando decisão de integração.
+**Status:** Aceito em 11/12/2026 · [segunda auditoria local em 11/12/2026](../f3-auditoria-2-antes-e-depois.md). Integrado pelo [PR 4](https://github.com/andrentfs/palacio-ingles/pull/4).
 
 ## Contexto
 A F2 gera prompts para a pessoa usar em uma IA externa (ChatGPT, Claude, Gemini ou outra), por copiar e colar. A F3 fecha o
