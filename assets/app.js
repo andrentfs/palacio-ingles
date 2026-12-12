@@ -448,8 +448,15 @@ function perm(n, seed) {
   if (n > 1 && a.every((v, i) => v === i)) a.push(a.shift());
   return a;
 }
+// O reconhecedor pode escrever “at six” como “at 6:00”. Normalizar antes
+// de remover a pontuação e apenas na comparação de fala.
+const horasFaladas = ['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven'];
+function textoFalado(texto) {
+  return canon(texto.replace(/\bat\s+(0?[1-9]|1[0-2])(?::00)?\b(?![:.,]\d)/gi,
+    (_, hora) => 'at ' + horasFaladas[Number(hora) % 12]));
+}
 function compareWords(target, heard) {
-  const t = canon(target).split(' '), h = canon(heard).split(' ').filter(Boolean);
+  const t = textoFalado(target).split(' '), h = textoFalado(heard).split(' ').filter(Boolean);
   const L = Array.from({ length: t.length + 1 }, () => Array(h.length + 1).fill(0));
   for (let i = t.length - 1; i >= 0; i--) for (let j = h.length - 1; j >= 0; j--) L[i][j] = t[i] === h[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
   const hit = new Set(); let i = 0, j = 0;
@@ -484,12 +491,11 @@ function finishRec() {
   const row = recRow; recRow = null; browserRec = null; paintRecButtons();
   if (row == null) return;
   const [lid, idx] = row.split('-').map(Number); const l = BYID.get(lid); if (!l) return;
-  const h = $(`#heard-${row}`), sc = $(`#score-${row}`);
+  const h = $(`#heard-${row}`);
   if (!recText.trim()) { if (h) h.textContent = 'Não captei nada. Tente de novo, mais perto do microfone.'; return; }
   const r = compareWords(l.exemplos[idx], recText);
   const s = S(lid); s.voz[idx] = Math.max(s.voz[idx] || 0, r.score); save();
-  if (h) h.innerHTML = `Você disse: “${esc(recText)}”<br>${r.html}`;
-  if (sc) sc.textContent = `${r.score}%`;
+  if (h) h.innerHTML = `<span class="score" id="score-${row}">${r.score}%</span> Transcrição: “${esc(recText)}”<br>${r.html}`;
 }
 const ICON = {
   pause: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
