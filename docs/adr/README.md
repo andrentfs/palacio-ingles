@@ -27,7 +27,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0019](0019-replanejamento.md) | Replanejamento e previsão de conclusão | Proposto · implementação local |
 | [0020](0020-avaliacao-estruturada-v2.md) | Avaliações estruturadas de IA v2 | Proposto · futuro |
 | [0021](0021-treino-direcionado.md) | Treinamento direcionado por dificuldades | Proposto · futuro |
-| [0022](0022-correcao-contextual.md) | Correção contextual de frases | Proposto |
+| [0022](0022-correcao-contextual.md) | Correção contextual de frases | Proposto · implementação local |
 | [0023](0023-pwa-instalavel.md) | Instalação como aplicativo web | Proposto |
 | [0024](0024-offline-e-atualizacoes.md) | Uso offline e atualização segura | Proposto |
 | [0025](0025-experiencia-mobile.md) | Navegação no celular | Proposto |

@@ -17,6 +17,14 @@ Depois de concluída, a aula entra na **revisão espaçada** a partir do dia seg
 
 Na seção **Prompts** (`#prompts`) o app gera, a partir do que você já estudou, um prompt para colar em uma IA (ChatGPT, Claude, Gemini ou outra), de forma opcional: seis modalidades, tudo calculado no seu navegador, sem enviar nada. Você lê e decide se copia. Ver o [ADR 0011](docs/adr/0011-gerador-adaptativo-de-prompts.md).
 
+## Corrigir uma frase
+
+Em **Sua frase**, confira o enunciado antes de marcar sua autoavaliação. Nas aulas 1 a 6, o aplicativo procura palavras exigidas na tarefa. Por exemplo, na aula 1 a frase “She sings.” é uma afirmativa gramaticalmente correta e falta usar “doesn’t”. A presença das palavras não comprova que a construção está correta.
+
+Para pedir uma correção opcional, use **Copiar prompt de correção** ou escolha **Abrir no Claude** ou **Abrir no ChatGPT**. Ao confirmar a abertura, a frase e o enunciado seguem no endereço e podem ficar no histórico. Dependendo do serviço e da sessão, a mensagem pode ser enviada automaticamente. Se o preenchimento falhar ou se a frase for sensível, prefira copiar e colar manualmente.
+
+Em **Colar correção da IA**, confira o JSON e escolha **Aplicar correção**. Use o retorno gerado para aquela frase, separado da importação de sessões. Editar a frase invalida o resultado. Em **Progresso**, as dificuldades de produção aparecem separadas das taxas de exercícios. Veja a [ADR 0022](docs/adr/0022-correcao-contextual.md).
+
 ## Montar uma rotina de estudo
 
 Abra **Meu plano** (`#plano`). Para estudar três horas de segunda a sábado, reserve 180 minutos nesses dias e deixe o domingo em zero. Escolha horário, velocidade, objetivo e pausas. Confira a previsão antes de salvar. A adesão é opcional. Com o plano ativo, a agenda abre por padrão e o Palácio continua disponível pela navegação.

@@ -533,14 +533,6 @@ function superPrompt(dia) {
   const lista = ls.map(l => `Aula ${l.id} | Ponto ${l.ponto} (${l.movel}) | ${l.titulo} | https://www.youtube.com/watch?v=${videoId(l)} | Cena: ${l.cena} | Status: ${done(l.id) ? 'Concluído' : 'Pendente'}`).join('\n');
   return `${SUPER_PROMPT}\n\nDia ${dia} — ${envOfDay(dia).nome}\n${lista}`;
 }
-function evalPrompt(l, frase) {
-  return `Você é um professor de inglês nativo corrigindo um aluno brasileiro.
-Aula: ${l.titulo}. Regra: ${regraTxt(l)}.
-Tarefa: ${l.tarefa}
-Frase do aluno: "${frase}"
-Avalie a frase como "correta", "pouco_natural" (compreensível mas pouco natural) ou "incorreta".
-Responda somente com JSON: {"veredito":"correta|pouco_natural|incorreta","explicacao":"1 a 2 frases em português","versao_nativa":"como um nativo diria","dica_palacio":"1 frase ligando o erro ou acerto a esta cena: ${l.cena}"}`;
-}
 function askPrompt(l, q) {
   return `Você é meu tutor de inglês. Estou estudando a aula "${l.titulo}" (vídeo: https://www.youtube.com/watch?v=${videoId(l)}).
 Regra: ${regraTxt(l)}. Exemplos: ${l.exemplos.join(' | ')}. Cena do meu Palácio da Memória: ${l.cena}
@@ -1470,21 +1462,72 @@ function pzWatch(l) {
 }
 
 function stepSentence(l, s) {
-  const v = s.veredito, labels = { correta: 'Correta', pouco_natural: 'Compreensível, mas pouco natural', incorreta: 'Incorreta' };
-  const ai = s.ai ? `<div class="ai"><span class="tag ${esc(s.ai.veredito)}">${esc(labels[s.ai.veredito] || s.ai.veredito)}</span>
-      <div>${esc(s.ai.explicacao)}</div>${s.ai.versao_nativa ? `<div style="margin-top:6px"><b>Como um nativo diria:</b> ${esc(s.ai.versao_nativa)}</div>` : ''}${s.ai.dica_palacio ? `<div class="muted small" style="margin-top:6px">${esc(s.ai.dica_palacio)}</div>` : ''}</div>` : '';
-  return `<div class="panel"><h2>Sua frase</h2>
-    <p><b>${esc(l.tarefa)}</b></p>
-    <textarea id="frase" placeholder="Write your sentence in English…">${esc(s.frase)}</textarea>
-    ${cap.sample
-      ? `<div class="row"><button class="btn" data-act="eval">Avaliar com o Claude</button></div><div id="evalout">${ai}</div>`
-      : `<p class="muted small" style="margin-top:10px">Copie o prompt, cole no Claude ou no ChatGPT e marque abaixo o veredito que recebeu.</p>
-         <div class="row"><button class="btn ghost" data-act="eval-copy">Copiar prompt de correção</button><a class="btn ghost" id="eval-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a></div><p class="muted small">Copie, abra o Claude (ou outra IA) e cole o prompt você mesmo. Nada é enviado automaticamente.</p>
-         <div class="verdict">${Object.entries(labels).map(([k, t]) => `<button data-act="verdict" data-v="${k}" class="${v === k ? 'sel' : ''}">${t}</button>`).join('')}</div>`}
-    ${v === 'incorreta' ? '<div class="fb no">Reescreva usando a versão do nativo como modelo e avalie de novo. Só avança quando dominar.</div>' : ''}
-    ${v === 'correta' || v === 'pouco_natural' ? `<div class="row"><button class="btn honey" data-act="step" data-n="4">Próximo: falar →</button></div>` : ''}
+  const v = s.veredito, labels = P.correcao.rotulos, ai = s.ai;
+  const criterio = (texto, ok) => `<li>${texto} · <b>${ok ? 'Sim' : 'Não'}</b></li>`;
+  const avaliacao = ai ? `<div class="ai"><b>Correção externa · não verificada</b>
+    <span class="tag ${Object.hasOwn(labels,v)?v:''}">${esc(labels[v] || v)}</span>
+    ${typeof ai.cumpriu_tarefa === 'boolean' ? `<ul>${criterio('Cumpriu a tarefa',ai.cumpriu_tarefa)}${criterio('Gramática correta',ai.gramatica_correta)}${criterio('Soa natural',ai.natural)}</ul>` : ''}
+    <p>${esc(ai.explicacao)}</p>
+    ${ai.versao_nativa ? `<p><b>Exemplo em inglês</b><br><span lang="en">${esc(ai.versao_nativa)}</span></p>` : ''}
+    ${ai.dica_palacio ? `<p>${esc(ai.dica_palacio)}</p>` : ''}</div>` : '';
+  return `<div class="panel correcao"><h2>Sua frase</h2>
+    <p><label for="frase"><b>${esc(l.tarefa)}</b></label></p>
+    <textarea id="frase" aria-describedby="frase-aviso" placeholder="Write your sentence in English…">${esc(s.frase)}</textarea>
+    <div id="frase-aviso" role="status">${s.frase && !v ? esc(P.correcao.falta(l.id,s.frase)) : ''}</div>
+    <div class="row">
+      <button class="btn ghost" data-act="eval-copy">Copiar prompt de correção</button>
+      ${cap.sample ? '<button class="btn" data-act="eval">Avaliar com o Claude</button>' :
+      '<button class="btn" data-act="eval-open" data-servico="claude">Abrir no Claude</button><button class="btn" data-act="eval-open" data-servico="chatgpt">Abrir no ChatGPT</button>'}
+    </div>
+    <p class="muted small">A IA é opcional. Para evitar sua frase no histórico de endereços, copie e cole o prompt manualmente.</p>
+    <details id="frase-importar"><summary>Colar correção da IA</summary>
+      <label for="frase-json">Cole a resposta em JSON gerada para esta frase.</label>
+      <textarea id="frase-json" maxlength="12000" spellcheck="false"></textarea>
+      <div class="row"><button class="btn ghost" data-act="eval-paste">Colar da área de transferência</button>
+        <button class="btn honey" data-act="eval-import">Aplicar correção</button></div>
+      <p id="frase-erro" role="alert"></p>
+    </details>
+    <div id="evalout" role="status">${avaliacao}</div>
+    <p class="muted small">Se preferir, confira a tarefa e marque o resultado você mesmo.</p>
+    <div class="verdict">${Object.entries(labels).map(([k,t])=>`<button data-act="verdict" data-v="${k}" aria-pressed="${!ai && k===v}" class="${!ai && v===k?'sel':''}">${t}</button>`).join('')}</div>
+    <div id="frase-proximo">${v==='incorreta' ? '<p>Revise a tarefa e tente novamente.</p>' : ''}
+    ${v ? '<div class="row"><button class="btn ghost" data-act="eval-retry">Tentar de novo sem o modelo</button></div>' : ''}
+    ${v==='correta'||v==='pouco_natural' ? '<div class="row"><button class="btn honey" data-act="step" data-n="4">Próximo: falar →</button></div>' : ''}</div>
   </div>`;
 }
+
+function registrarFrase(l, s, resultado, ai = null) {
+  if (s.veredito === resultado && JSON.stringify(s.ai || null) === JSON.stringify(ai)) return;
+  const motivo = ai?.cumpriu_tarefa === false || P.correcao.falta(l.id,s.frase) ? 'tarefa' :
+    ai?.gramatica_correta === false ? 'gramatica' : resultado === 'pouco_natural' ? 'naturalidade' :
+    resultado === 'incorreta' ? 'rever' : 'ok';
+  s.correcoes ||= [];
+  const registro = { t:agoraIso(), origem:ai?'ia':'manual', motivo };
+  if (s.veredito && s.correcoes.length) s.correcoes[s.correcoes.length-1] = registro;
+  else s.correcoes.push(registro);
+  s.ai = ai;
+  s.veredito = resultado;
+  save();
+  rerenderStep(l);
+}
+function editarFrase(l, valor) {
+  const s = S(l.id);
+  if (valor === s.frase) return;
+  s.frase = valor;
+  s.veredito = '';
+  s.ai = null;
+  $('#evalout').replaceChildren();
+  $('#frase-proximo').replaceChildren();
+  $('#frase-json').value = '';
+  $('#frase-erro').textContent = '';
+  $('#frase-aviso').textContent = valor.trim() ? P.correcao.falta(l.id,valor) : '';
+  $('.steps').outerHTML = stepsBar(l,s,3);
+  document.querySelectorAll('.verdict button').forEach(b=>{
+    b.classList.remove('sel'); b.setAttribute('aria-pressed','false');
+  });
+  save();
+}
+
 function stepSpeak(l, s) {
   const rec = canRecord();
   return `<div class="panel"><h2>Fale em voz alta</h2>
@@ -2111,22 +2154,79 @@ document.addEventListener('click', async ev => {
     if (ST.erros[ref]) { ST.erros[ref]--; if (!ST.erros[ref]) delete ST.erros[ref]; }
     s.primeira++; answered[l.id].ok = true; save(); rerenderStep(l);
   } else if (act === 'redo') { s.fila = null; s.pratica = false; delete answered[l.id]; save(); rerenderStep(l); }
-  else if (act === 'verdict') { s.veredito = b.dataset.v; save(); rerenderStep(l); }
-  else if (act === 'eval-copy') { s.frase = $('#frase').value; save(); if (!s.frase.trim()) return toast('Escreva sua frase primeiro.'); copy(evalPrompt(l, s.frase), b); }   // o prompt vai só para a área de transferência: nada do aluno no endereço da IA
-  else if (act === 'eval') {
-    s.frase = $('#frase').value; save(); if (!s.frase.trim()) return toast('Escreva sua frase primeiro.');
+  else if (act === 'verdict' || act === 'eval' || act.startsWith('eval-')) {
+    const campo = $('#frase');
+    if (!l || !campo || !b.isConnected) return;
+    if (act === 'eval-retry') {
+      campo.value = '';
+      editarFrase(l,'');
+      campo.focus();
+      return;
+    }
+    editarFrase(l,campo.value);
+    const frase = s.frase, epoca = EPOCA;
+    const vigente = () => b.isConnected && epoca===EPOCA && s===ST.aulas[l.id] && s.frase===frase && campo.value===frase;
+    if (!frase.trim()) { $('#frase-aviso').textContent='Escreva sua frase primeiro.'; campo.focus(); return; }
+    const prompt = P.correcao.prompt(l,regraTxt(l),frase);
+    if (act === 'eval-copy') return copy(prompt,b);
+    if (act === 'eval-open') {
+      const servico = b.dataset.servico;
+      const nome = servico==='claude'?'Claude':'ChatGPT';
+      if (!confirm(`Abrir o ${nome} com a sua frase e a tarefa? O prompt vai no endereço, pode ficar no histórico do navegador e pode ser enviado automaticamente pelo site. Para evitar isso, cancele e use “Copiar prompt de correção”.`)) return;
+      const url = P.correcao.endereco(servico,prompt);
+      if (!url) return toast('O link ficaria longo demais. Use “Copiar prompt de correção”.');
+      window.open(url,'_blank','noopener,noreferrer');
+      return;
+    }
+    if (act === 'verdict') {
+      const falta = P.correcao.falta(l.id,frase);
+      if (falta && b.dataset.v!=='incorreta') {
+        $('#frase-aviso').textContent = falta;
+        campo.focus();
+        return;
+      }
+      return registrarFrase(l,s,b.dataset.v);
+    }
+    if (act === 'eval-paste') {
+      const caixa = $('#frase-json'), antes = caixa.value;
+      try {
+        const texto = await navigator.clipboard.readText();
+        if (!vigente() || caixa.value !== antes) return;
+        if (texto.length>12000) throw Error();
+        caixa.value = texto;
+        $('#frase-erro').textContent = '';
+      } catch {
+        if (!vigente()) return;
+        $('#frase-erro').textContent = 'Cole apenas o JSON manualmente no campo acima.';
+      }
+      caixa.focus();
+      return;
+    }
+    if (act === 'eval-import') {
+      let ai;
+      try { ai = P.correcao.ler($('#frase-json').value,l.id,frase); }
+      catch (erro) { $('#frase-erro').textContent=erro.message; return; }
+      return registrarFrase(l,s,ai.veredito,ai);
+    }
     b.disabled = true; b.textContent = 'Avaliando…';
     try {
-      let r; try { r = await cap.sample.json(evalPrompt(l, s.frase), { modelTier: 'quick' }); }
-      catch (e) { if (e && (e.code === 'not_granted' || e.code === 'rate_limited')) throw e; const t = await cap.sample(evalPrompt(l, s.frase), { modelTier: 'quick' }); r = JSON.parse(t.text.slice(t.text.indexOf('{'), t.text.lastIndexOf('}') + 1)); }
-      const vv = ['correta', 'pouco_natural', 'incorreta'].includes(r.veredito) ? r.veredito : 'incorreta';
-      s.ai = { veredito: vv, explicacao: String(r.explicacao || ''), versao_nativa: String(r.versao_nativa || ''), dica_palacio: String(r.dica_palacio || '') };
-      s.veredito = vv; save(); rerenderStep(l);
+      let r;
+      try { r = await cap.sample.json(prompt, { modelTier:'quick' }); }
+      catch (e) {
+        if (!vigente() || ['not_granted','rate_limited'].includes(e?.code)) throw e;
+        r = await cap.sample(prompt,{ modelTier:'quick' });
+      }
+      if (!vigente()) return;
+      const ai = P.correcao.ler(r,l.id,frase);
+      registrarFrase(l,s,ai.veredito,ai);
     } catch (e) {
-      b.disabled = false; b.textContent = 'Avaliar com o Claude';
-      if (e && e.code === 'not_granted') { cap.sample = null; render(); toast('Sem permissão para usar o Claude aqui. Use o prompt copiado.'); }
-      else toast(e && e.code === 'rate_limited' ? 'Muitas avaliações seguidas. Espere um pouco.' : 'Não consegui avaliar agora. Tente de novo.');
+      if (!vigente()) return;
+      if (e?.code==='not_granted') { cap.sample=null; render(); }
+      toast('Não consegui confirmar a correção. Tente novamente ou use a avaliação manual.');
+    } finally {
+      b.disabled=false; b.textContent='Avaliar com o Claude';
     }
+
   } else if (act === 'ask-copy') { const q = $('#ask').value.trim(); if (!q) return toast('Escreva sua dúvida primeiro.'); copy(askPrompt(l, q), b); }
   else if (act === 'ask') {
     const q = $('#ask').value.trim(); if (!q) return toast('Escreva sua dúvida primeiro.');
@@ -2169,7 +2269,7 @@ function growAll() { document.querySelectorAll('textarea.grow').forEach(growBox)
 new MutationObserver(() => growAll()).observe(document.getElementById('app'), { childList: true, subtree: true });
 addEventListener('resize', growAll);
 document.addEventListener('input', ev => { if (ev.target.classList && ev.target.classList.contains('grow')) growBox(ev.target); });
-document.addEventListener('input', ev => { if (ev.target.id === 'frase') { const l = currentLesson(); if (l) { S(l.id).frase = ev.target.value; save(); } } });
+document.addEventListener('input', ev => { if (ev.target.id === 'frase') { const l = currentLesson(); if (l) editarFrase(l,ev.target.value); } });
 document.addEventListener('keydown', ev => {
   if (ev.key !== 'Enter' || ev.shiftKey || ev.target.id !== 'ans') return;
   ev.preventDefault(); const btn = $('[data-act=check]') || $('[data-act=rv-check]'); if (btn) btn.click();

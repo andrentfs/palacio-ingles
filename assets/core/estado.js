@@ -209,6 +209,8 @@
     tipo('apostasId', x => OBJ(x) && Object.values(x).every(v => typeof v === 'string'));
     tipo('reveladas', x => Array.isArray(x) && x.every(i => INT(Number(i))));
     tipo('reveladasId', x => Array.isArray(x) && x.every(i => typeof i === 'string'));
+    tipo('correcoes', x => Array.isArray(x) && x.every(r => OBJ(r) && ISO(r.t) &&
+      ['manual','ia'].includes(r.origem) && ['tarefa','gramatica','naturalidade','rever','ok'].includes(r.motivo)));
     tipo('ai', x => x === null || OBJ(x));
     return p;
   }

@@ -1,6 +1,6 @@
 # 0022 — Correção contextual de frases
 
-**Status** — Proposto em 12/12/2026.
+**Status** — Proposto em 12/12/2026 e implementado na branch local.
 
 ## Contexto
 
@@ -8,7 +8,7 @@ Uma afirmativa gramaticalmente correta não satisfaz um pedido de negativa. A et
 
 ## Decisão
 
-Manter autoavaliação e cópia manual. Conferir localmente a presença de estruturas explicitamente exigidas em tarefas catalogadas. Na primeira aula exigir he ou she e a contração doesn’t. Aceitar apóstrofo reto ou tipográfico. Ausência bloqueia o avanço e produz uma orientação específica. Presença não prova que a frase está correta. Preservar conclusões e vereditos antigos até que o aluno edite a frase.
+Manter autoavaliação e cópia manual. Conferir localmente a presença de estruturas explicitamente exigidas em tarefas catalogadas. Na primeira aula exigir he ou she e a contração doesn’t. Nas aulas 2 a 6 verificar os pronomes, artigos, preposições ou conectivos indicados pelo enunciado. As demais usam o enunciado completo no prompt e a conferência do aluno. Aceitar apóstrofo reto ou tipográfico. Ausência bloqueia o avanço e produz uma orientação específica. Presença não prova que a frase está correta. Preservar conclusões e vereditos antigos até que o aluno edite a frase.
 
 Gerar no navegador um prompt que identifica aula e frase, pede análise de tarefa, gramática e naturalidade, uma explicação em português, um exemplo e uma dica da cena. Tratar a frase como dado. Para abrir com Claude ou ChatGPT, oferecer compartilhamento opcional com confirmação por clique. Explicar que o texto irá no endereço, poderá ficar no histórico e poderá ser enviado automaticamente. Montar o endereço somente depois da confirmação. A cópia e o gerador da ADR 0011 continuam sem dados na URL. Se o link for longo ou o provedor ignorar o preenchimento, manter a cópia manual.
 

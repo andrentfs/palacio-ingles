@@ -474,3 +474,10 @@ textarea.wide.grow{display:block;resize:none;overflow:hidden;line-height:1.45;fo
 .vtaxa button{font:inherit;color:var(--teal);background:none;border:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 .vtaxa :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 .vwrap:fullscreen:has(.vpt[hidden]),.vwrap:fullscreen:not(:has(.vpt)){--controles:172px}
+
+.correcao .ai{white-space:normal;overflow-wrap:anywhere}
+.correcao .ai .tag{margin:0 8px}
+.correcao details{margin-block:16px;border-block:1px solid var(--line);padding-block:12px}
+.correcao summary{cursor:pointer;font-weight:750;color:var(--teal)}
+.correcao label{display:block;margin-block:10px}
+#frase-aviso:not(:empty),#frase-erro:not(:empty){padding:10px 12px;background:var(--bg2);border-radius:10px;margin-block:8px}
