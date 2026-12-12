@@ -6,7 +6,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 
 | Nº | Decisão | Status |
 | --- | --- | --- |
-| [0001](0001-restricoes-arquiteturais.md) | Restrições arquiteturais definitivas | Aceito |
+| [0001](0001-restricoes-arquiteturais.md) | Restrições arquiteturais definitivas | Parcialmente substituído pelo 0027 |
 | [0002](0002-dois-fluxos-independentes.md) | Fluxo principal sem IA; fluxo com IA opcional | Aceito |
 | [0003](0003-evidencias-e-persistencia.md) | Evidências só acrescentadas; persistência isolada | Aceito |
 | [0004](0004-ids-permanentes-das-questoes.md) | IDs permanentes, versão e hash das questões | Aceito |
@@ -27,6 +27,12 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0019](0019-replanejamento.md) | Replanejamento e previsão de conclusão | Proposto · implementação local |
 | [0020](0020-avaliacao-estruturada-v2.md) | Avaliações estruturadas de IA v2 | Proposto · futuro |
 | [0021](0021-treino-direcionado.md) | Treinamento direcionado por dificuldades | Proposto · futuro |
+| [0022](0022-correcao-contextual.md) | Correção contextual de frases | Proposto |
+| [0023](0023-pwa-instalavel.md) | Instalação como aplicativo web | Proposto |
+| [0024](0024-offline-e-atualizacoes.md) | Uso offline e atualização segura | Proposto |
+| [0025](0025-experiencia-mobile.md) | Navegação no celular | Proposto |
+| [0026](0026-lembretes-de-estudo.md) | Lembretes de estudo e revisão | Proposto |
+| [0027](0027-sincronizacao-workers-d1.md) | Sincronização opcional entre dispositivos com Cloudflare Workers e D1 | Aceito · implementação pendente |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);
