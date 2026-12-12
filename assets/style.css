@@ -428,3 +428,38 @@ textarea.wide.grow{display:block;resize:none;overflow:hidden;line-height:1.45;fo
 .ap-curso progress::-webkit-progress-value{background:#f2a93b}
 .ap-curso progress::-moz-progress-bar{background:#f2a93b}
 .ap .pfield select{width:100%;text-overflow:ellipsis}
+
+/* Agenda e preferências */
+.pl{width:calc(100% - max(8vw,28px));padding-block:28px 64px}
+.pl h1{font-size:clamp(1.85rem,4vw,2.65rem);margin:0}
+.pl h2{margin:0 0 12px}
+.pl .panel{margin:18px 0;padding:clamp(16px,3vw,26px)}
+.pl-top,.pl #pl-hoje{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.pl-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(260px,1fr);gap:22px}
+.pl-campos,.pl-dias,.pl-semana{display:grid;gap:12px;margin:18px 0;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.pl-dias,.pl-semana{grid-template-columns:repeat(7,minmax(0,1fr))}
+.pl-semana{margin-bottom:0}
+.pl-semana button{background:var(--card);color:var(--ink);border:1px solid var(--line);display:grid;gap:3px;justify-items:center;padding:10px 1px;border-radius:14px;font:inherit;cursor:pointer}
+.pl-semana button[aria-pressed=true]{background:var(--teal-bg);border:2px solid var(--teal);color:var(--teal)}
+.pl label,.pl output{display:block;font-weight:750;min-width:0}
+.pl input:not([type=checkbox]),.pl select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;width:100%;min-height:44px;padding:8px;margin-top:5px}
+.pl #pl-hoje{justify-content:start;margin-top:15px}
+.pl #pl-hoje input{width:85px}
+.pl output,.pl .pl-hoje{background:var(--teal-bg);border-radius:18px}
+.pl output{padding:15px}
+.pl progress{width:100%;accent-color:var(--teal)}
+.pl small,.pl-agenda time{color:var(--muted);font-variant-numeric:tabular-nums;display:block}
+.pl-agenda{list-style:none}
+.pl-agenda li{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:baseline;padding:13px 0}
+.pl-agenda li+li{border-top:1px solid var(--line)}
+.pl-agenda a{color:var(--ink);text-decoration:none}
+.pl-agenda a:hover{text-decoration:underline}
+.pl-pausa,.pl aside strong{color:var(--teal)}
+.pl aside strong{font-size:1.35rem}
+.pl summary{cursor:pointer;font-weight:750}
+@media(max-width:760px){
+  .pl-grid{display:block}
+  .pl-dias{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pl-semana{gap:4px;font-size:.9rem}
+  .pl-agenda li{grid-template-columns:55px 1fr}
+}

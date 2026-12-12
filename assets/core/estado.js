@@ -18,6 +18,7 @@
   const VERSAO = 2;
   // avaliações externas (F3, ADR 0012): carregadas só quando precisam validar a coleção
   const avaliacoes = () => (typeof module === 'object' && module.exports) ? require('./avaliacoes.js') : raiz.Palacio.avaliacoes;
+  const planoValido = p => (typeof module === 'object' && module.exports ? require('./plano.js') : raiz.Palacio.plano).valido(p);
   const clonar = o => JSON.parse(JSON.stringify(o));
 
   function vazio() {
@@ -159,6 +160,7 @@
   function validar(e) {
     const p = [];
     if (!e || typeof e !== 'object') return ['não é um objeto'];
+    if ('plano' in e && !planoValido(e.plano)) p.push('plano inválido');
     if (e.v !== VERSAO) p.push(`versão ${e.v}, esperada ${VERSAO}`);
     if (!e.aulas || typeof e.aulas !== 'object' || Array.isArray(e.aulas)) p.push('aulas ausente');
     if (!Array.isArray(e.eventos)) p.push('eventos não é lista');
@@ -332,6 +334,7 @@
   function validarCompleto(e) {
     const p = [];
     if (!OBJ(e)) return ['o progresso não é um objeto'];
+    if ('plano' in e && !planoValido(e.plano)) p.push('plano inválido');
     if (e.v !== VERSAO) p.push(`versão ${e.v}`);
     if (!OBJ(e.aulas)) p.push('aulas ausente'); else for (const [k, a] of Object.entries(e.aulas)) {
       if (!idValido(k)) p.push(`aulas.${k}: número de aula inválido`);
@@ -370,6 +373,10 @@
         Object.defineProperty(caixa, k, { value: valor, enumerable: true, writable: true, configurable: true });
       }
     };
+    if ('plano' in e && !planoValido(e.plano)) {
+      guardar('plano', null, e.plano, 'rotina ou tempos inválidos');
+      delete e.plano;
+    }
     for (const [k, a] of Object.entries(e.aulas)) {
       const x = idValido(k) ? problemasAula(a) : ['número de aula inválido'];
       if (x.length) { guardar('aulas', k, a, x.join(', ')); delete e.aulas[k]; }

@@ -1,7 +1,7 @@
 # Palácio do Inglês
 
 Site estático e interativo para aprender inglês com vídeos do YouTube e o **Método de Loci** (Palácio da Memória).
-São 5 aulas por dia (264 aulas em 53 dias), e cada uma fica ancorada em um ponto fixo do cômodo:
+O percurso original organiza 264 aulas em 53 dias de até cinco aulas. Com **Meu plano**, você define o ritmo. Cada aula fica ancorada em um ponto fixo do cômodo.
 
 | Ponto | Móvel | O que ancora |
 |---|---|---|
@@ -16,6 +16,14 @@ Cada aula tem 4 etapas: **Assistir** (vídeo + cena do palácio) → **Praticar*
 Depois de concluída, a aula entra na **revisão espaçada** a partir do dia seguinte. Na tela Revisão, a seção **Revisar hoje** mostra as aulas que venceram: para cada uma, até 3 perguntas sem ver a regra antes, e a nota vai para o algoritmo [FSRS](https://github.com/open-spaced-repetition/ts-fsrs), que marca a próxima data. Tudo roda no navegador, sem IA e sem servidor.
 
 Na seção **Prompts** (`#prompts`) o app gera, a partir do que você já estudou, um prompt para colar em uma IA (ChatGPT, Claude, Gemini ou outra), de forma opcional: seis modalidades, tudo calculado no seu navegador, sem enviar nada. Você lê e decide se copia. Ver o [ADR 0011](docs/adr/0011-gerador-adaptativo-de-prompts.md).
+
+## Montar uma rotina de estudo
+
+Abra **Meu plano** (`#plano`). Para estudar três horas de segunda a sábado, reserve 180 minutos nesses dias e deixe o domingo em zero. Escolha horário, velocidade, objetivo e pausas. Confira a previsão antes de salvar. A adesão é opcional. Com o plano ativo, a agenda abre por padrão e o Palácio continua disponível pela navegação.
+
+**Continuar meus estudos** leva à próxima atividade. Se hoje só houver meia hora, preencha **Só hoje** com 30 e escolha **Replanejar**. A semana continua igual. A agenda leva em conta as revisões disponíveis, o reforço sugerido, as aulas pendentes e as etapas já feitas. Confira os próximos seis dias e use **Simular outros ritmos** para comparar datas sem salvar mudanças.
+
+As durações e o tempo ativo são estimativas. O plano usa a reprodução em aba visível e a interação recente. Aulas fora do navegador não são cronometradas. A rotina e as medições ficam no backup do progresso. **Editar rotina → Desativar plano** remove esses dados e preserva as aulas e revisões. As [ADRs 0015 a 0019](docs/adr/README.md) detalham as regras.
 
 ## Acompanhar a aprendizagem
 
