@@ -1011,7 +1011,7 @@ function roomSVG(dia) {
 function renderMeta() {
   const d = currentDay(), env = envOfDay(d), feitas = dayLessons(d).filter(l => done(l.id)).length;
   $('#meta').innerHTML = `<span>Dia <b>${d}</b> de ${DAYS} · ${esc(env.nome)}</span><span>Hoje: <b>${feitas}/${dayLessons(d).length}</b></span><span>Total: <b>${doneCount()}/${DATA.total}</b></span><span>Sequência: <b>${streak()}</b> ${streak() === 1 ? 'dia' : 'dias'}</span>`;
-  const h = location.hash.replace('#', '') || 'palacio';
+  const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
   const secao = h.startsWith('dia-') ? 'palacio' : h === 'revisar' ? 'revisao' : h;
   document.querySelectorAll('[data-nav]').forEach(a => {
     const ativa = a.dataset.nav === secao;
@@ -1019,8 +1019,22 @@ function renderMeta() {
     if (ativa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 }
+function contextoPlano(p, agora) {
+  const A = P.plano, chave = A.data(agora);
+  const m = P.aprendizagem.analisar(ST,DATA,agora,30);
+  const aberto = m.habilidades.find(h=>h.abertas)?.retomar;
+  const alvo = aberto || m.aulas.find(a=>a.ia.erros)?.id;
+  const sinais = { revisoes:m.resumo.disponiveis, parcial:ST.revisaoAtual ? A.dia(p,chave).revisao : 0, alvo, externo:!aberto, concluidas:m.concluidas };
+  const calcular = (plano,sim) => A.montar(plano,LESSONS,ST.aulas,P.duracoes.segundos,agora,sinais,sim);
+  return { sinais, calcular };
+}
 function checkinsHTML() {
   const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+  if (ST.plano) {
+    const { calcular } = contextoPlano(ST.plano, now);
+    const hoje = calcular(ST.plano).semana[0];
+    return P.planoTela.resumoDia(hoje, mins);
+  }
   let idx = DATA.checkins.findIndex(c => { const [h, m] = c.hora.split(':').map(Number); return h * 60 + m > mins; });
   idx = idx === -1 ? DATA.checkins.length - 1 : Math.max(0, idx - 1);
   return `<div class="checkins" aria-label="Check-ins do dia">${DATA.checkins.map((c, i) => `<div class="ck${i === idx ? ' now' : ''}"><b>${esc(c.hora)}</b>${esc(c.acao)}</div>`).join('')}</div>`;
@@ -1280,6 +1294,73 @@ function askHTML(l) {
     <div class="row">${cap.sample ? `<button class="btn" data-act="ask">Perguntar ao Claude</button>` : `<button class="btn ghost" data-act="ask-copy">Copiar pergunta</button><a class="btn ghost" id="ask-open" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a>`}</div><p class="muted small">Copie, abra o Claude (ou outra IA) e cole a pergunta você mesmo. Nada é enviado automaticamente.</p>
     <div class="ai" id="ask-out" hidden></div></div>`;
 }
+const taxaTexto = n => n.toLocaleString('pt-BR') + '×';
+function controleVelocidade() {
+  const plano = ST.plano?.config.velocidade;
+  const taxas = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+  return `<div class="vtaxa">
+    <label for="vtaxa">Velocidade</label>
+    <select id="vtaxa" aria-describedby="vtaxa-info" disabled>
+      ${taxas.map(n => `<option value="${n}" ${n === (plano || 1) ? 'selected' : ''}>${taxaTexto(n)}</option>`).join('')}
+    </select>
+    <span id="vtaxa-info" class="small" role="status">${plano ? 'Seu plano prevê ' + taxaTexto(plano) + '.' : ''}</span>
+    <button type="button" id="vtaxa-voltar" hidden></button>
+  </div>`;
+}
+
+// O player pode recusar uma taxa ou mudá-la por conta própria.
+function vincularVelocidade(seletor, plano) {
+  const info = $('#vtaxa-info'), voltar = $('#vtaxa-voltar');
+  let yt, atual = Number(seletor.value), espera;
+  function mostrar(taxa, recusada = false) {
+    if (!seletor.isConnected || !Number.isFinite(taxa) || taxa <= 0) return;
+    atual = taxa;
+    if (![...seletor.options].some(o => Number(o.value) === taxa)) {
+      seletor.add(new Option(taxaTexto(taxa), String(taxa)));
+    }
+    seletor.value = String(taxa);
+    const diferente = plano && taxa !== plano;
+    const planejada = plano && [...seletor.options].find(o => Number(o.value) === plano);
+    voltar.hidden = !diferente || planejada.disabled;
+    if (diferente) voltar.textContent = 'Voltar a ' + taxaTexto(plano);
+    const aviso = diferente ? 'Seu plano prevê ' + taxaTexto(plano) + '. O tempo de estudo pode mudar.' :
+      plano ? 'Seu plano prevê ' + taxaTexto(plano) + '.' : '';
+    info.textContent = (recusada ? 'Velocidade indisponível neste vídeo. ' : '') + aviso;
+  }
+  function aplicar(taxa) {
+    clearTimeout(espera);
+    yt.setPlaybackRate(taxa);
+    // Se a solicitação for ignorada, o YouTube pode não emitir o evento de mudança.
+    espera = setTimeout(() => {
+      if (!seletor.isConnected) return;
+      const real = yt.getPlaybackRate();
+      if (real !== taxa) mostrar(real, true);
+    }, 1200);
+  }
+  seletor.onchange = () => {
+    const taxa = Number(seletor.value);
+    if (plano && taxa !== plano && !confirm(`Seu plano prevê assistir a ${taxaTexto(plano)}. Mudar para ${taxaTexto(taxa)} pode alterar seu cronograma. Usar essa velocidade só neste vídeo?`)) {
+      seletor.value = String(atual);
+      return;
+    }
+    aplicar(taxa);
+  };
+  voltar.onclick = () => { aplicar(plano); seletor.focus(); };
+  return {
+    pronto(alvo) {
+      if (!seletor.isConnected) return;
+      yt = alvo;
+      const taxas = yt.getAvailablePlaybackRates?.() || [];
+      for (const o of seletor.options) o.disabled = taxas.length > 0 && !taxas.includes(Number(o.value));
+      seletor.disabled = false;
+      if (plano && !seletor.selectedOptions[0].disabled) aplicar(plano);
+      else mostrar(yt.getPlaybackRate(), !!plano);
+    },
+    mudou(taxa) { mostrar(taxa); }
+  };
+}
+
+
 function stepWatch(l, s) {
   const url = `https://www.youtube.com/watch?v=${videoId(l)}`;
   const vbox = inArtifact
@@ -1296,6 +1377,7 @@ function stepWatch(l, s) {
           ${l.video.legenda ? `<button class="icon cc ${ccOn() ? 'on' : ''}" data-act="cc" aria-pressed="${ccOn()}" aria-label="Legenda em inglês" title="Legenda em inglês no vídeo">CC</button>` : ''}
           ${l.video.traducao ? `<button class="icon cc pt ${ptOn() ? 'on' : ''}" data-act="pt" aria-pressed="${ptOn()}" aria-label="Tradução em português" title="Tradução em português embaixo do vídeo">${FLAG_BR}PT</button>` : ''}
           <button class="icon" data-act="vfull" aria-label="Tela cheia" title="Tela cheia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        ${controleVelocidade()}
         ${(l.paradas || []).length ? '<div class="parada" id="parada" hidden></div>' : ''}
       </div>`;
   return `${vbox}
@@ -1753,6 +1835,7 @@ async function finalizarCartao() {
     RV().aplicarRevisao(ST, sx, nota, saida, ag.descricao, agora.toISOString(), antes);
     const resultado = { aula: sx.aula, nota, dueAt: saida.cartao.dueAt, resultados: RV().resultados(sx), questoes: sx.questoes };
     ST.revisaoAtual = null; REV.fb = null;
+    if (ST.plano) ST.plano.hoje.revisao=0;
     // o resultado só aparece depois de a revisão estar gravada (transação confirmada)
     if (await save()) { REV.resultado = resultado; REV.feitas++; }
     else REV.naoSalvo = resultado;
@@ -1859,7 +1942,11 @@ function playGuarded() {
 function guardTick() {
   if (!guard || performance.now() < guard.until) return;
   const g = guard; guard = null;
-  if (g.first && player) { player.seekTo(0, true); try { player.unMute(); } catch (e) { /* ok */ } }
+  if (g.first && player) {
+    const l = currentLesson(), a = l && ST.aulas[l.id];
+    player.seekTo(ST.plano ? P.plano.retomar(a, player.getDuration()) : 0, true);
+    try { player.unMute(); } catch (e) { /* ok */ }
+  }
   vcover(player ? player.getPlayerState() : 1);
 }
 function vcover(state) {
@@ -1880,20 +1967,28 @@ function mountPlayer(l) {
     return;
   }
   const s = S(l.id);
+  const velocidade = vincularVelocidade($('#vtaxa'), ST.plano?.config.velocidade);
   player = new YT.Player('yt', {
     videoId: videoId(l), playerVars: { rel: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, cc_load_policy: l.video.legenda ? 0 : 1, cc_lang_pref: 'en', hl: 'pt-BR', playsinline: 1 },
     events: {
-      onError: () => { const box = $('.video'); if (box) box.outerHTML = `<div class="vlink"><h3>${esc(l.video.nome)}</h3><p>Este vídeo não pôde ser carregado agora. Recarregue a página para tentar de novo.</p></div>`; },
-      onReady: () => { if (l.video.legenda) ytCaptionsOff(); },
+      onError: () => { const box = $('.video'); if (box) box.outerHTML = `<div class="vlink"><h3>${esc(l.video.nome)}</h3><p>Este vídeo não pôde ser carregado agora. <a href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId(l))}" target="_blank" rel="noopener noreferrer">Tentar no YouTube ↗</a></p></div>`; },
+      onReady: e => {
+        if (l.video.legenda) ytCaptionsOff();
+        velocidade.pronto(e.target);
+      },
+      onPlaybackRateChange: e => velocidade.mudou(e.data),
       onStateChange: e => { if (e.data === 1 && l.video.legenda) ytCaptionsOff(); vcover(e.data); }
     }
   });
   pzWatch(l);
+  let ultimoTempo = null;
   const seen = (s.seen || '').padEnd(100, '0').split('');
   tick = setInterval(() => {
-    if (!player || typeof player.getPlayerState !== 'function' || player.getPlayerState() !== 1) return;
+    if (!player || player.getPlayerState?.() !== 1 || guard) { ultimoTempo = null; return; }
     const dur = player.getDuration(), t = player.getCurrentTime(); if (!dur) return;
-    seen[Math.min(99, Math.floor(t / dur * 100))] = '1';
+    const pctAnterior = s.pct || 0;
+    P.plano.marcarTrecho(seen, dur, ultimoTempo, t, player.getPlaybackRate?.() || 1);
+    ultimoTempo = t;
     s.seen = seen.join(''); s.pct = seen.filter(x => x === '1').length;
     const bar = $('#pct'), txt = $('#pcttxt'); if (bar) bar.style.width = s.pct + '%'; if (txt) txt.textContent = s.pct + '% assistido';
     if (s.pct >= 80 && !s.viu) {
@@ -1903,7 +1998,7 @@ function mountPlayer(l) {
       const s2 = $('[data-act=step][data-n="2"]'); if (s2) s2.disabled = false;
       return;
     }
-    if (s.pct % 5 === 0) save();
+    if (Math.floor(s.pct / 5) > Math.floor(pctAnterior / 5)) save();
   }, 1000);
 }
 function currentLesson() { const m = location.hash.match(/^#aula-(\d+)$/); return m ? BYID.get(+m[1]) : null; }
@@ -2044,6 +2139,7 @@ document.addEventListener('click', async ev => {
     s.status = 'concluido'; s.data = today(); P.estado.marcarParaRevisao(ST, l.id, s.data);
     // anuncia a conclusão só depois de gravada
     if (!(await save())) { rerenderStep(l); return toast('A aula foi marcada nesta aba, mas não consegui salvar. Veja o aviso no topo.'); }
+    if (ST.plano) { toast('Aula concluída! Plano atualizado.'); location.hash='plano'; return; }
     const nx = nextLesson();
     if (!nx) { toast('Curso completo! As 264 aulas estão no palácio.'); location.hash = 'revisao'; return; }
     const diaOk = dayLessons(l.dia).every(x => done(x.id));
@@ -2133,27 +2229,146 @@ function renderProgresso() {
   };
 }
 
+/* Plano opcional. As simulações usam cópias e nunca alteram a fila de revisão. */
+function renderPlano(editar = false, indice = 0) {
+  const A = P.plano, T = P.planoTela, agora = new Date(), chave = A.data(agora);
+  const p = ST.plano || { v:1, config:A.padrao(), hoje:A.novoDia(chave), tempos:{} };
+  const { sinais, calcular } = contextoPlano(p,agora);
+  const raiz = document.createElement('section');
+  raiz.className = 'wrap pl';
+  app.replaceChildren(raiz);
+  const epoca = EPOCA;
+  async function guardar(novo) {
+    if (epoca!==EPOCA || chave!==today() || GRAVAR_BLOQUEADO) {
+      render(); toast('O dia ou o progresso mudou. Confira o plano novamente.'); return;
+    }
+    if (novo) ST.plano = novo;
+    else delete ST.plano;
+    if (!await save()) return toast('Não consegui salvar o plano. Veja o aviso no topo.');
+    if (raiz.isConnected) { renderPlano(); renderMeta(); }
+  }
+  if (editar || !ST.plano) {
+    raiz.innerHTML = '<h1>Meu plano de estudos</h1>'+T.formulario(p.config,!!ST.plano);
+    const form = $('#pl-form');
+    function previa() {
+      const novo = { ...p, config:T.ler(form), hoje:{...A.dia(p,chave),meta:null} };
+      const saida = $('#pl-previa');
+      if (!A.valido(novo)) {
+        saida.textContent='Informe o horário e reserve de 1 a 720 minutos em pelo menos um dia.';
+        return null;
+      }
+      const r=calcular(novo);
+      saida.textContent = T.dur(novo.config.dias.reduce((a,b)=>a+b,0))+' por semana · '+
+        (r.carga?'Conclusão estimada em '+T.data(r.fim):'Curso concluído');
+      return novo;
+    }
+    function aplicar() {
+      const base = form.elements.base;
+      if (!base.value || !base.reportValidity()) return;
+      const campos = Array.from(form.querySelectorAll('[name^=dia]'));
+      const todos = campos.every(x=>!+x.value);
+      campos.forEach(x=>{ if (+x.value || todos) x.value=base.value; });
+      previa();
+    }
+    $('#pl-aplicar').onclick = aplicar;
+    form.elements.base.onchange = aplicar;
+    form.oninput = previa;
+    form.onsubmit = e=>{ e.preventDefault(); const novo=previa(); if (novo) guardar(novo); };
+    if (ST.plano) {
+      $('#pl-cancelar').onclick = ()=>renderPlano();
+      $('#pl-desativar').onclick = ()=>{
+        if (confirm('Remover a rotina e seus tempos medidos? As aulas e revisões serão mantidas.')) guardar(null);
+      };
+    }
+    previa();
+    return;
+  }
+  const r=calcular(p);
+  const sim=[30,60,120,180,240].map(n=>[n,calcular(p,n).fim]);
+  raiz.innerHTML=T.html(p,r,sinais,BYID,esc,indice,sim);
+  $('#pl-editar').onclick=()=>renderPlano(true);
+  if (!indice) $('#pl-hoje').onsubmit=e=>{
+    e.preventDefault();
+    guardar({...p, hoje:{...A.dia(p,chave),meta:+e.target.elements.meta.value}});
+  };
+  raiz.onclick=e=>{
+    const b=e.target.closest('button,a');
+    if (!b) return;
+    const d=b.dataset;
+    if (d.plDia!=null) {
+      renderPlano(false,+d.plDia);
+      $('[data-pl-dia="'+d.plDia+'"]').focus({preventScroll:true});
+    }
+    const x = r.semana[0].itens[+d.plIr || 0];
+    if (d.plFinal && x.tipo===d.plFinal) {
+      const hoje={...A.dia(p,chave)};
+      const k=x.tipo==='pausa'?'intervalos':x.tipo;
+      hoje[k]+=60*x.min;
+      if (k!=='intervalos') hoje.ativo+=60*x.min;
+      guardar({...p,hoje});
+    }
+    if (d.plIr==null || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (x.tipo==='conversa') {
+      PR.config={...PR.config,modalidade:'conversacao',foco:'auto',duracao:x.min>=15?15:x.min>=10?10:5};
+      PR.texto=PR.gerada=null; PR.aviso='';
+    } else if (x.id) {
+      const l=BYID.get(x.id);
+      reforcoPlano=x.tipo==='reforco' ? {id:x.id,epoca:EPOCA} : null;
+      curStep[x.id]=reforcoPlano?1:firstOpenStep(l);
+    }
+  };
+}
+
+// Só conta a reprodução ou interação recente. Relógio monotônico evita somar suspensão do aparelho.
+let reforcoPlano=null;
+let ultimaAcao=performance.now(), ultimaMedicao=ultimaAcao;
+for (const evento of ['pointerdown','keydown','input','scroll','hashchange','focus']) {
+  window.addEventListener(evento,()=>{ ultimaAcao=performance.now(); },{passive:true});
+}
+setInterval(()=>{
+  const agora=performance.now(), segundos=Math.floor((agora-ultimaMedicao)/1000);
+  if (!segundos) return;
+  ultimaMedicao+=segundos*1000;
+  if (!ST.plano || GRAVAR_BLOQUEADO || document.hidden || segundos>5) return;
+  const l=currentLesson(), etapa=l && curStep[l.id];
+  if (!etapa && (location.hash!=='#revisar' || !ST.revisaoAtual)) return;
+  if (etapa===1 ? (!$('#yt') || player?.getPlayerState?.()!==1 || guard) : agora-ultimaAcao>90000) return;
+  const chave=today(), d=ST.plano.hoje;
+  if (d.data!==chave) ST.plano.hoje=P.plano.novoDia(chave);
+  const antes=ST.plano.hoje.ativo;
+  const reforco=reforcoPlano?.epoca===EPOCA && reforcoPlano.id===l?.id;
+  P.plano.medir(ST.plano,chave,l?.id,reforco?'reforco':etapa,segundos);
+  const depois=ST.plano.hoje.ativo;
+  if (Math.floor(antes/30)!==Math.floor(depois/30)) save();
+  const c=ST.plano.config, meta=ST.plano.hoje.meta ?? c.dias[new Date().getDay()];
+  if (antes+ST.plano.hoje.intervalos<meta*60 && depois+ST.plano.hoje.intervalos>=meta*60) toast('Meta de hoje cumprida! Confira seu plano.');
+  else if (c.pausa && Math.floor(antes/(60*c.bloco))!==Math.floor(depois/(60*c.bloco))) toast('Hora de uma pausa de '+c.pausa+' minutos. Volte ao plano para registrar.');
+},1000);
+
+
 function render() {
   if (!DATA) return;
   if (recRow) { stopRec(); recRow = null; }
   clearInterval(tick);
-  const h = location.hash.replace('#', '') || 'palacio';
+  const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
   let m;
   if ((m = h.match(/^aula-(\d+)$/))) renderLesson(+m[1]);
   else if ((m = h.match(/^dia-(\d+)$/)) && dayLessons(+m[1]).length) renderPalace(+m[1]);
   else if (h === 'revisao') renderReview();
   else if (h === 'revisar') renderRevisar();
   else if (h === 'progresso') renderProgresso();
+  else if (h === 'plano') renderPlano();
   else if (h === 'prompts') renderPrompts();
   else if (h === 'avaliacoes') renderAvaliacoes();
   else renderPalace(currentDay());
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' || h === 'revisar' || h === 'prompts' || h === 'avaliacoes' || h === 'progresso' ? h : 'palacio';
-let lastHash = location.hash.replace('#', '') || 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' || h === 'revisar' || h === 'prompts' || h === 'avaliacoes' || h === 'progresso' || h === 'plano' ? h : 'palacio';
+let lastHash = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
 window.addEventListener('hashchange', () => {
-  const h = location.hash.replace('#', '') || 'palacio';
+  const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
+  if (h!=='aula-'+reforcoPlano?.id) reforcoPlano=null;
   const sameKind = viewKind(h) === viewKind(lastHash) && viewKind(h) === 'palacio';
   const dePainel = lastHash === 'progresso';
   lastHash = h;

@@ -18,8 +18,15 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0010](0010-persistencia-indexeddb-transacional.md) | Progresso no IndexedDB, transações e controle de concorrência | Aceito |
 | [0011](0011-gerador-adaptativo-de-prompts.md) | Gerador adaptativo de prompts (F2) | Aceito |
 | [0012](0012-avaliacoes-externas-de-ia.md) | Avaliações de sessões externas de IA (F3) | Aceito · [segunda auditoria local](../f3-auditoria-2-antes-e-depois.md) |
-| [0013](0013-painel-de-aprendizagem.md) | Painel de aprendizagem (F4) | Proposto |
-| [0014](0014-mapa-de-habilidades.md) | Mapa de habilidades e categorias de erro (F4) | Proposto |
+| [0013](0013-painel-de-aprendizagem.md) | Painel de aprendizagem (F4) | Aceito |
+| [0014](0014-mapa-de-habilidades.md) | Mapa de habilidades e categorias de erro (F4) | Aceito |
+| [0015](0015-duracoes-e-tempo-ativo.md) | Duração dos vídeos e tempo de estudo ativo | Proposto · implementação local |
+| [0016](0016-preferencias-de-estudo.md) | Preferências de estudo e disponibilidade semanal | Proposto · implementação local |
+| [0017](0017-planejamento-adaptativo.md) | Motor de planejamento adaptativo | Proposto · implementação local |
+| [0018](0018-agenda-diaria.md) | Agenda diária e calendário | Proposto · implementação local |
+| [0019](0019-replanejamento.md) | Replanejamento e previsão de conclusão | Proposto · implementação local |
+| [0020](0020-avaliacao-estruturada-v2.md) | Avaliações estruturadas de IA v2 | Proposto · futuro |
+| [0021](0021-treino-direcionado.md) | Treinamento direcionado por dificuldades | Proposto · futuro |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);
