@@ -33,6 +33,13 @@
       t[etapa-1] = Math.min(864000,t[etapa-1]+segundos);
     } else d.revisao = Math.min(86400,d.revisao+segundos);
   }
+  // Uma amostra por segundo pode atravessar várias faixas de 1% a 2×.
+  // Nunca preencher um salto maior que a reprodução normal entre duas amostras.
+  function marcarTrecho(mapa, duracao, anterior, atual, taxa) {
+    const inicio = anterior != null && atual > anterior && atual-anterior <= taxa*1.5 ? anterior : atual;
+    const faixa = t => Math.max(0, Math.min(99, Math.floor(t*100/duracao)));
+    mapa.fill('1', faixa(inicio), faixa(atual)+1);
+  }
   function retomar(s,duracao) {
     if (typeof s?.seen !== 'string' || s.viu || !duracao) return 0;
     const primeiro = s.seen.padEnd(100,'0').indexOf('0');
@@ -122,5 +129,5 @@
     }
     return {semana, fim, carga, diasEstudo, medias};
   }
-  return { padrao, valido, data, dia, novoDia, medir, retomar, montar, tarefas };
+  return { padrao, valido, data, dia, novoDia, medir, marcarTrecho, retomar, montar, tarefas };
 });

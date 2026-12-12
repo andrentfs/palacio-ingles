@@ -16,7 +16,7 @@ test('catálogo cobre cada aula e explicita as estimativas',()=>{
     assert.ok(Number.isInteger(n) && n>0);
   }
   assert.equal(C.segundos[aulas[0].video.id],326);
-  assert.equal(C.estimativas[aulas[259].video.id],'sem duração');
+  assert.equal(C.segundos[aulas[259].video.id],434);
 });
 
 test('3h com pausas, revisão e reforço antes da próxima aula',()=>{
@@ -109,4 +109,15 @@ test('folga preserva revisão disponível para o próximo dia de estudo',()=>{
   assert.equal(r.semana[1].itens[0].min,8);
   assert.equal(r.semana[1].itens[1].tipo,'reforco');
   assert.equal(r.semana[2].itens[0].tipo,'aula');
+});
+
+test('vídeo curto a 2× libera prática sem contar saltos ou repetições',()=>{
+  const faixas=Array(100).fill('0');
+  for (let i=2;i<=50;i+=2) A.marcarTrecho(faixas,60,i-2,i,2);
+  const vistas=()=>faixas.filter(x=>x==='1').length;
+  assert.equal(vistas(),84);
+  A.marcarTrecho(faixas,60,50,10,2);
+  assert.equal(vistas(),84);
+  A.marcarTrecho(faixas,60,10,59,2);
+  assert.equal(vistas(),85);
 });

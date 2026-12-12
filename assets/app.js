@@ -1971,7 +1971,7 @@ function mountPlayer(l) {
   player = new YT.Player('yt', {
     videoId: videoId(l), playerVars: { rel: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, cc_load_policy: l.video.legenda ? 0 : 1, cc_lang_pref: 'en', hl: 'pt-BR', playsinline: 1 },
     events: {
-      onError: () => { const box = $('.video'); if (box) box.outerHTML = `<div class="vlink"><h3>${esc(l.video.nome)}</h3><p>Este vídeo não pôde ser carregado agora. Recarregue a página para tentar de novo.</p></div>`; },
+      onError: () => { const box = $('.video'); if (box) box.outerHTML = `<div class="vlink"><h3>${esc(l.video.nome)}</h3><p>Este vídeo não pôde ser carregado agora. <a href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId(l))}" target="_blank" rel="noopener noreferrer">Tentar no YouTube ↗</a></p></div>`; },
       onReady: e => {
         if (l.video.legenda) ytCaptionsOff();
         velocidade.pronto(e.target);
@@ -1981,11 +1981,14 @@ function mountPlayer(l) {
     }
   });
   pzWatch(l);
+  let ultimoTempo = null;
   const seen = (s.seen || '').padEnd(100, '0').split('');
   tick = setInterval(() => {
-    if (!player || typeof player.getPlayerState !== 'function' || player.getPlayerState() !== 1) return;
+    if (!player || player.getPlayerState?.() !== 1 || guard) { ultimoTempo = null; return; }
     const dur = player.getDuration(), t = player.getCurrentTime(); if (!dur) return;
-    seen[Math.min(99, Math.floor(t / dur * 100))] = '1';
+    const pctAnterior = s.pct || 0;
+    P.plano.marcarTrecho(seen, dur, ultimoTempo, t, player.getPlaybackRate?.() || 1);
+    ultimoTempo = t;
     s.seen = seen.join(''); s.pct = seen.filter(x => x === '1').length;
     const bar = $('#pct'), txt = $('#pcttxt'); if (bar) bar.style.width = s.pct + '%'; if (txt) txt.textContent = s.pct + '% assistido';
     if (s.pct >= 80 && !s.viu) {
@@ -1995,7 +1998,7 @@ function mountPlayer(l) {
       const s2 = $('[data-act=step][data-n="2"]'); if (s2) s2.disabled = false;
       return;
     }
-    if (s.pct % 5 === 0) save();
+    if (Math.floor(s.pct / 5) > Math.floor(pctAnterior / 5)) save();
   }, 1000);
 }
 function currentLesson() { const m = location.hash.match(/^#aula-(\d+)$/); return m ? BYID.get(+m[1]) : null; }
