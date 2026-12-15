@@ -70,7 +70,7 @@
   /**
    * Escolhe as questões da revisão, de forma determinística:
    * mais erros primeiro, depois as vistas há mais tempo (ou nunca), depois as de produção,
-   * depois o ID. Erros = linha de base legada (legado.errosId, de antes dos eventos) + eventos
+   * depois o ID. `opcoes.extra` é uma referência virtual (a frase do aluno) que ocupa uma vaga. Erros = linha de base legada (legado.errosId, de antes dos eventos) + eventos
    * de erro da versão atual da questão. `estado.erros` não entra: ele é o contador vivo da
    * prática e já está nos eventos (somar os dois contava o mesmo erro duas vezes).
    */
@@ -97,7 +97,10 @@
     const escolhidos = [], tipos = new Set();
     for (const x of ordenados) if (escolhidos.length < n && !tipos.has(x.tipo)) { escolhidos.push(x); tipos.add(x.tipo); }
     for (const x of ordenados) if (escolhidos.length < n && !escolhidos.includes(x)) escolhidos.push(x);
-    return escolhidos.map(x => x.id);
+    const ids = escolhidos.map(x => x.id);
+    // ADR 0031: a frase do aluno (referência virtual) ocupa UMA das vagas do cartão, a última; não cria vaga extra
+    if (opcoes.extra && !ids.includes(opcoes.extra)) { if (ids.length >= n) ids[ids.length - 1] = opcoes.extra; else ids.push(opcoes.extra); }
+    return ids;
   }
 
   /** Identificador de sessão: único por aparelho e instante. */
