@@ -34,9 +34,9 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0026](0026-lembretes-de-estudo.md) | Lembretes de estudo e revisão | Proposto |
 | [0027](0027-sincronizacao-workers-d1.md) | Sincronização opcional entre dispositivos com Cloudflare Workers e D1 | Aceito · implementação pendente |
 | [0028](0028-motor-local-correcao.md) | Motor local de correção de frases | Publicado |
-| [0029](0029-passeio-pelo-palacio.md) | Passeio pelo Palácio: recuperação livre pelas âncoras | Proposto |
-| [0030](0030-ditado-com-trechos-do-video.md) | Ditado com trechos curtos dos vídeos das aulas | Proposto |
-| [0031](0031-frases-do-aluno-na-revisao.md) | Frases do aluno voltam na revisão | Proposto |
+| [0029](0029-passeio-pelo-palacio.md) | Passeio pelo Palácio: recuperação livre pelas âncoras | Implementado localmente |
+| [0030](0030-ditado-com-trechos-do-video.md) | Ditado com trechos curtos dos vídeos das aulas | Implementado localmente |
+| [0031](0031-frases-do-aluno-na-revisao.md) | Frases do aluno voltam na revisão | Implementado localmente (só lacuna) |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);

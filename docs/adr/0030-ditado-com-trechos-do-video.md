@@ -1,6 +1,6 @@
 # 0030 — Ditado com trechos curtos dos vídeos das aulas
 
-**Status** — Proposto em 14/12/2026. Ainda não implementado.
+**Status** — Implementado localmente em 14/12/2026 (rota `#ditado`, `assets/core/ditados.js`, `scripts/build_ditados.py`, `data/ditados.json`).
 
 ## Contexto
 
@@ -14,16 +14,17 @@ em inglês instalada. Cada aula já tem legendas com horário de início e fim p
 Criar o ditado **com o áudio do professor**:
 
 1. Um script de build escolhe, por aula, até 5 trechos de 4 a 12 palavras e 2 a 8 segundos que
-   contenham termos da regra ou dos exemplos. A escolha é determinística, com `id` estável,
+   contenham pelo menos um termo da regra ou dos exemplos. O resultado fica em `data/ditados.json`, carregado só quando o aluno abre o ditado. A escolha é determinística, com `id` estável,
    versão e hash ([ADR 0004](0004-ids-permanentes-das-questoes.md)).
-2. Só entram trechos de legendas **manuais ou revisadas**. Legenda automática precisa de
-   revisão do mantenedor antes de gerar ditado, para o aluno não "corrigir" um erro da máquina.
+2. Só entram trechos de legendas **manuais ou revisadas**. Legenda automática só entra se a aula
+   estiver listada em `conteudo/ditados-revisados.txt` (revisão do mantenedor), para o aluno não "corrigir" um erro da máquina.
 3. O player toca de `começa` a `termina` e pausa. O aluno ouve até 3 vezes, em 1,0x ou 0,75x.
 4. O aluno digita. A conferência palavra a palavra reaproveita a comparação do ditado atual.
    Depois, mostra a frase em inglês e a tradução.
-5. A tentativa é gravada como evidência do tipo `ditado`, com a origem `video`.
+5. A tentativa é gravada como evidência `tentativa` com `ctx: 'ditado-video'` e `origem: 'video'`.
+   O ditado é um **modo à parte**: não entra na nota FSRS, não gera revlog e não mexe no mapa de habilidades.
 
-Sem conexão, o ditado volta a usar a voz sintética existente. As aulas sem legenda (hoje 6 de
+Sem conexão (ou se o vídeo não carregar), o ditado usa a voz sintética existente, com `origem: 'voz'`; sem as duas coisas, avisa que não está disponível. As aulas sem legenda (hoje 6 de
 264 sem transcrição) ficam de fora.
 
 ## Alternativas

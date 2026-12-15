@@ -1,6 +1,6 @@
 # 0031 — Frases do aluno voltam na revisão
 
-**Status** — Proposto em 14/12/2026. Ainda não implementado.
+**Status** — Implementado localmente em 14/12/2026, **só a forma de lacuna** (`assets/core/frases.js`). A variação (he → they) fica adiada.
 
 ## Contexto
 
@@ -14,13 +14,13 @@ Uma frase só é **elegível** se estiver aprovada: "estrutura correta" pelo mot
 ([ADR 0028](0028-motor-local-correcao.md)), ou correta por análise externa sem conflito com o
 motor. Frases sem verificação e incorretas nunca voltam.
 
-A frase elegível volta em uma revisão posterior, no mínimo 3 dias depois, em duas formas:
+A frase elegível volta em uma revisão posterior, no mínimo 3 dias de calendário depois da última correção. Forma implementada:
 
 1. **Lacuna:** a palavra-alvo da própria frase fica escondida.
-2. **Variação:** pedir a mesma frase com outro sujeito (por exemplo, he → they). Quando o motor
+2. **Variação (adiada, não implementada):** pedir a mesma frase com outro sujeito (por exemplo, he → they). Quando o motor
    não tiver regra para conferir, a resposta é de autoverificação, indicada como tal.
 
-A frase ocupa uma das até 3 questões do cartão da aula ([ADR 0007](0007-nota-fsrs-a-partir-das-respostas.md)),
+A frase ocupa a última vaga do cartão da aula, pela referência virtual `F:<aula>` (a lacuna muda de versão quando a frase muda). Na implementação, "aprovada" é veredito `correta` e última correção `ok`, sem ajuda externa. ([ADR 0007](0007-nota-fsrs-a-partir-das-respostas.md)),
 sem criar cartões novos. A evidência registra a tentativa de origem.
 
 ## Alternativas

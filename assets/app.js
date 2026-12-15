@@ -1151,6 +1151,11 @@ function getEx(ref) {
     const opcoes = perm(outros.length + 1, seed + 7).map(i => [alvo.titulo, ...outros][i]);
     return { src: alvo, ex: { tipo: 'cena', frase: `No palácio, o que está ancorado no ponto ${alvo.ponto} (${alvo.movel}) do Dia ${alvo.dia}?`, opcoes, resposta: alvo.titulo, explica: alvo.cena } };
   }
+  if (ref.startsWith(P.frases.PREFIXO)) {   // ADR 0031: a frase que o aluno escreveu e acertou, como lacuna
+    const alvo = BYID.get(P.frases.aulaDe(ref)); if (!alvo) return null;
+    const ex = P.frases.exercicio(alvo, ST.aulas[alvo.id]);
+    return ex ? { src: alvo, ex } : null;
+  }
   // ID permanente (a003-x1); uma referência posicional antiga ("3:0") ainda resolve pelo mapa do curso
   const id = QBYID.has(ref) ? ref : (DATA.legado || {})[ref];
   return id && QBYID.has(id) ? QBYID.get(id) : null;
@@ -1712,7 +1717,9 @@ function revisarHojeHTML() {
     r.proxima && !r.disponiveis ? `Próxima revisão marcada: ${quando(r.proxima)}.` : '',
     ST.fsrs.revlog.length ? `Revisões feitas: ${ST.fsrs.revlog.length}.` : ''
   ].filter(Boolean);
-  return `<div class="panel revhoje" id="revhoje" style="margin-bottom:18px"><h2>Revisar hoje</h2>${corpo}${extra.length ? `<p class="muted small">${extra.join(' ')}</p>` : ''}</div>`;
+  const estudou = LESSONS.some(a => P.passeio.jaEstudada(ST, a.id));
+  const atalhos = P.memorizacaoTela.atalhosHTML({ passeio: estudou, ditado: estudou });   // ADR 0029 e 0030
+  return `<div class="panel revhoje" id="revhoje" style="margin-bottom:18px"><h2>Revisar hoje</h2>${corpo}${extra.length ? `<p class="muted small">${extra.join(' ')}</p>` : ''}${atalhos}</div>`;
 }
 
 function renderRevisar() {
@@ -1754,7 +1761,8 @@ function renderRevisar() {
     const f = RV().fila(ST, agora, RV().LIMITE_POR_SESSAO, aulaExiste);
     if (!f.length) { app.innerHTML = fimRevisaoHTML(); return; }
     const aula = BYID.get(f[0].aula);
-    const qs = RV().escolherQuestoes(aula, ST, { semAudio: !temAudio() });
+    const extra = P.frases.elegivel(aula, ST.aulas[aula.id], agora) ? P.frases.ref(aula.id) : undefined;   // ADR 0031
+    const qs = RV().escolherQuestoes(aula, ST, { semAudio: !temAudio(), extra });
     const versoes = {}; for (const q of qs) versoes[q] = getEx(q).ex.v || null;
     ST.revisaoAtual = sx = RV().iniciarCartao(aula.id, qs, agora.toISOString(), RV().novoId(), versoes);
     REV.fb = null; REV.pick = []; REV.tentadas = []; REV.tr = null; save();
@@ -2112,11 +2120,172 @@ function mountPlayer(l) {
 }
 function currentLesson() { const m = location.hash.match(/^#aula-(\d+)$/); return m ? BYID.get(+m[1]) : null; }
 
+/* ---------- Passeio pelo Palácio (ADR 0029) ----------
+   Autoavaliação: grava só a evidência 'passeio'. Não muda cartão FSRS e não guarda o rascunho digitado. */
+const PS = { hash: null, passos: [], i: 0, mostrado: false, marcas: [], sessao: null, rascunho: '', ocupado: false };
+function roteiroPasseio(dia) {
+  const pa = P.passeio;
+  if (dia) return pa.escolher({ aulas: LESSONS, estado: ST, dia });
+  const venc = RV().fila(ST, new Date(), 50, aulaExiste).map(x => x.aula);
+  if (venc.length) return pa.escolher({ aulas: LESSONS, estado: ST, vencidas: venc });
+  const doDia = pa.escolher({ aulas: LESSONS, estado: ST, dia: currentDay() });
+  if (doDia.length) return doDia;
+  return pa.escolher({ aulas: LESSONS, estado: ST, vencidas: LESSONS.filter(a => pa.jaEstudada(ST, a.id)).map(a => a.id).slice(-pa.LIMITE) });
+}
+function renderPasseio() {
+  const T = P.memorizacaoTela, m = location.hash.match(/^#passeio(?:-dia-(\d+))?$/);
+  if (PS.hash !== location.hash) Object.assign(PS, { hash: location.hash, passos: roteiroPasseio(m && m[1] ? +m[1] : null), i: 0, mostrado: false, marcas: [], sessao: RV().novoId('p'), rascunho: '', ocupado: false });
+  if (!PS.passos.length) { app.innerHTML = T.passeioVazioHTML(); return; }
+  if (PS.i >= PS.passos.length) {
+    const rever = [...new Map(PS.passos.filter((p, k) => PS.marcas[k] <= 2).map(p => [p.aula, BYID.get(p.aula)])).values()].map(a => ({ id: a.id, titulo: a.titulo }));
+    app.innerHTML = T.passeioFimHTML({ resumo: P.passeio.resumo(PS.marcas), rever });
+    const h = $('#ps-fim'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); anunciar(h.textContent); }
+    return;
+  }
+  const passo = PS.passos[PS.i], aula = BYID.get(passo.aula);
+  app.innerHTML = T.passeioPassoHTML({ i: PS.i, n: PS.passos.length, pista: P.passeio.pista(passo, aula, a => envOf(a).nome), mostrado: PS.mostrado, aula, regraHTML: regraHTML(aula), exemplos: aula.exemplos.slice(0, 2), rascunho: PS.rascunho });
+}
+function passeioAcao(act, b) {
+  if (act === 'ps-de-novo') { PS.hash = null; render(); const h = $('#ps-pista'); if (h) h.focus({ preventScroll: true }); return; }
+  if (!PS.passos.length || PS.i >= PS.passos.length || PS.ocupado) return;
+  if (act === 'ps-mostrar') {
+    const campo = $('#ps-rascunho'); PS.rascunho = campo ? campo.value : '';
+    PS.mostrado = true; renderPasseio();
+    const r = $('#ps-resposta'); if (r) r.focus({ preventScroll: false });
+    anunciar('Resposta mostrada. Marque como foi lembrar.');
+  } else if (act === 'ps-marca' && PS.mostrado) {
+    const marca = +b.dataset.m, passo = PS.passos[PS.i];
+    try { P.passeio.registrar(ST, passo, marca, agoraIso(), PS.sessao); } catch (e) { console.warn('[passeio]', e); return toast('Não consegui registrar esta marca.'); }
+    PS.marcas.push(marca); PS.i++; PS.mostrado = false; PS.rascunho = '';
+    save(); renderPasseio();
+    const h = $('#ps-pista'); if (h) { h.focus({ preventScroll: true }); anunciar(h.textContent); }
+  }
+}
+
+/* ---------- Ditado com trechos do vídeo (ADR 0030) ----------
+   O player do YouTube toca só o trecho (início e fim). Sem o vídeo, cai na voz sintética que já existia.
+   A tentativa é evidência 'tentativa' com ctx 'ditado-video'; não muda cartão FSRS. */
+const DV = { hash: null, dados: null, falhou: false, trechos: [], i: 0, fase: 'ouvir', modo: 'video', pronto: false, tocando: false, ouvidas: 0, velocidade: 1,
+  resposta: '', resultado: null, acertos: 0, erroPlayer: '', sessao: null, player: null, ocupado: false };
+let DITADOS_P = null;
+const carregarDitados = () => (DITADOS_P ||= fetch('data/ditados.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { DITADOS_P = null; throw e; }));
+function ytPronto() {
+  return new Promise((ok, falha) => {
+    if (window.YT && window.YT.Player) return ok();
+    const ant = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { try { if (ant) ant(); } finally { ok(); } };
+    if (!document.getElementById('ytapi')) {
+      const sc = document.createElement('script'); sc.id = 'ytapi'; sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = () => falha(new Error('yt')); document.head.appendChild(sc);
+    }
+    setTimeout(() => falha(new Error('tempo esgotado')), 10000);
+  });
+}
+function dvEncerrar() { DV.hash = null; if (DV.player) { try { DV.player.destroy(); } catch (e) { /* já fora da página */ } DV.player = null; } }
+const dvModelo = () => ({ i: DV.i, n: DV.trechos.length, fase: DV.fase, modo: DV.modo, pronto: DV.pronto, ouvidas: DV.ouvidas, maxOuvidas: P.ditados.MAX_OUVIDAS, velocidade: DV.velocidade,
+  tocando: DV.tocando, resposta: DV.resposta, resultado: DV.resultado, erroPlayer: DV.erroPlayer });
+function dvAtualizar() { const c = $('#dv-controles'); if (c) c.innerHTML = P.memorizacaoTela.ditadoControlesHTML(dvModelo()); }
+function dvNovoTrecho() {
+  if (DV.player) { try { DV.player.destroy(); } catch (e) { /* ignorar */ } DV.player = null; }
+  Object.assign(DV, { fase: 'ouvir', pronto: false, tocando: false, ouvidas: 0, resposta: '', resultado: null, erroPlayer: '', modo: 'video', ocupado: false });
+}
+function renderDitado() {
+  const T = P.memorizacaoTela;
+  if (DV.hash !== '#ditado') {
+    dvEncerrar(); DV.hash = '#ditado';
+    Object.assign(DV, { dados: null, falhou: false, trechos: [], i: 0, acertos: 0, sessao: RV().novoId('d') });
+    dvNovoTrecho();
+    app.innerHTML = T.ditadoVazioHTML('carregando');
+    carregarDitados().then(d => {
+      if (DV.hash !== '#ditado') return;
+      DV.dados = d; DV.trechos = P.ditados.escolher({ ditados: d, estado: ST }).filter(t => P.ditados.versaoAtual(t, P.frases.hash32));
+      renderDitado();
+    }, () => { if (DV.hash === '#ditado') { DV.falhou = true; renderDitado(); } });
+    return;
+  }
+  if (DV.falhou) { app.innerHTML = T.ditadoVazioHTML('erro'); return; }
+  if (!DV.dados) { app.innerHTML = T.ditadoVazioHTML('carregando'); return; }
+  if (!DV.trechos.length) { app.innerHTML = T.ditadoVazioHTML('nenhum'); return; }
+  if (DV.i >= DV.trechos.length) {
+    app.innerHTML = T.ditadoFimHTML({ acertos: DV.acertos, total: DV.trechos.length });
+    const h = $('#dv-fim'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); anunciar(h.textContent); }
+    return;
+  }
+  if (DV.modo === 'voz' && !temAudio()) { app.innerHTML = T.ditadoVazioHTML('sem-som'); return; }
+  app.innerHTML = T.ditadoPassoHTML(dvModelo());
+  if (DV.fase === 'ouvir' && DV.modo === 'video' && !DV.player) dvMontarPlayer();
+  else if (DV.modo === 'voz') { DV.pronto = true; dvAtualizar(); }
+}
+async function dvMontarPlayer() {
+  const t = DV.trechos[DV.i], marca = DV.i;
+  const cair = msg => { if (DV.i !== marca || DV.hash !== '#ditado') return; DV.modo = 'voz'; DV.erroPlayer = msg; DV.pronto = true; renderDitado(); };
+  try { await ytPronto(); } catch (e) { return cair('Não consegui carregar o vídeo. O ditado usa a voz sintética.'); }
+  if (DV.i !== marca || DV.hash !== '#ditado' || !$('#dv-yt')) return;
+  DV.player = new window.YT.Player('dv-yt', {
+    videoId: t.vid, width: '100%', height: '200',
+    playerVars: { controls: 0, rel: 0, modestbranding: 1, playsinline: 1, disablekb: 1, fs: 0, cc_load_policy: 0, iv_load_policy: 3, origin: location.origin },
+    events: {
+      onReady: () => { DV.pronto = true; dvAtualizar(); },
+      onStateChange: e => {
+        if (e.data === 1) { DV.tocando = true; try { e.target.setPlaybackRate(DV.velocidade); } catch (x) { /* taxa indisponível */ } }
+        else if (e.data === 0 || e.data === 2) DV.tocando = false;
+        dvAtualizar();
+      },
+      onError: () => cair('O vídeo não pôde ser tocado aqui. O ditado usa a voz sintética.'),
+    },
+  });
+}
+function dvFalarVoz(texto, taxa) {
+  if (cap.tts) { cap.tts.speak(texto, { language: 'en', rate: taxa }).catch(() => {}); return; }
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texto); u.lang = 'en-US'; u.rate = taxa;
+  const v = speechSynthesis.getVoices().find(x => /^en([-_]|$)/i.test(x.lang || '')); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+function dvRegistrar(ok, given) {
+  const t = DV.trechos[DV.i];
+  const campo = $('#dv-resp'); DV.resposta = campo ? campo.value : DV.resposta;
+  try { P.ditados.registrar(ST, t, { ok, ouvidas: DV.ouvidas, velocidade: DV.velocidade, sessao: DV.sessao, origem: DV.modo }, agoraIso()); } catch (e) { console.warn('[ditado]', e); toast('Não consegui registrar esta tentativa.'); }
+  if (ok) DV.acertos++;
+  DV.resultado = { ok, en: t.en, pt: t.pt, aula: t.aula, diffHTML: !ok && given ? compareWords(t.en, given).html : '' };
+  DV.fase = 'resultado';
+  if (DV.player) { try { DV.player.stopVideo(); DV.player.destroy(); } catch (e) { /* ignorar */ } DV.player = null; }
+  DV.tocando = false;
+  save(); renderDitado();
+  const r = $('#dv-res'); if (r) { r.focus({ preventScroll: true }); anunciar(r.textContent); }
+}
+function ditadoAcao(act, b) {
+  const t = DV.trechos[DV.i];
+  if (act === 'dv-de-novo') { dvEncerrar(); render(); return; }
+  if (!t || DV.ocupado) return;
+  if (act === 'dv-vel' && DV.fase === 'ouvir') { DV.velocidade = +b.dataset.v === 0.75 ? 0.75 : 1; dvAtualizar(); const o = $('#dv-ouvir'); if (o && !o.disabled) o.focus({ preventScroll: true }); }
+  else if (act === 'dv-ouvir' && DV.fase === 'ouvir' && DV.pronto && !DV.tocando && DV.ouvidas < P.ditados.MAX_OUVIDAS) {
+    DV.ouvidas++;
+    if (DV.modo === 'voz') { dvFalarVoz(t.en, DV.velocidade === 0.75 ? 0.6 : 0.9); dvAtualizar(); }
+    else if (DV.player) {
+      DV.tocando = true;
+      try { DV.player.loadVideoById({ videoId: t.vid, startSeconds: t.ini, endSeconds: t.fim }); DV.player.setPlaybackRate(DV.velocidade); } catch (e) { DV.tocando = false; }
+      dvAtualizar();
+    }
+    const r = $('#dv-resp'); if (r) r.focus({ preventScroll: true });
+  } else if (act === 'dv-conferir' && DV.fase === 'ouvir') {
+    const campo = $('#dv-resp'), given = campo ? campo.value.trim() : '';
+    if (!given) { toast('Escreva o que você ouviu.'); if (campo) campo.focus(); return; }
+    dvRegistrar(sameText(given, t.en), given);
+  } else if (act === 'dv-desistir' && DV.fase === 'ouvir') dvRegistrar(false, '');
+  else if (act === 'dv-proximo' && DV.fase === 'resultado') {
+    DV.i++; dvNovoTrecho(); renderDitado();
+    const h = $('#dv-titulo') || $('#dv-fim'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+}
+
 /* ---------- ações ---------- */
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
   const act = b.dataset.act, l = currentLesson(), s = l ? S(l.id) : null;
   if (act.startsWith('rv-')) { revAcao(act, b); return; }
+  if (act.startsWith('ps-')) { passeioAcao(act, b); return; }
+  if (act.startsWith('dv-')) { ditadoAcao(act, b); return; }
   if (act.startsWith('pr-')) { promptsAcao(act, b); return; }
   if (act.startsWith('ai-')) { avaliacoesAcao(act, b); return; }
   // prática da aula: a ação vale só para a questão, a posição e a versão que a tela mostra
@@ -2524,11 +2693,15 @@ function render() {
   if (recRow) { stopRec(); recRow = null; }
   clearInterval(tick);
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
+  if (!/^passeio/.test(h)) PS.hash = null;       // sair e voltar começa um passeio novo
+  if (h !== 'ditado') dvEncerrar();
   let m;
   if ((m = h.match(/^aula-(\d+)$/))) renderLesson(+m[1]);
   else if ((m = h.match(/^dia-(\d+)$/)) && dayLessons(+m[1]).length) renderPalace(+m[1]);
   else if (h === 'revisao') renderReview();
   else if (h === 'revisar') renderRevisar();
+  else if (/^passeio(-dia-\d+)?$/.test(h)) renderPasseio();
+  else if (h === 'ditado') renderDitado();
   else if (h === 'progresso') renderProgresso();
   else if (h === 'plano') renderPlano();
   else if (h === 'prompts') renderPrompts();
@@ -2537,7 +2710,7 @@ function render() {
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : h === 'revisao' || h === 'revisar' || h === 'prompts' || h === 'avaliacoes' || h === 'progresso' || h === 'plano' ? h : 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'progresso' || h === 'plano' ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');

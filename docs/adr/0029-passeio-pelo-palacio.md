@@ -1,6 +1,6 @@
 # 0029 — Passeio pelo Palácio: recuperação livre pelas âncoras
 
-**Status** — Proposto em 14/12/2026. Ainda não implementado.
+**Status** — Implementado localmente em 14/12/2026 (rota `#passeio`, `assets/core/passeio.js`).
 
 ## Contexto
 
@@ -22,11 +22,14 @@ cartões vencidos.
 3. Depois de mostrar, o aluno marca Errei, Difícil, Bom ou Fácil.
 
 A nota é **autoavaliação**. É gravada como evidência de origem `autoavaliacao`, separada das
-questões verificadas ([ADR 0003](0003-evidencias-e-persistencia.md)). Para o FSRS vale no máximo
-**Bom**, e o Passeio não dispensa as questões verificadas do cartão. O limite é uma decisão de
+questões verificadas ([ADR 0003](0003-evidencias-e-persistencia.md)). A nota efetiva vale no máximo
+**Bom**. Na implementação, o Passeio **só grava a evidência `passeio`** e **não altera o cartão FSRS**: a
+agenda continua vindo só das questões verificadas. O limite é uma decisão de
 engenharia, a revisar com dados (como a ADR 0007).
 
-Sem IA e sem envio de texto: nada do que o aluno digitar sai do navegador.
+Sem IA e sem envio de texto: o texto digitado é um rascunho que **nem é salvo** (some ao trocar de passo).
+O roteiro (até 8 pontos) usa os cartões vencidos; sem vencidos, o dia atual; sem isso, as últimas aulas estudadas.
+O atalho fica no painel "Revisar hoje".
 
 ## Alternativas
 

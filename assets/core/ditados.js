@@ -60,8 +60,8 @@
   const versaoAtual = (trecho, hash32) => trecho.v === hash32(trecho.en);
 
   /** Grava a tentativa. `ok` vem da comparação feita pela tela (mesma regra do ditado por voz sintética). */
-  function registrar(estado, trecho, { ok, ouvidas, velocidade, sessao }, agoraIso) {
-    const ev = { k: 'tentativa', t: agoraIso, q: trecho.id, aula: trecho.aula, ctx: CTX, origem: 'video', n: (historico(estado).get(trecho.id) || { n: 0 }).n + 1,
+  function registrar(estado, trecho, { ok, ouvidas, velocidade, sessao, origem = 'video' }, agoraIso) {
+    const ev = { k: 'tentativa', t: agoraIso, q: trecho.id, aula: trecho.aula, ctx: CTX, origem: origem === 'voz' ? 'voz' : 'video', n: (historico(estado).get(trecho.id) || { n: 0 }).n + 1,
       ok: !!ok, assist: false, v: trecho.v, ouvidas: ouvidas | 0, velocidade };
     if (sessao) ev.sessao = sessao;
     return dep('estado').registrarEvento(estado, ev);
