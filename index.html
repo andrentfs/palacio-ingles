@@ -19,9 +19,8 @@
 <meta name="twitter:title" content="Palácio do Inglês">
 <meta name="twitter:description" content="Aprenda inglês com 264 aulas gratuitas. Associe cada lição a um lugar do seu Palácio da Memória e revise no seu ritmo, com um plano adaptado à sua rotina.">
 <meta name="twitter:image" content="https://andrentfs.github.io/palacio-ingles/assets/palacio-do-ingles.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fontes/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script>try{var t=localStorage.getItem('palacio-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -34,7 +33,7 @@
   <nav class="nav">
     <a href="#palacio" data-nav="palacio">Palácio</a>
     <a href="#plano" data-nav="plano">Meu plano</a>
-    <a href="#revisao" data-nav="revisao">Revisão</a>
+    <a href="#revisao" data-nav="revisao">Revisão<i class="selo" data-selo hidden></i></a>
     <a href="#progresso" data-nav="progresso">Progresso</a>
     <a href="#prompts" data-nav="prompts">Prompts</a>
     <a href="#avaliacoes" data-nav="avaliacoes">Avaliações de IA</a>
@@ -48,6 +47,14 @@
 <main id="app">
   <section class="band"><p>Carregando o palácio…</p></section>
 </main>
+
+<nav class="abas" aria-label="Seções">
+  <a href="#palacio" data-nav="palacio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span>Palácio</span></a>
+  <a href="#revisao" data-nav="revisao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span>Revisão</span><i class="selo" data-selo hidden></i></a>
+  <a href="#palavras" data-nav="palavras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span>Palavras</span></a>
+  <a href="#progresso" data-nav="progresso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg><span>Progresso</span></a>
+  <a href="#mais" data-nav="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Mais</span></a>
+</nav>
 
 <footer class="foot">
   <span>Método de Loci + vídeos do YouTube + prática ativa + voz.</span>
@@ -81,6 +88,15 @@
 <script src="assets/core/avaliacoes-tela.js"></script>
 <script src="assets/core/correcao.js"></script>
 <script src="assets/core/passeio.js"></script>
+<script src="assets/core/forca.js"></script>
+<script src="assets/core/sala.js"></script>
+<script src="assets/core/habito.js"></script>
+<script src="assets/core/escuta.js"></script>
+<script src="assets/core/legenda.js"></script>
+<script src="assets/core/vocabulario.js"></script>
+<script src="assets/core/treino.js"></script>
+<script src="assets/core/nivelamento.js"></script>
+<script src="assets/core/treinos-tela.js"></script>
 <script src="assets/core/frases.js"></script>
 <script src="assets/core/ditados.js"></script>
 <script src="assets/core/memorizacao-tela.js"></script>

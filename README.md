@@ -17,6 +17,20 @@ Depois de concluída, a aula entra na **revisão espaçada** a partir do dia seg
 
 Na seção **Prompts** (`#prompts`) o app gera, a partir do que você já estudou, um prompt em seis modalidades. A geração é local. Depois de conferir o texto, escolha **Enviar para ChatGPT**, **Enviar para Claude**, **Copiar prompt** ou **Baixar como .txt**. O envio abre uma nova aba e pode incluir dados do estudo na URL. Se o serviço não preencher o campo, copie e cole o prompt. Ver o [ADR 0011](docs/adr/0011-gerador-adaptativo-de-prompts.md).
 
+## O palácio mostra a sua memória
+
+O cômodo começa sem cor. Cada aula concluída **pinta o seu móvel** e deixa nele os símbolos da cena. A cor desbota quando a revisão vence e volta quando você revisa. Na tela Revisão, o **mapa da memória** mostra as 264 aulas na mesma escala ([ADR 0032](docs/adr/0032-palacio-vivo.md)).
+
+- **Minha cena:** na aula, troque a cena e os símbolos pelos seus. Eles aparecem no móvel e no Passeio.
+- **Passeio** (`#passeio`): a câmera anda pelo cômodo e você lembra o que guardou em cada móvel. Dá para ver só os símbolos antes da resposta.
+- **Palavras** (`#palavras`): toque em uma palavra da legenda ou dos exemplos para traduzir. Guarde, e ela volta na data certa dentro da frase em que o professor a disse ([ADR 0034](docs/adr/0034-palavras-e-legenda-interativa.md)).
+- **Repetir a frase:** repita uma linha do vídeo, com a legenda à vista ou escondida.
+- **Treino dos erros** (`#treino`): só o que você errou, até acertar ([ADR 0033](docs/adr/0033-treino-dos-erros-e-sequencia.md)).
+- **Por onde começar** (`#nivelamento`): poucas perguntas para achar o cômodo certo ([ADR 0035](docs/adr/0035-nivelamento.md)).
+- **Inglês ouvido:** horas de escuta em Progresso ([ADR 0036](docs/adr/0036-horas-de-escuta.md)).
+
+Tudo roda no navegador, sem conta, e entra no arquivo de progresso exportado.
+
 ## Corrigir uma frase
 
 Em **Sua frase**, escolha **Verificar resposta**. O app confere padrões conhecidos no próprio navegador. Nas aulas 1 a 6 há regras específicas da tarefa. Na aula 1, por exemplo, a verificação procura uma declaração negativa com *he* ou *she*, *doesn’t* e verbo na forma base. Se houver erro, revise a orientação e tente outra vez. O app registra quando você usou ajuda.
@@ -79,6 +93,9 @@ conteudo/ids-questoes.tsv     IDs permanentes de exercícios e pausas (gerado e 
 docs/adr/                     decisões de arquitetura
 tests/                        testes: unit (Node), conteudo (Python), navegador (Playwright)
 data/curso.json               curso completo gerado (264 aulas) — não edite à mão
+data/simbolos.json            símbolos das cenas, gerado de conteudo/simbolos.txt (scripts/build_simbolos.py)
+data/dicionario.json          dicionário das legendas, gerado de conteudo/dicionario.tsv (scripts/build_dicionario.py)
+assets/fontes/                Fredoka e Nunito Sans (OFL), com licenças
 conteudo/semana-01..08.txt    conteúdo das aulas, uma semana por arquivo
 planilha/                     planilha original das 264 aulas (links, ambientes, transcrições)
 scripts/build_curso.py        junta planilha + conteúdo e valida tudo → data/curso.json

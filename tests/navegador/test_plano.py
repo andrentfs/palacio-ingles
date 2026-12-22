@@ -27,7 +27,7 @@ def test_plano_simulacao_hoje_e_navegacao(pagina):
     assert pg.estado()['plano']['hoje']['meta'] == 20
     assert not p.locator('.pl-pausa').count()
     p.click('.pl-hoje a')
-    p.wait_for_selector('#vcover')
+    p.wait_for_selector('.vctl')
     p.click('[data-act=viu]')
     p.click('[data-nav=plano]')
     p.wait_for_selector('.pl-hoje:has-text("Praticar")')
