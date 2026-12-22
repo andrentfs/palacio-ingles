@@ -32,23 +32,49 @@
     return Math.max(0, Math.min(linhas.length - 1, k + passo));
   }
 
-
-  const VAZIAS = new Set('a an the to of in on at is are am was were be been i you he she it we they my your his her our their this that and or but so do does did not no yes for with from as if there here what how who when where why will would can could have has had just very really okay ok um uh word words say use sentence example verb now let us know go going get want like one two more than'.split(' '));
-  const palavras = t => (String(t).toLowerCase().replace(/[’‘]/g, "'").match(/[a-z]+(?:'[a-z]+)?/g) || []).filter(w => !VAZIAS.has(w));
-  /** Linha da aula que melhor mostra `alvo` (a resposta) na voz do professor; `apoio` (regra, exemplos) desempata. -1 se nada bate. */
-  function melhorLinha(linhas, alvo, apoio = '') {
-    const a = new Set(palavras(alvo)), b = new Set(palavras(apoio));
-    let melhor = -1, nota = 0;
-    linhas.forEach((l, i) => {
-      const ws = palavras(l[3]), dur = l[2] - l[1]; if (!ws.length || dur < 1 || dur > 12) return;
-      const u = new Set(ws); let na = 0, nb = 0;
-      for (const w of u) { if (a.has(w)) na++; else if (b.has(w)) nb++; }
-      if (!na && nb < 2) return;                             // uma palavra solta em comum não faz dela um exemplo
-      const n = (3 * na + nb) / Math.sqrt(4 + u.size) + (dur >= 2 && dur <= 7 ? .05 : 0);
-      if (n > nota + 1e-9) { nota = n; melhor = i; }
-    });
-    return melhor;
+  const dep = n => (typeof module === 'object' && module.exports) ? require(`./${n}.js`) : raiz.Palacio[n];
+  const COBERTURA = 0.75, MIN_PALAVRAS = 3;
+  /**
+   * Onde o professor diz esta frase. Só vale se ele diz, em seguida, pelo menos 3 palavras e 75% dela, com a resposta dentro:
+   * uma frase apenas parecida ensinaria a coisa errada com a etiqueta "voz do professor".
+   * `frase` pode ter ___ no lugar de `resposta`; sem ___, a frase inteira é a resposta.
+   * @returns {{ini, fim, en, cobre}|null} `en` é o que se ouve no trecho.
+   */
+  function fala(linhas, frase, resposta = '') {
+    const norm = t => dep('sombra').norm(t).split(' ').filter(Boolean);
+    const [antes, depois] = String(frase).includes('___') ? String(frase).split('___') : [null, null];
+    const a = antes === null ? [] : norm(antes), r = antes === null ? norm(frase) : norm(resposta), f = [...a, ...r, ...(antes === null ? [] : norm(depois))];
+    if (f.length < MIN_PALAVRAS || !r.length) return null;
+    const t = [], dono = []; linhas.forEach((l, i) => norm(l[3]).forEach(w => { t.push(w); dono.push(i); }));
+    const precisa = Math.max(MIN_PALAVRAS, Math.ceil(f.length * COBERTURA)), de = a.length, ate = a.length + r.length;
+    let melhor = null, ant = new Array(f.length + 1).fill(0);
+    for (let i = 0; i < t.length; i++) {
+      const at = new Array(f.length + 1).fill(0);
+      for (let j = 0; j < f.length; j++) {
+        if (t[i] !== f[j]) continue;
+        const n = at[j + 1] = ant[j] + 1;                       // maior sequência igual que termina aqui
+        if (n < precisa || (melhor && n <= melhor.n)) continue;
+        if (antes !== null && (j + 1 - n > de || j + 1 < ate)) continue;   // a resposta tem de estar dentro
+        melhor = { n, x: dono[i - n + 1], y: dono[i] };
+      }
+      ant = at;
+    }
+    if (!melhor || melhor.y - melhor.x > 2) return null;
+    const x = linhas[melhor.x], y = linhas[melhor.y];
+    if (y[2] - x[1] > 15) return null;
+    return { ini: Math.max(0, +(x[1] - 0.35).toFixed(2)), fim: +(y[2] + 0.45).toFixed(2), en: linhas.slice(melhor.x, melhor.y + 1).map(l => l[3]).join(' '), cobre: melhor.n / f.length };
   }
 
-  return { indice, visivel, trecho, vizinha, melhorLinha };
+  /** As frases certas de uma questão, com a resposta no lugar: [[frase, resposta], ...]. Pergunta sem frase em inglês devolve []. */
+  function frases(e) {
+    const rs = [].concat(e.resposta || []);
+    if (e.tipo === 'lacuna' || e.tipo === 'escolha') return String(e.frase).includes('___') ? rs.map(r => [e.frase, r]) : [];
+    if (e.tipo === 'ordem') return [[e.palavras.join(' '), '']];
+    if (e.tipo === 'ditado') return [[e.en, '']];
+    return e.tipo === 'erro' || e.tipo === 'traduzir' ? rs.map(r => [r, '']) : [];
+  }
+  /** O trecho em que o professor diz a frase da questão (a mais completa), ou null. */
+  const doExercicio = (linhas, e) => frases(e).map(f => fala(linhas, ...f)).filter(Boolean).sort((a, b) => b.cobre - a.cobre)[0] || null;
+
+  return { indice, visivel, trecho, vizinha, fala, frases, doExercicio };
 });

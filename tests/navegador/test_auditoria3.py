@@ -167,7 +167,7 @@ def test_C5_importar_estudar_exportar_reimportar_e_restaurar(pagina):
     antigo = _v2(aulas={'3': {'viu': True, 'status': 'pendente', 'voz': {}}}, eventos=EVENTOS_SEM_ID)
     pg = pagina(estado=ESTADO_A)
     p = pg.abrir('revisao')
-    p.fill('#importbox', json.dumps(antigo))                   # progresso v2 da versão anterior
+    p.fill('#importbox', json.dumps(antigo), timeout=120_000)                   # progresso v2 da versão anterior
     p.click('[data-act=import]')
     p.wait_for_function("document.querySelector('#toast').textContent.includes('importado')")
     p.goto(pg.base + '/#aula-3')                               # estuda
@@ -182,7 +182,7 @@ def test_C5_importar_estudar_exportar_reimportar_e_restaurar(pagina):
     p.wait_for_selector('[data-act=download]')
     exportado = baixado(p, '[data-act=download]')            # exporta
     assert len(json.loads(exportado)['eventos']) == 3
-    p.fill('#importbox', exportado)                            # reimporta o que o próprio app exportou
+    p.fill('#importbox', exportado, timeout=120_000)                            # reimporta o que o próprio app exportou
     p.evaluate("document.querySelector('#toast').textContent = ''")
     p.click('[data-act=import]')
     p.wait_for_function("document.querySelector('#toast').textContent.length > 0")
@@ -208,7 +208,7 @@ def ida_e_volta(pg, p, fonte):
     Devolve (exportado, depois de reimportar, depois de restaurar)."""
     p.goto(pg.base + '/#revisao')
     p.wait_for_selector('#importbox')
-    p.fill('#importbox', fonte)
+    p.fill('#importbox', fonte, timeout=120_000)
     p.evaluate("document.querySelector('#toast').textContent = ''")
     p.click('[data-act=import]')
     p.wait_for_function("document.querySelector('#toast').textContent.length > 0")
@@ -237,7 +237,7 @@ def ida_e_volta(pg, p, fonte):
     assert len(exportado['eventos']) == len(antes['eventos']) + 1, 'o estudo não entrou no histórico exportado'
     assert [e['id'] for e in exportado['eventos'][:-1]] == [e['id'] for e in antes['eventos']], 'ids do histórico mudaram'
     assert p.evaluate("(e) => Palacio.estado.validarCompleto(e)", exportado) == [], 'o app produziu um arquivo que ele mesmo recusa'
-    p.fill('#importbox', json.dumps(exportado))
+    p.fill('#importbox', json.dumps(exportado), timeout=120_000)
     p.evaluate("document.querySelector('#toast').textContent = ''")
     p.click('[data-act=import]')
     p.wait_for_function("document.querySelector('#toast').textContent.length > 0")

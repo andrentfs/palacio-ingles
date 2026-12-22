@@ -14,8 +14,10 @@ revisando, que é o que mais fixa, perdia a sequência.
 - A tentativa é evidência com `ctx: 'treino'`. **O cartão FSRS e a agenda não mudam** (ADR 0007): acertar minutos depois de
   errar não mede retenção. Acerto de primeira abate um do contador, como na prática.
 - **Sequência:** conta qualquer dia com aula concluída, revisão, tentativa, passeio, palavra revisada ou 5 minutos de vídeo.
-- Depois da resposta, na revisão e no treino, o site procura na legenda da aula a frase que melhor mostra a resposta e
-  oferece ouvi-la na voz do professor. Sem frase parecida, o botão não aparece.
+- Depois da resposta, na revisão e no treino, o aluno ouve a frase certa. "Voz do professor" só aparece quando ele diz aquela
+  frase na aula, comparada palavra por palavra na legenda. Com pelo menos 75% dela, o botão diz "frase parecida". Nos outros casos,
+  que são a grande maioria (só 63 de 1.514 questões têm trecho), quem lê é a voz do navegador. Antes valia qualquer linha com
+  palavras em comum, e o trecho saía errado. No fim do trecho o player sai da tela ([ADR 0037](0037-player-dentro-das-regras.md)).
 
 Cobre parte da [ADR 0021](0021-treino-direcionado.md); sessões por habilidade continuam propostas.
 

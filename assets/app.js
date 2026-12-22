@@ -2289,34 +2289,51 @@ async function consultaAcao(act) {
 }
 
 /* ---------- trecho da aula na voz do professor ----------
-   Player pequeno e à vista, só no trecho. Um por vez: abrir outro fecha o anterior. */
+   Player pequeno, só no trecho. Um por vez: abrir outro fecha o anterior. Terminou ou pausou, ele sai e o botão volta (ADR 0037). */
 let CLIPE = null;
-function clipeFechar() { if (CLIPE) { try { CLIPE.player.destroy(); } catch (e) { /* já saiu da página */ } CLIPE = null; } }
+function clipeFechar() {
+  const c = CLIPE; if (!c) return; CLIPE = null; clearInterval(c.vig);
+  try { if (c.player) c.player.destroy(); } catch (e) { /* já saiu da página */ }
+  if (c.caixa.isConnected) c.caixa.innerHTML = c.antes;
+}
 async function clipeAbrir(b) {
-  const { vid, ini, fim, ajuda } = b.dataset, caixa = b.closest('[data-clipe]');
+  const { vid, ajuda, en } = b.dataset, ini = +b.dataset.ini, fim = +b.dataset.fim, caixa = b.closest('[data-clipe]');
   if (ajuda && PV.fase === 'pergunta') PV.ajuda = true;
   clipeFechar();
-  const antes = caixa.innerHTML;
-  caixa.innerHTML = '<div class="clipe-video"><div id="clipe-yt"></div></div>';
-  const falhou = () => { clipeFechar(); if (caixa.isConnected) { caixa.innerHTML = antes; } toast('O vídeo não abriu agora. Confira a conexão.'); };
+  const eu = CLIPE = { caixa, antes: caixa.innerHTML, player: null, vig: 0 };
+  caixa.innerHTML = `<div class="clipe-video"><div id="clipe-yt"></div></div>${en ? `<p class="small muted" lang="en">“${esc(en)}”</p>` : ''}`;
+  const falhou = () => { if (CLIPE !== eu) return; clipeFechar(); toast('O vídeo não abriu agora. Confira a conexão.'); };
   try { await ytPronto(); } catch (e) { return falhou(); }
-  if (!$('#clipe-yt')) return;
-  CLIPE = { player: new window.YT.Player('clipe-yt', { videoId: vid, width: '100%', height: '100%',
-    playerVars: { controls: 1, rel: 0, fs: 0, playsinline: 1, cc_load_policy: 0, start: Math.floor(+ini), autoplay: 1 },
-    events: { onReady: e => e.target.loadVideoById({ videoId: vid, startSeconds: +ini, endSeconds: +fim }), onError: falhou } }) };
+  if (CLIPE !== eu || !$('#clipe-yt')) return;
+  eu.player = new window.YT.Player('clipe-yt', { videoId: vid, width: '100%', height: '100%',
+    playerVars: { controls: 0, rel: 0, fs: 0, playsinline: 1, disablekb: 1, cc_load_policy: 0, iv_load_policy: 3, origin: location.origin },
+    events: { onError: falhou, onReady: ({ target: p }) => {
+      if (CLIPE !== eu) return;
+      try { p.seekTo(ini, true); p.playVideo(); } catch (e) { return falhou(); }
+      let viu = false, parado = 0;
+      eu.vig = setInterval(() => {
+        let x = 0, st = -1; try { x = p.getCurrentTime(); st = p.getPlayerState(); } catch (e) { /* saiu */ }
+        if (st === 1 && x >= ini - 1.5 && x < fim) viu = true;
+        parado = viu && st === 2 ? parado + 1 : 0;
+        if (viu && (x >= fim || st === 0 || parado > 4)) { clipeFechar(); const n = caixa.querySelector('[data-act=clipe]'); if (n) n.focus({ preventScroll: true }); }
+      }, 60);
+    } } });
 }
-/* Procura na legenda da aula a frase que melhor mostra a resposta; só oferece o botão se achar uma. */
+/* Depois da resposta: a frase certa em voz alta. Só diz "voz do professor" se ele diz mesmo esta frase na aula; senão, lê o navegador. */
 async function clipeOferecer(aula, e, dentro) {
   if (inArtifact) return;
-  let d = null;
-  if (e.tipo === 'parada' && Number.isFinite(e.t)) { const p = (aula.paradas || []).find(x => x.id === e.id); if (p) d = { vid: aula.video.id, ini: Math.max(0, p.t - 4), fim: p.fim + 1 }; }
-  if (!d && aula.video.legenda) {
-    if (!caps[aula.video.id] || !caps[aula.video.id].length) { try { caps[aula.video.id] = await fetch(`data/legendas/${aula.video.id}.json`).then(r => (r.ok ? r.json() : [])); } catch (x) { return; } }
-    const c = caps[aula.video.id], i = P.legenda.melhorLinha(c, expected(e), `${e.frase || ''} ${aula.exemplos.join(' ')}`);
-    if (i >= 0) { const tr = P.legenda.trecho(c, i); d = { vid: aula.video.id, ini: tr.ini.toFixed(2), fim: tr.fim.toFixed(2) }; }
+  let html = '';
+  if (e.tipo === 'parada') {
+    const p = Number.isFinite(e.t) && (aula.paradas || []).find(x => x.id === e.id);
+    if (p) html = P.treinosTela.clipeHTML({ vid: aula.video.id, ini: Math.max(0, p.t - 4), fim: p.fim + 1 }, 'Rever este trecho da aula');
+  } else {
+    const fs = P.legenda.frases(e); if (!fs.length) return;
+    const d = P.legenda.doExercicio(await legendaDe(aula), e);
+    if (!d || d.cobre < 1) html = temAudio() ? P.treinosTela.fraseHTML(fs[0][0].replace('___', fs[0][1])) : '';
+    if (d) html += P.treinosTela.clipeHTML({ vid: aula.video.id, ini: d.ini, fim: d.fim, en: d.en }, d.cobre < 1 ? 'Ouvir uma frase parecida do professor' : undefined);
   }
   const alvo = $(dentro);
-  if (d && alvo && !alvo.nextElementSibling?.matches('[data-clipe]')) alvo.insertAdjacentHTML('afterend', P.treinosTela.clipeHTML(d));
+  if (html && alvo && !alvo.nextElementSibling?.matches('[data-clipe]')) alvo.insertAdjacentHTML('afterend', html);
 }
 
 /* ---------- treino dos erros (ADR 0033) ---------- */

@@ -31,6 +31,10 @@ window.YT = {Player: class {
 }};
 """
 
+# voz do navegador falsa, trocada inteira: nem todo navegador de teste tem uma, nem deixa mudar o método
+VOZ = """window.__falas = []; window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [{ lang: 'en-US', name: 'x' }], cancel() {}, speak: u => __falas.push([u.text, u.rate]), addEventListener() {} } });"""
+
 
 def sem_sobra(p):
     return p.evaluate('document.documentElement.scrollWidth - innerWidth') <= 0
@@ -144,6 +148,30 @@ def test_treino_dos_erros_abate_o_erro_e_nao_muda_a_agenda(pagina):
     p.wait_for_selector('#treino .opts')
     p.click('[data-act=tr-opt][data-v="the"]'); p.wait_for_selector('#tr-fb.ok')
     assert pg.estado()['erros'].get('a003-x2', 0) == 1, 'acerto de primeira abate um'
+
+
+def test_depois_da_resposta_so_oferece_o_professor_se_ele_diz_a_frase(pagina):
+    pg = pagina(estado=estado((1, 3), erros={'a003-x2': 1}), relogio=MANHA, init=PLAYER + VOZ)
+    p = pg.abrir('treino')
+    p.click('[data-act=tr-opt][data-v="the"]')
+    p.wait_for_selector('[data-clipe]')
+    assert not p.locator('[data-act=clipe]').count(), 'o professor da aula 3 não diz esta frase'
+    p.click('[data-clipe] [data-act=say]')
+    assert p.evaluate('__falas')[0][0] == 'She lives in the United Kingdom.'
+
+
+def test_trecho_do_professor_toca_a_frase_e_sai_da_tela_no_fim(pagina):
+    lacuna = next(e for e in CURSO[1]['exercicios'] if 'the bus' in e.get('frase', ''))
+    pg = pagina(estado=estado((1,), erros={lacuna['id']: 1}), relogio=MANHA, init=PLAYER)
+    p = pg.abrir('treino')
+    p.fill('#ans', 'takes'); p.press('#ans', 'Enter')
+    p.click('[data-act=clipe]')
+    p.wait_for_function('window.yt && yt.st === 1')
+    assert 'she always takes the bus' in p.inner_text('[data-clipe]') and p.locator('.clipe-video').is_visible()
+    p.wait_for_timeout(200)
+    p.evaluate('yt.t += 20')
+    p.wait_for_selector('[data-act=clipe]')
+    assert not p.locator('.clipe-video').count(), 'terminou: o player sai e o botão volta'
 
 
 def test_nivelamento_muda_o_ponto_de_partida_sem_criar_evidencia(pagina):

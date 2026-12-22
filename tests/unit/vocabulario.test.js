@@ -61,7 +61,26 @@ test('legenda: linha visível, silêncio, limite da pausa e vizinhas', () => {
   assert.equal(L.vizinha(linhas, 5, 1), 2); assert.equal(L.vizinha(linhas, 5, -5), 0); assert.equal(L.vizinha([], 5, 1), -1);
   const t = L.trecho(linhas, 1); assert.ok(t.ini < 4 && t.fim > 6); assert.equal(L.trecho(linhas, 9), null);
 });
-test('legenda: a melhor linha contém a resposta; sem relação, não inventa trecho', () => {
-  assert.equal(L.melhorLinha(linhas, 'If it rains, we will stay home.'), 1);
-  assert.equal(L.melhorLinha(linhas, 'elephant'), -1);
+test('voz do professor: só quando ele diz mesmo a frase', () => {
+  const f = L.fala(linhas, "If it rains, we'll stay home."); assert.equal(f.cobre, 1); assert.ok(f.ini < 4 && f.fim > 6); assert.match(f.en, /^If it rains/);
+  assert.equal(L.fala(linhas, 'elephant'), null);
+  const l = (i, en) => [i * 5, i * 5, i * 5 + 4, en, ''], uk = '___ United Kingdom';
+  // o caso real da aula 3: a resposta "the" aparece em toda parte, mas a frase não é dita
+  assert.equal(L.doExercicio([l(0, 'The next is "the".'), l(1, 'We use the for the same noun.')], { tipo: 'escolha', frase: `She lives in ${uk}.`, resposta: 'the' }), null);
+  assert.equal(L.doExercicio([l(0, 'My aunt lives in the'), l(1, 'United Kingdom with her son.')], { tipo: 'escolha', frase: `She lives in ${uk}.`, resposta: 'the' }).ini, 0, 'a frase pode atravessar duas linhas');
+  assert.equal(L.doExercicio([l(0, 'She lives in a big city now.')], { tipo: 'lacuna', frase: 'She lives in a big city ___.', resposta: ['today'] }), null, 'sem a resposta, não vale');
+  assert.deepEqual(L.frases({ tipo: 'cena', frase: 'Quem está na porta?', resposta: 'O sol' }), []);
+});
+test('voz do professor: em todo o curso, cada trecho oferecido contém a resposta e é curto', () => {
+  const fs = require('node:fs'), path = require('node:path'), S = require('../../assets/core/sombra.js'), ler = f => JSON.parse(fs.readFileSync(path.join(__dirname, '../../data', f), 'utf8'));
+  let n = 0;
+  for (const a of ler('curso.json').aulas) {
+    let ls; try { ls = ler(`legendas/${a.video.id}.json`); } catch (e) { continue; }
+    for (const e of a.exercicios) {
+      const d = L.doExercicio(ls, e); if (!d) continue; n++;
+      assert.ok(d.cobre >= .75 && d.fim > d.ini && d.fim - d.ini < 16, `${a.id} ${e.id}`);
+      if (e.tipo === 'lacuna' || e.tipo === 'escolha') assert.ok([].concat(e.resposta).some(r => ` ${S.norm(d.en)} `.includes(` ${S.norm(r)} `)), e.id);
+    }
+  }
+  assert.ok(n >= 50, `só ${n}`);
 });

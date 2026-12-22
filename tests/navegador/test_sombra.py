@@ -1,7 +1,7 @@
 """ADR 0038 no navegador: ouvir o professor, repetir, comparar. Player do YouTube e microfone são falsos."""
 import json
 
-from test_palacio_vivo import PLAYER, estado, sem_sobra
+from test_palacio_vivo import PLAYER, VOZ, estado, sem_sobra
 
 # reconhecedor falso: devolve window.__diz assim que começa a ouvir
 FALA = """window.SpeechRecognition = class { start() { setTimeout(() => { this.onspeechstart && this.onspeechstart(); this.onresult({ results: [[{ transcript: window.__diz }]] }); }, 60); setTimeout(() => this.onend(), 120); }
@@ -33,8 +33,7 @@ def test_ouvir_repetir_e_ver_palavra_por_palavra(pagina):
 
 
 def test_tocar_na_palavra_errada_fala_so_ela_e_depois_devagar(pagina):
-    voz = "window.__falas = []; speechSynthesis.speak = u => __falas.push([u.text, u.rate]);"
-    _, p = abrir(pagina, init=PLAYER + FALA + voz)
+    _, p = abrir(pagina, init=PLAYER + FALA + VOZ)
     assert p.inner_text('.sb-frase') == 'For example, I wake up at 6:00.'
     p.evaluate("window.__diz = 'for example I up at six'")
     p.click('#sb-mic')
