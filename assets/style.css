@@ -100,14 +100,14 @@ button{cursor:pointer}
 
 /* aula */
 /* Navegação entre aulas na linha de cima e título na largura toda: título longo diminui para caber em uma linha
-   (--n = número de letras) e nunca empurra os botões. No celular ele pode ocupar mais de uma linha. */
+   (--n = número de letras) e nunca empurra os botões. No celular, ou com a fonte reserva (mais larga), ele quebra
+   em mais de uma linha em vez de passar da largura. */
 .lhead{container-type:inline-size}
 .lnav{display:flex;align-items:center;justify-content:space-between;gap:10px 18px}
 .lnav .crumbs{margin:0}
 .lnav .row{margin:0;flex:none;flex-wrap:nowrap;gap:8px}
 .lnav .btn{padding:8px 14px;gap:5px;white-space:nowrap}
-.lhead h1{margin-top:8px;font-size:clamp(26px,calc(100cqi / (var(--n) * .53)),44px)}
-@container (min-width:700px){.lhead h1{white-space:nowrap}}
+.lhead h1{margin-top:8px;overflow-wrap:break-word;font-size:clamp(26px,calc(100cqi / (var(--n) * .53)),44px)}
 .crumbs{font-size:14px;color:var(--muted);font-weight:700;margin-bottom:6px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .steps button{width:100%;min-height:48px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;text-align:left;display:flex;gap:8px;align-items:center}
