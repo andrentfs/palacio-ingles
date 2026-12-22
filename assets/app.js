@@ -498,6 +498,7 @@ function finishRec() {
   if (h) h.innerHTML = `<span class="score" id="score-${row}">${r.score}%</span> Transcrição: “${esc(recText)}”<br>${r.html}`;
 }
 const ICON = {
+  painel: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg>',
   pause: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
   play: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>',
   mic: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
@@ -1305,15 +1306,33 @@ function renderLesson(id) {
     </div>
     ${stepsBar(l, s, step)}
   </div></section>
-  <section class="band"><div class="wrap lgrid">
+  <section class="band"><div class="wrap lgrid${painelOculto() ? ' foco' : ''}">
+    <div class="mostrar-linha">${mostrarPainelHTML()}</div>
     <div id="stepbox">${STEP_FNS()[step - 1](l, s)}</div>
-    <aside>${sceneHTML(l)}${askHTML(l)}</aside>
+    <aside id="painel">${sceneHTML(l)}${askHTML(l)}</aside>
   </div></section>`;
   if (step === 1 && !inArtifact) mountPlayer(l);
 }
+/* A coluna da direita (cena, regra, pronúncia e dúvida) pode ser escondida: o vídeo e os textos crescem.
+   Só troca uma classe, sem redesenhar: o vídeo continua tocando e o que foi digitado na dúvida fica. */
+const PAINEL_KEY = 'palacio-painel';
+let painelFechado = (() => { try { return localStorage.getItem(PAINEL_KEY) === '0'; } catch (e) { return false; } })();
+const painelOculto = () => painelFechado;
+const mostrarPainelHTML = () => `<button class="painel-btn" data-act="painel" aria-expanded="false" aria-controls="painel">${ICON.painel} Mostrar painel</button>`;
+function alternarPainel() {
+  painelFechado = !painelFechado;
+  try { localStorage.setItem(PAINEL_KEY, painelFechado ? '0' : '1'); } catch (e) { /* vale só nesta visita */ }
+  const g = $('.lgrid'); if (!g) return;
+  g.classList.toggle('foco', painelFechado);
+  const alvo = painelFechado ? [...g.querySelectorAll('[data-act=painel]')].find(x => x.offsetParent && !x.closest('aside')) : $('#painel [data-act=painel]');
+  if (alvo) alvo.focus({ preventScroll: true });
+  const v = $('#vwrap'); if (v) v.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+  anunciar(painelFechado ? 'Painel escondido' : 'Painel visível');
+}
 function sceneHTML(l) {
   return `<div class="scene">
-    <div class="where">Ponto ${l.ponto} · ${esc(l.movel)}</div>
+    <div class="scene-topo"><div class="where">Ponto ${l.ponto} · ${esc(l.movel)}</div>
+      <button class="painel-btn" data-act="painel" aria-expanded="true" aria-controls="painel">${ICON.painel} Esconder</button></div>
     <p class="big">${esc(l.cena)}</p>
     <div class="chips">${l.ancoras.map(a => `<span class="chip">${esc(a)}</span>`).join('')}</div>
     <table class="rule"><tbody>${l.regra.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
@@ -1412,7 +1431,8 @@ function stepWatch(l, s) {
           <span class="small vtime" id="vtime">0:00</span><div class="vbar" aria-hidden="true"><i id="vprog"></i></div>
           ${l.video.legenda ? `<button class="icon cc ${ccOn() ? 'on' : ''}" data-act="cc" aria-pressed="${ccOn()}" aria-label="Legenda em inglês" title="Legenda em inglês no vídeo">CC</button>` : ''}
           ${l.video.traducao ? `<button class="icon cc pt ${ptOn() ? 'on' : ''}" data-act="pt" aria-pressed="${ptOn()}" aria-label="Tradução em português" title="Tradução em português embaixo do vídeo">${FLAG_BR}PT</button>` : ''}
-          <button class="icon" data-act="vfull" aria-label="Tela cheia" title="Tela cheia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+          <button class="icon" data-act="vfull" aria-label="Tela cheia" title="Tela cheia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          ${mostrarPainelHTML()}</div>
         ${controleVelocidade()}
         ${(l.paradas || []).length ? '<div class="parada" id="parada" hidden></div>' : ''}
       </div>`;
@@ -2354,6 +2374,7 @@ document.addEventListener('click', async ev => {
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); const v = $('#vpt'); if (v) v.hidden = !on;
     toast(on ? 'Tradução em português ligada' : 'Tradução desligada'); ptTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime());
   }
+  else if (act === 'painel') alternarPainel();
   else if (act === 'vfull') { const w = $('#vwrap'); if (document.fullscreenElement) document.exitFullscreen(); else if (w && w.requestFullscreen) w.requestFullscreen().catch(() => {}); }
   else if (act === 'pz-skip' && pz) { const id = l.paradas[pz.i].id; (s.apostasId ||= {})[id] = ''; s.reveladasId = (s.reveladasId || []).filter(x => x !== id); pzChips(l); save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; playGuarded(); pzCard(); }
   else if (act === 'pz-rever' && pz && player) { const p = l.paradas[pz.i]; pzClose(); player.seekTo(Math.max(0, p.t - 3), true); playGuarded(); }
