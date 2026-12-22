@@ -598,22 +598,20 @@ textarea.wide.grow{display:block;resize:none;overflow:hidden;line-height:1.45;fo
 :root[data-theme=dark] .room .semcor{opacity:.3}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .room{background:#141a26!important}:root:not([data-theme=light]) .room .semcor{opacity:.3}}
 .mancha{opacity:var(--b)}
-.simb text{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 3px 3px rgba(15,20,32,.35))}
+.simb text{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .pin.n-apagando .simb text{opacity:.5}
 .trilha{opacity:.42}
 @media (prefers-reduced-motion:no-preference){
   .casa-sala .mancha{animation:tinta 900ms var(--ease-out) calc(var(--i) * 110ms) backwards}
   .mancha.pintando{animation:pintar 1500ms var(--ease-out) 250ms backwards}
-  .mancha.chama{animation:chama 3.2s ease-in-out infinite}
   .casa-sala .pin{animation:pino 420ms var(--ease-out) backwards;animation-delay:calc(180ms + var(--p,0) * 80ms)}
   .casa-sala .pin:nth-of-type(2){--p:1}.casa-sala .pin:nth-of-type(3){--p:2}.casa-sala .pin:nth-of-type(4){--p:3}.casa-sala .pin:nth-of-type(5){--p:4}
-  .simb{animation:boia 4.6s ease-in-out calc(var(--i) * -1.4s) infinite}
+  .frente .simb{animation:boia 4.6s ease-in-out calc(var(--i) * -1.4s) infinite}
   .simbolos.novos .simb{animation:cair 620ms cubic-bezier(.2,1.3,.4,1) calc(var(--i) * 170ms + 180ms) backwards}
-  .room.entrando .pin,.room.entrando .trilha{transition:opacity 220ms ease;opacity:0}
+  .entrando .pin,.entrando .trilha{transition:opacity 220ms ease;opacity:0}
 }
 @keyframes tinta{from{opacity:0}}
 @keyframes pintar{0%{opacity:0;transform:scale(.12)}60%{opacity:1}100%{opacity:var(--b);transform:none}}
-@keyframes chama{0%,100%{opacity:.2}50%{opacity:.62}}
 @keyframes pino{from{opacity:0;transform:translateY(-14px)}}
 @keyframes boia{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes cair{0%{opacity:0;transform:translateY(-70px) scale(1.5)}100%{opacity:1;transform:none}}
@@ -660,7 +658,11 @@ h2.sec{margin-top:34px}
 /* Passeio: o palco é o cômodo; o texto fica ao lado (computador) ou embaixo (celular) */
 #passeio{overflow:hidden}
 .palco-caixa{margin-top:14px;border-radius:var(--r);overflow:hidden;background:var(--bg2);aspect-ratio:5/3}
-.palco{width:100%;height:100%;border-radius:0;box-shadow:none}
+.folhas{position:relative;overflow:hidden;border-radius:var(--r);box-shadow:var(--shadow)}
+.folhas .room{border-radius:0;box-shadow:none}
+.folhas .frente{position:absolute;inset:0}
+:root .folhas .room.frente.frente{background:none!important}
+.palco{overflow:visible;border-radius:0;box-shadow:none;transform-origin:0 0}
 .palco-objeto{display:grid;place-items:center;height:100%;font-size:clamp(90px,16vw,170px);background:radial-gradient(circle at 50% 45%,var(--bg2),color-mix(in srgb,var(--bg2) 55%,var(--line)));font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .palco-texto{margin-top:16px}
 .chip-s{font-size:17px}
@@ -766,7 +768,10 @@ h2.sec{margin-top:34px}
   .abas a.on{color:var(--ink);background:var(--bg2)}
   .abas .selo{position:absolute;top:2px;left:calc(50% + 4px);margin:0;height:18px;min-width:18px;font-size:11px}
   body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
-  body:has(:is(input:not([type=checkbox],[type=radio]),textarea):focus) .abas{display:none}
+  /* some enquanto se escreve; ao sair do campo, volta só depois do toque terminar, para não cair em cima do botão tocado */
+  .abas{transition:visibility 0s 400ms,transform 180ms var(--ease-out) 400ms}
+  body:has(:is(input:not([type=checkbox],[type=radio]),textarea):focus) .abas{visibility:hidden;transform:translateY(110%);transition:none}
+  html{scroll-padding-bottom:76px}
   .toast{bottom:78px}
   .conquista{right:14px;bottom:136px}
 }
@@ -777,7 +782,7 @@ h2.sec{margin-top:34px}
 }
 @media (max-width:600px){
   .casa-sala{margin-inline:calc(-1 * max(4vw,14px))}
-  .casa-sala .room{border-radius:0}
+  .casa-sala .folhas{border-radius:0;box-shadow:none}
   .legenda-sala{padding-inline:14px}
   .casa-sala .ring{transform:scale(1.55);transform-box:fill-box;transform-origin:center}
   .room .pin .num{font-size:32px}

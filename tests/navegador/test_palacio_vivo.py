@@ -297,3 +297,17 @@ def test_video_parado_sai_da_tela_em_vez_de_ser_coberto(pagina):
     assert p.evaluate('yt.st') == 2 and not p.locator('.video').is_visible()
     p.click('#troca [data-act=viu]')
     p.wait_for_selector('.ex')
+
+
+def test_menu_de_baixo_nao_rouba_o_toque_ao_sair_de_um_campo(pagina):
+    pg = pagina(estado=estado((1,)), mobile=True)
+    p = pg.abrir('revisao')
+    p.locator('#importbox').focus()
+    p.wait_for_function("getComputedStyle(document.querySelector('.abas')).visibility === 'hidden'")
+    # o alvo fica onde o menu aparece; o dedo desce, o campo perde o foco e o dedo sobe
+    alvo = p.evaluate("""() => { const b = document.querySelector('[data-act=export]'); window.toques = 0; b.addEventListener('click', () => window.toques++);
+      const r = b.getBoundingClientRect(); scrollBy(0, r.bottom - innerHeight + 12); const q = b.getBoundingClientRect(); return [q.left + 20, q.top + q.height / 2]; }""")
+    p.mouse.move(*alvo); p.mouse.down(); p.wait_for_timeout(120); p.mouse.up()
+    assert p.evaluate('window.toques') == 1
+    p.evaluate('document.activeElement.blur()')
+    p.wait_for_function("getComputedStyle(document.querySelector('.abas')).visibility === 'visible'")

@@ -2473,22 +2473,23 @@ function renderMais() {
 }
 
 /* ---------- câmera e comemoração ---------- */
-/* Move o enquadramento do SVG. Com movimento reduzido, corta direto. */
-function moverCamera(svg, de, para, ms = 900) {
-  if (!svg) return Promise.resolve();
-  if (reduceMotion() || document.hidden || !ms) { svg.setAttribute('viewBox', para.join(' ')); return Promise.resolve(); }
+/* Move o enquadramento do cômodo. Com movimento reduzido, corta direto. */
+function moverCamera(folhas, de, para, ms = 900) {
+  if (!folhas) return Promise.resolve();
+  const por = v => { folhas.style.transform = P.sala.transformar(v); };
+  if (reduceMotion() || document.hidden || !ms) { por(para); return Promise.resolve(); }
   return new Promise(ok => {
     const t0 = performance.now(); let fim = false;
-    const acabar = () => { if (fim) return; fim = true; svg.setAttribute('viewBox', para.join(' ')); ok(); };
-    svg.setAttribute('viewBox', de.join(' '));
-    const passo = () => { if (fim) return; const k = Math.min(1, (performance.now() - t0) / ms); if (k >= 1 || !svg.isConnected) return acabar(); svg.setAttribute('viewBox', P.sala.quadro(de, para, k).map(x => x.toFixed(2)).join(' ')); requestAnimationFrame(passo); };
+    const acabar = () => { if (fim) return; fim = true; por(para); ok(); };
+    por(de);
+    const passo = () => { if (fim) return; const k = Math.min(1, (performance.now() - t0) / ms); if (k >= 1 || !folhas.isConnected) return acabar(); por(P.sala.quadro(de, para, k)); requestAnimationFrame(passo); };
     requestAnimationFrame(passo); setTimeout(acabar, ms + 400);          // aba em segundo plano não trava o fluxo
   });
 }
 /* Entrar na aula pelo móvel: a câmera se aproxima e a aula abre. Clique com tecla ou do meio segue o navegador. */
 document.addEventListener('click', ev => {
   const a = ev.target.closest && ev.target.closest('.casa-sala a.pin'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
-  const svg = a.closest('svg'); if (!svg || reduceMotion()) return;
+  const svg = a.closest('.folhas'); if (!svg || reduceMotion()) return;
   ev.preventDefault(); svg.classList.add('entrando');
   moverCamera(svg, P.sala.INTEIRA, P.sala.camera(+a.dataset.ponto), 420).then(() => { location.hash = a.getAttribute('href').slice(1); });
 });

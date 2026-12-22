@@ -25,6 +25,8 @@
     const m = MANCHAS[n - 1]; if (!m) return INTEIRA;
     return [limitar(m.x - ZOOM.w / 2, 0, L - ZOOM.w), limitar(m.y - ZOOM.h / 2, 0, A - ZOOM.h), ZOOM.w, ZOOM.h];
   }
+  /** Câmera como transformação CSS: o navegador só amplia o que já desenhou, sem refazer filtro e máscara a cada quadro. */
+  const transformar = ([x, y, w]) => `scale(${(L / w).toFixed(4)}) translate(${(-x / L * 100).toFixed(3)}%, ${(-y / A * 100).toFixed(3)}%)`;
   /** Quadro intermediário entre dois enquadramentos: afasta um pouco no meio do caminho, como quem dá passos para trás. */
   function quadro(de, para, k) {
     const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, r = de.map((v, i) => v + (para[i] - v) * e);
@@ -221,8 +223,10 @@
         ${rotulo(p.n, p.local)}</a>`;
     }).join('');
     const prox = m.pontos.find(p => p.proxima);
-    return `<svg class="room" viewBox="0 0 ${L} ${A}" role="group" aria-label="${esc(m.env.nome)}: os 5 pontos do palácio do dia ${m.dia}" style="${cores(m.env)}">
-      ${camadas(m.env, m.pontos.map(p => (p.feita ? p.brilho : 0)), m.uid || 'dia', { pintar: m.pintar, chama: prox ? prox.n : 0 })}${TRILHA}${pinos}</svg>`;
+    // duas folhas: o fundo (filtro e máscara, caro) fica parado; só a da frente se move
+    return `<div class="folhas"><svg class="room fundo" viewBox="0 0 ${L} ${A}" aria-hidden="true" style="${cores(m.env)}">
+      ${camadas(m.env, m.pontos.map(p => (p.feita ? p.brilho : 0)), m.uid || 'dia', { pintar: m.pintar, chama: prox ? prox.n : 0 })}</svg>
+      <svg class="room frente" viewBox="0 0 ${L} ${A}" role="group" aria-label="${esc(m.env.nome)}: os 5 pontos do palácio do dia ${m.dia}" style="${cores(m.env)}">${TRILHA}${pinos}</svg></div>`;
   }
 
   /**
@@ -231,11 +235,11 @@
    */
   function palcoSVG(m) {
     const f = MANCHAS[m.n - 1], v = camera(m.n);
-    return `<svg class="room palco" viewBox="${v.join(' ')}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(m.env.nome)}: ${esc(m.env.locais[m.n - 1])}" style="${cores(m.env)}">
+    return `<div class="folhas palco" role="img" aria-label="${esc(m.env.nome)}: ${esc(m.env.locais[m.n - 1])}" style="transform:${transformar(v)}"><svg class="room fundo" viewBox="0 0 ${L} ${A}" aria-hidden="true" style="${cores(m.env)}">
       ${camadas(m.env, [1, 2, 3, 4, 5].map(k => (k === m.n ? 1 : 0)), m.uid || 'palco')}
       <defs><radialGradient id="foco-${m.uid || 'palco'}" gradientUnits="userSpaceOnUse" cx="${f.x}" cy="${f.y}" r="330" gradientTransform="translate(${f.x} ${f.y}) scale(1 .8) translate(${-f.x} ${-f.y})"><stop offset=".45" stop-color="#0b0f18" stop-opacity="0"/><stop offset="1" stop-color="#0b0f18" stop-opacity=".62"/></radialGradient></defs>
       <rect class="penumbra" width="${L}" height="${A}" fill="url(#foco-${m.uid || 'palco'})"/>
-      ${m.mostrarSimbolos ? simbolos(m.n, m.simbolos, m.novos ? 'novos' : '') : ''}</svg>`;
+      </svg><svg class="room frente" viewBox="0 0 ${L} ${A}" aria-hidden="true">${m.mostrarSimbolos ? simbolos(m.n, m.simbolos, m.novos ? 'novos' : '') : ''}</svg></div>`;
   }
   /** Um móvel só, enquadrado: usado na comemoração e nos cartões. */
   function movelSVG(m) {
@@ -243,5 +247,5 @@
       ${camadas(m.env, [1, 2, 3, 4, 5].map(k => (k === m.n ? m.brilho : 0)), m.uid, { pintar: m.pintar ? m.n : 0 })}${simbolos(m.n, m.simbolos, m.pintar ? 'novos' : '')}</svg>`;
   }
 
-  return { L, A, PINOS, INTEIRA, camera, quadro, linhas, diaSVG, palcoSVG, movelSVG };
+  return { L, A, PINOS, INTEIRA, camera, transformar, quadro, linhas, diaSVG, palcoSVG, movelSVG };
 });
