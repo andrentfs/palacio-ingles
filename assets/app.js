@@ -1035,15 +1035,18 @@ function roomSVG(dia) {
 }
 
 /* ---------- topo ---------- */
+const FLAME = '<svg width="15" height="17" viewBox="0 0 24 27" aria-hidden="true"><path d="M13 1c1 5 8 8 8 15a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5 1-4 0-8 3-12z" fill="currentColor"/></svg>';
 function renderMeta() {
   const d = currentDay(), env = envOfDay(d), feitas = dayLessons(d).filter(l => done(l.id)).length;
-  $('#meta').innerHTML = `<span>Dia <b>${d}</b> de ${DAYS} · ${esc(env.nome)}</span><span>Hoje: <b>${feitas}/${dayLessons(d).length}</b></span><span>Total: <b>${doneCount()}/${DATA.total}</b></span><span>Sequência: <b>${streak()}</b> ${streak() === 1 ? 'dia' : 'dias'}</span>`;
+  const seq = streak(), dias = seq === 1 ? 'dia' : 'dias';
+  $('#meta').innerHTML = `<span class="geral" title="${esc(env.nome)}">Dia <b>${d}</b>/${DAYS}</span><span title="Aulas concluídas hoje">Hoje <b>${feitas}/${dayLessons(d).length}</b></span><span class="geral" title="Aulas concluídas no curso">Total <b>${doneCount()}/${DATA.total}</b></span><span class="seq" title="Sequência: ${seq} ${dias}">${FLAME}<span class="sr-only">Sequência: </span><b>${seq}</b><span class="sr-only"> ${dias}</span></span>`;
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
-  const secao = h.startsWith('dia-') ? 'palacio' : h === 'revisar' ? 'revisao' : h;
+  const secao = /^(dia|aula)-/.test(h) ? 'palacio' : h === 'revisar' ? 'revisao' : h;
   document.querySelectorAll('[data-nav]').forEach(a => {
     const ativa = a.dataset.nav === secao;
     a.classList.toggle('on', ativa);
     if (ativa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    if (ativa) { const nav = a.parentElement; if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }   // celular: o menu rola até a seção atual
   });
 }
 function contextoPlano(p, agora) {
@@ -1290,10 +1293,10 @@ function renderLesson(id) {
   const prev = BYID.get(id - 1), next = BYID.get(id + 1);
   app.innerHTML = `
   <section class="band hero"><div class="wrap">
-    <div class="lhead"><div>
-      <div class="crumbs"><a href="#dia-${l.dia}">Dia ${l.dia}</a> · ${esc(envOf(l).nome)} · Ponto ${l.ponto}, ${esc(l.movel)} · Aula ${l.id} de ${DATA.total}${done(l.id) ? ' · concluída em ' + fmtDate(s.data) : ''}</div>
-      <h1>${esc(l.titulo)}</h1></div>
-      <div class="row" style="margin:0">${prev ? `<a class="btn ghost" href="#aula-${prev.id}">← Aula ${prev.id}</a>` : `<a class="btn ghost" href="#palacio">← Palácio</a>`}${next ? `<a class="btn ghost" href="#aula-${next.id}">Aula ${next.id} →</a>` : ''}</div>
+    <div class="lhead" style="--n:${l.titulo.length}">
+      <div class="lnav"><div class="crumbs"><a href="#dia-${l.dia}">Dia ${l.dia}</a><span class="longe"> · ${esc(envOf(l).nome)} · Ponto ${l.ponto}, ${esc(l.movel)}</span> · Aula ${l.id} de ${DATA.total}${done(l.id) ? `<span class="longe"> · concluída em ${fmtDate(s.data)}</span>` : ''}</div>
+        <div class="row">${prev ? `<a class="btn ghost" href="#aula-${prev.id}" aria-label="Aula anterior: ${prev.id}">← <span>Aula</span> ${prev.id}</a>` : `<a class="btn ghost" href="#palacio" aria-label="Voltar ao palácio">← <span>Palácio</span></a>`}${next ? `<a class="btn ghost" href="#aula-${next.id}" aria-label="Próxima aula: ${next.id}"><span>Aula</span> ${next.id} →</a>` : ''}</div></div>
+      <h1>${esc(l.titulo)}</h1>
     </div>
     ${stepsBar(l, s, step)}
   </div></section>
