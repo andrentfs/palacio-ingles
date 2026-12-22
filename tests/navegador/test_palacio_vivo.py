@@ -235,7 +235,7 @@ ROTAS = ['palacio', 'aula-1', 'aula-13', 'revisao', 'passeio', 'palavras', 'trei
 @pytest.mark.parametrize('largura', [320, 390, 820, 1280])
 def test_todas_as_telas_cabem_na_largura(pagina, largura):
     pg = pagina(estado=estado((1, 2, 3, 11, 12), erros={'a003-x2': 1}), mobile=largura < 600)
-    p = pg.page
+    p = pg.abrir('palacio')                              # o Firefox trava se a janela muda antes da primeira página
     p.set_viewport_size({'width': largura, 'height': 800})
     for r in ROTAS:
         pg.abrir(r)
@@ -305,9 +305,11 @@ def test_menu_de_baixo_nao_rouba_o_toque_ao_sair_de_um_campo(pagina):
     p.locator('#importbox').focus()
     p.wait_for_function("getComputedStyle(document.querySelector('.abas')).visibility === 'hidden'")
     # o alvo fica onde o menu aparece; o dedo desce, o campo perde o foco e o dedo sobe
-    alvo = p.evaluate("""() => { const b = document.querySelector('[data-act=export]'); window.toques = 0; b.addEventListener('click', () => window.toques++);
-      const r = b.getBoundingClientRect(); scrollBy(0, r.bottom - innerHeight + 12); const q = b.getBoundingClientRect(); return [q.left + 20, q.top + q.height / 2]; }""")
+    alvo = p.evaluate("""() => { const b = document.querySelector('[data-act=export]'); window.toques = 0; window.trilha = [];
+      for (const t of ['mousedown', 'mouseup', 'click']) addEventListener(t, e => trilha.push([t, e.target.dataset?.act || e.target.className || e.target.tagName, getComputedStyle(document.querySelector('.abas')).visibility]), true);
+      b.addEventListener('click', () => window.toques++);
+      const r = b.getBoundingClientRect(); scrollBy({ top: r.bottom - innerHeight + 12, behavior: 'instant' }); const q = b.getBoundingClientRect(); return [q.left + 20, q.top + q.height / 2]; }""")
     p.mouse.move(*alvo); p.mouse.down(); p.wait_for_timeout(120); p.mouse.up()
-    assert p.evaluate('window.toques') == 1
+    assert p.evaluate('window.toques') == 1, (alvo, p.evaluate('[window.trilha, innerHeight, scrollY]'))
     p.evaluate('document.activeElement.blur()')
     p.wait_for_function("getComputedStyle(document.querySelector('.abas')).visibility === 'visible'")
