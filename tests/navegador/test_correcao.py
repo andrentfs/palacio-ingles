@@ -51,7 +51,7 @@ def test_json_e_reescrita_sem_afetar_fsrs(pagina):
     assert p.inner_text('#evalout') == ''
     p.fill('#frase',"She doesn't run.")
     p.click('[data-act=eval-local]')
-    p.click('[data-nav=progresso]')
+    p.click('[data-nav=progresso]:visible')
     p.wait_for_selector('text=Produção de frases')
     assert 'Acerto com ajuda' in p.inner_text('.ap')
     assert pg.estado()['fsrs']==antes['fsrs']
@@ -132,7 +132,7 @@ def test_duas_falhas_ajuda_e_recuperacao(pagina):
     p.fill('#frase',"She doesn't read every day.")
     p.click('[data-act=eval-local]')
     assert p.locator('.steps [data-n="4"]').is_enabled()
-    p.click('[data-nav=progresso]')
+    p.click('[data-nav=progresso]:visible')
     p.wait_for_selector('text=Recuperação sem ajuda')
     assert '1 sem ajuda · 1 com ajuda' in p.inner_text('.ap')
 
@@ -147,7 +147,7 @@ def test_frase_desconhecida_nao_conta_acerto(pagina):
     estado=pg.estado()['aulas']['1']
     assert estado['veredito']=='nao_avaliada'
     assert estado['correcoes'][0]['motivo']=='sem_avaliacao'
-    p.click('[data-nav=progresso]')
+    p.click('[data-nav=progresso]:visible')
     p.wait_for_selector('text=Não avaliada')
     assert '0 sem ajuda · 0 com ajuda' in p.inner_text('.ap')
 
