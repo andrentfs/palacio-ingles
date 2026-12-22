@@ -17,6 +17,7 @@
     palavras: svg('<path d="M4 5h10M9 3v2M12 5c0 4-4 8-8 9M6 9c1 3 4 5 7 6M13 21l4.5-10L22 21M14.6 17.5h5.8"/>'),
     erros: svg('<path d="M12 21a9 9 0 1 0-9-9M12 17a5 5 0 1 0-5-5M12 12l-9 9"/>'),
     ditado: svg('<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/>'),
+    falar: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/>'),
     som: svg('<path d="M5 9v6h4l5 4V5L9 9zM17.5 8.5a5 5 0 0 1 0 7"/>'),
   };
 

@@ -8,6 +8,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, 'habito', function (raiz) {
   const dep = n => (typeof module === 'object' && module.exports) ? require(`./${n}.js`) : raiz.Palacio[n];
   const ESCUTA_MINIMA = 300;    // 5 min de vídeo também contam
+  const SOMBRA_MINIMA = 5;      // e 5 frases repetidas em voz alta (ADR 0038)
 
   /** Conjunto de dias locais ('YYYY-MM-DD') com estudo registrado. */
   function dias(estado) {
@@ -18,6 +19,7 @@
     for (const e of estado.eventos || []) if (e && (e.k === 'tentativa' || e.k === 'passeio')) marcar(e.t);
     for (const i of Object.values((estado.vocab && estado.vocab.itens) || {})) if (i && i.ultima) marcar(i.ultima);
     for (const [k, v] of Object.entries((estado.escuta && estado.escuta.dias) || {})) if (v[0] + v[1] >= ESCUTA_MINIMA) s.add(k);
+    for (const [k, n] of Object.entries((estado.sombra && estado.sombra.dias) || {})) if (n >= SOMBRA_MINIMA) s.add(k);
     return s;
   }
 
@@ -31,5 +33,5 @@
     return n;
   }
 
-  return { ESCUTA_MINIMA, dias, sequencia };
+  return { ESCUTA_MINIMA, SOMBRA_MINIMA, dias, sequencia };
 });
