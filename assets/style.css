@@ -696,8 +696,15 @@ h2.sec{margin-top:34px}
 
 /* trecho da aula na voz do professor: sempre à vista */
 .clipe{margin-top:10px}
-.clipe-video{width:min(100%,400px);aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
-.clipe-video iframe,.clipe-video>div{width:100%;height:100%;border:0;display:block}
+.clipe-video{position:relative;width:min(100%,400px);aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.clipe-video iframe,.clipe-player,.clipe-player>div{width:100%;height:100%;border:0;display:block}
+.clipe-player{position:absolute;inset:0}
+.clipe-video.parado .clipe-player{visibility:hidden}
+.clipe-fim{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px;text-align:center;overflow:auto}
+.clipe-video.parado .clipe-fim{display:flex}
+.clipe-fim p{margin:0;font-weight:700;font-size:17px;text-wrap:balance}
+.clipe-fim .row{justify-content:center;margin:0}
+.clipe-fim .btn{display:inline-flex;align-items:center;gap:8px}
 
 /* palavras */
 .palavras{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}

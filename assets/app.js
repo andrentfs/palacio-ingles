@@ -2289,7 +2289,7 @@ async function consultaAcao(act) {
 }
 
 /* ---------- trecho da aula na voz do professor ----------
-   Player pequeno, só no trecho. Um por vez: abrir outro fecha o anterior. Terminou ou pausou, ele sai e o botão volta (ADR 0037). */
+   Player pequeno, só no trecho. Um por vez: abrir outro fecha o anterior. Terminou ou pausou, ele sai e um painel com “Repetir” fica no lugar (ADR 0037). */
 let CLIPE = null;
 function clipeFechar() {
   const c = CLIPE; if (!c) return; CLIPE = null; clearInterval(c.vig);
@@ -2297,27 +2297,32 @@ function clipeFechar() {
   if (c.caixa.isConnected) c.caixa.innerHTML = c.antes;
 }
 async function clipeAbrir(b) {
-  const { vid, ajuda, en } = b.dataset, ini = +b.dataset.ini, fim = +b.dataset.fim, caixa = b.closest('[data-clipe]');
+  const { vid, ajuda, en } = b.dataset, caixa = b.closest('[data-clipe]');
   if (ajuda && PV.fase === 'pergunta') PV.ajuda = true;
   clipeFechar();
-  const eu = CLIPE = { caixa, antes: caixa.innerHTML, player: null, vig: 0 };
-  caixa.innerHTML = `<div class="clipe-video"><div id="clipe-yt"></div></div>${en ? `<p class="small muted" lang="en">“${esc(en)}”</p>` : ''}`;
+  const eu = CLIPE = { caixa, antes: caixa.innerHTML, player: null, vig: 0, ini: +b.dataset.ini, fim: +b.dataset.fim };
+  caixa.innerHTML = P.treinosTela.clipeTelaHTML(en);
   const falhou = () => { if (CLIPE !== eu) return; clipeFechar(); toast('O vídeo não abriu agora. Confira a conexão.'); };
   try { await ytPronto(); } catch (e) { return falhou(); }
   if (CLIPE !== eu || !$('#clipe-yt')) return;
   eu.player = new window.YT.Player('clipe-yt', { videoId: vid, width: '100%', height: '100%',
     playerVars: { controls: 0, rel: 0, fs: 0, playsinline: 1, disablekb: 1, cc_load_policy: 0, iv_load_policy: 3, origin: location.origin },
-    events: { onError: falhou, onReady: ({ target: p }) => {
-      if (CLIPE !== eu) return;
-      try { p.seekTo(ini, true); p.playVideo(); } catch (e) { return falhou(); }
-      let viu = false, parado = 0;
-      eu.vig = setInterval(() => {
-        let x = 0, st = -1; try { x = p.getCurrentTime(); st = p.getPlayerState(); } catch (e) { /* saiu */ }
-        if (st === 1 && x >= ini - 1.5 && x < fim) viu = true;
-        parado = viu && st === 2 ? parado + 1 : 0;
-        if (viu && (x >= fim || st === 0 || parado > 4)) { clipeFechar(); const n = caixa.querySelector('[data-act=clipe]'); if (n) n.focus({ preventScroll: true }); }
-      }, 60);
-    } } });
+    events: { onError: falhou, onReady: () => { if (CLIPE === eu) clipeTocar(1); } } });
+}
+/* Toca do começo do trecho. No fim (ou se o aluno pausar), o painel com "Repetir" ocupa o lugar do player. */
+function clipeTocar(taxa) {
+  const eu = CLIPE; if (!eu || !eu.player) return;
+  const p = eu.player, quadro = eu.caixa.querySelector('.clipe-video'); let viu = false, parado = 0;
+  clearInterval(eu.vig); quadro.classList.remove('parado');
+  try { p.setPlaybackRate(taxa); p.seekTo(eu.ini, true); p.playVideo(); } catch (e) { /* o vigia espera o player responder */ }
+  eu.vig = setInterval(() => {
+    let x = 0, st = -1; try { x = p.getCurrentTime(); st = p.getPlayerState(); } catch (e) { /* saiu */ }
+    if (st === 1 && x >= eu.ini - 1.5 && x < eu.fim) viu = true;      // antes disso o player ainda informa a posição anterior
+    parado = viu && st === 2 ? parado + 1 : 0;
+    if (!viu || (x < eu.fim && st !== 0 && parado < 5)) return;
+    clearInterval(eu.vig); try { p.pauseVideo(); } catch (e) { /* saiu */ }
+    quadro.classList.add('parado'); quadro.querySelector('[data-act=clipe-repetir]').focus({ preventScroll: true });
+  }, 60);
 }
 /* Depois da resposta: a frase certa em voz alta. Só diz "voz do professor" se ele diz mesmo esta frase na aula; senão, lê o navegador. */
 async function clipeOferecer(aula, e, dentro) {
@@ -2578,6 +2583,7 @@ document.addEventListener('click', async ev => {
   if (act.startsWith('cx-')) { consultaAcao(act); return; }
   if (act === 'palavra' && l) { abrirConsulta(b, l); return; }
   if (act === 'clipe') { clipeAbrir(b); return; }
+  if (act === 'clipe-repetir') { clipeTocar(+b.dataset.taxa); return; }
   if (act.startsWith('pr-')) { promptsAcao(act, b); return; }
   if (act.startsWith('ai-')) { avaliacoesAcao(act, b); return; }
   // prática da aula: a ação vale só para a questão, a posição e a versão que a tela mostra

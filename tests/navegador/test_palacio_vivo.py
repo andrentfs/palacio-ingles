@@ -167,11 +167,16 @@ def test_trecho_do_professor_toca_a_frase_e_sai_da_tela_no_fim(pagina):
     p.fill('#ans', 'takes'); p.press('#ans', 'Enter')
     p.click('[data-act=clipe]')
     p.wait_for_function('window.yt && yt.st === 1')
-    assert 'she always takes the bus' in p.inner_text('[data-clipe]') and p.locator('.clipe-video').is_visible()
-    p.wait_for_timeout(200)
-    p.evaluate('yt.t += 20')
-    p.wait_for_selector('[data-act=clipe]')
-    assert not p.locator('.clipe-video').count(), 'terminou: o player sai e o botão volta'
+    assert p.locator('.clipe-player').is_visible() and not p.locator('.clipe-fim').is_visible()
+    ini = p.evaluate('yt.t')
+    for taxa in ('1', '0.75'):
+        p.wait_for_timeout(200)
+        p.evaluate('yt.t += 20')
+        p.wait_for_selector('.clipe-fim')
+        assert not p.locator('.clipe-player').is_visible() and p.evaluate('yt.st') == 2, 'terminou: o painel fica no lugar do player'
+        assert 'she always takes the bus' in p.inner_text('.clipe-fim')
+        p.click(f'[data-act=clipe-repetir][data-taxa="{taxa}"]')
+        assert p.locator('.clipe-player').is_visible() and p.evaluate('[yt.t, yt.st]') == [ini, 1], 'repete do mesmo ponto'
 
 
 def test_nivelamento_muda_o_ponto_de_partida_sem_criar_evidencia(pagina):
