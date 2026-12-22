@@ -143,7 +143,7 @@ def test_A2_documento_ilegivel_sem_espaco_para_copia_nao_e_sobrescrito(pagina):
     p.wait_for_selector('#app section')
     textos = pg.chaves().values()
     assert any('texto cortado' in (t or '') for t in textos), 'o único original foi sobrescrito'
-    assert p.locator('#aviso:not([hidden])').count()
+    p.wait_for_selector('#aviso:not([hidden])')          # o aviso chega depois da leitura do banco
 
 
 def test_A2_versao_mais_nova_nao_e_tratada_como_corrompida_nem_sobrescrita(pagina):

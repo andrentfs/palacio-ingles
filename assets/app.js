@@ -2480,8 +2480,8 @@ function moverCamera(folhas, de, para, ms = 900) {
   if (reduceMotion() || document.hidden || !ms) { por(para); return Promise.resolve(); }
   return new Promise(ok => {
     const t0 = performance.now(); let fim = false;
-    const acabar = () => { if (fim) return; fim = true; por(para); ok(); };
-    por(de);
+    const acabar = () => { if (fim) return; fim = true; folhas.style.willChange = ''; por(para); ok(); };
+    folhas.style.willChange = 'transform'; por(de);      // amplia a imagem pronta; no fim, redesenha nítido
     const passo = () => { if (fim) return; const k = Math.min(1, (performance.now() - t0) / ms); if (k >= 1 || !folhas.isConnected) return acabar(); por(P.sala.quadro(de, para, k)); requestAnimationFrame(passo); };
     requestAnimationFrame(passo); setTimeout(acabar, ms + 400);          // aba em segundo plano não trava o fluxo
   });
