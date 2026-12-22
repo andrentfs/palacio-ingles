@@ -222,6 +222,7 @@ def test_reaprendizagem_volta_no_mesmo_dia_quando_o_fsrs_marca(pagina):
     p.click('[data-act=rv-seguir]')
     questao_atual(p)
     assert p.get_attribute('#rvcard', 'data-q').startswith('a002'), 'a aula 1 não volta antes do horário marcado'
+    pg.estado()   # espera a gravação terminar antes de recarregar
     p.clock.set_system_time(due)
     p.goto(pg.base + '/#revisao')
     p.reload()
