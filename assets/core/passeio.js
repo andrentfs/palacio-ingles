@@ -55,9 +55,10 @@
   }
 
   /** Grava a autoavaliação como evidência. Não toca em cartões nem no revlog. */
-  function registrar(estado, passo, marcada, agoraIso, sessao) {
+  function registrar(estado, passo, marcada, agoraIso, sessao, comPista = false) {
     const ev = { k: 'passeio', t: agoraIso, aula: passo.aula, formato: passo.formato, marcada, nota: notaEfetiva(marcada), origem: 'autoavaliacao' };
     if (passo.formato === 'ancora') ev.ancora = passo.ancora;
+    if (comPista) ev.pista = true;                     // abriu os símbolos antes de lembrar (ADR 0032)
     if (sessao) ev.sessao = sessao;
     return dep('estado').registrarEvento(estado, ev);
   }

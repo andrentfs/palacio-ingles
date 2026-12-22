@@ -405,18 +405,18 @@ function S(id) {
 const done = id => S(id).status === 'concluido';
 function today(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 function fmtDate(s) { if (!s) return ''; const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; }
+let HABITO = { chave: null, dias: new Set() };
 function streak() {
-  const days = new Set(Object.values(ST.aulas).filter(a => a.status === 'concluido').map(a => a.data));
-  let n = 0; const d = new Date();
-  if (!days.has(today())) d.setDate(d.getDate() - 1);
-  for (;;) {
-    const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    if (!days.has(k)) break; n++; d.setDate(d.getDate() - 1);
-  }
-  return n;
+  // qualquer estudo conta (ADR 0033); recalcula só quando algo foi registrado
+  const e = ST.escuta && ST.escuta.dias[today()], v = Object.values(P.vocabulario.itens(ST)).reduce((n, i) => n + i.n, 0);
+  const chave = [EPOCA, ST.eventos.length, ST.fsrs.revlog.length, doneCount(), v, e && e[0] + e[1] >= P.habito.ESCUTA_MINIMA ? 1 : 0, today()].join('|');
+  if (HABITO.chave !== chave) HABITO = { chave, dias: P.habito.dias(ST) };
+  return P.habito.sequencia(HABITO.dias, new Date());
 }
 const doneCount = () => LESSONS.filter(l => done(l.id)).length;
-const nextLesson = () => LESSONS.find(l => !done(l.id));
+// quem fez o nivelamento segue dali em diante; as aulas anteriores continuam abertas e ficam para o fim (ADR 0035)
+const percurso = () => (ST.nivelamento ? P.nivelamento.ordenar(LESSONS, ST.nivelamento.comeco) : LESSONS);
+const nextLesson = () => percurso().find(l => !done(l.id));
 const currentDay = () => (nextLesson() || LESSONS[LESSONS.length - 1]).dia;
 const dayLessons = d => LESSONS.filter(l => l.dia === d);
 const envOf = l => DATA.ambientes[l.semana - 1];
@@ -499,6 +499,9 @@ function finishRec() {
 }
 const ICON = {
   painel: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg>',
+  ant: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14L8 12zM6 5v14" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg>',
+  prox: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l10-7zM18 5v14" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg>',
+  rep: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
   pause: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
   play: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>',
   mic: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
@@ -870,169 +873,24 @@ document.addEventListener('input', ev => {
 });
 document.addEventListener('change', ev => { if (ev.target && ev.target.id === 'ai-arquivo') { const f = ev.target.files && ev.target.files[0]; avLerArquivo(f); } });
 
-/* ---------- sala do palácio (desenho por ambiente) ---------- */
-const PINS = [{ n: 1, x: 120, y: 112 }, { n: 2, x: 360, y: 252 }, { n: 3, x: 640, y: 492 }, { n: 4, x: 695, y: 160 }, { n: 5, x: 880, y: 44 }];
-const TAGS = [{ x: 120, y: 300 }, { x: 360, y: 338 }, { x: 505, y: 512 }, { x: 695, y: 266 }, { x: 880, y: 230 }];
-const lblSVG = (p, lbl) => p.n === 1 ? `<text class="lbl" x="14" y="${p.y - 34}" style="text-anchor:start">${esc(lbl)}</text>` : p.n === 5 ? `<text class="lbl" x="${p.x - 34}" y="${p.y + 6}" style="text-anchor:end">${esc(lbl)}</text>` : `<text class="lbl" x="${p.x}" y="${p.y - 34}">${esc(lbl)}</text>`;
-/* cada ambiente tem o seu desenho; os 5 objetos ficam sempre nas mesmas regiões dos 5 pinos */
-const WALLFLOOR = (extra = '') => `<rect width="1000" height="430" fill="var(--wall)"/><polygon points="0,430 1000,430 1000,600 0,600" fill="var(--floor)"/>${extra}`;
-const SCENES = [
-  // 1. Sua Casa: porta, sofá, mesa de centro, estante com TV, janela com relógio
-  () => `${WALLFLOOR('<rect y="424" width="1000" height="10" fill="var(--wood)" opacity=".55"/>')}
-  <ellipse cx="470" cy="530" rx="250" ry="48" fill="var(--coral)" opacity=".85"/><ellipse cx="470" cy="530" rx="205" ry="34" fill="none" stroke="var(--honey)" stroke-width="3" stroke-dasharray="6 8"/>
-  <rect x="45" y="145" width="150" height="285" rx="6" fill="var(--wood)"/><rect x="60" y="160" width="120" height="270" rx="4" fill="color-mix(in srgb,var(--wood) 80%,#fff)"/>
-  <rect x="78" y="182" width="84" height="94" rx="4" fill="none" stroke="var(--wood)" stroke-width="4"/><rect x="78" y="318" width="84" height="94" rx="4" fill="none" stroke="var(--wood)" stroke-width="4"/><circle cx="165" cy="300" r="7" fill="var(--honey)"/>
-  <rect x="225" y="290" width="270" height="84" rx="22" fill="var(--sofa)"/><rect x="210" y="350" width="300" height="62" rx="18" fill="color-mix(in srgb,var(--sofa) 82%,#000)"/>
-  <rect x="198" y="320" width="44" height="98" rx="16" fill="var(--sofa)"/><rect x="478" y="320" width="44" height="98" rx="16" fill="var(--sofa)"/>
-  <rect x="226" y="414" width="12" height="16" fill="var(--wood)"/><rect x="482" y="414" width="12" height="16" fill="var(--wood)"/>
-  <rect x="400" y="470" width="210" height="16" rx="6" fill="var(--wood)"/><rect x="414" y="486" width="10" height="56" fill="var(--wood)"/><rect x="586" y="486" width="10" height="56" fill="var(--wood)"/>
-  <rect x="610" y="330" width="170" height="100" rx="8" fill="var(--wood)"/><rect x="624" y="346" width="66" height="70" rx="4" fill="color-mix(in srgb,var(--wood) 70%,#000)"/><rect x="700" y="346" width="66" height="70" rx="4" fill="color-mix(in srgb,var(--wood) 70%,#000)"/>
-  <rect x="610" y="205" width="170" height="118" rx="8" fill="#1d2633"/><rect x="620" y="215" width="150" height="98" rx="4" fill="#2a6f97"/>
-  <rect x="800" y="70" width="160" height="190" rx="8" fill="var(--wood)"/><rect x="812" y="82" width="136" height="166" rx="4" fill="#9fd3e8"/><circle cx="905" cy="128" r="22" fill="var(--honey)"/>
-  <path d="M880 82v166M812 165h136" stroke="var(--wood)" stroke-width="8"/><rect x="790" y="258" width="180" height="14" rx="5" fill="var(--wood)"/>
-  <circle cx="880" cy="345" r="34" fill="#fff" stroke="#1d2633" stroke-width="5"/><path d="M880 345v-22M880 345l15 8" stroke="#1d2633" stroke-width="4" stroke-linecap="round"/>`,
-
-  // 2. Comércio da Rua: padaria com toldo, banco da praça, balcão do mercadinho, vitrine, ponto de ônibus
-  () => `${WALLFLOOR(`<g stroke="#000" stroke-opacity=".07" stroke-width="2">${[60, 120, 180, 240, 300, 360].map(y => `<path d="M0 ${y}h1000"/>`).join('')}</g><rect y="430" width="1000" height="14" fill="#9a8f84"/><path d="M0 520h1000" stroke="#000" stroke-opacity=".08" stroke-width="2"/>`)}
-  <rect x="40" y="165" width="160" height="265" rx="4" fill="#7a4a2a"/><rect x="58" y="185" width="124" height="245" fill="#c98b58"/><rect x="72" y="200" width="96" height="80" rx="4" fill="#ffe4b5"/>
-  <ellipse cx="120" cy="250" rx="30" ry="14" fill="#d69a4a"/><path d="M102 246l6-6M116 246l6-6M130 246l6-6" stroke="#8a5a20" stroke-width="3" stroke-linecap="round"/><circle cx="168" cy="330" r="7" fill="var(--honey)"/>
-  <path d="M25 135h190l-12 32H37z" fill="#e8553f"/><g fill="#fff">${[0, 2, 4, 6, 8].map(i => `<path d="M${37 + i * 19} 135h19l-2 32h-19z"/>`).join('')}</g>
-  <circle cx="275" cy="235" r="48" fill="#3f9a5a"/><circle cx="240" cy="265" r="34" fill="#4fae69"/><rect x="268" y="270" width="14" height="70" fill="#7a4a2a"/>
-  <rect x="235" y="322" width="250" height="14" rx="4" fill="#9a5b2e"/><rect x="235" y="344" width="250" height="14" rx="4" fill="#9a5b2e"/><rect x="225" y="372" width="270" height="16" rx="4" fill="#b8723c"/>
-  <path d="M245 388v42M475 388v42M245 336v36M475 336v36" stroke="#3b3f47" stroke-width="8" stroke-linecap="round"/>
-  <rect x="395" y="455" width="220" height="90" rx="6" fill="#2f7d6d"/><rect x="395" y="445" width="220" height="14" rx="4" fill="#9a5b2e"/>
-  <rect x="410" y="415" width="70" height="32" rx="4" fill="#c98b58"/><g fill="#f29c38">${[0, 1, 2, 3].map(i => `<circle cx="${424 + i * 14}" cy="413" r="8"/>`).join('')}</g>
-  <rect x="520" y="405" width="70" height="42" rx="6" fill="#3b3f47"/><rect x="530" y="413" width="50" height="14" rx="2" fill="#9fe0c9"/>
-  <rect x="605" y="200" width="180" height="230" rx="6" fill="#3b3f47"/><rect x="617" y="212" width="156" height="206" rx="3" fill="#bfe3f0"/>
-  <circle cx="695" cy="250" r="16" fill="#e9c9a8"/><path d="M670 380v-95q25-25 50 0v95z" fill="#e8553f"/><path d="M688 380v40M702 380v40" stroke="#e9c9a8" stroke-width="7"/>
-  <rect x="728" y="226" width="38" height="22" rx="4" fill="var(--honey)"/><text x="747" y="242" text-anchor="middle" font-size="12" font-weight="800" fill="#1b1408">SALE</text>
-  <path d="M630 222l40 60" stroke="#fff" stroke-opacity=".6" stroke-width="6"/>
-  <rect x="805" y="250" width="170" height="14" rx="4" fill="#2f7d6d"/><rect x="815" y="264" width="150" height="150" fill="#bfe3f0" opacity=".55" stroke="#2f7d6d" stroke-width="4"/>
-  <rect x="830" y="360" width="120" height="12" rx="4" fill="#9a5b2e"/><path d="M845 372v40M935 372v40" stroke="#3b3f47" stroke-width="6"/>
-  <path d="M940 90v340" stroke="#3b3f47" stroke-width="8"/><circle cx="940" cy="110" r="30" fill="#1f6fb2" stroke="#fff" stroke-width="5"/><text x="940" y="116" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">BUS</text>`,
-
-  // 3. Escritório: porta de vidro da recepção, cadeira giratória, mesa de reunião, quadro branco, janela + relógio de ponto
-  () => `${WALLFLOOR('<rect y="424" width="1000" height="8" fill="#5a6676" opacity=".5"/>')}
-  <rect x="40" y="150" width="160" height="280" rx="4" fill="#3b4656"/><rect x="52" y="162" width="66" height="268" fill="#bcdcf0" opacity=".85"/><rect x="122" y="162" width="66" height="268" fill="#bcdcf0" opacity=".85"/>
-  <path d="M106 270v60M134 270v60" stroke="#3b4656" stroke-width="6" stroke-linecap="round"/><path d="M60 175l40 60M130 175l40 60" stroke="#fff" stroke-opacity=".7" stroke-width="5"/>
-  <rect x="55" y="140" width="130" height="0" fill="none"/>
-  <path d="M250 430v-40" stroke="#3b4656" stroke-width="0"/><rect x="215" y="350" width="34" height="80" rx="4" fill="#c98b58"/><path d="M232 350c-30-40-10-70 0-80 10 10 30 40 0 80z" fill="#3f9a5a"/><path d="M232 350c-40-20-40-50-35-60 15 5 40 25 35 60zM232 350c40-20 40-50 35-60-15 5-40 25-35 60z" fill="#4fae69"/>
-  <rect x="318" y="262" width="88" height="100" rx="24" fill="#2b3442"/><rect x="298" y="358" width="128" height="22" rx="10" fill="#2b3442"/>
-  <rect x="356" y="380" width="12" height="32" fill="#59626f"/><path d="M322 422h80M362 412l-36 14M362 412l36 14" stroke="#59626f" stroke-width="8" stroke-linecap="round"/>
-  <circle cx="322" cy="428" r="6" fill="#1d2633"/><circle cx="402" cy="428" r="6" fill="#1d2633"/>
-  <rect x="385" y="462" width="245" height="18" rx="6" fill="#e9edf2" stroke="#9aa6b5" stroke-width="2"/><path d="M405 480v60M610 480v60" stroke="#9aa6b5" stroke-width="10"/>
-  <path d="M450 462l8-38h70l8 38z" fill="#3b4656"/><rect x="462" y="430" width="62" height="26" fill="#9fd3e8"/><rect x="560" y="440" width="20" height="22" rx="4" fill="#e8553f"/>
-  <rect x="605" y="200" width="180" height="130" rx="6" fill="#fff" stroke="#9aa6b5" stroke-width="6"/>
-  <rect x="628" y="280" width="18" height="36" fill="#1f6fb2"/><rect x="654" y="258" width="18" height="58" fill="#13796b"/><rect x="680" y="240" width="18" height="76" fill="#e8553f"/>
-  <path d="M712 300c15-40 30-10 50-60" stroke="#f2a93b" stroke-width="4" fill="none"/><path d="M640 330l-20 100M750 330l20 100" stroke="#9aa6b5" stroke-width="7"/><rect x="620" y="330" width="150" height="8" fill="#9aa6b5"/>
-  <rect x="800" y="70" width="160" height="190" rx="6" fill="#3b4656"/><rect x="812" y="82" width="136" height="166" fill="#9fd3e8"/>
-  <g fill="#6c88a8">${[[820, 180, 26, 68], [850, 150, 30, 98], [884, 190, 22, 58], [910, 160, 30, 88]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('')}</g>
-  <rect x="845" y="300" width="70" height="90" rx="8" fill="#2b3442"/><rect x="855" y="312" width="50" height="22" rx="3" fill="#9fe0c9"/><text x="880" y="328" text-anchor="middle" font-size="13" font-weight="800" fill="#13584e">09:00</text><rect x="858" y="346" width="44" height="30" rx="3" fill="#59626f"/>`,
-
-  // 4. Restaurante, Café e Lazer: porta do café, banquetas do balcão, mesa do jantar, palco da banda, varanda com vista
-  () => `${WALLFLOOR(`<g stroke="#000" stroke-opacity=".1" stroke-width="2">${[460, 495, 530, 565].map(y => `<path d="M0 ${y}h1000"/>`).join('')}</g><rect y="424" width="1000" height="10" fill="#6b3d22" opacity=".6"/>`)}
-  <rect x="40" y="160" width="160" height="270" rx="80" ry="40" fill="#3b2a22"/><rect x="56" y="178" width="128" height="252" rx="64" ry="30" fill="#7a4a2a"/><circle cx="120" cy="232" r="30" fill="#ffe4b5"/>
-  <path d="M106 226h22v14a11 11 0 0 1-22 0z" fill="#7a4a2a"/><path d="M128 230a6 6 0 0 1 0 10" stroke="#7a4a2a" stroke-width="3" fill="none"/><circle cx="168" cy="320" r="7" fill="var(--honey)"/>
-  <rect x="210" y="318" width="300" height="20" rx="6" fill="#6b3d22"/><rect x="220" y="338" width="280" height="92" fill="#8a5232"/><path d="M240 360h240" stroke="#000" stroke-opacity=".15" stroke-width="3"/>
-  ${[290, 430].map(x => `<ellipse cx="${x}" cy="382" rx="30" ry="9" fill="#e8553f"/><rect x="${x - 4}" y="388" width="8" height="54" fill="#3b3f47"/><path d="M${x - 18} 420h36" stroke="#3b3f47" stroke-width="5"/>`).join('')}
-  <ellipse cx="505" cy="468" rx="112" ry="16" fill="#fff"/><path d="M393 468q-4 40 10 64h204q14-24 10-64z" fill="#f5efe6"/><path d="M493 532v14M517 532v14" stroke="#6b3d22" stroke-width="10"/>
-  <ellipse cx="462" cy="464" rx="22" ry="6" fill="#d9d9d9"/><ellipse cx="548" cy="464" rx="22" ry="6" fill="#d9d9d9"/><rect x="501" y="436" width="8" height="26" fill="#fff4cc"/><path d="M505 436q-6-10 0-16q6 6 0 16z" fill="#f2a93b"/>
-  <rect x="600" y="198" width="190" height="186" fill="#8e1f2b"/><g stroke="#6b1520" stroke-width="5">${[625, 655, 685, 715, 745, 770].map(x => `<path d="M${x} 198v186"/>`).join('')}</g>
-  <rect x="595" y="384" width="200" height="46" rx="4" fill="#3b2a22"/><path d="M660 384v-110" stroke="#c9ced6" stroke-width="5"/><ellipse cx="660" cy="268" rx="9" ry="12" fill="#1d2633"/>
-  <path d="M720 300q30-6 30 30q0 34-30 34q-30 0-30-34q0-30 30-30z" fill="#f2a93b"/><path d="M720 302l14-80" stroke="#7a4a2a" stroke-width="6"/><circle cx="720" cy="332" r="8" fill="#3b2a22"/>
-  <path d="M800 260v-140a80 70 0 0 1 160 0v140z" fill="#ffb36b"/><path d="M800 260v-140a80 70 0 0 1 160 0v140" fill="none" stroke="#6b3d22" stroke-width="10"/>
-  <circle cx="880" cy="190" r="24" fill="#ffe4b5"/><path d="M805 230q40-30 75-6q40-26 75 4v32H805z" fill="#7a5a8a"/>
-  <rect x="790" y="254" width="180" height="12" rx="3" fill="#6b3d22"/><g stroke="#6b3d22" stroke-width="6">${[810, 840, 870, 900, 930, 955].map(x => `<path d="M${x} 266v40"/>`).join('')}</g><rect x="790" y="304" width="180" height="10" fill="#6b3d22"/>`,
-
-  // 5. Aeroporto, Hotel e Viagens: portão de embarque, poltrona do avião, balcão de check-in, painel de voos, quarto de hotel
-  () => `${WALLFLOOR(`<g stroke="#fff" stroke-opacity=".35" stroke-width="2">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<path d="M${i * 110} 430l-60 170"/>`).join('')}</g>`)}
-  <rect x="35" y="125" width="170" height="34" rx="6" fill="#f2c230"/><text x="120" y="148" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2633">GATE 5 ✈</text>
-  <rect x="40" y="165" width="160" height="265" rx="4" fill="#59626f"/><rect x="52" y="177" width="66" height="253" fill="#bcdcf0"/><rect x="122" y="177" width="66" height="253" fill="#bcdcf0"/><path d="M120 177v253" stroke="#59626f" stroke-width="6"/>
-  <ellipse cx="262" cy="245" rx="26" ry="36" fill="#fff" stroke="#9aa6b5" stroke-width="7"/><ellipse cx="262" cy="245" rx="16" ry="24" fill="#9fd3e8"/>
-  ${[330, 430].map(x => `<rect x="${x}" y="262" width="78" height="112" rx="18" fill="#1f6fb2"/><rect x="${x + 8}" y="262" width="62" height="26" rx="10" fill="#e9edf2"/><rect x="${x - 6}" y="360" width="90" height="30" rx="10" fill="#174f80"/><path d="M${x + 12} 390v40M${x + 66} 390v40" stroke="#3b3f47" stroke-width="7"/>`).join('')}
-  <rect x="390" y="445" width="235" height="98" rx="6" fill="#e9edf2" stroke="#9aa6b5" stroke-width="3"/><rect x="390" y="445" width="235" height="20" fill="#1f6fb2"/><text x="508" y="460" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">CHECK-IN</text>
-  <rect x="330" y="482" width="60" height="62" rx="8" fill="#e8553f"/><path d="M348 482v-12h24v12" stroke="#3b3f47" stroke-width="5" fill="none"/><path d="M340 500h40" stroke="#000" stroke-opacity=".2" stroke-width="4"/>
-  <rect x="603" y="200" width="184" height="128" rx="6" fill="#151b24"/>
-  <g font-size="14" font-weight="800" font-family="monospace" fill="#f2c230">${[['LIS', '10:30'], ['GRU', '11:05'], ['JFK', '12:40'], ['NRT', '14:15']].map(([c, t], i) => `<text x="620" y="${236 + i * 24}">${c}</text><text x="720" y="${236 + i * 24}">${t}</text>`).join('')}</g>
-  <path d="M695 328v102" stroke="#59626f" stroke-width="10"/>
-  <rect x="800" y="70" width="160" height="190" rx="6" fill="#fff"/><rect x="812" y="82" width="136" height="166" fill="#7fc8e0"/><rect x="812" y="200" width="136" height="48" fill="#2a8fb8"/><circle cx="910" cy="150" r="20" fill="#ffe4b5"/>
-  <path d="M800 70q30 100 8 190h-14V70z" fill="#e8553f"/><path d="M960 70q-30 100-8 190h14V70z" fill="#e8553f"/>
-  <rect x="800" y="345" width="175" height="60" rx="8" fill="#fff" stroke="#c9ced6" stroke-width="3"/><rect x="812" y="330" width="60" height="26" rx="10" fill="#e9edf2"/><rect x="800" y="380" width="175" height="50" fill="#13796b"/>`,
-
-  // 6. Clínica, Academia e Bem-Estar: porta da clínica, maca, mesa do médico, espelho da academia, janela do spa
-  () => `${WALLFLOOR('<rect y="424" width="1000" height="8" fill="#13796b" opacity=".35"/>')}
-  <rect x="40" y="150" width="160" height="280" rx="4" fill="#cfe3dc"/><rect x="56" y="166" width="128" height="264" fill="#fff"/><rect x="70" y="182" width="100" height="70" rx="4" fill="#bcdcf0"/><circle cx="168" cy="320" r="7" fill="#9aa6b5"/>
-  <rect x="84" y="112" width="72" height="30" rx="6" fill="#fff" stroke="#13796b" stroke-width="3"/><path d="M120 117v20M110 127h20" stroke="#13796b" stroke-width="6" stroke-linecap="round"/>
-  <rect x="220" y="348" width="285" height="28" rx="12" fill="#13796b"/><rect x="232" y="338" width="60" height="18" rx="8" fill="#fff"/><path d="M300 352h196" stroke="#fff" stroke-opacity=".6" stroke-width="10"/>
-  <path d="M245 376v54M480 376v54" stroke="#9aa6b5" stroke-width="8"/><rect x="235" y="400" width="255" height="6" fill="#9aa6b5"/>
-  <path d="M470 348v-90" stroke="#c9ced6" stroke-width="5"/><rect x="455" y="248" width="30" height="40" rx="8" fill="#bcdcf0" opacity=".85"/>
-  <rect x="395" y="455" width="225" height="88" rx="6" fill="#e9edf2" stroke="#9aa6b5" stroke-width="3"/><rect x="390" y="445" width="235" height="14" rx="4" fill="#c9ced6"/>
-  <path d="M420 440q10-40 40-20q20 15 10 10" stroke="#1d2633" stroke-width="4" fill="none"/><circle cx="472" cy="428" r="8" fill="#9aa6b5"/>
-  <rect x="540" y="414" width="44" height="32" rx="3" fill="#c98b58"/><rect x="547" y="422" width="30" height="20" fill="#fff"/>
-  <rect x="612" y="198" width="166" height="232" rx="8" fill="#9aa6b5"/><rect x="622" y="208" width="146" height="212" rx="4" fill="#dff1f7"/>
-  <path d="M640 230l50 80M670 220l60 100" stroke="#fff" stroke-width="10" opacity=".8"/>
-  <rect x="640" y="418" width="110" height="12" rx="6" fill="#3b3f47"/><rect x="630" y="408" width="16" height="30" rx="4" fill="#1d2633"/><rect x="744" y="408" width="16" height="30" rx="4" fill="#1d2633"/>
-  <rect x="800" y="70" width="160" height="190" rx="80" ry="30" fill="#fff"/><rect x="812" y="82" width="136" height="166" rx="68" ry="24" fill="#cdeee2"/>
-  <path d="M880 240c-40-60-30-110 0-130c30 20 40 70 0 130z" fill="#3f9a5a"/><path d="M880 240c-60-20-70-60-60-80c25 0 60 30 60 80zM880 240c60-20 70-60 60-80c-25 0-60 30-60 80z" fill="#4fae69"/>
-  <rect x="790" y="258" width="180" height="12" rx="4" fill="#c9ced6"/>${[830, 930].map(x => `<rect x="${x - 7}" y="236" width="14" height="22" fill="#fff4cc"/><path d="M${x} 236q-5-9 0-14q5 5 0 14z" fill="#f2a93b"/>`).join('')}
-  <rect x="822" y="330" width="116" height="20" rx="8" fill="#fff"/><rect x="826" y="350" width="108" height="20" rx="8" fill="#f2c8c0"/><rect x="822" y="370" width="116" height="20" rx="8" fill="#cdeee2"/>`,
-
-  // 7. Centro da Cidade, Banco e Serviços: porta giratória, cadeiras de espera, guichê, mural, saída para a praça
-  () => `${WALLFLOOR(`<g stroke="#000" stroke-opacity=".08" stroke-width="2">${[90, 180, 270, 360].map(y => `<path d="M0 ${y}h1000"/>`).join('')}${[100, 300, 500, 700, 900].map(x => `<path d="M${x} 0v90M${x - 100} 90v90M${x} 180v90M${x - 100} 270v90"/>`).join('')}</g><rect y="430" width="1000" height="170" fill="#000" opacity=".03"/>`)}
-  <rect x="30" y="130" width="180" height="30" rx="4" fill="#3b3f47"/><text x="120" y="151" text-anchor="middle" font-size="17" font-weight="800" fill="#f2c230">$ BANK</text>
-  <rect x="35" y="160" width="170" height="270" fill="#8d8170"/><ellipse cx="120" cy="420" rx="70" ry="12" fill="#6e6457"/>
-  <path d="M60 175h120v240H60z" fill="#bcdcf0" opacity=".9"/><path d="M120 175v240M60 175l60 30l60-30M60 415l60-30l60 30" stroke="#59626f" stroke-width="6" fill="none"/>
-  ${[250, 340, 430].map(x => `<rect x="${x}" y="315" width="64" height="60" rx="10" fill="#1f6fb2"/><rect x="${x - 4}" y="370" width="72" height="20" rx="8" fill="#174f80"/><path d="M${x + 8} 390v40M${x + 56} 390v40" stroke="#3b3f47" stroke-width="6"/>`).join('')}
-  <rect x="395" y="455" width="225" height="88" rx="4" fill="#8d8170"/><rect x="388" y="445" width="239" height="14" rx="4" fill="#6e6457"/>
-  <rect x="400" y="380" width="215" height="66" fill="#bcdcf0" opacity=".6" stroke="#59626f" stroke-width="4"/><path d="M482 446v-26a26 26 0 0 1 52 0v26" fill="#fff" opacity=".7"/>
-  <g fill="#f2c230" stroke="#b08a10" stroke-width="2">${[0, 1, 2].map(i => `<ellipse cx="575" cy="${440 - i * 6}" rx="16" ry="5"/>`).join('')}</g>
-  <rect x="610" y="205" width="170" height="125" rx="6" fill="#c98b58" stroke="#7a4a2a" stroke-width="6"/>
-  <g>${[[625, 220, '#fff'], [680, 215, '#ffe4b5'], [730, 225, '#cdeee2'], [640, 270, '#f2c8c0'], [700, 268, '#fff']].map(([x, y, c]) => `<rect x="${x}" y="${y}" width="40" height="44" fill="${c}"/><circle cx="${x + 20}" cy="${y + 4}" r="4" fill="#e8553f"/>`).join('')}</g>
-  <path d="M640 330v100M750 330v100" stroke="#7a4a2a" stroke-width="7"/>
-  <path d="M810 270v-150a70 60 0 0 1 140 0v150z" fill="#9fd3e8"/><path d="M810 270v-150a70 60 0 0 1 140 0v150" fill="none" stroke="#8d8170" stroke-width="12"/>
-  <rect x="812" y="225" width="136" height="45" fill="#bfe3a8"/><circle cx="845" cy="190" r="28" fill="#3f9a5a"/><rect x="840" y="205" width="10" height="30" fill="#7a4a2a"/>
-  <path d="M895 240h40v-10h-40z" fill="#c9ced6"/><path d="M915 230v-25" stroke="#9fd3e8" stroke-width="4"/><path d="M915 205q-10 10-14 20M915 205q10 10 14 20" stroke="#9fd3e8" stroke-width="3" fill="none"/>
-  <rect x="840" y="300" width="80" height="26" rx="4" fill="#13796b"/><text x="880" y="318" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">SAÍDA →</text>`,
-
-  // 8. Auditório, Imprensa e Grandes Debates: porta do auditório, poltronas da plateia, púlpito, telão de notícias, cabine de imprensa
-  () => `${WALLFLOOR(`<g fill="#000" opacity=".06">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<rect x="${i * 100 + 20}" y="0" width="40" height="430"/>`).join('')}</g><rect y="424" width="1000" height="10" fill="#3b2a3a" opacity=".6"/>`)}
-  <rect x="35" y="150" width="170" height="280" rx="4" fill="#4a2c45"/><rect x="48" y="163" width="70" height="267" fill="#8e1f2b"/><rect x="122" y="163" width="70" height="267" fill="#8e1f2b"/>
-  <circle cx="83" cy="220" r="20" fill="#ffe4b5"/><circle cx="157" cy="220" r="20" fill="#ffe4b5"/><path d="M108 290v40M132 290v40" stroke="#f2c230" stroke-width="6" stroke-linecap="round"/>
-  <rect x="45" y="122" width="150" height="24" rx="4" fill="#1d2633"/><text x="120" y="139" text-anchor="middle" font-size="12" font-weight="800" fill="#f2c230">AUDITORIUM</text>
-  ${[230, 320, 410].map(x => `<rect x="${x}" y="300" width="78" height="80" rx="14" fill="#b3263a"/><rect x="${x - 4}" y="372" width="86" height="22" rx="8" fill="#8e1f2b"/><rect x="${x - 10}" y="330" width="10" height="60" rx="4" fill="#4a2c45"/><path d="M${x + 39} 394v36" stroke="#4a2c45" stroke-width="10"/>`).join('')}
-  <rect x="484" y="330" width="10" height="60" rx="4" fill="#4a2c45"/>
-  <path d="M455 540l12-110h76l12 110z" fill="#5a3a52"/><rect x="445" y="422" width="120" height="14" rx="4" fill="#3b2a3a"/><circle cx="505" cy="485" r="16" fill="#f2c230"/>
-  <path d="M520 422q0-30 -20-40" stroke="#c9ced6" stroke-width="4" fill="none"/><ellipse cx="497" cy="378" rx="7" ry="10" fill="#1d2633"/>
-  <rect x="600" y="196" width="190" height="140" rx="8" fill="#151b24"/><rect x="610" y="206" width="170" height="104" fill="#2a4f7a"/>
-  <circle cx="660" cy="250" r="16" fill="#e9c9a8"/><path d="M632 310q28-40 56 0z" fill="#1d2633"/><rect x="700" y="232" width="66" height="40" rx="4" fill="#fff" opacity=".85"/>
-  <rect x="610" y="288" width="170" height="22" fill="#e8553f"/><text x="618" y="304" font-size="13" font-weight="800" fill="#fff">NEWS · DEBATE TONIGHT</text><path d="M695 336v94" stroke="#59626f" stroke-width="10"/>
-  <rect x="800" y="70" width="160" height="190" rx="6" fill="#1d2633"/><rect x="812" y="82" width="136" height="150" fill="#3a4a63"/>
-  <rect x="822" y="238" width="116" height="16" rx="3" fill="#e8553f"/><text x="880" y="251" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">PRESS</text>
-  <rect x="850" y="130" width="50" height="34" rx="6" fill="#151b24"/><circle cx="908" cy="147" r="12" fill="#151b24"/><circle cx="908" cy="147" r="6" fill="#9fd3e8"/><path d="M875 164l-18 50M875 164l0 52M875 164l18 50" stroke="#c9ced6" stroke-width="4"/>
-  <path d="M960 120l-90 230M960 120l-30 240" stroke="#f2c230" stroke-opacity=".25" stroke-width="22"/>`,
-];
+/* ---------- sala do palácio ---------- */
+/* O desenho fica em assets/core/sala.js; aqui só se monta o modelo com o progresso do aluno (ADR 0032). */
+let SIMBOLOS = {};
+const simbolosDe = l => { const s = ST.aulas[l.id]; return s && s.simbolos && s.simbolos.length ? s.simbolos : (SIMBOLOS[l.id] || []); };
+const forcaDe = (id, agora = new Date()) => P.forca.de(ST.fsrs.cartoes[id], agora);
+let PINTAR = null;            // aula recém-concluída: o móvel dela é pintado na próxima vez que o cômodo aparecer
 function roomSVG(dia) {
-  const env = envOfDay(dia), ls = dayLessons(dia), nx = nextLesson();
-  const W = c => `light-dark(${c},color-mix(in srgb,${c} 16%,#141a26))`, F = c => `light-dark(${c},color-mix(in srgb,${c} 28%,#10141c))`;
-  const pins = PINS.map(p => {
-    const l = ls.find(x => x.ponto === p.n), lbl = env.locais[p.n - 1];
-    if (!l) return `<g opacity=".35"><circle class="ring" cx="${p.x}" cy="${p.y}" r="24" style="fill:var(--card);stroke:var(--ink);stroke-width:3"/>${lblSVG(p, lbl)}</g>`;
-    const d = done(l.id), isNext = nx && nx.id === l.id;
-    return `<a href="#aula-${l.id}" class="pin${d ? ' done' : ''}${isNext ? ' next' : ''}" aria-label="Ponto ${p.n}, ${esc(lbl)}: ${esc(l.titulo)}">
-      ${isNext ? `<circle class="pulse" cx="${p.x}" cy="${p.y}" r="24" fill="var(--honey)"/>` : ''}
-      <circle class="ring" cx="${p.x}" cy="${p.y}" r="24"/><text x="${p.x}" y="${p.y + 1}">${d ? '✓' : p.n}</text>
-      ${lblSVG(p, lbl)}</a>`;
-  }).join('');
-  const tags = TAGS.map((t, i) => {
-    const l = ls.find(x => x.ponto === i + 1); if (!l) return '';
-    const txt = short(l.titulo, 20), w = Math.max(70, txt.length * 8.4 + 22);
-    return `<g class="tag"><rect x="${t.x - w / 2}" y="${t.y - 15}" width="${w}" height="30" rx="15" fill="var(--ink)" opacity=".86"/><text x="${t.x}" y="${t.y + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">${esc(txt)}</text></g>`;
-  }).join('');
-  return `<svg class="room" viewBox="0 0 1000 600" role="img" aria-label="${esc(env.nome)}: os 5 pontos do palácio do dia ${dia}" style="--wall:${W(env.parede)};--floor:${F(env.chao)};background:var(--wall)">
-  ${(SCENES[env.n - 1] || SCENES[0])()}
-  <path d="M120 112C200 170 280 210 360 252S600 420 640 492C760 420 730 250 695 160S820 80 880 44" fill="none" stroke="var(--ink)" stroke-width="4" stroke-dasharray="1 12" stroke-linecap="round" opacity=".5"/>
-  ${tags}${pins}
-</svg>`;
+  const env = envOfDay(dia), ls = dayLessons(dia), nx = nextLesson(), agora = new Date();
+  const pontos = [1, 2, 3, 4, 5].map(n => {
+    const l = ls.find(x => x.ponto === n), local = env.locais[n - 1];
+    if (!l) return { n, local, aula: null };
+    const f = done(l.id) ? forcaDe(l.id, agora) : null;
+    // aula concluída sem cartão (progresso muito antigo) aparece como firme: não há agenda para dizer outra coisa
+    return { n, local, aula: { id: l.id, titulo: l.titulo }, feita: !!f, proxima: !f && !!nx && nx.id === l.id, nivel: f ? (f.nivel === 'vazia' ? 'firme' : f.nivel) : '', nivelNome: f ? P.forca.NOME[f.nivel === 'vazia' ? 'firme' : f.nivel] : '', brilho: f ? f.brilho || .8 : 0, simbolos: simbolosDe(l) };
+  });
+  const pintar = PINTAR != null ? (ls.find(l => l.id === PINTAR) || {}).ponto || 0 : 0;
+  if (pintar) PINTAR = null;
+  return P.sala.diaSVG({ env, dia, pontos, pintar });
 }
 
 /* ---------- topo ---------- */
@@ -1042,9 +900,13 @@ function renderMeta() {
   const seq = streak(), dias = seq === 1 ? 'dia' : 'dias';
   $('#meta').innerHTML = `<span class="geral" title="${esc(env.nome)}">Dia <b>${d}</b>/${DAYS}</span><span title="Aulas concluídas hoje">Hoje <b>${feitas}/${dayLessons(d).length}</b></span><span class="geral" title="Aulas concluídas no curso">Total <b>${doneCount()}/${DATA.total}</b></span><span class="seq" title="Sequência: ${seq} ${dias}">${FLAME}<span class="sr-only">Sequência: </span><b>${seq}</b><span class="sr-only"> ${dias}</span></span>`;
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
-  const secao = /^(dia|aula)-/.test(h) ? 'palacio' : h === 'revisar' ? 'revisao' : h;
+  const secao = /^(dia|aula)-/.test(h) ? 'palacio' : /^(revisar|ditado|treino|passeio|palavras)/.test(h) ? 'revisao' : h;
+  // celular: Palavras tem aba própria e o que não cabe na barra fica em Mais
+  const aba = /^palavras/.test(h) ? 'palavras' : /^(plano|prompts|avaliacoes|nivelamento)$/.test(h) ? 'mais' : secao;
+  const devidas = RV().resumo(ST, new Date(), aulaExiste).disponiveis + P.vocabulario.resumo(ST, new Date()).disponiveis;
+  document.querySelectorAll('[data-selo]').forEach(x => { x.hidden = !devidas; x.textContent = devidas > 99 ? '99+' : devidas || ''; x.title = 'Para revisar agora'; });
   document.querySelectorAll('[data-nav]').forEach(a => {
-    const ativa = a.dataset.nav === secao;
+    const ativa = a.dataset.nav === (a.closest('.abas') ? aba : secao);
     a.classList.toggle('on', ativa);
     if (ativa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     if (ativa) { const nav = a.parentElement; if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }   // celular: o menu rola até a seção atual
@@ -1056,7 +918,7 @@ function contextoPlano(p, agora) {
   const aberto = m.habilidades.find(h=>h.abertas)?.retomar;
   const alvo = aberto || m.aulas.find(a=>a.ia.erros)?.id;
   const sinais = { revisoes:m.resumo.disponiveis, parcial:ST.revisaoAtual ? A.dia(p,chave).revisao : 0, alvo, externo:!aberto, concluidas:m.concluidas };
-  const calcular = (plano,sim) => A.montar(plano,LESSONS,ST.aulas,P.duracoes.segundos,agora,sinais,sim);
+  const calcular = (plano,sim) => A.montar(plano,percurso(),ST.aulas,P.duracoes.segundos,agora,sinais,sim);
   return { sinais, calcular };
 }
 function checkinsHTML() {
@@ -1066,38 +928,47 @@ function checkinsHTML() {
     const hoje = calcular(ST.plano).semana[0];
     return P.planoTela.resumoDia(hoje, mins);
   }
-  let idx = DATA.checkins.findIndex(c => { const [h, m] = c.hora.split(':').map(Number); return h * 60 + m > mins; });
-  idx = idx === -1 ? DATA.checkins.length - 1 : Math.max(0, idx - 1);
-  return `<div class="checkins" aria-label="Check-ins do dia">${DATA.checkins.map((c, i) => `<div class="ck${i === idx ? ' now' : ''}"><b>${esc(c.hora)}</b>${esc(c.acao)}</div>`).join('')}</div>`;
+  return '';
 }
 
 /* ---------- palácio (dia) ---------- */
 function renderPalace(dia) {
   const env = envOfDay(dia), ls = dayLessons(dia), feitas = ls.filter(l => done(l.id)).length, nx = nextLesson();
-  const prox = ls.find(l => !done(l.id));
+  const prox = ls.find(l => !done(l.id)), nova = !doneCount();
   const sem = ls[0].semana, semDays = [...new Set(LESSONS.filter(l => l.semana === sem).map(l => l.dia))];
   const pctTotal = Math.round(doneCount() / DATA.total * 1000) / 10;
+  const desbotando = ls.filter(l => done(l.id) && forcaDe(l.id).nivel === 'apagando').length;
+  const titulo = feitas === ls.length ? (desbotando ? (desbotando === 1 ? 'Um móvel está desbotando' : `${desbotando} móveis estão desbotando`) : 'Cômodo pintado') : feitas ? 'Continue o passeio pelo cômodo' : 'Entre e percorra os 5 pontos';
+  const lead = nova ? 'O cômodo começa sem cor. Cada aula que você conclui pinta um móvel e deixa nele as imagens que ajudam a lembrar.'
+    : desbotando ? 'A cor some quando a memória enfraquece. Revise para pintar de novo.'
+    : `Foco da semana: ${env.foco}.`;
   app.innerHTML = `
-  <section class="band hero"><div class="wrap hero-grid">
-    <div>
+  <section class="band hero casa"><div class="wrap hero-grid">
+    <div class="casa-topo">
       <div class="kicker">Semana ${sem} · ${esc(env.nome)} · Dia ${dia}</div>
-      <h1>${feitas === ls.length ? 'Dia completo. Hora de revisar!' : feitas ? 'Continue o passeio pelo cômodo' : 'Entre e percorra os 5 pontos'}</h1>
-      <p class="lead">Cada ponto guarda uma aula. Foco da semana: ${esc(env.foco)}.</p>
-      <div class="daybar" role="progressbar" aria-valuemin="0" aria-valuemax="${ls.length}" aria-valuenow="${feitas}"><i style="transform:scaleX(${feitas / ls.length})"></i></div>
-      <div class="daynums"><span>${feitas} de ${ls.length} aulas do dia</span><span>${pctTotal}% das ${DATA.total}</span></div>
-      <div class="row">${prox ? `<a class="btn honey" href="#aula-${prox.id}">${feitas ? 'Continuar' : 'Começar'}: ponto ${prox.ponto}</a>` : nx ? `<a class="btn honey" href="#dia-${nx.dia}">Ir para o Dia ${nx.dia}</a>` : `<a class="btn honey" href="#revisao">Revisar o palácio</a>`}
-        ${dia > 1 ? `<a class="btn ghost" href="#dia-${dia - 1}">← Dia ${dia - 1}</a>` : ''}${dia < DAYS ? `<a class="btn ghost" href="#dia-${dia + 1}">Dia ${dia + 1} →</a>` : ''}</div>
-      ${checkinsHTML()}
+      <h1>${titulo}</h1>
+      <p class="lead">${esc(lead)}</p>
     </div>
-    <div>${roomSVG(dia)}</div>
+    <div class="casa-sala" id="sala">${roomSVG(dia)}
+      <p class="legenda-sala small muted" aria-hidden="true"><span class="lg firme">firme</span><span class="lg forte">bem guardada</span><span class="lg apagando">desbotando</span></p></div>
+    <div class="casa-acoes">
+      <div class="daybar" role="progressbar" aria-label="Aulas do dia" aria-valuemin="0" aria-valuemax="${ls.length}" aria-valuenow="${feitas}"><i style="transform:scaleX(${feitas / ls.length})"></i></div>
+      <div class="daynums"><span>${feitas} de ${ls.length} aulas do dia</span><span>${pctTotal.toLocaleString('pt-BR')}% das ${DATA.total}</span></div>
+      <div class="row">${prox ? `<a class="btn honey" href="#aula-${prox.id}">${feitas ? 'Continuar' : 'Começar'}: ponto ${prox.ponto}</a>` : desbotando ? `<a class="btn honey" href="#revisar">Revisar agora</a>` : nx ? `<a class="btn honey" href="#dia-${nx.dia}">Ir para o Dia ${nx.dia}</a>` : `<a class="btn honey" href="#revisao">Revisar o palácio</a>`}
+        ${feitas ? `<a class="btn ghost" href="#passeio-dia-${dia}">Passear</a>` : nova ? '<a class="btn ghost" href="#nivelamento">Já sei um pouco</a>' : ''}</div>
+      <div class="dias-nav">${dia > 1 ? `<a href="#dia-${dia - 1}">← Dia ${dia - 1}</a>` : '<span></span>'}${dia < DAYS ? `<a href="#dia-${dia + 1}">Dia ${dia + 1} →</a>` : ''}</div>
+      ${ST.plano ? checkinsHTML() : ''}
+    </div>
   </div></section>
   <section class="band"><div class="wrap">
+    ${hojeHTML()}
     <h2>As aulas do Dia ${dia}</h2>
     <div class="lessons">${ls.map(l => { const s = S(l.id), d = done(l.id); return `
       <a class="lcard${d ? ' done' : ''}" href="#aula-${l.id}">
         <span class="n"><span class="badge">${d ? '✓' : l.ponto}</span>${esc(l.movel)}</span>
         <h3>${esc(l.titulo)}</h3>
-        <span class="status">Aula ${l.id} · ${d ? 'concluída em ' + fmtDate(s.data) : s.viu ? 'em andamento' : 'pendente'}</span>
+        <span class="lsimb${d ? '' : ' fraco'}" aria-hidden="true">${simbolosDe(l).map(esc).join(' ')}</span>
+        <span class="status">Aula ${l.id} · ${d ? P.forca.NOME[forcaDe(l.id).nivel === 'vazia' ? 'firme' : forcaDe(l.id).nivel] : s.viu ? 'em andamento' : 'pendente'}</span>
       </a>`; }).join('')}</div>
     <h2 style="margin-top:28px">Semana ${sem}</h2>
     <div class="days">${semDays.map(d => { const dl = dayLessons(d), f = dl.filter(l => done(l.id)).length; return `<a href="#dia-${d}" class="dchip${d === dia ? ' on' : ''}${f === dl.length ? ' full' : ''}"><b>Dia ${d}</b><span>${f}/${dl.length}</span></a>`; }).join('')}</div>
@@ -1334,7 +1205,8 @@ function sceneHTML(l) {
     <div class="scene-topo"><div class="where">Ponto ${l.ponto} · ${esc(l.movel)}</div>
       <button class="painel-btn" data-act="painel" aria-expanded="true" aria-controls="painel">${ICON.painel} Esconder</button></div>
     <p class="big">${esc(l.cena)}</p>
-    <div class="chips">${l.ancoras.map(a => `<span class="chip">${esc(a)}</span>`).join('')}</div>
+    <div class="chips">${l.ancoras.map((a, i) => `<span class="chip">${(SIMBOLOS[l.id] || [])[i] ? `<span class="chip-s" aria-hidden="true">${esc(SIMBOLOS[l.id][i])}</span> ` : ''}${esc(a)}</span>`).join('')}</div>
+    ${minhaCenaHTML(l)}
     <table class="rule"><tbody>${l.regra.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
     <h3 style="margin-top:14px">Pronúncia</h3>
     <div class="pron">${l.pronuncia.map(p => `<button data-act="say" data-text="${esc(p.en.replace(/\s*\(.*\)/, ''))}"><b>${esc(p.en)}</b><span>${esc(p.pt)}</span></button>`).join('')}</div>
@@ -1423,15 +1295,19 @@ function stepWatch(l, s) {
        <p>Aqui dentro do Claude o vídeo abre no YouTube. Na versão do GitHub Pages ele toca embutido e o progresso é medido sozinho.</p>
        <a class="btn honey" href="${url}" target="_blank" rel="noopener">Assistir no YouTube ↗</a></div>`
     : `<div class="vwrap" id="vwrap">
-        <div class="video"><div id="yt"></div><button class="vshield" data-act="vplay" aria-label="Tocar ou pausar o vídeo"></button>
-          <div class="vcap" id="vcap" aria-live="off"></div>
-          <button class="vcover" id="vcover" data-act="vplay" aria-label="Tocar o vídeo"><span class="vcover-in"><span class="vcover-play">${ICON.play}</span><b id="vcover-t">Toque para assistir</b><span class="small" id="vcover-s">${esc(l.titulo)}</span></span></button></div>
-        ${l.video.traducao ? `<div class="vpt" id="vpt" lang="pt-BR" ${ptOn() ? '' : 'hidden'}><span class="vpt-tag">${FLAG_BR} Tradução</span><span id="vpt-t"></span></div>` : ''}
-        <div class="vctl"><button class="btn small" data-act="vplay" id="vplaybtn">${ICON.play} Assistir</button>
-          <span class="small vtime" id="vtime">0:00</span><div class="vbar" aria-hidden="true"><i id="vprog"></i></div>
-          ${l.video.legenda ? `<button class="icon cc ${ccOn() ? 'on' : ''}" data-act="cc" aria-pressed="${ccOn()}" aria-label="Legenda em inglês" title="Legenda em inglês no vídeo">CC</button>` : ''}
+        <div class="video"><div id="yt"></div></div>
+        ${l.video.legenda ? `<div class="vleg" id="vleg">
+          <div class="vcap" id="vcap" lang="en" aria-live="off"><span class="vcap-vazia">A legenda aparece aqui. Toque em uma palavra para ver a tradução.</span></div>
+          ${l.video.traducao ? `<div class="vpt" id="vpt" lang="pt-BR" ${ptOn() ? '' : 'hidden'}><span class="vpt-tag">${FLAG_BR} Tradução</span><span id="vpt-t"></span></div>` : ''}
+        </div>` : ''}
+        <div class="vctl">
+          ${l.video.legenda ? `<div class="vlinha" role="group" aria-label="Frase da legenda">
+            <button class="icon" data-act="lin-ant" aria-label="Frase anterior" title="Frase anterior">${ICON.ant}</button>
+            <button class="btn ghost small" data-act="lin-rep" id="lin-rep" aria-pressed="false">${ICON.rep} Repetir a frase</button>
+            <button class="icon" data-act="lin-prox" aria-label="Próxima frase" title="Próxima frase">${ICON.prox}</button></div>
+          <button class="icon cc ${ccOn() ? 'on' : ''}" data-act="cc" aria-pressed="${ccOn()}" aria-label="Legenda em inglês" title="Legenda em inglês embaixo do vídeo">CC</button>` : ''}
           ${l.video.traducao ? `<button class="icon cc pt ${ptOn() ? 'on' : ''}" data-act="pt" aria-pressed="${ptOn()}" aria-label="Tradução em português" title="Tradução em português embaixo do vídeo">${FLAG_BR}PT</button>` : ''}
-          <button class="icon" data-act="vfull" aria-label="Tela cheia" title="Tela cheia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          <button class="icon" data-act="vfull" aria-label="Tela cheia" title="Tela cheia, com legenda e perguntas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           ${mostrarPainelHTML()}</div>
         ${controleVelocidade()}
         ${(l.paradas || []).length ? '<div class="parada" id="parada" hidden></div>' : ''}
@@ -1444,17 +1320,20 @@ function stepWatch(l, s) {
       <p class="muted small">${l.fonte === 'transcricao' ? 'Tirados da transcrição do vídeo. ' : 'Criados a partir do tema da aula. '}Toque no ▶ para ouvir e na bandeira para ver em português.</p>
       ${l.exemplos.map((e, i) => { const pt = (l.exemplos_pt || [])[i];
         return `<div class="exrow"><button class="icon" data-act="say" data-text="${esc(e)}" aria-label="Ouvir">${ICON.play}</button>
-          <div class="extext"><span>${esc(e)}</span>${pt ? `<span class="expt" id="expt-${l.id}-${i}" lang="pt-BR" hidden>${esc(pt)}</span>` : ''}</div>
+          <div class="extext" data-ex="${i}"><span lang="en">${palavrasHTML(e)}</span>${pt ? `<span class="expt" id="expt-${l.id}-${i}" lang="pt-BR" hidden>${esc(pt)}</span>` : ''}</div>
           ${pt ? `<button class="icon flagbtn" data-act="expt" data-i="${i}" aria-pressed="false" aria-label="Ver em português" title="Ver em português">${FLAG_BR}</button>` : ''}</div>`; }).join('')}
     </div>`;
 }
 /* ---------- paradas no vídeo (piloto: aulas 1 a 9) ---------- */
+const PAUSAS_KEY = 'palacio-pausas';
+const pausasOn = () => { try { return localStorage.getItem(PAUSAS_KEY) !== '0'; } catch (e) { return true; } };
+document.addEventListener('change', ev => { if (!ev.target.matches || !ev.target.matches('[data-pausas]')) return; try { localStorage.setItem(PAUSAS_KEY, ev.target.checked ? '1' : '0'); } catch (e) { /* vale só nesta visita */ } if (!ev.target.checked && pz && pz.fase !== 'resultado') pzClose(); toast(ev.target.checked ? 'O vídeo vai pausar nas perguntas' : 'O vídeo não vai mais pausar'); });
 const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 function paradasHTML(l, s) {
   const P = l.paradas || []; if (!P.length) return '';
   if (inArtifact) return `<div class="panel pzlist"><b>${P.length} perguntas do vídeo</b> <span class="muted small">No GitHub Pages o vídeo pausa sozinho nesses momentos. Aqui elas aparecem na prática.</span></div>`;
   const ap = s.apostasId || {}, rev = s.reveladasId || Object.keys(ap);
-  return `<div class="pzlist"><span class="small muted">O vídeo vai pausar ${P.length} vezes para você apostar no que o professor vai dizer:</span>
+  return `<div class="pzlist"><label class="pz-liga small"><input type="checkbox" data-pausas ${pausasOn() ? 'checked' : ''}> Pausar ${P.length} vezes para eu apostar no que o professor vai dizer</label>
       ${P.map((p, i) => { const a = ap[p.id], open = rev.includes(p.id);   // ✓/✗ só depois que o professor responde
         const st = !open ? '' : a === p.resposta ? 'ok' : !a ? 'skip' : 'no';
         return `<button class="pzchip ${st}" data-act="pz-seek" data-i="${i}" ${open ? `title="Rever a pausa de ${mmss(p.t)}"` : 'disabled title="Ainda não revelada"'}>${st === 'ok' ? '✓' : st === 'no' ? '✗' : st === 'skip' ? '–' : '?'} ${mmss(p.t)}</button>`; }).join('')}</div>`;
@@ -1465,7 +1344,7 @@ function pzCard() {
   let html = '';
   if (pz.fase === 'aposta') {
     html = `<div class="kicker">Pausa ${n} · ${mmss(p.t)}</div><h3>${esc(p.frase)}</h3>
-      <p class="muted small">Aposte antes de ouvir. Errar aqui não conta ponto: o que importa é o cérebro procurar a resposta.</p>
+      <p class="muted small">Aposte antes de ouvir. Errar aqui não conta ponto: o que importa é procurar a resposta na memória. Se preferir, é só dar play.</p>
       <div class="opts">${p.opcoes.map(o => `<button data-act="pz-opt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>
       <div class="row"><button class="btn ghost small" data-act="pz-skip">Pular e continuar</button></div>`;
   } else if (pz.fase === 'espera') {
@@ -1490,13 +1369,8 @@ function pzReveal(l) { const s = S(l.id), id = l.paradas[pz.i].id; s.reveladasId
 function pzClose() { pz = null; const box = $('#parada'); if (box) { box.hidden = true; box.innerHTML = ''; } }
 function pzChips(l) { const w = $('.pzlist'); if (w) w.outerHTML = paradasHTML(l, S(l.id)); }
 function vui(t, playing) {
-  guardTick();
+  if (LOOP && !pz && playing && (t >= LOOP.fim || t < LOOP.ini - 1)) player.seekTo(LOOP.ini, true);
   const cl = currentLesson(); if (cl) vcaption(cl, t);
-  vcover(player.getPlayerState());
-  const d = player.getDuration ? player.getDuration() : 0, b = $('#vplaybtn'), tm = $('#vtime'), pr = $('#vprog');
-  if (tm) tm.textContent = `${mmss(t)}${d ? ' / ' + mmss(d) : ''}`;
-  if (pr && d) pr.style.transform = `scaleX(${Math.min(1, t / d)})`;
-  if (b && b.dataset.on !== String(playing)) { b.dataset.on = playing; b.innerHTML = playing ? `${ICON.pause} Pausar` : `${ICON.play} ${t > 1 ? 'Continuar' : 'Assistir'}`; }
 }
 function pzWatch(l) {
   clearInterval(pzTick); pz = null;
@@ -1516,11 +1390,11 @@ function pzWatch(l) {
     last = t;
     if (pz && pz.fase === 'espera' && t >= P[pz.i].fim) { pzReveal(l); return; }
     if (pz && pz.fase === 'aposta' && playing && t >= P[pz.i].fim) { (S(l.id).apostasId ||= {})[P[pz.i].id] ??= ''; pzReveal(l); return; }
-    if (!playing || (pz && pz.fase !== 'resultado')) return;
+    if (!playing || !pausasOn() || LOOP || (pz && pz.fase !== 'resultado')) return;
     const i = P.findIndex((p, k) => !fired.has(k) && t >= p.t && t < p.t + 1.5);
     if (i < 0) return;
     fired.add(i); player.pauseVideo();
-    pz = { i, fase: 'aposta', escolha: '' }; pzCard(); vcover(2);
+    pz = { i, fase: 'aposta', escolha: '' }; pzCard();
     const box = $('#parada'); if (box && box.getBoundingClientRect().bottom > innerHeight) box.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
   }
 }
@@ -1648,6 +1522,7 @@ function atualizarPainelRevisar() {
   if (atual.outerHTML !== novo) atual.outerHTML = novo;
 }
 
+let cartoesVisiveis = 8;
 function renderReview() {
   clearInterval(painelTimer); painelTimer = setInterval(atualizarPainelRevisar, 30000);
   const feitas = LESSONS.filter(l => done(l.id)).sort((a, b) => (S(b.id).data || '').localeCompare(S(a.id).data || '') || b.id - a.id);
@@ -1655,19 +1530,20 @@ function renderReview() {
   app.innerHTML = `
   <section class="band hero"><div class="wrap">
     <div class="kicker">Revisão espaçada</div>
-    <h1>Caminhe pelos cômodos que você já montou</h1>
-    <p class="lead">Olhe o ponto, tente lembrar a cena e a regra, depois revele. Os exercícios que você errou voltam sozinhos nas próximas aulas.</p>
+    <h1>${esc(tituloRevisao())}</h1>
+    <p class="lead">Lembrar sem olhar é o que mais fixa. Escolha como treinar hoje.</p>
   </div></section>
   <section class="band"><div class="wrap">
     ${revisarHojeHTML()}
-    ${feitas.length ? `<div class="cards">${feitas.slice(0, 40).map(l => `
+    ${mapaMemoriaHTML()}
+    ${erros.length ? `<h2 style="margin-top:24px">Pontos fracos</h2><div class="panel">${erros.map(x => `<p><b>${esc(expected(x.ex))}</b> <span class="muted small">· aula ${x.src.id}, ${esc(x.src.titulo)} · errou ${x.n}x</span></p>`).join('')}<div class="row"><a class="btn honey" href="#treino">Treinar só os meus erros</a></div></div>` : ''}
+    ${feitas.length ? `<h2 class="sec">Cartões rápidos</h2><p class="muted">Olhe o móvel, lembre o que guardou ali e só então revele.</p><div class="cards">${feitas.slice(0, cartoesVisiveis).map(l => `
       <div class="panel flash" id="flash-${l.id}">
-        <div class="muted small"><b>Dia ${l.dia} · ponto ${l.ponto} · ${esc(l.movel)}</b></div>
-        <h3>O que acontece aqui?</h3>
+        <div class="muted small"><b>Dia ${l.dia} · ponto ${l.ponto}</b></div>
+        <h3>${esc(l.movel)}</h3><p class="fsimb" aria-hidden="true">${simbolosDe(l).map(esc).join(' ')}</p>
         <div class="ans"><p><b>${esc(l.titulo)}</b></p><p>${esc(l.cena)}</p><p><b>${esc(l.regra[0][0])}:</b> ${esc(l.regra[0][1])}</p></div>
         <div class="row" style="margin-top:auto"><button class="btn ghost" data-act="flip" data-id="${l.id}">Revelar</button><a class="small" href="#aula-${l.id}">Abrir aula</a></div>
-      </div>`).join('')}</div>` : `<div class="panel"><h3>Nenhuma aula concluída ainda</h3><p>Conclua a primeira aula e ela aparece aqui para revisar. <a href="#palacio">Ir para o palácio</a></p></div>`}
-    ${erros.length ? `<h2 style="margin-top:24px">Pontos fracos</h2><div class="panel">${erros.map(x => `<p><b>${esc(expected(x.ex))}</b> <span class="muted small">· aula ${x.src.id}, ${esc(x.src.titulo)} · errou ${x.n}x</span></p>`).join('')}</div>` : ''}
+      </div>`).join('')}</div>` + (feitas.length > cartoesVisiveis ? '<div class="row"><button class="btn ghost" data-act="mais-cartoes">Mostrar mais cartões</button></div>' : '') : `<div class="panel"><h3>Nenhuma aula concluída ainda</h3><p>Conclua a primeira aula e ela aparece aqui para revisar. <a href="#palacio">Ir para o palácio</a></p></div>`}
     <div class="cols2" style="margin-top:18px">
       <div class="panel"><h3>Prompts</h3>
         ${atalhosPrompt('super',currentDay(),'Super Prompt 3.0 · dia '+currentDay())}
@@ -1728,6 +1604,10 @@ const NOME_RES = { independente: 'Certo de primeira', autocorrecao: 'Certo na se
   regra_revelada: 'Certo, mas depois de ver a regra', corrigida_com_ajuda: 'Certo, mas depois de errar e pedir ajuda', errada: 'Não foi desta vez', pulada: 'Pulada' };
 const regraHTML = a => `<ul class="regra">${a.regra.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>`;
 
+function tituloRevisao() {
+  const n = RV().resumo(ST, new Date(), aulaExiste).disponiveis;
+  return !doneCount() ? 'Aqui você vai repintar o que esquecer' : !n ? 'Nada desbotando agora' : n === 1 ? '1 aula está desbotando' : `${n} aulas estão desbotando`;
+}
 function revisarHojeHTML() {
   const r = RV().resumo(ST, new Date(), aulaExiste);
   let corpo;
@@ -1740,8 +1620,14 @@ function revisarHojeHTML() {
     r.proxima && !r.disponiveis ? `Próxima revisão marcada: ${quando(r.proxima)}.` : '',
     ST.fsrs.revlog.length ? `Revisões feitas: ${ST.fsrs.revlog.length}.` : ''
   ].filter(Boolean);
-  const estudou = LESSONS.some(a => P.passeio.jaEstudada(ST, a.id));
-  const atalhos = P.memorizacaoTela.atalhosHTML({ passeio: estudou, ditado: estudou });   // ADR 0029 e 0030
+  const a = atividades(), v = a.palavras;
+  const atalhos = P.treinosTela.atividadesHTML([      // ADRs 0029, 0030, 0033 e 0034
+    a.estudou && { id: 'atalho-passeio', href: '#passeio', icone: 'passeio', titulo: 'Passeio pelo Palácio', texto: 'Ande pelo cômodo e lembre o que guardou em cada móvel' },
+    v.total ? { id: 'atalho-palavras', href: v.disponiveis ? '#palavras-treino' : '#palavras', icone: 'palavras', n: v.disponiveis, titulo: 'Suas palavras', texto: v.disponiveis ? 'Complete a frase em que ela apareceu' : `${v.total} ${v.total === 1 ? 'guardada' : 'guardadas'}, nenhuma para hoje` }
+      : a.estudou && { id: 'atalho-palavras', href: '#palavras', icone: 'palavras', titulo: 'Suas palavras', texto: 'Toque numa palavra da legenda para guardar' },
+    a.erros && { id: 'atalho-treino', href: '#treino', icone: 'erros', n: a.erros, titulo: 'Treino dos erros', texto: 'Só o que você errou, até acertar' },
+    a.estudou && { id: 'atalho-ditado', href: '#ditado', icone: 'ditado', titulo: 'Ditado do professor', texto: 'Ouça um trecho da aula e escreva' },
+  ].filter(Boolean));
   return `<div class="panel revhoje" id="revhoje" style="margin-bottom:18px"><h2>Revisar hoje</h2>${corpo}${extra.length ? `<p class="muted small">${extra.join(' ')}</p>` : ''}${atalhos}</div>`;
 }
 
@@ -1801,6 +1687,7 @@ function renderRevisar() {
   if (campo && !campo.disabled && atual && atual.dataset.sessao === String(sx.id) && atual.dataset.q === q) REV.rascunho = { sessao: sx.id, q, texto: campo.value };
   app.innerHTML = cartaoHTML(sx, q);
   focarRevisao();
+  if (REV.fb && REV.fb.final && $('#rvfb')) { const g = getEx(q); clipeOferecer(g.src, g.ex, '#rvfb'); }
   const fb = $('#rvfb'), chave = fb ? `${sx.id}|${q}|${sx.regs[q].tentativas.length}|${REV.fb && REV.fb.res}` : null;
   if (fb && chave !== REV.anunciado) { REV.anunciado = chave; anunciar(fb.textContent); }
 }
@@ -1999,7 +1886,8 @@ function resultadoHTML(r) {
       <p class="muted small">A nota sai das respostas: tudo certo de primeira e sem ajuda é Bom; acertar na segunda tentativa, sem ajuda, é Difícil; errar, pular, precisar ver a regra ou responder com a tradução aberta é Errei (a tradução entrega o que você deveria lembrar). Essa regra é uma decisão de engenharia e será revista com o histórico real.</p>
       <div class="row"><button class="btn honey" data-act="rv-seguir" id="nextbtn">${maisFila ? 'Próxima aula →' : 'Concluir'}</button><a class="btn ghost" href="#aula-${aula.id}">Abrir a aula</a></div>
     </div>
-    <div class="panel"><h3>A cena e a regra</h3><p>${esc(aula.cena)}</p>${regraHTML(aula)}
+    <div class="panel"><div class="res-movel">${P.sala.movelSVG({ env: envOf(aula), n: aula.ponto, uid: 'rv', brilho: r.nota > 1 ? 1 : .45, simbolos: simbolosDe(aula), pintar: r.nota > 1 })}</div>
+      <h3>${r.nota > 1 ? 'Repintado' : 'Ainda desbotando'}: ${esc(aula.movel)}</h3>${(ST.aulas[aula.id] || {}).minhaCena ? `<p><b>Sua cena:</b> ${esc(ST.aulas[aula.id].minhaCena)}</p>` : ''}<p>${esc(aula.cena)}</p>${regraHTML(aula)}
       ${r.questoes.map(q => { const { ex: e } = getEx(q); return e.explica ? `<p class="small muted">${esc(e.explica)}</p>` : ''; }).join('')}
     </div>
   </div></div></section>`;
@@ -2034,7 +1922,8 @@ function fimRevisaoHTML() {
 }
 
 /* ---------- player do YouTube ---------- */
-/* legenda própria (aulas com legenda em data/legendas) e capa que esconde a interface do YouTube */
+/* Regras do YouTube (ADR 0037): nada fica por cima do player, os controles são os dele e o play sempre funciona.
+   A legenda própria, a tradução e as perguntas ficam embaixo do vídeo. */
 const CC_KEY = 'palacio-cc', caps = {};
 const ccOn = () => { try { return localStorage.getItem(CC_KEY) !== '0'; } catch (e) { return true; } };
 // tradução em português: desligada por padrão (o aluno tenta primeiro só com o inglês)
@@ -2047,58 +1936,46 @@ function loadCaps(l) {
   caps[l.video.id] = [];
   fetch(`data/legendas/${l.video.id}.json`).then(r => r.ok ? r.json() : []).then(d => { caps[l.video.id] = d; }).catch(() => {});
 }
-let capTxt = null, ptTxt = null;
-// cada item: [aparece, começa, termina, frase, tradução]. A frase entra quando a anterior acaba (ou antes, se houver silêncio)
-// e sai quando o professor termina de falá-la. Parado numa pausa, nada do que vem depois dela aparece.
+let capTxt = null, ptTxt = null, espiando = null, LOOP = null;
+// cada linha: [aparece, começa, termina, frase, tradução]. Parado numa pausa, nada do que vem depois dela aparece.
+let linhaAtual = -1;          // última linha que passou: continua à vista no silêncio, para dar tempo de tocar numa palavra
 function vcaption(l, t) {
-  const box = $('#vcap'), ptb = $('#vpt-t');
-  const c = caps[l.video.id] || [];
-  let cur = null;
-  if (c.length) {
-    const P = l.paradas || [];
-    const lim = pz && pz.fase !== 'resultado' && player && player.getPlayerState() !== 1 ? P[pz.i].t : null;
-    let lo = 0, hi = c.length - 1, k = -1;
-    while (lo <= hi) { const m = (lo + hi) >> 1; if (c[m][0] <= t) { k = m; lo = m + 1; } else hi = m - 1; }
-    while (k >= 0 && lim != null && c[k][1] >= lim - 0.05) k--;
-    if (k >= 0 && (t < c[k][2] + 0.5 || (lim != null && t - c[k][1] < 20))) cur = c[k];   // parado na pergunta: a frase antes dela fica
+  const box = $('#vcap'), ptb = $('#vpt-t'), c = caps[l.video.id] || [];
+  if (!box && !ptb) return;
+  const lim = pz && pz.fase !== 'resultado' && player && player.getPlayerState() !== 1 ? (l.paradas || [])[pz.i].t : null;
+  const v = c.length ? P.legenda.visivel(c, t, lim) : null;
+  if (v) { if (v.i !== linhaAtual) espiando = null; linhaAtual = v.i; }
+  else if (c.length && (P.legenda.indice(c, t, lim) !== linhaAtual)) linhaAtual = P.legenda.indice(c, t, lim);
+  const linha = c[linhaAtual] || null, mostrar = ccOn() || espiando === linhaAtual;
+  const chave = !linha ? '' : mostrar ? linha[3] : '\u0000' + linhaAtual;
+  if (box && chave !== capTxt) {
+    capTxt = chave;
+    if (linha) box.innerHTML = mostrar ? `<span class="vcap-t">${palavrasHTML(linha[3])}</span>` : '<button class="vcap-espiar" data-act="espiar">Ouça de novo ou toque para ver a frase</button>';
   }
-  const txt = cur && ccOn() ? cur[3] : '', pt = cur && ptOn() ? (cur[4] || '') : '';
-  if (box && txt !== capTxt) { capTxt = txt; box.hidden = !txt; box.innerHTML = txt ? `<span>${esc(txt)}</span>` : ''; }
+  if (box) box.classList.toggle('passou', !v);
+  const pt = linha && ptOn() ? (linha[4] || '') : '';
   if (ptb && pt !== ptTxt) { ptTxt = pt; ptb.textContent = pt; }
 }
-// Ao voltar a tocar, o YouTube mostra título, compartilhar e "Mais vídeos" por uns 3 s.
-// Então a capa fica por cima nesse tempo: ao continuar, o vídeo volta 3 s (nada se perde);
-// no primeiro play, ele roda 3 s sem som atrás da capa e recomeça do zero.
-const GUARD_MS = 3200;
-let guard = null;
-function playGuarded() {
-  if (!player) return;
-  const st = player.getPlayerState(), t = player.getCurrentTime() || 0, first = st === -1 || st === 5 || t < 1;
-  if (st === 0) player.seekTo(0, true);
-  if (first || st === 0) { guard = { until: performance.now() + GUARD_MS, first: true }; try { player.mute(); } catch (e) { /* ok */ } }
-  else { guard = { until: performance.now() + GUARD_MS, first: false }; player.seekTo(Math.max(0, t - 3), true); }
-  player.playVideo(); vcover(1);
+/* Texto em inglês com cada palavra tocável. */
+const palavrasHTML = txt => P.vocabulario.dividir(txt).map(x => x.palavra ? `<button class="pal" data-act="palavra" data-p="${esc(x.t)}">${esc(x.t)}</button>` : esc(x.t)).join('');
+function tocar() { if (player && player.playVideo) player.playVideo(); }
+/* Repetir a frase: o trecho entre o começo e o fim da linha toca em círculo até desligar. */
+function lacoPintar() { const b = $('#lin-rep'); if (b) { b.classList.toggle('sel', !!LOOP); b.setAttribute('aria-pressed', !!LOOP); b.innerHTML = `${ICON.rep} ${LOOP ? 'Parar de repetir' : 'Repetir a frase'}`; } }
+function irLinha(l, i, laco) {
+  const c = caps[l.video.id] || [], tr = P.legenda.trecho(c, i); if (!tr || !player || !player.seekTo) return false;
+  if (laco) LOOP = { i, ...tr };
+  linhaAtual = i; player.seekTo(tr.ini, true); tocar(); lacoPintar(); return true;
 }
-function guardTick() {
-  if (!guard || performance.now() < guard.until) return;
-  const g = guard; guard = null;
-  if (g.first && player) {
-    const l = currentLesson(), a = l && ST.aulas[l.id];
-    player.seekTo(ST.plano ? P.plano.retomar(a, player.getDuration()) : 0, true);
-    try { player.unMute(); } catch (e) { /* ok */ }
-  }
-  vcover(player ? player.getPlayerState() : 1);
-}
-function vcover(state) {
-  const c = $('#vcover'); if (!c) return;
-  const guarding = guard && (state === 1 || state === 3);
-  const show = guarding || (state !== 1 && state !== 3);   // tocando ou carregando: some; parado, pausado ou fim: cobre a interface do YouTube
-  c.classList.toggle('off', !show); c.tabIndex = show ? 0 : -1;
-  const t = $('#vcover-t');
-  if (t) t.textContent = guarding ? (guard.first ? 'Preparando o vídeo…' : 'Voltando 3 s…') : state === 0 ? 'Fim do vídeo · ver de novo' : pz && pz.fase === 'aposta' ? 'Pausa para pergunta ↓' : pz && pz.fase === 'espera' ? 'Continue para ouvir a resposta' : state === 2 ? 'Pausado · toque para continuar' : 'Toque para assistir';
+function linhaAcao(act, l) {
+  const c = caps[l.video.id] || [];
+  if (!c.length || !player || !player.getCurrentTime) return toast('A legenda ainda está carregando.');
+  if (act === 'lin-rep') { if (LOOP) { LOOP = null; lacoPintar(); } else { if (pz && pz.fase !== 'resultado') pzClose(); irLinha(l, Math.max(0, linhaAtual), true); } return; }
+  const base = LOOP ? LOOP.i : Math.max(0, linhaAtual);
+  irLinha(l, Math.max(0, Math.min(c.length - 1, base + (act === 'lin-ant' ? -1 : 1))), !!LOOP);
 }
 function mountPlayer(l) {
   clearInterval(tick); clearInterval(pzTick); pz = null; player = null; capTxt = null; ptTxt = null;
+  LOOP = null; linhaAtual = -1; espiando = null;
   loadCaps(l);
   if (!$('#yt')) return;
   if (!window.YT || !window.YT.Player) {
@@ -2109,26 +1986,30 @@ function mountPlayer(l) {
   const s = S(l.id);
   const velocidade = vincularVelocidade($('#vtaxa'), ST.plano?.config.velocidade);
   player = new YT.Player('yt', {
-    videoId: videoId(l), playerVars: { rel: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, cc_load_policy: l.video.legenda ? 0 : 1, cc_lang_pref: 'en', hl: 'pt-BR', playsinline: 1 },
+    videoId: videoId(l), playerVars: { rel: 0, controls: 1, fs: 0, cc_load_policy: l.video.legenda ? 0 : 1, cc_lang_pref: 'en', hl: 'pt-BR', playsinline: 1 },
     events: {
       onError: () => { const box = $('.video'); if (box) box.outerHTML = `<div class="vlink"><h3>${esc(l.video.nome)}</h3><p>Este vídeo não pôde ser carregado agora. <a href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId(l))}" target="_blank" rel="noopener noreferrer">Tentar no YouTube ↗</a></p></div>`; },
       onReady: e => {
         if (l.video.legenda) ytCaptionsOff();
         velocidade.pronto(e.target);
+        // com o plano ligado, o vídeo já abre no primeiro trecho que falta ver
+        const de = ST.plano ? P.plano.retomar(ST.aulas[l.id], P.duracoes.segundos[l.video.id]) : 0;
+        if (de > 0 && e.target.cueVideoById) e.target.cueVideoById({ videoId: videoId(l), startSeconds: de });
       },
       onPlaybackRateChange: e => velocidade.mudou(e.data),
-      onStateChange: e => { if (e.data === 1 && l.video.legenda) ytCaptionsOff(); vcover(e.data); }
+      onStateChange: e => { if (e.data === 1 && l.video.legenda) ytCaptionsOff(); }
     }
   });
   pzWatch(l);
-  let ultimoTempo = null;
+  let ultimoTempo = null, ouvindo = 0;
   const seen = (s.seen || '').padEnd(100, '0').split('');
   tick = setInterval(() => {
-    if (!player || player.getPlayerState?.() !== 1 || guard) { ultimoTempo = null; return; }
+    if (!player || player.getPlayerState?.() !== 1) { ultimoTempo = null; return; }
     const dur = player.getDuration(), t = player.getCurrentTime(); if (!dur) return;
     const pctAnterior = s.pct || 0;
     P.plano.marcarTrecho(seen, dur, ultimoTempo, t, player.getPlaybackRate?.() || 1);
     ultimoTempo = t;
+    if (!document.hidden && !GRAVAR_BLOQUEADO) { P.escuta.somar(ST, today(), 1); if (++ouvindo % 30 === 0) save(); }   // ADR 0036
     s.seen = seen.join(''); s.pct = seen.filter(x => x === '1').length;
     const bar = $('#pct'), txt = $('#pcttxt'); if (bar) bar.style.width = s.pct + '%'; if (txt) txt.textContent = s.pct + '% assistido';
     if (s.pct >= 80 && !s.viu) {
@@ -2157,7 +2038,7 @@ function roteiroPasseio(dia) {
 }
 function renderPasseio() {
   const T = P.memorizacaoTela, m = location.hash.match(/^#passeio(?:-dia-(\d+))?$/);
-  if (PS.hash !== location.hash) Object.assign(PS, { hash: location.hash, passos: roteiroPasseio(m && m[1] ? +m[1] : null), i: 0, mostrado: false, marcas: [], sessao: RV().novoId('p'), rascunho: '', ocupado: false });
+  if (PS.hash !== location.hash) Object.assign(PS, { hash: location.hash, passos: roteiroPasseio(m && m[1] ? +m[1] : null), i: 0, mostrado: false, marcas: [], sessao: RV().novoId('p'), rascunho: '', ocupado: false, pista: false, novos: false, camera: null });
   if (!PS.passos.length) { app.innerHTML = T.passeioVazioHTML(); return; }
   if (PS.i >= PS.passos.length) {
     const rever = [...new Map(PS.passos.filter((p, k) => PS.marcas[k] <= 2).map(p => [p.aula, BYID.get(p.aula)])).values()].map(a => ({ id: a.id, titulo: a.titulo }));
@@ -2165,21 +2046,36 @@ function renderPasseio() {
     const h = $('#ps-fim'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); anunciar(h.textContent); }
     return;
   }
-  const passo = PS.passos[PS.i], aula = BYID.get(passo.aula);
-  app.innerHTML = T.passeioPassoHTML({ i: PS.i, n: PS.passos.length, pista: P.passeio.pista(passo, aula, a => envOf(a).nome), mostrado: PS.mostrado, aula, regraHTML: regraHTML(aula), exemplos: aula.exemplos.slice(0, 2), rascunho: PS.rascunho });
+  const passo = PS.passos[PS.i], aula = BYID.get(passo.aula), env = envOf(aula), s = ST.aulas[aula.id] || {};
+  const lugar = passo.formato === 'lugar', veSala = lugar || PS.mostrado;
+  // na pista por âncora o lugar também faz parte da resposta: aparece só o símbolo, sem o móvel
+  const palco = veSala ? P.sala.palcoSVG({ env, n: aula.ponto, uid: 'ps', simbolos: simbolosDe(aula), mostrarSimbolos: PS.mostrado || PS.pista, novos: PS.novos })
+    : `<div class="palco-objeto"><span aria-hidden="true">${esc((SIMBOLOS[aula.id] || [])[passo.ancora] || '❔')}</span></div>`;
+  app.innerHTML = T.passeioPassoHTML({ i: PS.i, n: PS.passos.length, pista: P.passeio.pista(passo, aula, a => envOf(a).nome), mostrado: PS.mostrado, aula, regraHTML: regraHTML(aula), exemplos: aula.exemplos.slice(0, 2), rascunho: PS.rascunho,
+    palcoHTML: palco, podePista: lugar && !PS.pista && simbolosDe(aula).length > 0, minhaCena: s.minhaCena || '', simbolos: SIMBOLOS[aula.id] || [] });
+  PS.novos = false;
+  if (veSala) {
+    const svg = $('.palco'), alvo = P.sala.camera(aula.ponto), c = PS.camera;
+    if (!c || c.env !== env.n) moverCamera(svg, P.sala.INTEIRA, alvo, 1100);
+    else if (c.n !== aula.ponto) moverCamera(svg, P.sala.camera(c.n), alvo, 1000);
+    PS.camera = { env: env.n, n: aula.ponto };
+  }
 }
 function passeioAcao(act, b) {
   if (act === 'ps-de-novo') { PS.hash = null; render(); const h = $('#ps-pista'); if (h) h.focus({ preventScroll: true }); return; }
   if (!PS.passos.length || PS.i >= PS.passos.length || PS.ocupado) return;
   if (act === 'ps-mostrar') {
     const campo = $('#ps-rascunho'); PS.rascunho = campo ? campo.value : '';
-    PS.mostrado = true; renderPasseio();
+    PS.novos = !PS.pista; PS.mostrado = true; renderPasseio();
     const r = $('#ps-resposta'); if (r) r.focus({ preventScroll: false });
     anunciar('Resposta mostrada. Marque como foi lembrar.');
+  } else if (act === 'ps-dica' && !PS.mostrado) {
+    const campo = $('#ps-rascunho'); PS.rascunho = campo ? campo.value : '';
+    PS.pista = true; PS.novos = true; renderPasseio(); focar('#ps-mostrar'); anunciar('Símbolos mostrados no móvel.');
   } else if (act === 'ps-marca' && PS.mostrado) {
     const marca = +b.dataset.m, passo = PS.passos[PS.i];
-    try { P.passeio.registrar(ST, passo, marca, agoraIso(), PS.sessao); } catch (e) { console.warn('[passeio]', e); return toast('Não consegui registrar esta marca.'); }
-    PS.marcas.push(marca); PS.i++; PS.mostrado = false; PS.rascunho = '';
+    try { P.passeio.registrar(ST, passo, marca, agoraIso(), PS.sessao, PS.pista); } catch (e) { console.warn('[passeio]', e); return toast('Não consegui registrar esta marca.'); }
+    PS.marcas.push(marca); PS.i++; PS.mostrado = false; PS.rascunho = ''; PS.pista = false;
     save(); renderPasseio();
     const h = $('#ps-pista'); if (h) { h.focus({ preventScroll: true }); anunciar(h.textContent); }
   }
@@ -2302,6 +2198,298 @@ function ditadoAcao(act, b) {
   }
 }
 
+/* ---------- palavras: tocar, traduzir e guardar (ADR 0034) ---------- */
+let DIC = null, DIC_P = null;
+const carregarDicionario = () => (DIC_P ||= fetch('data/dicionario.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (DIC = d)).catch(e => { DIC_P = null; throw e; }));
+let CX = null;                // consulta aberta: { palavra, achado, linha, aula, botao }
+async function abrirConsulta(b, l) {
+  const palavra = b.dataset.p;
+  if (player && player.getPlayerState && player.getPlayerState() === 1 && player.pauseVideo) player.pauseVideo();
+  document.querySelectorAll('.pal.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+  const naLegenda = !!b.closest('#vcap'), k = naLegenda ? linhaAtual : -1;
+  const linha = naLegenda ? (caps[l.video.id] || [])[k] : null, ex = b.closest('[data-ex]');
+  const origem = linha ? { en: linha[3], enPt: linha[4] || '', vid: l.video.id, ...P.legenda.trecho(caps[l.video.id], k) }
+    : ex ? { en: l.exemplos[+ex.dataset.ex] || '', enPt: (l.exemplos_pt || [])[+ex.dataset.ex] || '', vid: null, ini: null, fim: null } : { en: '', enPt: '', vid: null, ini: null, fim: null };
+  try { if (!DIC) await carregarDicionario(); } catch (e) { return toast('Não consegui carregar o dicionário agora. Tente de novo.'); }
+  CX = { palavra, achado: P.vocabulario.procurar(DIC, palavra), aula: l.id, ...origem };
+  // o cartão abre logo abaixo da frase tocada (na legenda ou no exemplo)
+  const velho = $('#consulta'); if (velho) velho.remove();
+  const perto = naLegenda ? $('#vcap') : b.closest('.exrow'); if (!perto) return;
+  const cx = document.createElement('div'); cx.id = 'consulta'; cx.className = 'consulta'; cx.setAttribute('role', 'region'); cx.setAttribute('aria-label', 'Tradução da palavra');
+  perto.insertAdjacentElement('afterend', cx);
+  pintarConsulta();
+}
+function pintarConsulta() {
+  const a = $('#consulta'); if (!a) return;
+  if (!CX) { a.remove(); return; }
+  a.innerHTML = CX ? P.treinosTela.consultaHTML({ ...CX, guardada: !!CX.achado && P.vocabulario.guardada(ST, CX.achado.base) }) : '';
+  if (CX) anunciar(CX.achado ? `${CX.palavra}: ${CX.achado.traducao}` : `${CX.palavra}: sem tradução guardada`);
+}
+async function consultaAcao(act) {
+  if (act === 'cx-fechar') { CX = null; pintarConsulta(); document.querySelectorAll('.pal.sel').forEach(x => x.classList.remove('sel')); return; }
+  if (act === 'cx-guardar' && CX && CX.achado) {
+    const r = P.vocabulario.guardar(ST, { base: CX.achado.base, forma: CX.achado.forma, traducao: CX.achado.traducao, en: CX.en, enPt: CX.enPt, aula: CX.aula, vid: CX.vid, ini: CX.ini, fim: CX.fim }, agoraIso());
+    if (r === 'cheio') return toast('Você já guardou 3.000 palavras. Remova algumas para guardar outras.');
+    if (!(await save())) return toast('Não consegui salvar a palavra. Veja o aviso no topo.');
+    pintarConsulta(); toast('Guardada. Ela entra na revisão amanhã.');
+  }
+}
+
+/* ---------- trecho da aula na voz do professor ----------
+   Player pequeno e à vista, só no trecho. Um por vez: abrir outro fecha o anterior. */
+let CLIPE = null;
+function clipeFechar() { if (CLIPE) { try { CLIPE.player.destroy(); } catch (e) { /* já saiu da página */ } CLIPE = null; } }
+async function clipeAbrir(b) {
+  const { vid, ini, fim, ajuda } = b.dataset, caixa = b.closest('[data-clipe]');
+  if (ajuda && PV.fase === 'pergunta') PV.ajuda = true;
+  clipeFechar();
+  const antes = caixa.innerHTML;
+  caixa.innerHTML = '<div class="clipe-video"><div id="clipe-yt"></div></div>';
+  const falhou = () => { clipeFechar(); if (caixa.isConnected) { caixa.innerHTML = antes; } toast('O vídeo não abriu agora. Confira a conexão.'); };
+  try { await ytPronto(); } catch (e) { return falhou(); }
+  if (!$('#clipe-yt')) return;
+  CLIPE = { player: new window.YT.Player('clipe-yt', { videoId: vid, width: '100%', height: '100%',
+    playerVars: { controls: 1, rel: 0, fs: 0, playsinline: 1, cc_load_policy: 0, start: Math.floor(+ini), autoplay: 1 },
+    events: { onReady: e => e.target.loadVideoById({ videoId: vid, startSeconds: +ini, endSeconds: +fim }), onError: falhou } }) };
+}
+/* Procura na legenda da aula a frase que melhor mostra a resposta; só oferece o botão se achar uma. */
+async function clipeOferecer(aula, e, dentro) {
+  if (inArtifact) return;
+  let d = null;
+  if (e.tipo === 'parada' && Number.isFinite(e.t)) { const p = (aula.paradas || []).find(x => x.id === e.id); if (p) d = { vid: aula.video.id, ini: Math.max(0, p.t - 4), fim: p.fim + 1 }; }
+  if (!d && aula.video.legenda) {
+    if (!caps[aula.video.id] || !caps[aula.video.id].length) { try { caps[aula.video.id] = await fetch(`data/legendas/${aula.video.id}.json`).then(r => (r.ok ? r.json() : [])); } catch (x) { return; } }
+    const c = caps[aula.video.id], i = P.legenda.melhorLinha(c, expected(e), `${e.frase || ''} ${aula.exemplos.join(' ')}`);
+    if (i >= 0) { const tr = P.legenda.trecho(c, i); d = { vid: aula.video.id, ini: tr.ini.toFixed(2), fim: tr.fim.toFixed(2) }; }
+  }
+  const alvo = $(dentro);
+  if (d && alvo && !alvo.nextElementSibling?.matches('[data-clipe]')) alvo.insertAdjacentHTML('afterend', P.treinosTela.clipeHTML(d));
+}
+
+/* ---------- treino dos erros (ADR 0033) ---------- */
+const TR = { hash: null, s: null, fim: null, pick: [], dado: '' };
+const trPendentes = () => P.treino.pendentes(ST, DATA, new Date(), r => { const g = getEx(r); return !!g && (g.ex.tipo !== 'ditado' || temAudio()); });
+function renderTreino() {
+  const T = P.treinosTela;
+  if (TR.hash !== location.hash) { Object.assign(TR, { hash: location.hash, s: null, fim: null, pick: [], dado: '' }); const refs = trPendentes().map(x => x.ref); if (refs.length) TR.s = P.treino.iniciar(refs, RV().novoId('t')); }
+  const s = TR.s; if (!s) { app.innerHTML = T.treinoVazioHTML(); return; }
+  const ref = P.treino.atual(s);
+  if (!ref) {
+    const rever = [...new Map(s.erradas.map(r => { const a = getEx(r).src; return [a.id, { id: a.id, titulo: a.titulo }]; })).values()];
+    app.innerHTML = T.treinoFimHTML({ primeira: s.primeira, base: s.base, resta: trPendentes().length, rever });
+    focar('#tr-fim'); return;
+  }
+  const { ex: e, src } = getEx(ref), f = TR.fim;
+  app.innerHTML = T.treinoHTML({ i: s.pos, n: s.fila.length, tipoNome: TIPO[e.tipo], aula: { id: src.id, titulo: src.titulo },
+    corpo: T.corpoHTML({ e, pre: 'tr', dado: f ? f.dado : TR.dado, fim: !!f, pick: TR.pick, ordem: e.tipo === 'ordem' ? perm(e.palavras.length, hash(ref)) : [] }),
+    fim: !!f, ok: f && f.ok, certa: expected(e), explica: e.explica || '', contestavel: f && !f.ok && CONTESTAVEIS.includes(e.tipo), verificar: T.PRECISA_VERIFICAR.includes(e.tipo),
+    diffHTML: f && !f.ok && f.dado && COMPARA_PALAVRAS.includes(e.tipo) ? compareWords(expected(e), f.dado).html : '', ultima: s.pos + 1 >= s.fila.length });
+  if (f) { focar('#nextbtn'); anunciar($('#tr-fb').textContent); clipeOferecer(src, e, '#tr-fb'); } else { const c = $('#ans'); if (c) c.focus({ preventScroll: true }); }
+}
+function focar(sel) { const x = $(sel); if (x) { x.focus({ preventScroll: true }); if (x.tagName === 'H2') anunciar(x.textContent); } }
+function treinoAcao(act, b) {
+  if (act === 'tr-de-novo') { TR.hash = null; render(); window.scrollTo(0, 0); return; }
+  const s = TR.s, ref = s && P.treino.atual(s); if (!ref) return;
+  const { ex: e, src } = getEx(ref);
+  const responder = dado => {
+    const ok = confere(e, dado), n = P.treino.responder(s, ok);
+    evidencia({ k: 'tentativa', q: ref, aula: src.id, ctx: 'treino', sessao: s.id, n, ok, assist: false, v: e.v || null });
+    if (ok) { if (n === 1 && ST.erros[ref]) { ST.erros[ref]--; if (!ST.erros[ref]) delete ST.erros[ref]; } } else ST.erros[ref] = (ST.erros[ref] || 0) + 1;
+    TR.fim = { ok, dado }; save(); renderTreino();
+  };
+  if (act === 'tr-next' && TR.fim) { P.treino.avancar(s); TR.fim = null; TR.pick = []; TR.dado = ''; clipeFechar(); renderTreino(); window.scrollTo(0, 0); return; }
+  if (act === 'tr-contest' && TR.fim && !TR.fim.ok) {
+    const ev = [...ST.eventos].reverse().find(x => x.k === 'tentativa' && x.q === ref && x.sessao === s.id); if (ev) { ev.ok = true; ev.contestada = true; }
+    if (s.fila[s.fila.length - 1] === ref && s.fila.length - 1 > s.pos) s.fila.pop();
+    s.erradas = s.erradas.filter(r => r !== ref); s.primeira++;
+    // desfaz o erro somado agora e abate um dos antigos, como um acerto de primeira
+    ST.erros[ref] = Math.max(0, (ST.erros[ref] || 0) - 2); if (!ST.erros[ref]) delete ST.erros[ref];
+    TR.fim.ok = true; save(); renderTreino(); return;
+  }
+  if (TR.fim) return;
+  if (act === 'tr-opt') responder(b.dataset.v);
+  else if (act === 'tr-pick') { TR.pick.push(+b.dataset.k); renderTreino(); focar('[data-act=tr-pick]') || focar('[data-act=tr-check]'); }
+  else if (act === 'tr-unpick') { TR.pick.splice(+b.dataset.pos, 1); renderTreino(); }
+  else if (act === 'tr-check') {
+    if (e.tipo === 'ordem') { if (TR.pick.length < e.palavras.length) return toast('Use todas as palavras.'); responder(TR.pick.map(k => e.palavras[k]).join(' ')); }
+    else { const v = ($('#ans') || {}).value || ''; if (!v.trim()) return toast('Escreva sua resposta.'); responder(v); }
+  }
+}
+
+/* ---------- revisão das palavras guardadas (ADR 0034) ---------- */
+const PV = { hash: null, fila: [], i: 0, fase: 'pergunta', tentativas: [], dado: '', res: null, ajuda: false, certas: 0, livre: false, ocupado: false, quando: '' };
+function renderPalavras() {
+  const V = P.vocabulario, agora = new Date(), r = V.resumo(ST, agora);
+  const itens = Object.entries(V.itens(ST)).sort((a, b) => b[1].criada.localeCompare(a[1].criada)).map(([base, i]) => ({ base, i, lacuna: V.lacuna(i),
+    situacao: !i.cartao ? (P.tempo.diaLocal(i.criada) < today() ? 'para revisar' : 'nova') : Date.parse(i.cartao.dueAt) <= agora.getTime() ? 'para revisar' : `volta ${quando(i.cartao.dueAt)}` }));
+  app.innerHTML = P.treinosTela.palavrasHTML({ resumo: r, itens, quando: r.proxima ? quando(r.proxima) : '' });
+}
+function renderPalavrasTreino() {
+  const T = P.treinosTela, V = P.vocabulario;
+  if (PV.hash !== location.hash) {
+    const livre = location.hash === '#palavras-livre';
+    Object.assign(PV, { hash: location.hash, livre, fila: livre ? V.livre(ST) : V.fila(ST, new Date()), i: 0, certas: 0 }); pvNova();
+  }
+  if (!PV.fila.length) { location.hash = 'palavras'; return; }
+  if (PV.i >= PV.fila.length) { app.innerHTML = T.palavrasFimHTML({ certas: PV.certas, n: PV.fila.length, livre: PV.livre }); focar('#pv-fim'); return; }
+  const base = PV.fila[PV.i], item = V.itens(ST)[base];
+  if (!item) { PV.i++; pvNova(); return renderPalavrasTreino(); }     // removida em outra aba
+  app.innerHTML = T.palavraCartaoHTML({ i: PV.i, n: PV.fila.length, livre: PV.livre, item, base, lacuna: V.lacuna(item), fase: PV.fase, erros: PV.tentativas.filter(x => !x).length, dado: PV.dado, res: PV.res, quando: PV.quando, dicaLetra: PV.tentativas.length > 0 });
+  if (PV.fase === 'fim') { focar('#nextbtn'); anunciar($('#pv-fb').textContent); }
+  else { const c = $('#ans'); if (c) { c.focus({ preventScroll: true }); c.select(); } const a = $('#pv-aviso'); if (a) anunciar(a.textContent); }
+}
+function pvNova() { Object.assign(PV, { fase: 'pergunta', tentativas: [], dado: '', res: null, ajuda: false, quando: '', ocupado: false }); clipeFechar(); }
+async function palavrasAcao(act, b) {
+  const V = P.vocabulario;
+  if (act === 'pv-remover') {
+    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Toque de novo para remover'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Remover'; } }, 4000); return; }
+    V.remover(ST, b.dataset.k); await save(); renderPalavras(); toast('Palavra removida.'); return;
+  }
+  const base = PV.fila[PV.i], item = V.itens(ST)[base]; if (!item || PV.ocupado) return;
+  if (act === 'pv-next' && PV.fase === 'fim') { PV.i++; pvNova(); renderPalavrasTreino(); window.scrollTo(0, 0); return; }
+  if (PV.fase === 'fim') return;
+  if (act === 'pv-check') {
+    PV.dado = ($('#ans') || {}).value || ''; if (!PV.dado.trim()) return toast('Escreva a palavra.');
+    PV.res = V.conferir(base, item, PV.dado); PV.tentativas.push(PV.res === 'certa');
+    if (PV.res !== 'certa' && PV.tentativas.length < 2) return renderPalavrasTreino();
+  } else if (act === 'pv-desistir') { PV.dado = ''; PV.res = 'errada'; PV.tentativas.push(false, false); }
+  else return;
+  // com o áudio aberto antes da resposta, a nota não passa de Difícil
+  const nota = Math.min(V.nota(PV.tentativas), PV.ajuda ? 2 : 3), epoca = EPOCA;
+  PV.ocupado = true;
+  try {
+    if (!PV.livre) {
+      const ag = await agendador(), agora = new Date(), r = await ag.revisar(item.cartao, nota, agora, `palavra-${base}`);
+      if (epoca !== EPOCA || V.itens(ST)[base] !== item) { PV.hash = null; return render(); }
+      V.aplicar(ST, base, r.cartao, nota, agora.toISOString()); PV.quando = quando(r.cartao.dueAt);
+    } else V.aplicar(ST, base, null, nota, agoraIso());
+    if (nota > 1) PV.certas++;
+    PV.fase = 'fim'; PV.ocupado = false;
+    if (!(await save())) toast('Não consegui salvar esta resposta. Veja o aviso no topo.');
+  } catch (e) { PV.ocupado = false; PV.tentativas.pop(); return toast('Não consegui agendar a revisão desta palavra. Tente de novo.'); }
+  renderPalavrasTreino();
+}
+
+/* ---------- nivelamento (ADR 0035) ---------- */
+const NV = { hash: null, s: null };
+function renderNivelamento() {
+  const T = P.treinosTela, N = P.nivelamento;
+  if (NV.hash !== '#nivelamento') { NV.hash = '#nivelamento'; NV.s = null; }
+  if (!NV.s) { app.innerHTML = T.nivelInicioHTML(); return; }
+  const p = N.proxima(NV.s);
+  if (p) {
+    const { ex: e } = getEx(p.q), feitas = NV.s.respostas.length;
+    app.innerHTML = T.nivelPerguntaHTML({ i: feitas + 1, ambiente: p.ambiente, corpo: T.corpoHTML({ e, pre: 'nv', fim: false, pick: [], ordem: [] }) });
+    const o = $('[data-act=nv-opt]'); if (o) o.focus({ preventScroll: true });
+    return;
+  }
+  const n = N.recomendado(NV.s), env = DATA.ambientes[n - 1], aula = LESSONS.find(l => l.semana === n);
+  app.innerHTML = T.nivelFimHTML({ env, dia: aula.dia, aula: aula.id, salaHTML: P.sala.movelSVG({ env, n: 2, uid: 'nv', brilho: 1, simbolos: [], pintar: true }),
+    reforcar: N.reforcar(NV.s, q => getEx(q).src.id).map(id => BYID.get(id)) });
+  focar('#nv-fim');
+}
+async function nivelamentoAcao(act, b) {
+  const N = P.nivelamento;
+  if (act === 'nv-iniciar') { NV.s = N.novo(b.dataset.v); renderNivelamento(); }
+  else if (act === 'nv-opt' && NV.s) { const p = N.proxima(NV.s); if (!p) return; N.responder(NV.s, confere(getEx(p.q).ex, b.dataset.v)); renderNivelamento(); }
+  else if (act === 'nv-usar') {
+    const id = +b.dataset.aula, l = BYID.get(id); if (!l) return;
+    if (id === 1) delete ST.nivelamento; else ST.nivelamento = { v: 1, t: agoraIso(), comeco: id };
+    if (!(await save())) return toast('Não consegui salvar a escolha. Veja o aviso no topo.');
+    NV.hash = null; location.hash = `dia-${l.dia}`;
+  }
+}
+
+/* ---------- painel de hoje, treinos e mapa ---------- */
+function atividades() {
+  const agora = new Date(), r = RV().resumo(ST, agora, aulaExiste), v = P.vocabulario.resumo(ST, agora), erros = trPendentes().length;
+  const estudou = LESSONS.some(a => P.passeio.jaEstudada(ST, a.id));
+  return { revisar: r.disponiveis, palavras: v, erros, estudou };
+}
+function hojeHTML() {
+  const a = atividades(); if (!a.estudou && !a.palavras.total) return '';
+  const itens = [
+    a.revisar && { href: '#revisar', icone: 'revisar', n: a.revisar, titulo: 'Repintar', texto: a.revisar === 1 ? '1 aula desbotando' : `${a.revisar} aulas desbotando`, quente: true },
+    a.palavras.disponiveis && { href: '#palavras-treino', icone: 'palavras', n: a.palavras.disponiveis, titulo: 'Palavras', texto: 'Suas palavras de hoje' },
+    a.erros && { href: '#treino', icone: 'erros', n: a.erros, titulo: 'Corrigir', texto: a.erros === 1 ? '1 questão que você errou' : 'Questões que você errou' },
+    a.estudou && { href: '#passeio', icone: 'passeio', titulo: 'Passear', texto: 'Lembre andando pelo cômodo' },
+    a.estudou && { href: '#ditado', icone: 'ditado', titulo: 'Ditado', texto: 'Escreva o que o professor diz' },
+  ].filter(Boolean).slice(0, 4);
+  return `<h2>Para hoje</h2>${P.treinosTela.atividadesHTML(itens, 'hoje')}`;
+}
+function mapaMemoriaHTML() {
+  const agora = new Date(), feitas = doneCount(); if (!feitas) return '';
+  const amb = DATA.ambientes.map(e => {
+    const ls = LESSONS.filter(l => l.semana === e.n).map(l => { const f = done(l.id) ? forcaDe(l.id, agora).nivel : 'vazia', nivel = done(l.id) && f === 'vazia' ? 'firme' : f; return { id: l.id, titulo: l.titulo, nivel, nivelNome: P.forca.NOME[nivel] }; });
+    const contagem = {}; for (const l of ls) contagem[l.nivel] = (contagem[l.nivel] || 0) + 1;
+    return { n: e.n, nome: e.nome, href: `#dia-${LESSONS.find(l => l.semana === e.n).dia}`, contagem, aulas: ls };
+  });
+  const soma = k => amb.reduce((n, a) => n + (a.contagem[k] || 0), 0), ap = soma('apagando');
+  return P.treinosTela.mapaHTML(amb, ap ? `${ap === 1 ? '1 está desbotando' : `${ap} estão desbotando`}: revise para a cor voltar.` : 'Nada desbotando agora.');
+}
+const MAIS = [['plano', 'Meu plano', 'Rotina, agenda e previsão de término'], ['nivelamento', 'Por onde começar', 'Poucas perguntas para achar o seu cômodo'], ['prompts', 'Prompts', 'Leve sua aula para o ChatGPT ou o Claude'], ['avaliacoes', 'Avaliações de IA', 'Guarde o resultado das conversas com a IA']];
+function renderMais() {
+  app.innerHTML = `<section class="band"><div class="wrap"><h1>Mais</h1><div class="mais">${MAIS.map(([h, t, d]) => `<a href="#${h}"><b>${t}</b><span class="muted">${d}</span></a>`).join('')}</div></div></section>`;
+}
+
+/* ---------- câmera e comemoração ---------- */
+/* Move o enquadramento do SVG. Com movimento reduzido, corta direto. */
+function moverCamera(svg, de, para, ms = 900) {
+  if (!svg) return Promise.resolve();
+  if (reduceMotion() || document.hidden || !ms) { svg.setAttribute('viewBox', para.join(' ')); return Promise.resolve(); }
+  return new Promise(ok => {
+    const t0 = performance.now(); let fim = false;
+    const acabar = () => { if (fim) return; fim = true; svg.setAttribute('viewBox', para.join(' ')); ok(); };
+    svg.setAttribute('viewBox', de.join(' '));
+    const passo = () => { if (fim) return; const k = Math.min(1, (performance.now() - t0) / ms); if (k >= 1 || !svg.isConnected) return acabar(); svg.setAttribute('viewBox', P.sala.quadro(de, para, k).map(x => x.toFixed(2)).join(' ')); requestAnimationFrame(passo); };
+    requestAnimationFrame(passo); setTimeout(acabar, ms + 400);          // aba em segundo plano não trava o fluxo
+  });
+}
+/* Entrar na aula pelo móvel: a câmera se aproxima e a aula abre. Clique com tecla ou do meio segue o navegador. */
+document.addEventListener('click', ev => {
+  const a = ev.target.closest && ev.target.closest('.casa-sala a.pin'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+  const svg = a.closest('svg'); if (!svg || reduceMotion()) return;
+  ev.preventDefault(); svg.classList.add('entrando');
+  moverCamera(svg, P.sala.INTEIRA, P.sala.camera(+a.dataset.ponto), 420).then(() => { location.hash = a.getAttribute('href').slice(1); });
+});
+/* Aula concluída: o móvel ganha cor e os símbolos caem no lugar. Não bloqueia a tela e some sozinho. */
+function comemorar(l) {
+  const velho = $('#conquista'); if (velho) velho.remove();
+  const d = document.createElement('div'); d.id = 'conquista'; d.className = 'conquista'; d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = `<div class="conquista-cena">${P.sala.movelSVG({ env: envOf(l), n: l.ponto, uid: 'cq', brilho: 1, simbolos: simbolosDe(l), pintar: true })}</div><div class="conquista-txt"><b>${esc(l.movel)}, pintado</b><span>${esc(l.titulo)}</span></div>${burst()}`;
+  document.body.appendChild(d); setTimeout(() => d.classList.add('sai'), 3400); setTimeout(() => d.remove(), 3900);
+}
+
+/* ---------- minha cena (ADR 0032) ---------- */
+/* Separa o que o aluno digitou em símbolos inteiros (um emoji com variações conta como um). */
+function separarSimbolos(txt) {
+  const g = typeof Intl !== 'undefined' && Intl.Segmenter ? [...new Intl.Segmenter('pt', { granularity: 'grapheme' }).segment(txt)].map(x => x.segment) : [...txt];
+  return [...new Set(g.map(x => x.trim()).filter(x => x && !/^[\p{L}\p{N}\p{P}]$/u.test(x) && x.length <= 16))].slice(0, 4);
+}
+async function cenaAcao(act, l) {
+  const caixa = $('#mcena'); if (!caixa || !l) return;
+  if (act === 'mc-editar') { caixa.outerHTML = minhaCenaHTML(l, true); const c = $('#mc-texto'); if (c) c.focus(); return; }
+  if (act === 'mc-cancelar') { caixa.outerHTML = minhaCenaHTML(l); focar('#mcena button'); return; }
+  if (act === 'mc-salvar') {
+    const s = S(l.id), t = $('#mc-texto').value.trim().slice(0, 600), sb = separarSimbolos($('#mc-simbolos').value);
+    if (t) s.minhaCena = t; else delete s.minhaCena;
+    if (sb.length && sb.join() !== (SIMBOLOS[l.id] || []).join()) s.simbolos = sb; else delete s.simbolos;
+    if (!(await save())) return toast('Não consegui salvar a cena. Veja o aviso no topo.');
+    const cena = $('.scene'); if (cena) cena.outerHTML = sceneHTML(l);
+    toast(t ? 'Sua cena está no cômodo.' : 'Cena original de volta.'); focar('#mcena button');
+  }
+}
+function minhaCenaHTML(l, editar = false) {
+  const s = ST.aulas[l.id] || {};
+  if (!editar) return `<div class="mcena" id="mcena">${s.minhaCena ? `<p class="mcena-t"><b>Sua cena:</b> ${esc(s.minhaCena)}</p>` : ''}<button class="btn ghost small" data-act="mc-editar">${s.minhaCena ? 'Mudar a minha cena' : 'Criar a minha cena'}</button>${s.minhaCena ? '' : '<p class="small muted">A imagem que você mesmo inventa costuma grudar mais que a pronta.</p>'}</div>`;
+  return `<div class="mcena editando" id="mcena"><label for="mc-texto"><b>O que você vê em: ${esc(l.movel)}?</b></label>
+    <textarea id="mc-texto" maxlength="600" rows="3" placeholder="Ex.: minha avó, gigante, dorme em cima dele…">${esc(s.minhaCena || '')}</textarea>
+    <p class="small muted">Funciona melhor com alguém que você conhece, um exagero, um som ou um cheiro.</p>
+    <label for="mc-simbolos"><b>Símbolos</b> <span class="small muted">até 4 emojis, aparecem no móvel</span></label>
+    <input id="mc-simbolos" type="text" value="${esc(simbolosDe(l).join(' '))}" autocomplete="off">
+    <div class="row"><button class="btn honey small" data-act="mc-salvar">Guardar no cômodo</button><button class="btn ghost small" data-act="mc-cancelar">Cancelar</button></div></div>`;
+}
+
 /* ---------- ações ---------- */
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
@@ -2309,6 +2497,13 @@ document.addEventListener('click', async ev => {
   if (act.startsWith('rv-')) { revAcao(act, b); return; }
   if (act.startsWith('ps-')) { passeioAcao(act, b); return; }
   if (act.startsWith('dv-')) { ditadoAcao(act, b); return; }
+  if (act.startsWith('tr-')) { treinoAcao(act, b); return; }
+  if (act.startsWith('pv-')) { palavrasAcao(act, b); return; }
+  if (act.startsWith('nv-')) { nivelamentoAcao(act, b); return; }
+  if (act.startsWith('mc-')) { cenaAcao(act, l); return; }
+  if (act.startsWith('cx-')) { consultaAcao(act); return; }
+  if (act === 'palavra' && l) { abrirConsulta(b, l); return; }
+  if (act === 'clipe') { clipeAbrir(b); return; }
   if (act.startsWith('pr-')) { promptsAcao(act, b); return; }
   if (act.startsWith('ai-')) { avaliacoesAcao(act, b); return; }
   // prática da aula: a ação vale só para a questão, a posição e a versão que a tela mostra
@@ -2357,12 +2552,8 @@ document.addEventListener('click', async ev => {
   else if (act === 'viu') { s.viu = true; save(); curStep[l.id] = 2; patchLesson(l, true); toast('Exercícios liberados!'); }
   else if (act === 'theme') toggleTheme();
   else if (act === 'pz-opt' && pz) { const id = l.paradas[pz.i].id; (s.apostasId ||= {})[id] = b.dataset.v; s.reveladasId = (s.reveladasId || Object.keys(s.apostasId)).filter(x => x !== id); pzChips(l); save(); pz.escolha = b.dataset.v; pz.fase = 'espera'; pzCard(); }
-  else if (act === 'pz-go' && player) playGuarded();
-  else if (act === 'vplay' && player && typeof player.getPlayerState === 'function') {
-    if (pz && pz.fase === 'aposta') { toast('Escolha uma resposta ou toque em Pular.'); const c = $('#parada'); if (c) c.scrollIntoView({ block: 'nearest' }); }
-    else if (player.getPlayerState() === 1) { guard = null; player.pauseVideo(); } else { if (pz && pz.fase === 'resultado') pzClose(); playGuarded(); }
-  }
-  else if (act === 'cc') { const on = !ccOn(); try { localStorage.setItem(CC_KEY, on ? '1' : '0'); } catch (e) { /* ok */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); toast(on ? 'Legenda ligada' : 'Legenda desligada'); capTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime()); }
+  else if (act === 'pz-go') tocar();
+  else if (act === 'cc') { const on = !ccOn(); try { localStorage.setItem(CC_KEY, on ? '1' : '0'); } catch (e) { /* ok */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); toast(on ? 'Legenda ligada' : 'Legenda escondida: ouça primeiro'); capTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime()); }
   else if (act === 'extr') {
     const t = $('#extr'); if (t) { t.hidden = !t.hidden; b.setAttribute('aria-pressed', !t.hidden); b.classList.toggle('on', !t.hidden); if (!t.hidden && s && s.fila) ptVisto.add(s.fila[s.pos]); }
   }
@@ -2374,12 +2565,14 @@ document.addEventListener('click', async ev => {
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); const v = $('#vpt'); if (v) v.hidden = !on;
     toast(on ? 'Tradução em português ligada' : 'Tradução desligada'); ptTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime());
   }
+  else if (act.startsWith('lin-')) linhaAcao(act, l);
+  else if (act === 'espiar') { espiando = linhaAtual; capTxt = null; if (player && player.getCurrentTime) vcaption(l, player.getCurrentTime()); }
   else if (act === 'painel') alternarPainel();
   else if (act === 'vfull') { const w = $('#vwrap'); if (document.fullscreenElement) document.exitFullscreen(); else if (w && w.requestFullscreen) w.requestFullscreen().catch(() => {}); }
-  else if (act === 'pz-skip' && pz) { const id = l.paradas[pz.i].id; (s.apostasId ||= {})[id] = ''; s.reveladasId = (s.reveladasId || []).filter(x => x !== id); pzChips(l); save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; playGuarded(); pzCard(); }
-  else if (act === 'pz-rever' && pz && player) { const p = l.paradas[pz.i]; pzClose(); player.seekTo(Math.max(0, p.t - 3), true); playGuarded(); }
+  else if (act === 'pz-skip' && pz) { const id = l.paradas[pz.i].id; (s.apostasId ||= {})[id] = ''; s.reveladasId = (s.reveladasId || []).filter(x => x !== id); pzChips(l); save(); pz.fase = 'espera'; pz.escolha = '(pulou)'; tocar(); pzCard(); }
+  else if (act === 'pz-rever' && pz && player) { const p = l.paradas[pz.i]; pzClose(); player.seekTo(Math.max(0, p.t - 3), true); tocar(); }
   else if (act === 'pz-close') pzClose();
-  else if (act === 'pz-seek' && player) { const p = l.paradas[+b.dataset.i]; pzClose(); player.seekTo(Math.max(0, p.t - 6), true); playGuarded(); }
+  else if (act === 'pz-seek' && player) { const p = l.paradas[+b.dataset.i]; pzClose(); player.seekTo(Math.max(0, p.t - 6), true); tocar(); }
   else if (act === 'say') speak(b.dataset.text);
   else if (act === 'say-slow') { if (cap.tts) cap.tts.speak(b.dataset.text, { language: 'en', rate: 0.7 }).catch(() => {}); else { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.text); u.lang = 'en-US'; u.rate = 0.65; speechSynthesis.speak(u); } }
   else if (act === 'opt') answer(l, b.dataset.v);
@@ -2503,6 +2696,7 @@ document.addEventListener('click', async ev => {
     s.status = 'concluido'; s.data = today(); P.estado.marcarParaRevisao(ST, l.id, s.data);
     // anuncia a conclusão só depois de gravada
     if (!(await save())) { rerenderStep(l); return toast('A aula foi marcada nesta aba, mas não consegui salvar. Veja o aviso no topo.'); }
+    PINTAR = l.id; comemorar(l);
     if (ST.plano) { toast('Aula concluída! Plano atualizado.'); location.hash='plano'; return; }
     const nx = nextLesson();
     if (!nx) { toast('Curso completo! As 264 aulas estão no palácio.'); location.hash = 'revisao'; return; }
@@ -2514,6 +2708,7 @@ document.addEventListener('click', async ev => {
   else if (act === 'open-super') abrirPrompt(b,superPrompt(+b.dataset.dia),true);
   else if (act === 'open-mentor') abrirPrompt(b,mentorPrompt(b.dataset.id ? BYID.get(+b.dataset.id) : l));
   else if (act === 'copy-mentor') copy(mentorPrompt(BYID.get(+b.dataset.id)), b);
+  else if (act === 'mais-cartoes') { const y = scrollY, n = cartoesVisiveis; cartoesVisiveis += 16; renderReview(); scrollTo(0, y); const c = document.querySelectorAll('.flash [data-act=flip]')[n]; if (c) c.focus({ preventScroll: true }); }
   else if (act === 'flip') { const c = $(`#flash-${b.dataset.id}`); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? 'Esconder' : 'Revelar'; }
   else if (act === 'export') copy(JSON.stringify(ST), b);
   else if (act === 'download' || act === 'av-download') { baixarProgresso(); if (CONFLITO.copia === 'falhou') { CONFLITO.baixou = true; avisoConflito(); if (location.hash === '#revisar') render(); } }
@@ -2536,9 +2731,10 @@ new MutationObserver(() => growAll()).observe(document.getElementById('app'), { 
 addEventListener('resize', growAll);
 document.addEventListener('input', ev => { if (ev.target.classList && ev.target.classList.contains('grow')) growBox(ev.target); });
 document.addEventListener('input', ev => { if (ev.target.id === 'frase') { const l = currentLesson(); if (l) editarFrase(l,ev.target.value); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && CX) consultaAcao('cx-fechar'); });
 document.addEventListener('keydown', ev => {
   if (ev.key !== 'Enter' || ev.shiftKey || ev.target.id !== 'ans') return;
-  ev.preventDefault(); const btn = $('[data-act=check]') || $('[data-act=rv-check]'); if (btn) btn.click();
+  ev.preventDefault(); const btn = $('[data-act=check]') || $('[data-act=rv-check]') || $('[data-act=tr-check]') || $('[data-act=pv-check]'); if (btn) btn.click();
 });
 function rerenderStep(l) { patchLesson(l, false); }
 const PRATICA_ACOES = new Set(['opt', 'pick', 'unpick', 'check', 'mine-ok', 'extr', 'ditado-sem-voz']);
@@ -2554,9 +2750,17 @@ function renderProgresso() {
   const a = P.aprendizagem;
   const m = a.analisar(ST, DATA, new Date(), painel.dias);
   const fonte = painel.fonte || (!a.avaliados(m.app) && m.sessoes.length ? 'ia' : 'app');
-  app.innerHTML = P.aprendizagemTela.html(m, { ...painel, fonte, proxima: LESSONS.find(l => ST.aulas[l.id]?.status !== 'concluido')?.id,
+  app.innerHTML = P.aprendizagemTela.html(m, { ...painel, fonte, proxima: nextLesson()?.id,
     titulos: new Map(LESSONS.map(l => [l.id, l.titulo])) });
   const raiz = $('.ap');
+  raiz.insertAdjacentHTML('afterend', `<section class="band escuta-sec"><div class="wrap">${P.treinosTela.escutaHTML(P.escuta.resumo(ST, today()), P.escuta.texto)}</div></section>`);
+  $('#escuta-form').onsubmit = async e => {
+    e.preventDefault();
+    const m = Number(e.target.elements.min.value);
+    if (!P.escuta.lancar(ST, today(), m)) return toast('Informe de 1 a 600 minutos.');
+    if (!(await save())) return toast('Não consegui salvar. Veja o aviso no topo.');
+    render(); $('#escuta')?.scrollIntoView({ block: 'center' }); toast(`${m} min somados hoje.`);
+  };
   function atualizar(sel) {
     renderProgresso();
     $(sel)?.focus({ preventScroll: true });
@@ -2698,7 +2902,7 @@ setInterval(()=>{
   if (!ST.plano || GRAVAR_BLOQUEADO || document.hidden || segundos>5) return;
   const l=currentLesson(), etapa=l && curStep[l.id];
   if (!etapa && (location.hash!=='#revisar' || !ST.revisaoAtual)) return;
-  if (etapa===1 ? (!$('#yt') || player?.getPlayerState?.()!==1 || guard) : agora-ultimaAcao>90000) return;
+  if (etapa===1 ? (!$('#yt') || player?.getPlayerState?.()!==1) : agora-ultimaAcao>90000) return;
   const chave=today(), d=ST.plano.hoje;
   if (d.data!==chave) ST.plano.hoje=P.plano.novoDia(chave);
   const antes=ST.plano.hoje.ativo;
@@ -2719,6 +2923,10 @@ function render() {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
   if (!/^passeio/.test(h)) PS.hash = null;       // sair e voltar começa um passeio novo
   if (h !== 'ditado') dvEncerrar();
+  if (h !== 'treino') TR.hash = null;
+  if (!/^palavras-/.test(h)) PV.hash = null;
+  if (h !== 'nivelamento') NV.hash = null;
+  CX = null; clipeFechar();
   let m;
   if ((m = h.match(/^aula-(\d+)$/))) renderLesson(+m[1]);
   else if ((m = h.match(/^dia-(\d+)$/)) && dayLessons(+m[1]).length) renderPalace(+m[1]);
@@ -2726,6 +2934,11 @@ function render() {
   else if (h === 'revisar') renderRevisar();
   else if (/^passeio(-dia-\d+)?$/.test(h)) renderPasseio();
   else if (h === 'ditado') renderDitado();
+  else if (h === 'treino') renderTreino();
+  else if (h === 'palavras') renderPalavras();
+  else if (h === 'palavras-treino' || h === 'palavras-livre') renderPalavrasTreino();
+  else if (h === 'nivelamento') renderNivelamento();
+  else if (h === 'mais') renderMais();
   else if (h === 'progresso') renderProgresso();
   else if (h === 'plano') renderPlano();
   else if (h === 'prompts') renderPrompts();
@@ -2734,7 +2947,7 @@ function render() {
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'progresso' || h === 'plano' ? h : 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || /^palavras/.test(h) ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
@@ -2783,7 +2996,10 @@ paintThemeButton();
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintThemeButton);
 
 // Duas falhas diferentes, duas mensagens: aulas que não carregam (servidor) e progresso que não abre.
-fetch('data/curso.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+// Os símbolos das cenas são um apoio: se não carregarem, o site segue sem eles.
+Promise.all([fetch('data/curso.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  fetch('data/simbolos.json').then(r => (r.ok ? r.json() : null)).catch(() => null)]).then(([d, sb]) => {
+  SIMBOLOS = (sb && sb.aulas) || {};
   DATA = d; LESSONS = d.aulas; BYID = new Map(LESSONS.map(l => [l.id, l])); DAYS = Math.max(...LESSONS.map(l => l.dia));
   for (const l of LESSONS) {
     l.exercicios.forEach(e => QBYID.set(e.id, { src: l, ex: e }));
