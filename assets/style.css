@@ -836,6 +836,11 @@ h2.sec{margin-top:34px}
 .sb-passos .ok{background:var(--teal)}.sb-passos .on{background:var(--honey)}
 .sb-frase{font:600 clamp(23px,2.7vw,32px)/1.25 Fredoka,"Nunito Sans",sans-serif;margin:16px 0 4px;text-wrap:balance;overflow-wrap:anywhere}
 .sb-pt{margin:0 0 6px}
+.sb-pal{display:inline;padding:0 2px;margin:0;border:0;border-radius:6px;background:none;font:inherit;color:inherit;line-height:inherit}
+.sb-pal.sel{background:var(--honey2)}
+@media (hover:hover) and (pointer:fine){.sb-pal:not(.sel):hover{background:color-mix(in srgb,var(--honey) 30%,transparent)}}
+.sb-palavra{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:8px 0 4px;padding:8px 12px;border-radius:14px;background:var(--bg2)}
+.sb-palavra b{font-size:18px}
 .sb-ctl{justify-content:center}
 .sb-segue{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;margin-top:8px}
 .sb-entrada.menor .sb-mic{width:64px;height:64px}

@@ -18,6 +18,8 @@ curso já tem os vídeos e as legendas com tempo.
 - O player só aparece enquanto toca. Parado, sai da página e o móvel da aula ocupa o lugar, como na
   [ADR 0037](0037-player-dentro-das-regras.md).
 - A comparação abre contrações, escreve números por extenso e aceita palavras que soam igual. Vale a melhor hipótese do reconhecedor.
+- Cada palavra da frase é um botão: tocar fala só ela, tocar de novo fala devagar, com a tradução do dicionário ao lado. É a voz do
+  navegador, porque a legenda não marca o tempo de cada palavra em todos os vídeos.
 - Onde o navegador permite, o aluno também se ouve. A gravação fica na memória da aba e some na frase seguinte.
 - Sem reconhecimento de fala, ele grava e compara de ouvido, ou escreve o que disse.
 

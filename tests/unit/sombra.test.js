@@ -56,3 +56,7 @@ test('sequência: 5 frases ditas valem o dia; 4, não', () => {
   const st = { sombra: { v: 1, dias: { '2026-12-05': 4, '2026-12-06': 5 }, aulas: {} } };
   assert.deepStrictEqual([...H.dias(st)], ['2026-12-06']);
 });
+test('legenda: palavras grudadas ou mal escritas não voltam', () => {
+  const tudo = CURSO.flatMap(a => S.trechos(a, DITADOS[a.id], legenda(a)).map(t => t.en)).join(' ');
+  assert.ok(!/singsays|guideing/.test(tudo)); assert.ok(tudo.includes('study, sing, stays in its base form'));
+});

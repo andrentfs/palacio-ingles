@@ -2248,6 +2248,7 @@ const SOMBRA = P.telaSombra({ $, esc, ICON, toast, app, anunciar: t => anunciar(
   movelHTML: l => P.sala.movelSVG({ env: envOf(l), n: l.ponto, uid: 'sb', brilho: 1, simbolos: simbolosDe(l) }),
   trechos: async l => { const [d, c] = await Promise.all([carregarDitados().catch(() => null), legendaDe(l)]); return P.sombra.trechos(l, d && d.aulas[l.id], c); },
   registrar: (aula, score) => { P.sombra.registrar(ST, { dia: today(), aula, score }, agoraIso()); save(); renderMeta(); },
+  traducao: async w => { if (!DIC) await carregarDicionario(); const x = P.vocabulario.procurar(DIC, w); return x ? x.traducao : ''; },
   ouviu: s => P.escuta.somar(ST, today(), s) });
 
 /* ---------- palavras: tocar, traduzir e guardar (ADR 0034) ---------- */
@@ -2551,7 +2552,7 @@ document.addEventListener('click', async ev => {
   if (act.startsWith('rv-')) { revAcao(act, b); return; }
   if (act.startsWith('ps-')) { passeioAcao(act, b); return; }
   if (act.startsWith('dv-')) { ditadoAcao(act, b); return; }
-  if (act.startsWith('sb-')) { SOMBRA.acao(act); return; }
+  if (act.startsWith('sb-')) { SOMBRA.acao(act, b); return; }
   if (act.startsWith('tr0-')) { trocaAcao(act); return; }
   if (act.startsWith('tr-')) { treinoAcao(act, b); return; }
   if (act.startsWith('pv-')) { palavrasAcao(act, b); return; }
