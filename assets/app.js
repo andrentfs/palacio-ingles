@@ -2076,7 +2076,7 @@ function passeioAcao(act, b) {
     const marca = +b.dataset.m, passo = PS.passos[PS.i];
     try { P.passeio.registrar(ST, passo, marca, agoraIso(), PS.sessao, PS.pista); } catch (e) { console.warn('[passeio]', e); return toast('Não consegui registrar esta marca.'); }
     PS.marcas.push(marca); PS.i++; PS.mostrado = false; PS.rascunho = ''; PS.pista = false;
-    save(); renderPasseio();
+    save(); renderPasseio(); window.scrollTo(0, 0);
     const h = $('#ps-pista'); if (h) { h.focus({ preventScroll: true }); anunciar(h.textContent); }
   }
 }
