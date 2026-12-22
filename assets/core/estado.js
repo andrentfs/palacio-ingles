@@ -169,7 +169,7 @@
     return p;
   }
 
-  const TIPOS_EVENTO = new Set(['tentativa', 'pulou', 'regra', 'traducao', 'interrompida']);
+  const TIPOS_EVENTO = new Set(['tentativa', 'pulou', 'regra', 'traducao', 'interrompida', 'passeio']);   // 'passeio': autoavaliação do Passeio (ADR 0029)
   /** Acrescenta um evento de evidência (nunca apaga nem resume os anteriores) e devolve-o com `id`. */
   function registrarEvento(e, ev) {
     if (!ev || !TIPOS_EVENTO.has(ev.k)) throw new Error(`evento desconhecido: ${ev && ev.k}`);
@@ -225,6 +225,12 @@
     if (ev.aula !== undefined && !INT(ev.aula, 1)) p.push('aula inválida');
     if ((ev.k === 'tentativa' || ev.k === 'pulou' || ev.k === 'traducao') && typeof ev.q !== 'string') p.push('sem questão');
     if (ev.k === 'tentativa' && typeof ev.ok !== 'boolean') p.push('sem acerto');
+    if (ev.k === 'passeio') {
+      if (!INT(ev.aula, 1)) p.push('passeio sem aula');
+      if (ev.formato !== 'lugar' && ev.formato !== 'ancora') p.push('formato do passeio inválido');
+      if (!INT(ev.marcada, 1) || ev.marcada > 4) p.push('marca do passeio inválida');
+      if (!INT(ev.nota, 1) || ev.nota > 3) p.push('nota do passeio inválida');
+    }
     return p;
   }
   function problemasCartao(c) {

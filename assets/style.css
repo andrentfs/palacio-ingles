@@ -546,3 +546,12 @@ textarea.wide.grow{display:block;resize:none;overflow:hidden;line-height:1.45;fo
   .av-exercicios dl{grid-template-columns:1fr;gap:0}
   .av-exercicios dt{font-size:14px;margin-top:8px}
 }
+.dvplayer{max-width:420px;margin:8px 0;border-radius:12px;overflow:hidden;background:var(--bg2)}
+.dvplayer iframe{display:block;width:100%;height:200px;pointer-events:none}
+.btn.small{min-height:40px;padding:6px 12px;font-size:14px}
+.btn.sel{border-color:var(--ink);background:var(--bg2)}
+#passeio textarea,#ditado input.wide{width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border-radius:12px;border:2px solid var(--line);font:inherit;background:var(--card);color:var(--ink)}
+/* Passeio e ditado: respiro entre a barra e o título; as 4 marcas em uma linha (2 × 2 no celular) */
+:is(#passeio,#ditado) > .meter + h2{margin-top:14px}
+#passeio .verdict{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:600px){#passeio .verdict{grid-template-columns:repeat(2,minmax(0,1fr))}}
