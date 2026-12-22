@@ -26,17 +26,23 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0018](0018-agenda-diaria.md) | Agenda diária e calendário | Publicado |
 | [0019](0019-replanejamento.md) | Replanejamento e previsão de conclusão | Publicado |
 | [0020](0020-avaliacao-estruturada-v2.md) | Avaliações estruturadas de IA v2 | Implementado localmente |
-| [0021](0021-treino-direcionado.md) | Treinamento direcionado por dificuldades | Proposto · futuro |
+| [0021](0021-treino-direcionado.md) | Treinamento direcionado por dificuldades | Proposto · parte coberta pelo 0033 |
 | [0022](0022-correcao-contextual.md) | Correção contextual de frases | Publicado |
 | [0023](0023-pwa-instalavel.md) | Instalação como aplicativo web | Proposto |
 | [0024](0024-offline-e-atualizacoes.md) | Uso offline e atualização segura | Proposto |
-| [0025](0025-experiencia-mobile.md) | Navegação no celular | Proposto |
+| [0025](0025-experiencia-mobile.md) | Navegação no celular | Implementado localmente (barra inferior) |
 | [0026](0026-lembretes-de-estudo.md) | Lembretes de estudo e revisão | Proposto |
 | [0027](0027-sincronizacao-workers-d1.md) | Sincronização opcional entre dispositivos com Cloudflare Workers e D1 | Aceito · implementação pendente |
 | [0028](0028-motor-local-correcao.md) | Motor local de correção de frases | Publicado |
 | [0029](0029-passeio-pelo-palacio.md) | Passeio pelo Palácio: recuperação livre pelas âncoras | Implementado localmente |
 | [0030](0030-ditado-com-trechos-do-video.md) | Ditado com trechos curtos dos vídeos das aulas | Implementado localmente |
 | [0031](0031-frases-do-aluno-na-revisao.md) | Frases do aluno voltam na revisão | Implementado localmente (só lacuna) |
+| [0032](0032-palacio-vivo.md) | Palácio vivo: o cômodo mostra a memória | Implementado localmente |
+| [0033](0033-treino-dos-erros-e-sequencia.md) | Treino dos erros e sequência que conta revisão | Implementado localmente |
+| [0034](0034-palavras-e-legenda-interativa.md) | Palavras da legenda e repetição de frase | Implementado localmente |
+| [0035](0035-nivelamento.md) | Por onde começar | Implementado localmente |
+| [0036](0036-horas-de-escuta.md) | Horas de inglês ouvido | Implementado localmente |
+| [0037](0037-player-dentro-das-regras.md) | Player do YouTube sem nada por cima | Implementado localmente |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);

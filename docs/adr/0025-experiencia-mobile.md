@@ -1,6 +1,6 @@
 # 0025 — Navegação no celular
 
-**Status** — Proposto em 12/12/2026.
+**Status** — Implementado localmente em 22/12/2026: barra inferior com Palácio, Revisão, Palavras, Progresso e Mais. Palavras entrou no lugar de Aulas porque o Palácio já é o percurso.
 
 ## Contexto
 
