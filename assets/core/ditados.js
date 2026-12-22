@@ -56,6 +56,9 @@
     return saida;
   }
 
+  /** Que parte escrever quando o trecho tem fala a mais: quantas palavras e qual é a primeira. */
+  const parte = en => { const ws = String(en).split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)); return { n: ws.length, primeira: (ws[0] || '').replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '') }; };
+
   /** O trecho ainda é o mesmo do curso atual? (a versão é o hash do texto em inglês) */
   const versaoAtual = (trecho, hash32) => trecho.v === hash32(trecho.en);
 
@@ -67,5 +70,5 @@
     return dep('estado').registrarEvento(estado, ev);
   }
 
-  return { CTX, POR_SESSAO, VELOCIDADES, MAX_OUVIDAS, aulaDe, historico, escolher, versaoAtual, registrar };
+  return { CTX, POR_SESSAO, VELOCIDADES, MAX_OUVIDAS, aulaDe, historico, escolher, parte, versaoAtual, registrar };
 });

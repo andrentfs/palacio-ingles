@@ -1,0 +1,169 @@
+# 11 | A family photo
+P: Grace | uma amiga | f
+S: Você mostra uma foto da sua família no celular.
+O: falar da minha família
+N: What a nice photo! Who's this? | Que foto bonita! Quem é esta?
+T: Diga que é a sua mãe. | my ; mother/mom/mum | That's my mother. || This is my mom.
+N: She looks young! What does she do? | Ela parece jovem! O que ela faz?
+T: Diga que ela é enfermeira. | nurse | She's a nurse. || She works as a nurse.
+N: And the tall guy next to her? | E o alto do lado dela?
+T: Diga que é o seu irmão e que ele mora em São Paulo. | brother ; lives/sao paulo/living | That's my brother. He lives in São Paulo. || He's my brother, and he lives in São Paulo.
+N: Do you look like him? | Você se parece com ele?
+T: Diga que não: você se parece com o seu pai. | father/dad | No, I look like my father. || Not really. I look like my dad.
+N: Is your brother married? | O seu irmão é casado?
+T: Diga que sim e que ele tem dois filhos. | two ; kids/children/sons/daughters | Yes, he is. He has two kids. || Yes, and he has two children.
+N: That's lovely. Do you see them often? | Que amor. Você os vê com frequência?
+T: Diga com que frequência você vê a família. | every/always/often/sometimes/usually/once/twice/never/rarely/on/not much | I see them every weekend. || Not much. I see them twice a year.
+
+# 12 | At the check-in desk
+P: Nicole | atendente da companhia aérea | f
+S: Você está no aeroporto, no balcão da companhia aérea.
+O: fazer o check-in e escolher o assento
+N: Good morning. Can I see your passport, please? | Bom dia. Posso ver o seu passaporte, por favor?
+T: Entregue o passaporte. | here/sure/of course/there you/yes | Sure, here you are. || Here it is.
+N: Thank you. Where are you flying to today? | Obrigada. Para onde o senhor viaja hoje?
+T: Diga que vai para Nova York. | new york | I'm flying to New York. || To New York.
+N: How many bags are you checking? | Quantas malas vai despachar?
+T: Diga que é só uma. | one/a suitcase/a bag/single | Just one. || Only one bag.
+N: Window or aisle? | Janela ou corredor?
+T: Peça um assento na janela. | window | A window seat, please. || I'd like a window seat.
+N: OK. Boarding starts at ten fifteen. | Certo. O embarque começa às dez e quinze.
+T: Pergunte qual é o portão. | gate | Which gate is it? || What's the gate number?
+N: Gate twenty-two. Have a nice flight! | Portão vinte e dois. Boa viagem!
+T: Agradeça. | thank* | Thank you very much. || Thanks! Have a nice day.
+
+# 13 | At immigration
+P: Officer Davis | oficial da imigração | m
+S: Você acabou de pousar nos Estados Unidos. É a sua vez na fila da imigração.
+O: responder às perguntas da imigração
+N: Good afternoon. What's the purpose of your trip? | Boa tarde. Qual é o motivo da viagem?
+T: Diga que está de férias. | vacation/holiday*/tourism/tourist/travel*/visit* | I'm here on vacation. || I'm on holiday.
+N: How long are you staying? | Quanto tempo vai ficar?
+T: Diga que vai ficar dez dias. | ten ; day* | I'm staying for ten days. || Ten days.
+N: Where are you staying? | Onde vai se hospedar?
+T: Diga que é em um hotel em Manhattan. | hotel | At a hotel in Manhattan. || I'm staying at a hotel in Manhattan.
+N: Are you traveling alone? | Está viajando sozinho?
+T: Diga que está com a sua família. | family/wife/husband/kids/children/parents | No, I'm with my family. || I'm traveling with my family.
+N: What do you do for a living? | Com o que você trabalha?
+T: Diga a sua profissão. | i am a/i am an/i work/i study/i am the/my job/i teach/i run/i own | I'm a teacher. || I work for a software company.
+N: Do you have a return ticket? | Tem passagem de volta?
+T: Diga que sim e quando volta. | yes/yeah/i do/here/sure ; on/in/next/after/it is/return*/fly*/go* | Yes, I do. I'm going back on May tenth. || Yes, here it is. I return next Friday.
+
+# 14 | Checking in at the hotel
+P: Daniel | recepcionista | m
+S: Você chega cansado ao hotel depois da viagem.
+O: fazer o check-in no hotel
+N: Welcome! How can I help you? | Bem-vindo! Como posso ajudar?
+T: Diga que tem uma reserva. | reservation/booking/booked/reserved | Hi, I have a reservation. || Hello! I booked a room.
+N: Great. What name is it under? | Ótimo. Em nome de quem está?
+T: Diga o sobrenome e soletre, se quiser. | under/name/it is/my/last name/for/i am | It's under Silva. || My last name is Souza.
+N: Thank you. A double room for three nights, right? | Obrigado. Um quarto de casal por três noites, certo?
+T: Confirme. | yes/right/correct/exactly/yeah/that is | Yes, that's right. || Yes, three nights.
+N: Here's your key. You're in room four oh five. | Aqui está a chave. O quarto é o quatrocentos e cinco.
+T: Pergunte a que horas é o café da manhã. | what time/when/hours ; breakfast | What time is breakfast? || When is breakfast served?
+N: From seven to ten, on the first floor. | Das sete às dez, no primeiro andar.
+T: Pergunte a senha do Wi-Fi. | wifi/wi fi/internet/password | What's the Wi-Fi password? || Can I have the Wi-Fi password, please?
+N: It's on the back of your key card. Anything else? | Está atrás do cartão da chave. Mais alguma coisa?
+T: Diga que é só isso e agradeça. | thank*/that is all/that is it/no | No, that's all. Thank you! || That's it, thanks.
+
+# 15 | My weekend
+P: Tom | colega de trabalho | m
+S: Segunda-feira, dez da manhã. O Tom puxa conversa perto da máquina de café.
+O: contar o que fiz no passado
+N: Morning! How was your weekend? | Bom dia! Como foi o seu fim de semana?
+T: Diga que foi ótimo. | great/good/nice/amazing/wonderful/awesome/fun/fantastic/relaxing | It was great! || It was really good, thanks.
+N: What did you do? | O que você fez?
+T: Diga que foi à praia. | went/we went/i went/was at/drove/traveled ; beach | I went to the beach. || We went to the beach on Saturday.
+N: Lucky you! Who did you go with? | Que sorte! Com quem você foi?
+T: Diga que foi com amigos. | friend* | I went with some friends. || With my friends.
+N: Did you swim? | Você nadou?
+T: Diga que não, porque a água estava fria. | no/not/did not ; cold/freezing | No, I didn't. The water was cold. || No, because the water was too cold.
+N: What did you eat there? | O que vocês comeram lá?
+T: Diga que comeram peixe. | ate/had/have/eat/fish ; fish/seafood | We ate fish. || We had fish and it was delicious.
+N: Now I'm hungry! | Agora fiquei com fome!
+T: Pergunte como foi o fim de semana dele. | how was/what did you/how about/what about/and you/and yours ; you/your/yours | How was your weekend? || And you? What did you do?
+
+# 16 | At the pharmacy
+P: Dr. Patel | farmacêutica | f
+S: Você acordou doente em outro país e foi à farmácia.
+O: explicar um sintoma e pedir um remédio
+N: Hello. What seems to be the problem? | Olá. O que você está sentindo?
+T: Diga que está com dor de cabeça. | headache/head hurts/head is hurting/pain in my head | I have a headache. || My head hurts.
+N: I'm sorry to hear that. Do you have a fever? | Que pena. Está com febre?
+T: Diga que acha que não. | do not think/not think/no/not sure | No, I don't think so. || I don't think I have a fever.
+N: When did it start? | Quando começou?
+T: Diga que começou ontem à noite. | last night/yesterday | It started last night. || Yesterday evening.
+N: Are you allergic to anything? | Você tem alergia a alguma coisa?
+T: Diga que não tem nenhuma alergia. | no/not/none/nothing | No, I'm not allergic to anything. || No, I don't have any allergies.
+N: OK. Take one of these after a meal. | Certo. Tome um destes depois da refeição.
+T: Pergunte quantas vezes por dia. | how many times/how often/times a day/when/every | How many times a day? || How often should I take it?
+N: Every eight hours. I hope you feel better soon! | A cada oito horas. Melhoras!
+T: Agradeça a ajuda. | thank*/appreciate | Thank you for your help. || Thanks, I hope so too!
+
+# 17 | At the doctor's
+P: Dr. Miller | o médico | m
+S: A dor não passou e você marcou uma consulta.
+O: responder ao médico
+N: Come in, have a seat. What brings you here today? | Entre, sente-se. O que o traz aqui hoje?
+T: Diga que está com dor nas costas. | back ; pain/hurt*/ache*/backache/sore/problem | My back hurts. || I have back pain.
+N: How long have you had this pain? | Há quanto tempo você está com essa dor?
+T: Diga que é há duas semanas. | two weeks/2 weeks/fourteen days | For two weeks. || I've had it for two weeks.
+N: Does it hurt when I press here? | Dói quando aperto aqui?
+T: Diga que sim, dói muito. | yes/yeah/ouch/it does ; lot/much/really/very/hurt*/bad* | Yes, it hurts a lot! || Yes, it really hurts.
+N: Do you do any exercise? | Você faz algum exercício?
+T: Diga que não, porque trabalha sentado(a) o dia todo. | no/not/do not/never ; sit*/desk/work/computer | No, I don't. I sit all day at work. || Not really. I work at a desk all day.
+N: That's probably the cause. You should take a walk every hour. | Deve ser essa a causa. Você deveria caminhar um pouco a cada hora.
+T: Pergunte se precisa tomar remédio. | medicine/medication/pills/pill/drugs/anything/prescription | Do I need to take any medicine? || Should I take any medication?
+N: Just this, for five days. Come back if it doesn't get better. | Só este, por cinco dias. Volte se não melhorar.
+T: Diga que está bem e agradeça ao médico. | thank* | OK, I will. Thank you, doctor. || All right, thank you very much.
+
+# 18 | Looking for an apartment
+P: Karen | corretora de imóveis | f
+S: Você liga para saber de um apartamento anunciado na internet.
+O: perguntar sobre um apartamento
+N: Hello, this is Karen speaking. | Alô, aqui é a Karen.
+T: Diga que está ligando por causa do apartamento. | call*/interested/about/saw ; apartment/flat/place/ad | Hi, I'm calling about the apartment. || Hello, I'm interested in the apartment.
+N: It's still available! It has a nice kitchen and a big living room. | Ainda está disponível! Tem uma cozinha boa e uma sala grande.
+T: Pergunte quantos quartos ele tem. | how many ; bedroom*/room* | How many bedrooms does it have? || How many bedrooms are there?
+N: Two bedrooms and one bathroom. | Dois quartos e um banheiro.
+T: Pergunte quanto é o aluguel. | how much/what is/price ; rent/month/cost*/it/price | How much is the rent? || How much is it per month?
+N: It's twelve hundred a month, including water. | São mil e duzentos por mês, com água incluída.
+T: Pergunte se pode ter um cachorro. | dog/pet/pets/dogs/animal* | Can I have a dog? || Are pets allowed?
+N: Small pets are fine. | Bichos pequenos, sem problema.
+T: Pergunte se pode visitar amanhã. | see/visit/look/come/view ; tomorrow | Can I see it tomorrow? || Could I visit it tomorrow?
+N: Sure. How about ten o'clock? | Claro. Que tal às dez?
+T: Aceite e confirme o horário. | ten/perfect/great/yes/sure/good/fine/works/okay ; ten/see you/thank*/tomorrow/then/perfect/me | Ten is perfect. See you tomorrow! || Yes, that works for me. Thank you!
+
+# 19 | First day at work
+P: Megan | sua nova chefe | f
+S: É o seu primeiro dia no trabalho novo. A chefe recebe você na porta.
+O: me apresentar no trabalho
+N: Good morning and welcome to the team! | Bom dia e bem-vindo à equipe!
+T: Agradeça e diga que está feliz de estar ali. | thank*/thanks ; happy/glad/excited/great/pleased/good | Thank you! I'm happy to be here. || Thanks, I'm excited to be here.
+N: Tell me a little about your last job. | Conte um pouco sobre o seu último emprego.
+T: Diga que trabalhou cinco anos em um banco. | worked/work/was/spent ; five ; bank | I worked at a bank for five years. || I spent five years working at a bank.
+N: That's great experience. What are you good at? | Ótima experiência. No que você é bom?
+T: Diga uma coisa em que você é bom (good at). | good at/great at/i can/i am good/organized/i am very | I'm good at solving problems. || I'm good at working with people.
+N: Excellent! This is your desk. Do you have any questions? | Excelente! Esta é a sua mesa. Alguma pergunta?
+T: Pergunte a que horas é o almoço. | what time/when ; lunch | Yes. What time is lunch? || When do we have lunch?
+N: Usually at noon. We often eat together. | Normalmente ao meio-dia. Costumamos comer juntos.
+T: Pergunte a quem pedir ajuda, se precisar. | who/whom ; help/ask/talk/question*/call | Who can I ask for help? || Who should I talk to if I have a question?
+N: You can always ask me or Paul. Let's meet the team! | Pode sempre falar comigo ou com o Paul. Vamos conhecer a equipe!
+T: Aceite com entusiasmo. | let us/great/sure/sounds/okay/yes/perfect/good/can not wait | Sounds great, let's go! || Sure, I can't wait to meet them.
+
+# 20 | Leaving a message
+P: Rachel | secretária | f
+S: Você liga para uma empresa e quer falar com o Mr. Brown.
+O: falar ao telefone e deixar recado
+N: Good afternoon, Brown and Partners. How can I help you? | Boa tarde, Brown and Partners. Como posso ajudar?
+T: Peça para falar com o Mr. Brown. | speak/talk/is ; brown | Can I speak to Mr. Brown, please? || Hi, could I talk to Mr. Brown?
+N: May I ask who's calling? | Quem gostaria?
+T: Diga quem está ligando (this is…). | this is/my name is/speaking/it is | This is Ana Souza. || My name is Pedro Lima.
+N: I'm afraid he's in a meeting. | Infelizmente ele está em reunião.
+T: Pergunte se pode deixar um recado. | message | Can I leave a message? || Could you give him a message?
+N: Of course. Go ahead. | Claro. Pode falar.
+T: Peça para ele ligar de volta. | call/phone/ring ; back/me/return | Please ask him to call me back. || Could he call me back, please?
+N: Sure. What's your phone number? | Certo. Qual é o seu telefone?
+T: Diga um número de telefone. | num:6 | It's five five five, one two three four. || My number is 555 987 6543.
+N: Got it. I'll give him the message. | Anotado. Eu passo o recado.
+T: Agradeça e despeça-se. | thank* ; bye/goodbye/day/afternoon/help/much/lot/one | Thank you for your help. Goodbye! || Thanks a lot. Have a nice day!

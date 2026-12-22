@@ -67,7 +67,7 @@ test('data/ditados.json: IDs únicos, aula coerente, tempos válidos e versão =
       assert.ok(!ids.has(t.id), `ID repetido ${t.id}`); ids.add(t.id);
       assert.equal(D.aulaDe(t.id), +aula);
       assert.equal(t.vid, aulas.get(+aula).video.id);
-      assert.ok(t.ini >= 0 && t.fim > t.ini && t.fim - t.ini <= 9, `tempo inválido em ${t.id}`);
+      assert.ok(t.ini >= 0 && t.fim > t.ini && t.fim - t.ini <= (t.folga ? 16 : 9), `tempo inválido em ${t.id}`);
       assert.ok(t.en.trim().length > 0);
       assert.equal(t.v, Fr.hash32(t.en), `versão fora do hash em ${t.id}`);
       assert.ok(D.versaoAtual(t, Fr.hash32));

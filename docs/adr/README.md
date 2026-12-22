@@ -44,6 +44,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0036](0036-horas-de-escuta.md) | Horas de inglês ouvido | Implementado localmente |
 | [0037](0037-player-dentro-das-regras.md) | Player do YouTube sem nada por cima | Implementado localmente |
 | [0038](0038-sombra.md) | Sombra: repetir com o professor | Implementado localmente |
+| [0039](0039-area-falar.md) | Área Falar: conversas, frases de memória, sons e um minuto | Implementado localmente |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);

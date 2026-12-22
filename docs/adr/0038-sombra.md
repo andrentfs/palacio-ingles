@@ -13,11 +13,13 @@ curso já tem os vídeos e as legendas com tempo.
 - O aluno ouve uma frase do vídeo da aula, repete no microfone e vê quais palavras foram entendidas. Duas barras comparam o tempo
   dele com o do professor.
 - Até 6 frases por aula: as do ditado ([ADR 0030](0030-ditado-com-trechos-do-video.md)) e, para completar, frases inteiras e curtas
-  da legenda que mostram a regra. São 195 aulas com a voz do professor. Nas outras 69 a legenda automática não separa as frases;
+  da legenda que mostram a regra. São 194 aulas com a voz do professor. Nas outras 70 a legenda não separa as frases;
   ali a voz do navegador lê os exemplos, e a tela diz isso.
 - O player só aparece enquanto toca. Parado, sai da página e o móvel da aula ocupa o lugar, como na
   [ADR 0037](0037-player-dentro-das-regras.md).
 - A comparação abre contrações, escreve números por extenso e aceita palavras que soam igual. Vale a melhor hipótese do reconhecedor.
+- Cada palavra da frase é um botão: tocar fala só ela, tocar de novo fala devagar, com a tradução do dicionário ao lado. É a voz do
+  navegador, porque a legenda não marca o tempo de cada palavra em todos os vídeos.
 - Onde o navegador permite, o aluno também se ouve. A gravação fica na memória da aba e some na frase seguinte.
 - Sem reconhecimento de fala, ele grava e compara de ouvido, ou escreve o que disse.
 

@@ -119,7 +119,20 @@
   }
 
   /* ---------- tela ---------- */
-  const palavras = r => r.palavras.map(x => `<span class="${['falta', 'quase', 'certa'][x.r]}">${esc(x.w)}</span>`).join(' ');
+  // cada palavra é um botão: tocar nela fala só ela
+  const palavras = (ws, r) => ws.map((w, k) => `<button class="sb-pal ${r ? ['falta', 'quase', 'certa'][r[k].r] : ''}${SB.pal && SB.pal.k === k ? ' sel' : ''}" data-act="sb-palavra" data-k="${k}">${esc(w)}</button>`).join(' ');
+  const limpa = w => w.replace(/^[^A-Za-z0-9$]+|[^A-Za-z0-9%]+$/g, '');
+  function palavraHTML() {
+    const p = SB.pal; if (!p) return '';
+    return `<div class="sb-palavra" id="sb-palavra" role="status"><span><b lang="en">${esc(p.w)}</b>${p.pt ? ` <span class="muted">${esc(p.pt)}</span>` : ''}</span><button class="btn small ghost" data-act="sb-pal-ouvir">${ICON.play} Ouvir</button><button class="btn small ghost" data-act="sb-pal-lento">Devagar</button></div>`;
+  }
+  function dizerPalavra(taxa) { cancelarMic(); pararVideo(); if (SB.som) SB.som.pause(); ctx.voz(SB.pal.w, taxa); }
+  /** Tocar na palavra: ouvir como se fala. Tocar de novo na mesma: devagar. */
+  function tocarPalavra(k) {
+    const eu = SB, w = limpa(eu.ts[eu.i].en.split(/\s+/).filter(x => F.norm(x))[k] || ''), de_novo = eu.pal && eu.pal.k === k; if (!w) return;
+    if (!de_novo) { eu.pal = { k, w, pt: '' }; const p = eu.pal; ctx.traducao(w).then(pt => { if (SB === eu && eu.pal === p && pt) { p.pt = pt; pintar(); } }, () => {}); }
+    dizerPalavra(de_novo ? .5 : .85); pintar();
+  }
   function entradaHTML() {
     const ouve = temFala(), grava = podeGravar(), gravando = !!SB.mic;
     if ((!ouve && !grava) || escrever) return `<div class="sb-escreve"><label class="sr-only" for="sb-texto">O que você disse, em inglês</label><input id="sb-texto" class="wide" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Diga em voz alta e escreva aqui"><button class="btn honey" data-act="sb-enviar">Conferir</button></div>
@@ -134,9 +147,9 @@
   }
   function resultadoHTML() {
     const r = SB.res, t = SB.ts[SB.i], prof = F.duracao(t), boa = r.semNota || r.score >= 80;
-    const lento = !SB.voz && r.seg > prof * 1.4 && r.score >= 80;
-    return `<div class="sb-res ${boa ? 'ok' : 'no'}" id="sb-res"><p><b>${r.semNota ? 'Gravado.' : r.score >= 95 ? 'Perfeito.' : boa ? 'Boa.' : 'Mais uma vez.'}</b> ${r.semNota ? 'Ouça você, depois o professor. Ficou parecido?' : `Entendi ${r.score}% das palavras.`}${lento ? ' Agora ligue as palavras, sem parar entre elas.' : ''}</p>
-      ${!SB.voz && r.seg ? ritmoHTML(prof, r.seg) : ''}${SB.minha ? `<button class="btn small ghost" data-act="sb-minha">${ICON.play} Ouvir a minha voz</button>` : ''}</div>`;
+    const lento = !SB.voz && !t.folga && r.seg > prof * 1.4 && r.score >= 80;
+    return `<div class="sb-res ${boa ? 'ok' : 'no'}" id="sb-res"><p><b>${r.semNota ? 'Gravado.' : r.score >= 95 ? 'Perfeito.' : boa ? 'Boa.' : 'Mais uma vez.'}</b> ${r.semNota ? 'Ouça você, depois o professor. Ficou parecido?' : `Entendi ${r.score}% das palavras.`}${lento ? ' Agora ligue as palavras, sem parar entre elas.' : ''}</p>${!r.semNota && r.palavras.some(x => x.r < 2) ? '<p class="small">Toque na palavra sublinhada para ouvir como se fala.</p>' : ''}
+      ${!SB.voz && r.seg && !t.folga ? ritmoHTML(prof, r.seg) : ''}${SB.minha ? `<button class="btn small ghost" data-act="sb-minha">${ICON.play} Ouvir a minha voz</button>` : ''}</div>`;
   }
   function painelHTML() {
     if (SB.i >= SB.ts.length) {
@@ -146,7 +159,7 @@
     }
     const t = SB.ts[SB.i], r = SB.res, some = SB.oculto && !r;
     return `<div class="sb-passos" role="img" aria-label="Frase ${SB.i + 1} de ${SB.ts.length}">${SB.ts.map((_, k) => `<i class="${k === SB.i ? 'on' : SB.ditas.has(k) ? 'ok' : ''}"></i>`).join('')}</div>
-      <p class="sb-frase" lang="en">${some ? '<span class="muted">Texto escondido. Vá pelo ouvido.</span>' : r && !r.semNota ? palavras(r) : esc(t.en)}</p>${t.pt && !some ? `<p class="muted sb-pt">${esc(t.pt)}</p>` : ''}
+      <p class="sb-frase" lang="en">${some ? '<span class="muted">Texto escondido. Vá pelo ouvido.</span>' : palavras(t.en.split(/\s+/).filter(x => F.norm(x)), r && !r.semNota ? r.palavras : null)}</p>${t.pt && !some ? `<p class="muted sb-pt">${esc(t.pt)}</p>` : ''}${some ? '' : palavraHTML()}
       <div class="row sb-ctl"><button class="btn small ghost" data-act="sb-taxa" aria-pressed="${SB.taxa !== 1}">Devagar</button><button class="btn small ghost" data-act="sb-oculto" aria-pressed="${SB.oculto}">Sem ler</button></div>
       ${r ? resultadoHTML() : ''}<div class="sb-entrada${r ? ' menor' : ''}">${entradaHTML()}</div>
       <div class="sb-segue">${(temFala() || podeGravar()) && !SB.mic ? `<button class="sb-link" data-act="sb-modo">${escrever ? 'Usar o microfone' : 'Escrever'}</button>` : ''}<button class="btn ${r ? 'honey' : 'ghost'}" data-act="sb-segue">${r ? (SB.i + 1 < SB.ts.length ? 'Próxima frase' : 'Terminar') : 'Pular'}</button></div>`;
@@ -156,13 +169,13 @@
     return `${ctx.movelHTML(SB.l)}${fim ? '' : `<button class="btn honey" data-act="sb-ouvir" ${SB.pronto ? '' : 'disabled'}>${ICON.play} ${!SB.pronto ? 'Carregando o vídeo…' : SB.tocou ? 'Ouvir de novo' : SB.voz ? 'Ouvir a frase' : 'Ouvir o professor'}</button>`}`;
   }
   function metaHTML() {
-    const n = ctx.hoje(), m = F.META_DIA;
-    return `<span class="sb-meta" id="sb-meta"><span class="meter"><i style="width:${Math.min(100, Math.round(n / m * 100))}%"></i></span><b>${n >= m ? `${n} frases ditas hoje` : `${n} de ${m} frases hoje`}</b></span>`;
+    const n = ctx.hoje(), m = window.Palacio.fala.META_DIA;
+    return `<span class="sb-meta" id="sb-meta"><span class="meter"><i style="width:${Math.min(100, Math.round(n / m * 100))}%"></i></span><b>${n >= m ? `${n} falas hoje: meta cumprida` : `${n} de ${m} falas hoje`}</b></span>`;
   }
   function tela() {
     const l = SB.l, grupos = new Map(); for (const a of ctx.aulas()) { const g = ctx.grupo(a); (grupos.get(g) || grupos.set(g, []).get(g)).push(a); }
     app.innerHTML = `<section class="band sb"><div class="wrap">
-      <div class="sb-cab"><div><div class="kicker">Sombra</div><h1>Repita com o professor</h1></div>${metaHTML()}</div>
+      <div class="sb-cab"><div><a class="fl-voltar" href="#falar">← Falar</a><h1>Repita com o professor</h1></div>${metaHTML()}</div>
       <p class="lead">Ouça a frase e diga logo em seguida, copiando o ritmo e a melodia.</p>
       <div class="sb-duas"><div><div class="sb-palco"><div class="sb-video"><div id="sb-yt"></div></div><div class="sb-capa" id="sb-capa"></div></div>
         <p class="muted small" id="sb-aviso"></p>
@@ -176,9 +189,10 @@
     const f = document.activeElement, act = f && f.closest && f.closest('.sb') && f.dataset.act, digitado = ($('#sb-texto') || {}).value;
     $('.sb-palco').classList.toggle('tocando', SB.tocando);
     $('#sb-capa').innerHTML = SB.tocando ? '' : capaHTML(); box.innerHTML = painelHTML(); $('#sb-meta').outerHTML = metaHTML();
-    $('#sb-aviso').textContent = !SB.voz ? '' : SB.ts[0].vid ? 'O vídeo não abriu aqui: a frase é lida pela voz do navegador.' : 'A legenda desta aula não separa as frases, então quem lê é a voz do navegador.';
+    const atual = SB.ts[SB.i];
+    $('#sb-aviso').textContent = !SB.voz ? (atual && atual.folga ? 'Neste trecho o professor fala um pouco mais do que a frase escrita.' : '') : SB.ts[0].vid ? 'O vídeo não abriu aqui: a frase é lida pela voz do navegador.' : 'A legenda desta aula não separa as frases, então quem lê é a voz do navegador.';
     if (digitado && !SB.res && $('#sb-texto')) $('#sb-texto').value = digitado;
-    if (act) { const e = document.querySelector(`.sb [data-act="${act}"]`); if (e && !e.disabled) e.focus({ preventScroll: true }); }
+    if (act) { const e = document.querySelector(`.sb [data-act="${act}"]${f.dataset.k ? `[data-k="${f.dataset.k}"]` : ''}`); if (e && !e.disabled) e.focus({ preventScroll: true }); }
   }
 
   /* ---------- rota e cliques ---------- */
@@ -192,25 +206,27 @@
     app.innerHTML = '<section class="band"><div class="wrap"><p role="status">Separando as frases do professor…</p></div></section>';
     ctx.trechos(l).then(ts => {
       if (SB !== eu) return;
-      SB = { l, ts, i: 0, oculto: false, taxa: 1, res: null, pronto: false, tocando: false, voz: false, tocou: false, mic: null, minha: null, ditas: new Map() };
+      SB = { l, ts, i: 0, oculto: false, taxa: 1, res: null, pal: null, pronto: false, tocando: false, voz: false, tocou: false, mic: null, minha: null, ditas: new Map() };
       tela(); montar();
     });
   }
-  function acao(act) {
+  function acao(act, b) {
     if (!SB || !SB.ts) return; const a = act.slice(3);
     if (a === 'ouvir') return ouvir();
     if (a === 'mic') return falar();
+    if (a === 'palavra') return tocarPalavra(+b.dataset.k);
+    if (a === 'pal-ouvir' || a === 'pal-lento') return SB.pal && dizerPalavra(a === 'pal-ouvir' ? .85 : .5);
     if (a === 'modo') { cancelarMic(); escrever = !escrever; pintar(); const c = $('#sb-texto') || $('#sb-mic'); if (c) c.focus({ preventScroll: true }); return; }
     if (a === 'enviar') { const c = $('#sb-texto'), t = c.value.trim(); if (!t) return c.focus(); return responder({ hipoteses: [t], seg: 0, escrito: true }); }
     if (a === 'taxa') { SB.taxa = SB.taxa === 1 ? .75 : 1; return pintar(); }
     if (a === 'oculto') { SB.oculto = !SB.oculto; return pintar(); }
     if (a === 'minha') { if (SB.som) SB.som.pause(); SB.som = new Audio(SB.minha); SB.som.play().catch(() => toast('Não consegui tocar a gravação.')); return; }
     if (a === 'segue') {
-      cancelarMic(); pararVideo(); largarVoz(); SB.i++; SB.res = null; SB.tocou = false; pintar();
+      cancelarMic(); pararVideo(); largarVoz(); SB.i++; SB.res = SB.pal = null; SB.tocou = false; pintar();
       if (SB.i < SB.ts.length) { if (SB.pronto) ouvir(); return; }
       const h = $('#sb-fim'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); return anunciar(h.textContent);
     }
-    if (a === 'denovo') { Object.assign(SB, { i: 0, res: null, oculto: true, tocou: false, ditas: new Map() }); pintar(); if (SB.pronto) ouvir(); }
+    if (a === 'denovo') { Object.assign(SB, { i: 0, res: null, pal: null, oculto: true, tocou: false, ditas: new Map() }); pintar(); if (SB.pronto) ouvir(); }
   }
   document.addEventListener('change', e => { if (e.target.id === 'sb-aula') location.hash = `sombra-${e.target.value}`; });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'sb-texto') { e.preventDefault(); acao('sb-enviar'); } });

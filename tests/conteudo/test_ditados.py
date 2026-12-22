@@ -50,6 +50,29 @@ def test_escolher_usa_so_trechos_com_palavras_da_aula_e_afasta_no_tempo():
     assert r == bd.escolher(AULA, cues)                        # determinístico
 
 
+def test_tempo_de_palpite_vira_bloco_inteiro_ou_folga():
+    certo, meio = cue(10, 13, "He works at a big bank."), lambda a, b, en, de, ate: cue(a, b, en) + [[de, ate]]
+    a, b = meio(20, 22, "He works here.", 20, 26), meio(22, 26, "She studies a lot now.", 20, 26)
+    assert [x[1:4] for x in bd.exatos([certo, a, b])] == [[10, 13, "He works at a big bank."], [20, 26, "He works here. She studies a lot now."]]
+    sozinha = meio(43, 46, "She works with her friends.", 41, 48)
+    assert bd.exatos([sozinha]) == []
+    r = bd.escolher(AULA, [sozinha])
+    assert [(x["ini"], x["fim"], x["folga"]) for x in r] == [(41, 48, True)], "toca tudo o que pode conter a frase"
+    assert bd.escolher(AULA, [meio(43, 46, "She works with her friends.", 30, 60)]) == [], "sobra demais"
+
+
+def test_nenhum_trecho_do_curso_corta_a_fala():
+    dados = json.loads((RAIZ / "data" / "ditados.json").read_text(encoding="utf-8"))
+    for aula, lista in dados["aulas"].items():
+        for t in lista:
+            ls = json.loads((RAIZ / "data" / "legendas" / f"{t['vid']}.json").read_text(encoding="utf-8"))
+            dentro = [l for l in ls if l[3] in t["en"] and l[1] >= t["ini"] - .01 and l[2] <= t["fim"] + .01]
+            assert dentro, (aula, t["id"])
+            for l in dentro:
+                de, ate = l[5] if len(l) > 5 else (l[1], l[2])
+                assert t["ini"] <= max(0, de) + .01 and t["fim"] >= ate - .01, (aula, t["id"], l)
+
+
 def test_no_maximo_cinco_por_aula():
     cues = [cue(10 + 30 * k, 13 + 30 * k, f"He works at bank number {k}.") for k in range(9)]
     assert len(bd.escolher(AULA, cues)) == bd.POR_AULA

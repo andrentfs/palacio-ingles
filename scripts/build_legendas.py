@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Converte as legendas do YouTube (legendas/<videoId>.srt|.vtt) em frases de uma linha:
-data/legendas/<videoId>.json = [[aparece, começa, termina, "frase"], ...]
+data/legendas/<videoId>.json = [[aparece, começa, termina, "frase", "tradução", [de, até]], ...]
+
+- [de, até] só existe quando o começo ou o fim é palpite: a legenda deu um tempo só para um bloco com várias frases.
+  A frase é dita em algum ponto entre `de` e `até`. Quem toca o áudio de um trecho precisa olhar isto (ADR 0030).
 
 - Cada frase tem até ~12 palavras e corta no ponto, interrogação ou vírgula.
 - A frase aparece quando a anterior termina de ser falada (ou até LEAD s antes, se houver silêncio)
@@ -32,14 +35,16 @@ def clean(s):
     return re.sub(r"\s+", " ", s).strip()
 
 def spread(words, a, b):
-    """Distribui palavras sem tempo próprio pelo intervalo, proporcional ao tamanho."""
+    """Distribui palavras sem tempo próprio pelo intervalo, proporcional ao tamanho. É um palpite: o que se sabe
+    de verdade é que elas são ditas entre a e b, e isso vai junto (últimos dois campos)."""
     if not words: return []
     tot = sum(len(w) + 1 for w in words); t, out = a, []
     for w in words:
-        d = (b - a) * (len(w) + 1) / tot; out.append([t, t + d, w]); t += d
+        d = (b - a) * (len(w) + 1) / tot; out.append([t, t + d, w, False, a, b]); t += d
     return out
 
 def words_of(text):
+    """[[começa, termina, palavra, fecha a frase?, certeza de, certeza até], ...]"""
     cs = cues(text)
     rolling = sum(1 for a, b, _ in cs if b - a < 0.05) > len(cs) * 0.3
     W = []
@@ -52,10 +57,11 @@ def words_of(text):
                 seq = [(a, parts[0])] + [(secs(re.match(TS, parts[i]).groups()), parts[i + 1]) for i in range(1, len(parts) - 1, 2)]
                 for j, (t, w) in enumerate(seq):
                     w = clean(w)
-                    if w: W.append([t, seq[j + 1][0] if j + 1 < len(seq) else b, w])
+                    f = seq[j + 1][0] if j + 1 < len(seq) else b
+                    if w: W.append([t, f, w, False, t, f])
                 continue
             ws = spread(clean(raw).split(), a, b)
-            if ws: ws[-1].append("fim")                      # sem tempo por palavra: cada linha é uma frase
+            if ws: ws[-1][3] = True                          # sem tempo por palavra: cada linha é uma frase
             W += ws
         else:
             W += spread(clean(" ".join(body)).split(), a, b)
@@ -66,19 +72,21 @@ def words_of(text):
 def chunks(W, cuts=()):
     cuts = sorted(cuts); out, cur = [], []
     def flush():
-        if cur: out.append([cur[0][0], cur[-1][1], " ".join(w[2] for w in cur)]); cur.clear()
+        if cur: out.append([cur[0][0], cur[-1][1], " ".join(w[2] for w in cur), cur[0][4], cur[-1][5]]); cur.clear()
     for w in W:
         if cur and (any(cur[-1][0] < c <= w[0] + 0.05 for c in cuts) or w[0] - cur[-1][1] > 1.2): flush()
         cur.append(w)
         n, txt = len(cur), w[2]
-        if len(w) > 3 or (re.search(r"[.?!…]$", txt) and n >= 3) or n >= MAXW or (re.search(r"[,;:]$", txt) and n >= 7): flush()
+        if w[3] or (re.search(r"[.?!…]$", txt) and n >= 3) or n >= MAXW or (re.search(r"[,;:]$", txt) and n >= 7): flush()
     flush()
     res, prev_end = [], -1
-    for a, b, t in out:
+    for a, b, t, de, ate in out:
         cut_before = max([c for c in cuts if c <= a + 0.05] or [-1])
         show = max(a - LEAD, prev_end + 0.05, cut_before + 0.5 if cut_before >= 0 else 0, 0)   # nunca antes de uma pausa (com folga)
+        certo = a - de < 0.06 and ate - b < 0.06                # começo e fim vêm da legenda, não do palpite
         b = min(b, a + 0.6 * len(t.split()) + 1.5)              # não fica parada na tela durante música ou silêncio
-        res.append([round(show, 2), round(a, 2), round(max(b, a + 0.8), 2), t]); prev_end = b
+        linha = [round(show, 2), round(a, 2), round(max(b, a + 0.8), 2), t]; prev_end = b
+        res.append(linha if certo else linha + [[round(de, 2), round(ate, 2)]])
     return res
 
 def convert(path, cuts=()):

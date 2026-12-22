@@ -62,6 +62,12 @@
   /** Botão que troca de lugar com um player pequeno e visível: a frase dita na aula. */
   const clipeHTML = (dados, rotulo = 'Ouvir na voz do professor') => `<div class="clipe" data-clipe><button class="btn ghost small" data-act="clipe" ${Object.entries(dados).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}>${ICONE.som} ${esc(rotulo)}</button></div>`;
 
+  /** O trecho aberto: o player e, no lugar dele quando para, a frase com "Repetir". */
+  const clipeTelaHTML = en => `<div class="clipe-video"><div class="clipe-player"><div id="clipe-yt"></div></div>
+    <div class="clipe-fim">${en ? `<p lang="en">“${esc(en.replace(/^["“”\s]+|["“”\s]+$/g, ''))}”</p>` : ''}<div class="row"><button class="btn honey" data-act="clipe-repetir" data-taxa="1">${svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>')} Repetir</button><button class="btn ghost" data-act="clipe-repetir" data-taxa="0.75">Devagar</button></div></div></div>`;
+  /** A frase certa lida pelo navegador, quando o professor não a diz na aula. */
+  const fraseHTML = en => `<div class="clipe" data-clipe><button class="btn ghost small" data-act="say" data-text="${esc(en)}">${ICONE.som} Ouvir a frase</button></div>`;
+
   /** Treino dos erros. m: { i, n, tipoNome, aula:{id,titulo}, corpo, fim, ok, certa, explica, diffHTML, contestavel, clipe, ultima } */
   function treinoHTML(m) {
     return casca('treino', `${barra('Treino ·', m.i, m.n)}
@@ -154,5 +160,5 @@
       <form id="escuta-form" class="row"><label for="escuta-min">Ouvi fora daqui</label><input id="escuta-min" name="min" type="number" inputmode="numeric" min="1" max="600" step="1" placeholder="min" required><button class="btn ghost small">Somar minutos</button></form></div>`;
   }
 
-  return { esc, ICONE, atividadesHTML, mapaHTML, corpoHTML, PRECISA_VERIFICAR, clipeHTML, treinoHTML, treinoFimHTML, treinoVazioHTML, palavrasHTML, palavraCartaoHTML, palavrasFimHTML, consultaHTML, nivelInicioHTML, nivelPerguntaHTML, nivelFimHTML, escutaHTML };
+  return { esc, ICONE, atividadesHTML, mapaHTML, corpoHTML, PRECISA_VERIFICAR, clipeHTML, clipeTelaHTML, fraseHTML, treinoHTML, treinoFimHTML, treinoVazioHTML, palavrasHTML, palavraCartaoHTML, palavrasFimHTML, consultaHTML, nivelInicioHTML, nivelPerguntaHTML, nivelFimHTML, escutaHTML };
 });

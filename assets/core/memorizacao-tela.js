@@ -65,7 +65,7 @@
    */
   function ditadoPassoHTML(m) {
     const ouvindo = m.fase === 'ouvir';
-    const player = m.modo === 'video' ? `<div id="dv-player" class="dvplayer" aria-hidden="false"><div id="dv-yt"></div></div>` : '';
+    const player = m.modo === 'video' ? `<div id="dv-player" class="dvplayer parado"><div class="dv-video"><div id="dv-yt"></div></div><div class="dv-capa" aria-hidden="true"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg></div></div>` : '';
     const controles = `<div id="dv-controles">${ditadoControlesHTML(m)}</div>`;
     let fim;
     if (ouvindo) {
@@ -79,7 +79,7 @@
     }
     return casca('ditado', `${barra('Ditado do professor ·', m.i, m.n)}
       <h2 id="dv-titulo">Ouça e escreva</h2>
-      <p class="muted small">Um trecho curto da aula, na voz do professor. Você pode ouvir até ${m.maxOuvidas} vezes.</p>
+      <p class="muted small">Um trecho curto da aula, na voz do professor. Você pode ouvir até ${m.maxOuvidas} vezes.</p>${m.parte && ouvindo && m.modo === 'video' ? `<p id="dv-parte">Aqui o professor fala um pouco mais. Escreva só <b>${m.parte.n} palavras</b>, a partir de <b lang="en">“${esc(m.parte.primeira)}”</b>.</p>` : ''}
       ${player}${controles}${fim}`);
   }
 

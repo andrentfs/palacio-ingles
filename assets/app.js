@@ -409,7 +409,7 @@ let HABITO = { chave: null, dias: new Set() };
 function streak() {
   // qualquer estudo conta (ADR 0033); recalcula só quando algo foi registrado
   const e = ST.escuta && ST.escuta.dias[today()], v = Object.values(P.vocabulario.itens(ST)).reduce((n, i) => n + i.n, 0);
-  const chave = [EPOCA, P.sombra.doDia(ST, today()) >= P.habito.SOMBRA_MINIMA ? 1 : 0, ST.eventos.length, ST.fsrs.revlog.length, doneCount(), v, e && e[0] + e[1] >= P.habito.ESCUTA_MINIMA ? 1 : 0, today()].join('|');
+  const chave = [EPOCA, P.fala.doDia(ST, today()).n >= P.habito.FALAS_MINIMAS ? 1 : 0, ST.eventos.length, ST.fsrs.revlog.length, doneCount(), v, e && e[0] + e[1] >= P.habito.ESCUTA_MINIMA ? 1 : 0, today()].join('|');
   if (HABITO.chave !== chave) HABITO = { chave, dias: P.habito.dias(ST) };
   return P.habito.sequencia(HABITO.dias, new Date());
 }
@@ -900,7 +900,7 @@ function renderMeta() {
   const seq = streak(), dias = seq === 1 ? 'dia' : 'dias';
   $('#meta').innerHTML = `<span class="geral" title="${esc(env.nome)}">Dia <b>${d}</b>/${DAYS}</span><span title="Aulas concluídas hoje">Hoje <b>${feitas}/${dayLessons(d).length}</b></span><span class="geral" title="Aulas concluídas no curso">Total <b>${doneCount()}/${DATA.total}</b></span><span class="seq" title="Sequência: ${seq} ${dias}">${FLAME}<span class="sr-only">Sequência: </span><b>${seq}</b><span class="sr-only"> ${dias}</span></span>`;
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
-  const secao = /^(dia|aula)-/.test(h) ? 'palacio' : /^(revisar|ditado|treino|passeio|palavras|sombra)/.test(h) ? 'revisao' : h;
+  const secao = /^(dia|aula)-/.test(h) ? 'palacio' : /^(revisar|ditado|treino|passeio|palavras)/.test(h) ? 'revisao' : /^(falar|sombra)/.test(h) ? 'falar' : h;
   // celular: Palavras tem aba própria e o que não cabe na barra fica em Mais
   const aba = /^palavras/.test(h) ? 'palavras' : /^(plano|prompts|avaliacoes|nivelamento)$/.test(h) ? 'mais' : secao;
   const devidas = RV().resumo(ST, new Date(), aulaExiste).disponiveis + P.vocabulario.resumo(ST, new Date()).disponiveis;
@@ -1667,6 +1667,7 @@ function revisarHojeHTML() {
     v.total ? { id: 'atalho-palavras', href: v.disponiveis ? '#palavras-treino' : '#palavras', icone: 'palavras', n: v.disponiveis, titulo: 'Suas palavras', texto: v.disponiveis ? 'Complete a frase em que ela apareceu' : `${v.total} ${v.total === 1 ? 'guardada' : 'guardadas'}, nenhuma para hoje` }
       : a.estudou && { id: 'atalho-palavras', href: '#palavras', icone: 'palavras', titulo: 'Suas palavras', texto: 'Toque numa palavra da legenda para guardar' },
     a.erros && { id: 'atalho-treino', href: '#treino', icone: 'erros', n: a.erros, titulo: 'Treino dos erros', texto: 'Só o que você errou, até acertar' },
+    { id: 'atalho-falar', href: '#falar', icone: 'falar', titulo: 'Falar', texto: 'Conversas, frases de memória e um minuto livre' },
     a.estudou && { id: 'atalho-sombra', href: '#sombra', icone: 'falar', titulo: 'Sombra', texto: 'Repita as frases logo depois do professor' },
     a.estudou && { id: 'atalho-ditado', href: '#ditado', icone: 'ditado', titulo: 'Ditado do professor', texto: 'Ouça um trecho da aula e escreva' },
   ].filter(Boolean));
@@ -2141,11 +2142,29 @@ function ytPronto() {
     setTimeout(() => falha(new Error('tempo esgotado')), 10000);
   });
 }
-function dvEncerrar() { DV.hash = null; if (DV.player) { try { DV.player.destroy(); } catch (e) { /* já fora da página */ } DV.player = null; } }
+function dvEncerrar() { DV.hash = null; dvParar(); if (DV.player) { try { DV.player.destroy(); } catch (e) { /* já fora da página */ } DV.player = null; } }
+const dvParar = () => { if (DV.parar) { DV.parar(); DV.parar = null; } };
 const dvModelo = () => ({ i: DV.i, n: DV.trechos.length, fase: DV.fase, modo: DV.modo, pronto: DV.pronto, ouvidas: DV.ouvidas, maxOuvidas: P.ditados.MAX_OUVIDAS, velocidade: DV.velocidade,
-  tocando: DV.tocando, resposta: DV.resposta, resultado: DV.resultado, erroPlayer: DV.erroPlayer });
-function dvAtualizar() { const c = $('#dv-controles'); if (c) c.innerHTML = P.memorizacaoTela.ditadoControlesHTML(dvModelo()); }
+  tocando: DV.tocando, parte: DV.trechos[DV.i] && DV.trechos[DV.i].folga ? P.ditados.parte(DV.trechos[DV.i].en) : null, resposta: DV.resposta, resultado: DV.resultado, erroPlayer: DV.erroPlayer });
+function dvAtualizar() {
+  const c = $('#dv-controles'); if (c) c.innerHTML = P.memorizacaoTela.ditadoControlesHTML(dvModelo());
+  const v = $('#dv-player'); if (v) v.classList.toggle('parado', !DV.tocando);      // parado, o player sai da tela (ADR 0037)
+}
+/* Toca um trecho do começo certo ao fim certo e avisa quando para (fim, pausa ou vídeo acabado). Devolve uma função que desiste. */
+function tocarTrecho(p, { ini, fim, taxa = 1 }, aoParar) {
+  let viu = false, parado = 0; const t0 = Date.now(), limite = (fim - ini) * 1000 / taxa + 25000;
+  try { p.setPlaybackRate(taxa); p.seekTo(ini, true); p.playVideo(); } catch (e) { /* o vigia espera o player responder */ }
+  const vig = setInterval(() => {
+    let x = 0, st = -1; try { x = p.getCurrentTime(); st = p.getPlayerState(); } catch (e) { /* saiu */ }
+    if (st === 1 && x >= ini - 1.5 && x < fim) viu = true;             // antes disso o player ainda informa a posição anterior
+    parado = viu && st === 2 ? parado + 1 : 0;
+    if (!(viu && (x >= fim || st === 0 || parado > 4)) && Date.now() - t0 < limite) return;
+    clearInterval(vig); try { p.pauseVideo(); } catch (e) { /* saiu */ } aoParar();
+  }, 60);
+  return () => clearInterval(vig);
+}
 function dvNovoTrecho() {
+  dvParar();
   if (DV.player) { try { DV.player.destroy(); } catch (e) { /* ignorar */ } DV.player = null; }
   Object.assign(DV, { fase: 'ouvir', pronto: false, tocando: false, ouvidas: 0, resposta: '', resultado: null, erroPlayer: '', modo: 'video', ocupado: false });
 }
@@ -2186,11 +2205,6 @@ async function dvMontarPlayer() {
     playerVars: { controls: 0, rel: 0, modestbranding: 1, playsinline: 1, disablekb: 1, fs: 0, cc_load_policy: 0, iv_load_policy: 3, origin: location.origin },
     events: {
       onReady: () => { DV.pronto = true; dvAtualizar(); },
-      onStateChange: e => {
-        if (e.data === 1) { DV.tocando = true; try { e.target.setPlaybackRate(DV.velocidade); } catch (x) { /* taxa indisponível */ } }
-        else if (e.data === 0 || e.data === 2) DV.tocando = false;
-        dvAtualizar();
-      },
       onError: () => cair('O vídeo não pôde ser tocado aqui. O ditado usa a voz sintética.'),
     },
   });
@@ -2210,6 +2224,7 @@ function dvRegistrar(ok, given) {
   if (ok) DV.acertos++;
   DV.resultado = { ok, en: t.en, pt: t.pt, aula: t.aula, diffHTML: !ok && given ? compareWords(t.en, given).html : '' };
   DV.fase = 'resultado';
+  dvParar();
   if (DV.player) { try { DV.player.stopVideo(); DV.player.destroy(); } catch (e) { /* ignorar */ } DV.player = null; }
   DV.tocando = false;
   save(); renderDitado();
@@ -2225,7 +2240,7 @@ function ditadoAcao(act, b) {
     if (DV.modo === 'voz') { dvFalarVoz(t.en, DV.velocidade === 0.75 ? 0.6 : 0.9); dvAtualizar(); }
     else if (DV.player) {
       DV.tocando = true;
-      try { DV.player.loadVideoById({ videoId: t.vid, startSeconds: t.ini, endSeconds: t.fim }); DV.player.setPlaybackRate(DV.velocidade); } catch (e) { DV.tocando = false; }
+      dvParar(); DV.parar = tocarTrecho(DV.player, { ini: t.ini, fim: t.fim, taxa: DV.velocidade }, () => { DV.parar = null; DV.tocando = false; dvAtualizar(); });
       dvAtualizar();
     }
     const r = $('#dv-resp'); if (r) r.focus({ preventScroll: true });
@@ -2243,12 +2258,19 @@ function ditadoAcao(act, b) {
 /* ---------- sombra: repetir com o professor (ADR 0038); a tela fica em assets/sombra.js ---------- */
 const legendaDe = async l => { if (l.video.legenda && !(caps[l.video.id] || []).length) { try { const r = await fetch(`data/legendas/${l.video.id}.json`); if (r.ok) caps[l.video.id] = await r.json(); } catch (e) { /* sem legenda: valem os exemplos */ } } return caps[l.video.id] || []; };
 const SOMBRA = P.telaSombra({ $, esc, ICON, toast, app, anunciar: t => anunciar(t), ytPronto, voz: (t, taxa) => dvFalarVoz(t, taxa), noArtefato: () => inArtifact,
-  aulas: () => LESSONS, grupo: a => `${envOf(a).n}. ${envOf(a).nome}`, hoje: () => P.sombra.doDia(ST, today()),
+  aulas: () => LESSONS, grupo: a => `${envOf(a).n}. ${envOf(a).nome}`, hoje: () => P.fala.doDia(ST, today()).n,
   aulaPadrao: () => LESSONS.filter(l => P.passeio.jaEstudada(ST, l.id)).sort((a, b) => (S(a.id).data || '').localeCompare(S(b.id).data || '') || a.id - b.id).at(-1) || LESSONS[0],
   movelHTML: l => P.sala.movelSVG({ env: envOf(l), n: l.ponto, uid: 'sb', brilho: 1, simbolos: simbolosDe(l) }),
   trechos: async l => { const [d, c] = await Promise.all([carregarDitados().catch(() => null), legendaDe(l)]); return P.sombra.trechos(l, d && d.aulas[l.id], c); },
   registrar: (aula, score) => { P.sombra.registrar(ST, { dia: today(), aula, score }, agoraIso()); save(); renderMeta(); },
+  traducao: async w => { if (!DIC) await carregarDicionario(); const x = P.vocabulario.procurar(DIC, w); return x ? x.traducao : ''; },
   ouviu: s => P.escuta.somar(ST, today(), s) });
+
+/* ---------- falar: conversas, frases de memória, sons e um minuto (ADR 0039); as telas ficam em assets/falar.js ---------- */
+const FALAR = P.telaFalar({ $, esc, ICON, toast, anunciar: t => anunciar(t), app, cap, estado: () => ST, noArtefato: () => inArtifact,
+  hoje: () => today(), diaLocal: t => P.tempo.diaLocal(t), aulas: () => LESSONS, menosMovimento: () => reduceMotion(), gravar: () => { save(); renderMeta(); },
+  destinos: act => P.promptsTela.destinos(act), abrirPrompt: (b, t, privado) => abrirPrompt(b, t, privado), copiar: (t, b) => copy(t, b),
+  redesenhar: () => { if (/^#falar/.test(location.hash)) render(); } });
 
 /* ---------- palavras: tocar, traduzir e guardar (ADR 0034) ---------- */
 let DIC = null, DIC_P = null;
@@ -2288,34 +2310,48 @@ async function consultaAcao(act) {
 }
 
 /* ---------- trecho da aula na voz do professor ----------
-   Player pequeno e à vista, só no trecho. Um por vez: abrir outro fecha o anterior. */
+   Player pequeno, só no trecho. Um por vez: abrir outro fecha o anterior. Terminou ou pausou, ele sai e um painel com “Repetir” fica no lugar (ADR 0037). */
 let CLIPE = null;
-function clipeFechar() { if (CLIPE) { try { CLIPE.player.destroy(); } catch (e) { /* já saiu da página */ } CLIPE = null; } }
+function clipeFechar() {
+  const c = CLIPE; if (!c) return; CLIPE = null; if (c.parar) c.parar();
+  try { if (c.player) c.player.destroy(); } catch (e) { /* já saiu da página */ }
+  if (c.caixa.isConnected) c.caixa.innerHTML = c.antes;
+}
 async function clipeAbrir(b) {
-  const { vid, ini, fim, ajuda } = b.dataset, caixa = b.closest('[data-clipe]');
+  const { vid, ajuda, en } = b.dataset, caixa = b.closest('[data-clipe]');
   if (ajuda && PV.fase === 'pergunta') PV.ajuda = true;
   clipeFechar();
-  const antes = caixa.innerHTML;
-  caixa.innerHTML = '<div class="clipe-video"><div id="clipe-yt"></div></div>';
-  const falhou = () => { clipeFechar(); if (caixa.isConnected) { caixa.innerHTML = antes; } toast('O vídeo não abriu agora. Confira a conexão.'); };
+  const eu = CLIPE = { caixa, antes: caixa.innerHTML, player: null, parar: null, ini: +b.dataset.ini, fim: +b.dataset.fim };
+  caixa.innerHTML = P.treinosTela.clipeTelaHTML(en);
+  const falhou = () => { if (CLIPE !== eu) return; clipeFechar(); toast('O vídeo não abriu agora. Confira a conexão.'); };
   try { await ytPronto(); } catch (e) { return falhou(); }
-  if (!$('#clipe-yt')) return;
-  CLIPE = { player: new window.YT.Player('clipe-yt', { videoId: vid, width: '100%', height: '100%',
-    playerVars: { controls: 1, rel: 0, fs: 0, playsinline: 1, cc_load_policy: 0, start: Math.floor(+ini), autoplay: 1 },
-    events: { onReady: e => e.target.loadVideoById({ videoId: vid, startSeconds: +ini, endSeconds: +fim }), onError: falhou } }) };
+  if (CLIPE !== eu || !$('#clipe-yt')) return;
+  eu.player = new window.YT.Player('clipe-yt', { videoId: vid, width: '100%', height: '100%',
+    playerVars: { controls: 0, rel: 0, fs: 0, playsinline: 1, disablekb: 1, cc_load_policy: 0, iv_load_policy: 3, origin: location.origin },
+    events: { onError: falhou, onReady: () => { if (CLIPE === eu) clipeTocar(1); } } });
 }
-/* Procura na legenda da aula a frase que melhor mostra a resposta; só oferece o botão se achar uma. */
+/* Toca do começo do trecho. No fim (ou se o aluno pausar), o painel com "Repetir" ocupa o lugar do player. */
+function clipeTocar(taxa) {
+  const eu = CLIPE; if (!eu || !eu.player) return;
+  const quadro = eu.caixa.querySelector('.clipe-video'); if (eu.parar) eu.parar();
+  quadro.classList.remove('parado');
+  eu.parar = tocarTrecho(eu.player, { ini: eu.ini, fim: eu.fim, taxa }, () => { quadro.classList.add('parado'); quadro.querySelector('[data-act=clipe-repetir]').focus({ preventScroll: true }); });
+}
+/* Depois da resposta: a frase certa em voz alta. Só diz "voz do professor" se ele diz mesmo esta frase na aula; senão, lê o navegador. */
 async function clipeOferecer(aula, e, dentro) {
   if (inArtifact) return;
-  let d = null;
-  if (e.tipo === 'parada' && Number.isFinite(e.t)) { const p = (aula.paradas || []).find(x => x.id === e.id); if (p) d = { vid: aula.video.id, ini: Math.max(0, p.t - 4), fim: p.fim + 1 }; }
-  if (!d && aula.video.legenda) {
-    if (!caps[aula.video.id] || !caps[aula.video.id].length) { try { caps[aula.video.id] = await fetch(`data/legendas/${aula.video.id}.json`).then(r => (r.ok ? r.json() : [])); } catch (x) { return; } }
-    const c = caps[aula.video.id], i = P.legenda.melhorLinha(c, expected(e), `${e.frase || ''} ${aula.exemplos.join(' ')}`);
-    if (i >= 0) { const tr = P.legenda.trecho(c, i); d = { vid: aula.video.id, ini: tr.ini.toFixed(2), fim: tr.fim.toFixed(2) }; }
+  let html = '';
+  if (e.tipo === 'parada') {
+    const p = Number.isFinite(e.t) && (aula.paradas || []).find(x => x.id === e.id);
+    if (p) html = P.treinosTela.clipeHTML({ vid: aula.video.id, ini: Math.max(0, p.t - 4), fim: p.fim + 1 }, 'Rever este trecho da aula');
+  } else {
+    const fs = P.legenda.frases(e); if (!fs.length) return;
+    const d = P.legenda.doExercicio(await legendaDe(aula), e);
+    if (!d || d.cobre < 1) html = temAudio() ? P.treinosTela.fraseHTML(fs[0][0].replace('___', fs[0][1])) : '';
+    if (d) html += P.treinosTela.clipeHTML({ vid: aula.video.id, ini: d.ini, fim: d.fim, en: d.en }, d.cobre < 1 ? 'Ouvir uma frase parecida do professor' : undefined);
   }
   const alvo = $(dentro);
-  if (d && alvo && !alvo.nextElementSibling?.matches('[data-clipe]')) alvo.insertAdjacentHTML('afterend', P.treinosTela.clipeHTML(d));
+  if (html && alvo && !alvo.nextElementSibling?.matches('[data-clipe]')) alvo.insertAdjacentHTML('afterend', html);
 }
 
 /* ---------- treino dos erros (ADR 0033) ---------- */
@@ -2464,7 +2500,7 @@ function hojeHTML() {
     a.revisar && { href: '#revisar', icone: 'revisar', n: a.revisar, titulo: 'Repintar', texto: a.revisar === 1 ? '1 aula desbotando' : `${a.revisar} aulas desbotando`, quente: true },
     a.palavras.disponiveis && { href: '#palavras-treino', icone: 'palavras', n: a.palavras.disponiveis, titulo: 'Palavras', texto: 'Suas palavras de hoje' },
     a.erros && { href: '#treino', icone: 'erros', n: a.erros, titulo: 'Corrigir', texto: a.erros === 1 ? '1 questão que você errou' : 'Questões que você errou' },
-    a.estudou && { href: '#sombra', icone: 'falar', titulo: 'Falar', texto: 'Repita com o professor' },
+    { href: '#falar', icone: 'falar', titulo: 'Falar', texto: 'Conversas do dia a dia' },
     a.estudou && { href: '#passeio', icone: 'passeio', titulo: 'Passear', texto: 'Lembre andando pelo cômodo' },
     a.estudou && { href: '#ditado', icone: 'ditado', titulo: 'Ditado', texto: 'Escreva o que o professor diz' },
   ].filter(Boolean).slice(0, 5);
@@ -2480,7 +2516,7 @@ function mapaMemoriaHTML() {
   const soma = k => amb.reduce((n, a) => n + (a.contagem[k] || 0), 0), ap = soma('apagando');
   return P.treinosTela.mapaHTML(amb, ap ? `${ap === 1 ? '1 está desbotando' : `${ap} estão desbotando`}: revise para a cor voltar.` : 'Nada desbotando agora.');
 }
-const MAIS = [['sombra', 'Sombra', 'Fale junto: repita as frases do professor'], ['plano', 'Meu plano', 'Rotina, agenda e previsão de término'], ['nivelamento', 'Por onde começar', 'Poucas perguntas para achar o seu cômodo'], ['prompts', 'Prompts', 'Leve sua aula para o ChatGPT ou o Claude'], ['avaliacoes', 'Avaliações de IA', 'Guarde o resultado das conversas com a IA']];
+const MAIS = [['palavras', 'Palavras', 'As que você guardou nos vídeos'], ['sombra', 'Sombra', 'Fale junto: repita as frases do professor'], ['plano', 'Meu plano', 'Rotina, agenda e previsão de término'], ['nivelamento', 'Por onde começar', 'Poucas perguntas para achar o seu cômodo'], ['prompts', 'Prompts', 'Leve sua aula para o ChatGPT ou o Claude'], ['avaliacoes', 'Avaliações de IA', 'Guarde o resultado das conversas com a IA']];
 function renderMais() {
   app.innerHTML = `<section class="band"><div class="wrap"><h1>Mais</h1><div class="mais">${MAIS.map(([h, t, d]) => `<a href="#${h}"><b>${t}</b><span class="muted">${d}</span></a>`).join('')}</div></div></section>`;
 }
@@ -2551,7 +2587,8 @@ document.addEventListener('click', async ev => {
   if (act.startsWith('rv-')) { revAcao(act, b); return; }
   if (act.startsWith('ps-')) { passeioAcao(act, b); return; }
   if (act.startsWith('dv-')) { ditadoAcao(act, b); return; }
-  if (act.startsWith('sb-')) { SOMBRA.acao(act); return; }
+  if (act.startsWith('sb-')) { SOMBRA.acao(act, b); return; }
+  if (act.startsWith('fl-')) { FALAR.acao(act, b); return; }
   if (act.startsWith('tr0-')) { trocaAcao(act); return; }
   if (act.startsWith('tr-')) { treinoAcao(act, b); return; }
   if (act.startsWith('pv-')) { palavrasAcao(act, b); return; }
@@ -2560,6 +2597,7 @@ document.addEventListener('click', async ev => {
   if (act.startsWith('cx-')) { consultaAcao(act); return; }
   if (act === 'palavra' && l) { abrirConsulta(b, l); return; }
   if (act === 'clipe') { clipeAbrir(b); return; }
+  if (act === 'clipe-repetir') { clipeTocar(+b.dataset.taxa); return; }
   if (act.startsWith('pr-')) { promptsAcao(act, b); return; }
   if (act.startsWith('ai-')) { avaliacoesAcao(act, b); return; }
   // prática da aula: a ação vale só para a questão, a posição e a versão que a tela mostra
@@ -2979,7 +3017,7 @@ function render() {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
   if (!/^passeio/.test(h)) PS.hash = null;       // sair e voltar começa um passeio novo
   if (h !== 'ditado') dvEncerrar();
-  SOMBRA.sair();
+  SOMBRA.sair(); FALAR.sair();
   if (h !== 'treino') TR.hash = null;
   if (!/^palavras-/.test(h)) PV.hash = null;
   if (h !== 'nivelamento') NV.hash = null;
@@ -2992,6 +3030,7 @@ function render() {
   else if (/^passeio(-dia-\d+)?$/.test(h)) renderPasseio();
   else if (h === 'ditado') renderDitado();
   else if ((m = h.match(/^sombra(?:-(\d+))?$/))) SOMBRA.render(+m[1] || null);
+  else if (/^falar/.test(h)) FALAR.render(h);
   else if (h === 'treino') renderTreino();
   else if (h === 'palavras') renderPalavras();
   else if (h === 'palavras-treino' || h === 'palavras-livre') renderPalavrasTreino();
@@ -3005,7 +3044,7 @@ function render() {
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || /^palavras/.test(h) ? h : 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || /^palavras/.test(h) ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');

@@ -1,7 +1,7 @@
 """ADR 0038 no navegador: ouvir o professor, repetir, comparar. Player do YouTube e microfone são falsos."""
 import json
 
-from test_palacio_vivo import PLAYER, estado, sem_sobra
+from test_palacio_vivo import PLAYER, VOZ, estado, sem_sobra
 
 # reconhecedor falso: devolve window.__diz assim que começa a ouvir
 FALA = """window.SpeechRecognition = class { start() { setTimeout(() => { this.onspeechstart && this.onspeechstart(); this.onresult({ results: [[{ transcript: window.__diz }]] }); }, 60); setTimeout(() => this.onend(), 120); }
@@ -30,6 +30,24 @@ def test_ouvir_repetir_e_ver_palavra_por_palavra(pagina):
     s = pg.estado()
     assert list(s['sombra']['dias'].values()) == [2] and s['sombra']['aulas']['1']['melhor'] == 100
     assert not s['eventos'] and not s['fsrs']['cartoes'], 'falar não cria evidência nem mexe na agenda'
+
+
+def test_tocar_na_palavra_errada_fala_so_ela_e_depois_devagar(pagina):
+    _, p = abrir(pagina, init=PLAYER + FALA + VOZ)
+    assert p.inner_text('.sb-frase') == 'For example, I wake up at 6:00.'
+    p.evaluate("window.__diz = 'for example I up at six'")
+    p.click('#sb-mic')
+    p.wait_for_selector('.sb-pal.falta')
+    p.click('.sb-pal.falta')
+    p.wait_for_selector('#sb-palavra .muted')
+    assert 'acordar' in p.inner_text('#sb-palavra')
+    p.click('.sb-pal.sel')
+    p.click('[data-act=sb-pal-ouvir]')
+    falas = p.evaluate('__falas')
+    assert [f[0] for f in falas] == ['wake'] * 3 and falas[1][1] < falas[0][1] == falas[2][1]
+    assert p.locator('#sb-res').count(), 'ouvir a palavra não apaga o resultado'
+    p.click('[data-act=sb-segue]')
+    assert not p.locator('#sb-palavra').count()
 
 
 def test_video_so_aparece_enquanto_o_professor_fala(pagina):
@@ -82,7 +100,8 @@ def test_caminhos_ate_a_sombra_e_largura(pagina):
     pg = pagina(init=PLAYER + FALA, estado=estado((1, 2, 3)), mobile=True)
     p = pg.abrir('dia-1')
     p.set_viewport_size({'width': 320, 'height': 700})
-    p.click('.ativs.hoje [href="#sombra"]')
+    p.click('.ativs.hoje [href="#falar"]')
+    p.click('.fl-duo [href="#sombra"]')
     p.wait_for_selector('#sb-aula')
     assert p.input_value('#sb-aula') == '3', 'abre na última aula estudada'
     assert sem_sobra(p)
