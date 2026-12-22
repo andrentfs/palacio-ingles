@@ -1,0 +1,169 @@
+# 1 | Meeting a neighbor
+P: Emma | sua vizinha | f
+S: Você acabou de se mudar para um prédio. No elevador, encontra uma vizinha.
+O: me apresentar e dizer de onde sou
+N: Hi! Are you new in the building? | Oi! Você é novo no prédio?
+T: Cumprimente e diga que sim. | hi/hello/hey/good morning/good evening/nice to meet you/yes ; yes/yeah/i am/i just/yep | Hi! Yes, I am. || Hello! Yes, I just moved in.
+N: Welcome! I'm Emma. What's your name? | Bem-vindo! Eu sou a Emma. Qual é o seu nome?
+T: Diga o seu nome. | my name is/i am/call me/name is | My name is Ana. || I'm Pedro.
+N: Nice to meet you! Where are you from? | Prazer! De onde você é?
+T: Diga que é do Brasil. | brazil/brazilian | I'm from Brazil. || I'm Brazilian.
+N: Wow, I love Brazil! Which floor do you live on? | Uau, adoro o Brasil! Em que andar você mora?
+T: Diga que mora no segundo andar. | second/2nd/two | I live on the second floor. || On the second floor.
+N: I'm on the third. If you need anything, just knock. | Eu estou no terceiro. Se precisar de algo, é só bater.
+T: Agradeça e diga que foi um prazer. | thank*/appreciate ; nice/pleasure/great/good | Thank you! It was nice to meet you. || Thanks a lot. Nice to meet you, Emma.
+N: You too! See you around. | Igualmente! A gente se vê.
+T: Despeça-se. | bye/goodbye/see you/have a/take care/later | See you! || Bye, Emma. Have a nice day!
+
+# 2 | At the coffee shop
+P: Jake | atendente do café | m
+S: São nove da manhã. Você entra em um café e vai até o balcão.
+O: pedir um café e pagar
+N: Good morning! What can I get you? | Bom dia! O que vai querer?
+T: Peça um café com leite. | latte/coffee with milk/coffee and milk/white coffee ; can i/could i/may i/i would like/i will have/i will take/i want/please/get | I'd like a latte, please. || Can I have a coffee with milk, please?
+N: Sure. What size? Small, medium or large? | Claro. Que tamanho? Pequeno, médio ou grande?
+T: Escolha o tamanho médio. | medium | Medium, please. || A medium one, please.
+N: Anything to eat? | Alguma coisa para comer?
+T: Peça um croissant. | croissant* | Yes, a croissant, please. || I'll have a croissant.
+N: Great. For here or to go? | Ótimo. Para comer aqui ou para viagem?
+T: Diga que é para viagem. | to go/take away/takeaway/takeout/take out | To go, please. || It's to go.
+N: No problem. | Sem problema.
+T: Pergunte quanto é. | how much/total/what do i owe | How much is it? || How much is that?
+N: That's seven fifty. Cash or card? | São sete e cinquenta. Dinheiro ou cartão?
+T: Diga que vai pagar com cartão. | card/credit/debit | Card, please. || I'll pay by card.
+
+# 3 | The new roommate
+P: Ryan | seu colega de apartamento | m
+S: Você divide apartamento com o Ryan. Hoje vocês conversam com calma pela primeira vez.
+O: dizer como estou, a minha idade e o que faço
+N: Hey! How are you doing? | E aí! Como você está?
+T: Diga que está bem, mas cansado(a). | tired/exhausted/sleepy | I'm good, but I'm a little tired. || I'm fine, but I'm tired.
+N: Yeah, moving is hard. How old are you, by the way? | É, mudança cansa. Quantos anos você tem, aliás?
+T: Diga a sua idade (em inglês a idade vai com o verbo to be). | i am | I'm thirty years old. || I'm twenty-five.
+N: Same as my sister! And what do you do? | Igual à minha irmã! E o que você faz?
+T: Diga a sua profissão. | i am a/i am an/i work/i study/i am the/my job/i teach/i run | I'm a teacher. || I'm an engineer. || I work at a bank.
+N: Cool. Do you have any brothers or sisters? | Legal. Você tem irmãos?
+T: Diga que tem uma irmã. | i have/i have got/yes ; sister | Yes, I have a sister. || I have one sister.
+N: Nice. Are you a morning person or a night person? | Que bom. Você funciona melhor de manhã ou à noite?
+T: Diga como você é. | morning/night/both/neither | I'm a morning person. || I'm definitely a night person.
+N: Good to know! I'm going to bed. | Bom saber! Vou dormir.
+T: Deseje boa noite. | good night/sleep well/night/see you tomorrow | Good night! || Good night, Ryan. See you tomorrow.
+
+# 4 | At the grocery store
+P: Linda | funcionária do mercado | f
+S: Você está no mercado e não encontra o que precisa.
+O: achar um produto e perguntar o preço
+N: Hi there. Do you need any help? | Olá. Precisa de ajuda?
+T: Diga que está procurando ovos. | look*/need/where/find/want ; egg* | Yes, I'm looking for eggs. || Yes, please. Where are the eggs?
+N: They're in aisle four, next to the milk. | Ficam no corredor quatro, ao lado do leite.
+T: Agradeça e pergunte se eles têm pão integral. | do you have/have you got/is there/do you sell/any/where ; whole*/brown/wheat/grain | Thank you. Do you have whole wheat bread? || Thanks! Do you have any brown bread?
+N: Yes, the bakery is at the back. Anything else? | Sim, a padaria fica no fundo. Mais alguma coisa?
+T: Pergunte quanto custam as maçãs. | how much/price/cost ; apple* | How much are the apples? || Yes, how much are the apples?
+N: They're two dollars a pound. | São dois dólares a libra.
+T: Diga que quer seis maçãs. | six ; i will/i would like/i want/please/give me/can i/get/take/have | I'll take six, please. || I'd like six apples, please.
+N: Here you go. Do you need a bag? | Aqui está. Precisa de sacola?
+T: Diga que não, obrigado(a). Você tem uma. | no ; thank*/have/got | No, thank you. I have one. || No, thanks. I have a bag.
+N: Perfect. Have a good one! | Perfeito. Tenha um bom dia!
+T: Retribua. | you too/thank*/same to you/bye/have a | Thanks, you too! || You too. Bye!
+
+# 5 | Getting a ride
+P: Marcus | motorista | m
+S: Você chamou um carro para ir ao aeroporto. O motorista acabou de chegar.
+O: dizer aonde vou e falar de horário
+N: Hi! Where are you going today? | Oi! Para onde vamos hoje?
+T: Diga que vai para o aeroporto. | airport | I'm going to the airport. || To the airport, please.
+N: Got it. What time is your flight? | Certo. A que horas é o seu voo?
+T: Diga que é às seis e meia. | six thirty/half past six/half six | It's at six thirty. || My flight is at half past six.
+N: OK, we have time. Is it your first time here? | Certo, temos tempo. É a sua primeira vez aqui?
+T: Diga que sim e que gostou muito da cidade. | yes/yeah/first ; like*/love*/great/beautiful/amazing/nice/enjoy* | Yes, it is. I really like the city. || Yes, and I love it here.
+N: Glad to hear it! Is the temperature OK? | Que bom! A temperatura está boa?
+T: Diga que está com frio. | cold/freezing/chilly | I'm a little cold. || Actually, I'm cold.
+N: Sorry! I'll turn it up. | Desculpe! Vou aumentar.
+T: Pergunte quanto tempo demora. | how long/how many minutes/how much time/how far/what time | How long does it take? || How long will it take to get there?
+N: About twenty minutes. Here we are, terminal two! | Uns vinte minutos. Chegamos, terminal dois!
+T: Agradeça e deseje um bom dia. | thank* ; day/night/one/evening/care/bye | Thank you. Have a nice day! || Thanks a lot. Have a good one!
+
+# 6 | My daily routine
+P: Priya | colega de trabalho | f
+S: Na pausa do café, uma colega quer saber como é o seu dia.
+O: contar a minha rotina
+N: You always look so awake! What time do you get up? | Você parece sempre tão disposto! A que horas você se levanta?
+T: Diga que se levanta às seis. | get up/wake up/up at/i am up ; six | I get up at six. || I usually wake up at six o'clock.
+N: Wow, that's early! What do you have for breakfast? | Uau, que cedo! O que você come no café da manhã?
+T: Diga que toma café e come pão. | coffee ; bread/toast | I have coffee and bread. || I drink coffee and eat toast.
+N: Simple and good. How do you get to work? | Simples e bom. Como você vem para o trabalho?
+T: Diga que vem de ônibus. | bus | I come by bus. || I take the bus.
+N: Me too! And what do you do in the evening? | Eu também! E o que você faz à noite?
+T: Diga que estuda inglês. | study/learn/practice/have ; english | I study English. || In the evening I study English.
+N: That's why your English is so good! How often do you study? | É por isso que o seu inglês é tão bom! Com que frequência você estuda?
+T: Diga que estuda todos os dias. | every day/everyday/daily/always/seven days | I study every day. || Every day, for thirty minutes.
+N: Impressive! What time do you go to bed? | Impressionante! A que horas você vai dormir?
+T: Diga a que horas você dorme. | at/around/about/before/after/usually/never ; num:1/late/early/midnight | I go to bed at eleven. || Usually around ten thirty.
+
+# 7 | Making plans
+P: Sophie | uma amiga | f
+S: A Sophie liga para combinar de sair com você nesta semana.
+O: aceitar um convite e combinar dia e hora
+N: Hey! Do you want to go to the movies this week? | Oi! Quer ir ao cinema nesta semana?
+T: Diga que sim, com vontade. | yes/sure/of course/love to/great/sounds good/definitely/absolutely/yeah | Sure, I'd love to! || Yes, that sounds great!
+N: Awesome! What day is good for you? | Que ótimo! Que dia é bom para você?
+T: Sugira sexta-feira. | friday | How about Friday? || Friday is good for me.
+N: Friday works. What time should we meet? | Sexta dá. A que horas a gente se encontra?
+T: Sugira às sete da noite. | seven | Let's meet at seven. || At seven in the evening.
+N: Perfect. Do you like horror movies? | Perfeito. Você gosta de filme de terror?
+T: Diga que não gosta e que prefere comédia. | no/not/do not/hate/never ; comed*/funny | No, I don't. I prefer comedies. || Not really. I like comedies.
+N: Comedy it is! Where do you want to meet? | Então vai ser comédia! Onde a gente se encontra?
+T: Sugira na frente do cinema. | in front/outside/front of/at the ; theater/theatre/cinema/movie*/there | In front of the theater. || Let's meet outside the movie theater.
+N: Great! See you on Friday! | Ótimo! Até sexta!
+T: Despeça-se. | see you/bye/until/can not wait/later | See you on Friday! || Bye! See you there.
+
+# 8 | At the restaurant
+P: Olivia | garçonete | f
+S: Você vai jantar com um amigo em um restaurante cheio.
+O: pedir mesa, comida e a conta
+N: Good evening! Do you have a reservation? | Boa noite! Vocês têm reserva?
+T: Diga que não e peça uma mesa para dois. | table ; two | No, we don't. A table for two, please. || No. Can we have a table for two?
+N: Of course, follow me. Are you ready to order? | Claro, venham comigo. Já sabem o que vão pedir?
+T: Peça um hambúrguer com batata frita. | burger/hamburger/cheeseburger ; fries/chips/potato* | I'd like a burger with fries, please. || Can I have the hamburger and fries?
+N: Good choice. How would you like your burger cooked? | Boa escolha. Qual o ponto da carne?
+T: Peça ao ponto. | medium | Medium, please. || Medium, thank you.
+N: And to drink? | E para beber?
+T: Peça água sem gás. | water | Still water, please. || Just water, please.
+N: Is everything OK with your food? | Está tudo certo com a comida?
+T: Elogie a comida. | delicious/great/good/amazing/perfect/excellent/tasty/love* | Yes, it's delicious! || Everything is great, thank you.
+N: I'm glad! Can I get you anything else? | Que bom! Mais alguma coisa?
+T: Peça a conta. | check/bill | No, thank you. Just the check, please. || Can we have the bill, please?
+
+# 9 | Asking for directions
+P: Mr. Harris | um senhor na rua | m
+S: O celular está sem bateria e você precisa achar a estação de metrô.
+O: pedir e entender um caminho
+N: You look a little lost. Can I help you? | Você parece meio perdido. Posso ajudar?
+T: Pergunte onde fica a estação de metrô. | where/how do i get/how can i get/look* for/find/way to ; subway/station/metro/underground/train | Yes, please. Where is the subway station? || How do I get to the subway station?
+N: Go straight and turn left at the bank. | Siga em frente e vire à esquerda no banco.
+T: Confirme: em frente e depois à esquerda? | straight/ahead ; left | Go straight, and then left? || So, straight and then turn left?
+N: That's right. It's across from the park. | Isso mesmo. Fica em frente ao parque.
+T: Pergunte se é longe. | far/how long/close/near/walk | Is it far? || Is it far from here?
+N: No, it's a five-minute walk. | Não, são cinco minutos a pé.
+T: Pergunte se tem uma farmácia por perto. | is there/are there/where/any ; pharmacy/drugstore/drug store | Is there a pharmacy near here? || Is there a drugstore nearby?
+N: Yes, there's one next to the station. | Sim, tem uma ao lado da estação.
+T: Peça para ele repetir, por favor. | repeat/again/say that/sorry/pardon | Sorry, can you say that again? || Could you repeat that, please?
+N: Of course. The pharmacy is next to the station. | Claro. A farmácia fica ao lado da estação.
+T: Diga que entendeu e agradeça. | thank* | I got it. Thank you so much! || OK, now I understand. Thanks!
+
+# 10 | Shopping for clothes
+P: Chloe | vendedora | f
+S: Você entra em uma loja para comprar uma jaqueta.
+O: comprar roupa e pedir para provar
+N: Hi! Are you looking for anything special? | Oi! Está procurando algo especial?
+T: Diga que está procurando uma jaqueta. | jacket/coat | Yes, I'm looking for a jacket. || I need a jacket.
+N: They're over here. What size do you wear? | Ficam aqui. Que tamanho você usa?
+T: Diga o seu tamanho. | small/medium/large/size/extra | I wear a medium. || Large, please.
+N: Here's a blue one. Do you like it? | Aqui está uma azul. Gostou?
+T: Diga que gostou, mas prefere preto. | black | It's nice, but I prefer black. || I like it, but do you have it in black?
+N: Sure, here's the black one. | Claro, aqui está a preta.
+T: Pergunte se pode provar. | try/fitting room/changing room | Can I try it on? || Where is the fitting room?
+N: The fitting room is on the right. ... So, how is it? | O provador fica à direita. ... E aí, como ficou?
+T: Diga que está grande demais e peça um tamanho menor. | big/large/loose/huge ; small*/another size/other size | It's too big. Do you have a smaller size? || It's a little big. Can I try a small?
+N: Here you are. That one looks great on you! | Aqui está. Essa ficou ótima em você!
+T: Diga que vai levar. | take/buy/get/want | Great, I'll take it! || Thanks! I'll take this one.

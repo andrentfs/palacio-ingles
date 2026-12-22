@@ -1,0 +1,169 @@
+# 21 | Returning a product
+P: Brandon | atendente da loja | m
+S: O fone de ouvido que você comprou parou de funcionar em dois dias.
+O: reclamar de um produto e pedir o dinheiro de volta
+N: Hi, how can I help you today? | Oi, como posso ajudar hoje?
+T: Diga que quer devolver o fone. | return/bring back/give back/take back ; headphone*/earphone*/headset/these/this/earbud* | I'd like to return these headphones. || Hi, I want to return these headphones.
+N: I see. What's wrong with them? | Entendi. Qual é o problema?
+T: Diga que não funcionam. | not work*/do not work/stopped/broken/broke/no sound/not working | They don't work. || They stopped working after two days.
+N: I'm sorry about that. When did you buy them? | Sinto muito. Quando você comprou?
+T: Diga que comprou na semana passada. | last week | I bought them last week. || Last week, on Monday.
+N: Do you have the receipt? | Você tem a nota?
+T: Diga que sim e entregue. | yes/here/sure/yeah/i do | Yes, here it is. || Yes, I do. Here you are.
+N: Thank you. Would you like a new pair or a refund? | Obrigado. Prefere um novo ou o dinheiro de volta?
+T: Escolha o dinheiro de volta. | refund/money back/my money | I'd prefer a refund, please. || I'd like my money back.
+N: No problem. It takes about three days. | Sem problema. Leva uns três dias.
+T: Diga que tudo bem e agradeça. | thank* | That's fine. Thank you for your help. || OK, thanks a lot.
+
+# 22 | Small talk at a party
+P: Lucas | um convidado | m
+S: Você está em uma festa e quase não conhece ninguém. Um convidado puxa conversa.
+O: puxar conversa com desconhecidos
+N: Great party, right? How do you know Julia? | Festa ótima, né? De onde você conhece a Julia?
+T: Diga que vocês trabalham juntos. | work* ; together/with her/with julia/same/colleague*/coworker* | We work together. || I work with her.
+N: Oh, nice. So, what do you do in your free time? | Ah, legal. E o que você faz no tempo livre?
+T: Diga duas coisas de que você gosta. | like/love/enjoy/play/read/usually/into/go/watch ; and/also/too | I like reading and cooking. || I play soccer, and I love music.
+N: Same here! Have you ever been to Canada? | Eu também! Você já foi ao Canadá?
+T: Diga que nunca foi, mas quer ir. | never/not/have not/no ; want/would like/would love/hope/plan*/someday/one day/but | No, I've never been there, but I'd love to go. || I haven't, but I want to go someday.
+N: You should! I'm from Toronto. | Você devia! Eu sou de Toronto.
+T: Pergunte como é o tempo lá. | weather/cold/winter/climate/temperature/hot | What's the weather like there? || Is it very cold there?
+N: Freezing in winter, but summers are beautiful. | Congelante no inverno, mas os verões são lindos.
+T: Pergunte se ele quer beber alguma coisa. | drink/something/get you/beer/water/soda | Would you like something to drink? || Can I get you a drink?
+N: Sure, thanks! It was great talking to you. | Quero, obrigado! Foi ótimo conversar com você.
+T: Diga que também gostou da conversa. | you too/too/nice/great/pleasure/enjoyed/likewise | You too! It was nice to meet you. || I enjoyed it too.
+
+# 23 | A problem in the room
+P: Hannah | recepcionista do hotel | f
+S: São onze da noite e o ar-condicionado do seu quarto não funciona.
+O: reclamar com educação e pedir uma solução
+N: Front desk, how may I help you? | Recepção, como posso ajudar?
+T: Diga que há um problema no seu quarto. | problem/issue/not work*/wrong/broken ; room/air/my | Hi, there's a problem with my room. || Hello, I have a problem in my room.
+N: I'm sorry to hear that. What's the problem? | Sinto muito. Qual é o problema?
+T: Diga que o ar-condicionado não está funcionando. | air/ac/a c/conditioner/conditioning ; not/broken/stopped/does not | The air conditioner isn't working. || The air conditioning doesn't work.
+N: I understand. Have you tried turning it off and on? | Entendo. Já tentou desligar e ligar?
+T: Diga que já tentou duas vezes. | tried/yes/did/already ; twice/two times/2 times | Yes, I've already tried twice. || Yes, I tried it two times.
+N: OK, our technician can only come tomorrow morning. | Certo, o nosso técnico só pode vir amanhã de manhã.
+T: Pergunte se pode mudar de quarto. | change/another/different/move/other/switch/new ; room | Could I change to another room? || Can I move to a different room?
+N: Let me check... Yes, room six ten is free. | Vou verificar... Sim, o quarto seiscentos e dez está livre.
+T: Peça ajuda com as malas. | help/someone/carry/bring ; bag*/luggage/suitcase* | Great. Could someone help me with my bags? || Can you help me with my luggage, please?
+N: Of course, I'll send someone right now. I'm so sorry about this. | Claro, mando alguém agora mesmo. Peço mil desculpas.
+T: Diga que não tem problema e agradeça. | thank*/appreciate | No problem. Thank you for your help. || That's OK. I appreciate it.
+
+# 24 | The team meeting
+P: Alex | líder da equipe | m
+S: Reunião rápida da manhã: cada um diz o que fez, o que vai fazer e o que está travado.
+O: contar o que fiz, o que vou fazer e o que me trava
+N: Good morning, everyone. Who wants to start? | Bom dia, pessoal. Quem quer começar?
+T: Diga que você pode começar. | i can/i will/me/let me/i would/start/first/go | I can start. || I'll go first.
+N: Great. What did you do yesterday? | Ótimo. O que você fez ontem?
+T: Diga que terminou o relatório. | finished/completed/wrote/did/done/finish ; report | Yesterday I finished the report. || I completed the report.
+N: Nice work! And what are you doing today? | Bom trabalho! E o que vai fazer hoje?
+T: Diga que vai falar com o cliente. | going to/will/talk*/meeting/call*/speak*/meet* ; client*/customer* | Today I'm going to talk to the client. || I'm meeting the client this afternoon.
+N: Good. Is anything blocking you? | Certo. Tem alguma coisa travando você?
+T: Diga que está esperando uma resposta da Maria. | wait*/need ; maria/answer/reply/response | Yes, I'm waiting for an answer from Maria. || I'm still waiting for Maria's reply.
+N: I'll talk to her. When can you finish the project? | Eu falo com ela. Quando você consegue terminar o projeto?
+T: Diga que termina até sexta-feira. | friday | By Friday. || I can finish it by Friday.
+N: Perfect. Any questions? | Perfeito. Alguma dúvida?
+T: Diga que não, está tudo claro. | no/not/none/clear/good/fine | No, everything is clear. || No questions. I'm good, thanks.
+
+# 25 | The job interview
+P: Ms. Carter | entrevistadora | f
+S: Você está em uma entrevista de emprego em inglês.
+O: falar de mim em uma entrevista
+N: Thanks for coming. Tell me about yourself. | Obrigada por vir. Fale sobre você.
+T: Diga quem você é e o que faz. | i am/my name is/i work/i have been ; i work/i am a/i am an/years/engineer/teacher/manager/developer/experience/analyst/student/company | I'm Ana, and I'm a project manager. || I'm an engineer, and I have ten years of experience.
+N: Why do you want to work here? | Por que você quer trabalhar aqui?
+T: Diga que quer aprender e crescer. | learn*/grow*/new/challenge*/develop/improve | Because I want to learn and grow. || I'm looking for a new challenge.
+N: What's your greatest strength? | Qual é o seu maior ponto forte?
+T: Diga um ponto forte e dê uma razão. | i am/i can/my/good at/strength ; because/so/and/when/always/people/problem* | I'm very organized, so I always finish on time. || I'm good at solving problems because I stay calm.
+N: Good. Tell me about a problem you solved. | Certo. Conte sobre um problema que você resolveu.
+T: Conte no passado: o que aconteceu e o que você fez. | was/had/did not/lost/broke/there/last/once/when ; i/we ; fixed/solved/called/talked/changed/found/helped/worked/made/did/created/organized/wrote/built | We had a problem with a client, so I called him and we found a solution. || Last year our system was slow, and I fixed it in two days.
+N: Impressive. Where do you see yourself in five years? | Impressionante. Onde você se vê em cinco anos?
+T: Diga que quer liderar uma equipe. | lead*/manage/manag*/team | I'd like to lead a team. || I see myself leading a team.
+N: Do you have any questions for me? | Você tem alguma pergunta para mim?
+T: Pergunte quando vai receber uma resposta. | when/how long/next step* ; hear/answer/know/result*/decision/next step*/response/decide | Yes. When will I hear from you? || What are the next steps?
+
+# 26 | Can you hear me?
+P: Kevin | cliente em uma chamada de vídeo | m
+S: Você está em uma chamada de vídeo com um cliente e a conexão está ruim.
+O: resolver problemas em uma chamada de vídeo
+N: Hello? Can you hear me? | Alô? Está me ouvindo?
+T: Diga que ouve, mas não vê o cliente. | hear ; not see/can not see/camera/video/no video | I can hear you, but I can't see you. || Yes, I can hear you, but your camera is off.
+N: Oh, sorry. Is it better now? | Ah, desculpe. Melhorou?
+T: Diga que agora está perfeito. | yes/perfect/better/great/good/now/much | Yes, it's perfect now. || Much better, thanks.
+N: Great. So, the new version will... be... on... | Ótimo. Então, a nova versão vai... estar... em...
+T: Diga que a ligação cortou e peça para repetir. | cut/broke/breaking/lost/froze/frozen/connection/sorry/hear/miss* ; repeat/again/say | Sorry, you're breaking up. Can you say that again? || The connection cut out. Could you repeat that?
+N: I said the new version will be ready on Monday. | Eu disse que a nova versão vai estar pronta na segunda.
+T: Confirme: segunda-feira? E pergunte a hora. | monday/ready ; what time/when/time/morning/hour | On Monday? What time? || Great, Monday. What time will it be ready?
+N: Before noon. Can you share your screen now? | Antes do meio-dia. Pode compartilhar a sua tela agora?
+T: Diga que sim e pergunte se ele está vendo. | see/visible/screen | Sure. Can you see my screen? || Yes, one second. Can you see it now?
+N: Yes, I can. It looks great! Let's talk again next week. | Sim, estou vendo. Está ótimo! A gente conversa de novo na semana que vem.
+T: Concorde e despeça-se. | bye/see you/talk to you/talk/next week/have a ; bye/week/then/soon/day/sure/great/good/perfect/okay/thank* | Sounds good. Talk to you next week! || Perfect. Thank you, bye!
+
+# 27 | I see your point, but…
+P: Zoe | uma amiga | f
+S: Vocês acabaram de ver um filme e têm opiniões diferentes.
+O: concordar e discordar com educação
+N: That movie was so boring! What did you think? | Que filme chato! O que você achou?
+T: Diga que discorda: você adorou. | love*/liked/great/good/amazing/disagree/enjoyed/not agree | I disagree. I loved it! || Really? I thought it was great.
+N: Seriously? Why did you like it? | Sério? Por que você gostou?
+T: Dê uma razão. | because/story/actor*/acting/music/ending/funny/beautiful/it was/characters/liked | Because the story was really interesting. || I liked it because the actors were amazing.
+N: The story? It was too slow for me. | A história? Foi lenta demais para mim.
+T: Diga que entende, mas o final foi ótimo. | see your point/understand/true/maybe/i know/agree/right/i get/i see ; end/ending/final* | I see your point, but the ending was great. || Maybe, but I loved the ending.
+N: OK, the ending was good. I prefer books, anyway. | Tá, o final foi bom. Prefiro livros, de qualquer forma.
+T: Concorde: livros são melhores do que filmes. | book* ; better/agree/more/best | I agree. Books are better than movies. || You're right, books are usually better.
+N: See? We agree on something! What should we do now? | Viu? Concordamos em algo! O que vamos fazer agora?
+T: Sugira comer pizza. | pizza | How about some pizza? || Let's get some pizza!
+N: Now that's a great idea. | Isso sim é uma ótima ideia.
+T: Diga que está com muita fome. | hungry/starving | Great, I'm starving! || Good, because I'm really hungry.
+
+# 28 | A friend needs advice
+P: Noah | um amigo | m
+S: O seu amigo está estressado com o trabalho e pede a sua opinião.
+O: dar conselhos
+N: I'm so stressed. I work twelve hours a day. | Estou tão estressado. Trabalho doze horas por dia.
+T: Diga que sente muito e que isso é demais. | sorry/bad/terrible/awful/oh no/wow ; too much/a lot/lot/hard/too many/much | I'm sorry to hear that. That's too much. || Oh no, that's a lot!
+N: I know. What do you think I should do? | Eu sei. O que você acha que eu devo fazer?
+T: Diga que ele deveria falar com o chefe (should). | should/could/need to/why do not you/have to/if i were ; boss/manager | You should talk to your boss. || I think you should talk to your manager.
+N: I'm afraid he'll get angry. | Tenho medo de ele ficar bravo.
+T: Diga o que faria no lugar dele (If I were you, I would…). | if i were/if i was/i would/in your place | If I were you, I would tell him the truth. || If I were you, I'd talk to him anyway.
+N: Maybe you're right. I also sleep really badly. | Talvez você tenha razão. Eu também durmo muito mal.
+T: Diga para não usar o celular antes de dormir. | phone/cell/screen* ; not/do not/stop/avoid/without/should not/turn off | Don't use your phone before bed. || You shouldn't use your phone at night.
+N: That's hard, but I'll try. | É difícil, mas vou tentar.
+T: Convide-o para caminhar com você no sábado. | walk*/hike/run ; saturday/weekend | Let's go for a walk on Saturday. || Do you want to go for a walk with me on Saturday?
+N: I'd love that. Thanks for listening. | Eu adoraria. Obrigado por me ouvir.
+T: Diga que ele pode contar com você. | anytime/any time/always/here for you/welcome/count on/no problem/friends | Anytime. You can always count on me. || You're welcome. I'm here for you.
+
+# 29 | Lost luggage
+P: Diane | funcionária do aeroporto | f
+S: O voo chegou, mas a sua mala não apareceu na esteira.
+O: resolver o problema de uma mala perdida
+N: Hello. How can I help you? | Olá. Como posso ajudar?
+T: Diga que a sua mala não chegou. | bag/luggage/suitcase/baggage ; not/lost/missing/did not/can not find/disappeared | My suitcase hasn't arrived. || I can't find my luggage.
+N: I'm sorry. Which flight were you on? | Sinto muito. Em que voo você estava?
+T: Diga que veio no voo de São Paulo. | sao paulo/flight/from | I was on the flight from São Paulo. || I came from São Paulo.
+N: What does your suitcase look like? | Como é a sua mala?
+T: Descreva: grande, azul, com rodinhas. | big/large ; blue | It's big and blue, and it has wheels. || It's a large blue suitcase.
+N: Is there anything important inside? | Tem algo importante dentro?
+T: Diga que o seu remédio está na mala. | medicine/medication/pills/drugs | Yes, my medicine is in the suitcase. || My medication is inside.
+N: OK, we'll find it as fast as we can. Where are you staying? | Certo, vamos achar o mais rápido possível. Onde você está hospedado?
+T: Diga o hotel e pergunte se podem entregar lá. | hotel/at the/staying ; deliver/send/bring/take/there | I'm at the Park Hotel. Can you deliver it there? || At the Central Hotel. Could you send it there?
+N: Of course. If we don't find it today, we'll call you. | Claro. Se não acharmos hoje, ligamos para você.
+T: Pergunte o que acontece se eles não acharem. | what/if ; find/lost/happen*/never/not | What happens if you don't find it? || What if you never find it?
+
+# 30 | Saying goodbye
+P: Emma | a vizinha do primeiro dia | f
+S: Você vai voltar para o Brasil amanhã. A Emma, a vizinha do primeiro dia, veio se despedir.
+O: falar do que vivi e dos meus planos
+N: I can't believe you're leaving tomorrow! | Não acredito que você vai embora amanhã!
+T: Diga que vai sentir falta dela. | miss | I know. I'm going to miss you! || Me neither. I'll miss you a lot.
+N: I'll miss you too. What did you like most here? | Também vou sentir sua falta. Do que você mais gostou aqui?
+T: Diga o que mais gostou e por quê. | like*/love*/enjoy*/best/favorite/most ; because/people/food/city/park*/friend*/place*/work | I loved the people because they were so kind. || The food was the best part.
+N: Your English has improved so much! | O seu inglês melhorou tanto!
+T: Agradeça e diga que estudou todos os dias. | thank* ; every day/everyday/daily/lot/hard/practice*/stud* | Thank you! I've studied every day. || Thanks! I practiced every day.
+N: It shows! What are you going to do in Brazil? | Dá para notar! O que você vai fazer no Brasil?
+T: Conte um plano com going to. | going to/will/want to/plan* | I'm going to look for a new job. || I'm going to start my own business.
+N: That's wonderful. Will you come back one day? | Que maravilha. Você volta um dia?
+T: Diga que, se tiver dinheiro, volta no ano que vem. | if/next year/hope/yes/come back/will ; next year/money/come back/back | If I have the money, I'll come back next year. || I hope so! I want to come back next year.
+N: You'll always have a friend here. Keep in touch! | Você sempre vai ter uma amiga aqui. Dê notícias!
+T: Prometa escrever e convide-a para visitar o Brasil. | write/text/call/message/touch/promise ; visit/come/brazil | I will, I promise. Come visit me in Brazil! || I'll write to you. You should visit Brazil!

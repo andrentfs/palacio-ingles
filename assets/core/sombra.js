@@ -108,7 +108,7 @@
   const duracao = t => Math.max(0.6, t.fim - t.ini - MARGEM - MARGEM_FIM);
 
   /* ---------- registro ---------- */
-  const META_DIA = 12, MAX = 1e6;
+  const MAX = 1e6;
   const OBJ = x => !!x && typeof x === 'object' && !Array.isArray(x), INT = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
   const DIA = k => /^\d{4}-\d{2}-\d{2}$/.test(k) && !isNaN(Date.parse(k));
   const valido = s => OBJ(s) && s.v === 1 && OBJ(s.dias) && OBJ(s.aulas)
@@ -124,5 +124,5 @@
   const doDia = (estado, dia) => (estado.sombra && estado.sombra.dias[dia]) || 0;
   const total = estado => Object.values((estado.sombra && estado.sombra.dias) || {}).reduce((a, b) => a + b, 0);
 
-  return { POR_AULA, META_DIA, extenso, norm, comparar, melhor, trechos, duracao, valido, registrar, doDia, total };
+  return { POR_AULA, extenso, norm, som, comparar, melhor, trechos, duracao, valido, registrar, doDia, total };
 });

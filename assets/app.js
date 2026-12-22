@@ -409,7 +409,7 @@ let HABITO = { chave: null, dias: new Set() };
 function streak() {
   // qualquer estudo conta (ADR 0033); recalcula só quando algo foi registrado
   const e = ST.escuta && ST.escuta.dias[today()], v = Object.values(P.vocabulario.itens(ST)).reduce((n, i) => n + i.n, 0);
-  const chave = [EPOCA, P.sombra.doDia(ST, today()) >= P.habito.SOMBRA_MINIMA ? 1 : 0, ST.eventos.length, ST.fsrs.revlog.length, doneCount(), v, e && e[0] + e[1] >= P.habito.ESCUTA_MINIMA ? 1 : 0, today()].join('|');
+  const chave = [EPOCA, P.fala.doDia(ST, today()).n >= P.habito.FALAS_MINIMAS ? 1 : 0, ST.eventos.length, ST.fsrs.revlog.length, doneCount(), v, e && e[0] + e[1] >= P.habito.ESCUTA_MINIMA ? 1 : 0, today()].join('|');
   if (HABITO.chave !== chave) HABITO = { chave, dias: P.habito.dias(ST) };
   return P.habito.sequencia(HABITO.dias, new Date());
 }
@@ -900,7 +900,7 @@ function renderMeta() {
   const seq = streak(), dias = seq === 1 ? 'dia' : 'dias';
   $('#meta').innerHTML = `<span class="geral" title="${esc(env.nome)}">Dia <b>${d}</b>/${DAYS}</span><span title="Aulas concluídas hoje">Hoje <b>${feitas}/${dayLessons(d).length}</b></span><span class="geral" title="Aulas concluídas no curso">Total <b>${doneCount()}/${DATA.total}</b></span><span class="seq" title="Sequência: ${seq} ${dias}">${FLAME}<span class="sr-only">Sequência: </span><b>${seq}</b><span class="sr-only"> ${dias}</span></span>`;
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
-  const secao = /^(dia|aula)-/.test(h) ? 'palacio' : /^(revisar|ditado|treino|passeio|palavras|sombra)/.test(h) ? 'revisao' : h;
+  const secao = /^(dia|aula)-/.test(h) ? 'palacio' : /^(revisar|ditado|treino|passeio|palavras)/.test(h) ? 'revisao' : /^(falar|sombra)/.test(h) ? 'falar' : h;
   // celular: Palavras tem aba própria e o que não cabe na barra fica em Mais
   const aba = /^palavras/.test(h) ? 'palavras' : /^(plano|prompts|avaliacoes|nivelamento)$/.test(h) ? 'mais' : secao;
   const devidas = RV().resumo(ST, new Date(), aulaExiste).disponiveis + P.vocabulario.resumo(ST, new Date()).disponiveis;
@@ -1667,6 +1667,7 @@ function revisarHojeHTML() {
     v.total ? { id: 'atalho-palavras', href: v.disponiveis ? '#palavras-treino' : '#palavras', icone: 'palavras', n: v.disponiveis, titulo: 'Suas palavras', texto: v.disponiveis ? 'Complete a frase em que ela apareceu' : `${v.total} ${v.total === 1 ? 'guardada' : 'guardadas'}, nenhuma para hoje` }
       : a.estudou && { id: 'atalho-palavras', href: '#palavras', icone: 'palavras', titulo: 'Suas palavras', texto: 'Toque numa palavra da legenda para guardar' },
     a.erros && { id: 'atalho-treino', href: '#treino', icone: 'erros', n: a.erros, titulo: 'Treino dos erros', texto: 'Só o que você errou, até acertar' },
+    { id: 'atalho-falar', href: '#falar', icone: 'falar', titulo: 'Falar', texto: 'Conversas, frases de memória e um minuto livre' },
     a.estudou && { id: 'atalho-sombra', href: '#sombra', icone: 'falar', titulo: 'Sombra', texto: 'Repita as frases logo depois do professor' },
     a.estudou && { id: 'atalho-ditado', href: '#ditado', icone: 'ditado', titulo: 'Ditado do professor', texto: 'Ouça um trecho da aula e escreva' },
   ].filter(Boolean));
@@ -2257,13 +2258,19 @@ function ditadoAcao(act, b) {
 /* ---------- sombra: repetir com o professor (ADR 0038); a tela fica em assets/sombra.js ---------- */
 const legendaDe = async l => { if (l.video.legenda && !(caps[l.video.id] || []).length) { try { const r = await fetch(`data/legendas/${l.video.id}.json`); if (r.ok) caps[l.video.id] = await r.json(); } catch (e) { /* sem legenda: valem os exemplos */ } } return caps[l.video.id] || []; };
 const SOMBRA = P.telaSombra({ $, esc, ICON, toast, app, anunciar: t => anunciar(t), ytPronto, voz: (t, taxa) => dvFalarVoz(t, taxa), noArtefato: () => inArtifact,
-  aulas: () => LESSONS, grupo: a => `${envOf(a).n}. ${envOf(a).nome}`, hoje: () => P.sombra.doDia(ST, today()),
+  aulas: () => LESSONS, grupo: a => `${envOf(a).n}. ${envOf(a).nome}`, hoje: () => P.fala.doDia(ST, today()).n,
   aulaPadrao: () => LESSONS.filter(l => P.passeio.jaEstudada(ST, l.id)).sort((a, b) => (S(a.id).data || '').localeCompare(S(b.id).data || '') || a.id - b.id).at(-1) || LESSONS[0],
   movelHTML: l => P.sala.movelSVG({ env: envOf(l), n: l.ponto, uid: 'sb', brilho: 1, simbolos: simbolosDe(l) }),
   trechos: async l => { const [d, c] = await Promise.all([carregarDitados().catch(() => null), legendaDe(l)]); return P.sombra.trechos(l, d && d.aulas[l.id], c); },
   registrar: (aula, score) => { P.sombra.registrar(ST, { dia: today(), aula, score }, agoraIso()); save(); renderMeta(); },
   traducao: async w => { if (!DIC) await carregarDicionario(); const x = P.vocabulario.procurar(DIC, w); return x ? x.traducao : ''; },
   ouviu: s => P.escuta.somar(ST, today(), s) });
+
+/* ---------- falar: conversas, frases de memória, sons e um minuto (ADR 0039); as telas ficam em assets/falar.js ---------- */
+const FALAR = P.telaFalar({ $, esc, ICON, toast, anunciar: t => anunciar(t), app, cap, estado: () => ST, noArtefato: () => inArtifact,
+  hoje: () => today(), diaLocal: t => P.tempo.diaLocal(t), aulas: () => LESSONS, menosMovimento: () => reduceMotion(), gravar: () => { save(); renderMeta(); },
+  destinos: act => P.promptsTela.destinos(act), abrirPrompt: (b, t, privado) => abrirPrompt(b, t, privado), copiar: (t, b) => copy(t, b),
+  redesenhar: () => { if (/^#falar/.test(location.hash)) render(); } });
 
 /* ---------- palavras: tocar, traduzir e guardar (ADR 0034) ---------- */
 let DIC = null, DIC_P = null;
@@ -2493,7 +2500,7 @@ function hojeHTML() {
     a.revisar && { href: '#revisar', icone: 'revisar', n: a.revisar, titulo: 'Repintar', texto: a.revisar === 1 ? '1 aula desbotando' : `${a.revisar} aulas desbotando`, quente: true },
     a.palavras.disponiveis && { href: '#palavras-treino', icone: 'palavras', n: a.palavras.disponiveis, titulo: 'Palavras', texto: 'Suas palavras de hoje' },
     a.erros && { href: '#treino', icone: 'erros', n: a.erros, titulo: 'Corrigir', texto: a.erros === 1 ? '1 questão que você errou' : 'Questões que você errou' },
-    a.estudou && { href: '#sombra', icone: 'falar', titulo: 'Falar', texto: 'Repita com o professor' },
+    { href: '#falar', icone: 'falar', titulo: 'Falar', texto: 'Conversas do dia a dia' },
     a.estudou && { href: '#passeio', icone: 'passeio', titulo: 'Passear', texto: 'Lembre andando pelo cômodo' },
     a.estudou && { href: '#ditado', icone: 'ditado', titulo: 'Ditado', texto: 'Escreva o que o professor diz' },
   ].filter(Boolean).slice(0, 5);
@@ -2509,7 +2516,7 @@ function mapaMemoriaHTML() {
   const soma = k => amb.reduce((n, a) => n + (a.contagem[k] || 0), 0), ap = soma('apagando');
   return P.treinosTela.mapaHTML(amb, ap ? `${ap === 1 ? '1 está desbotando' : `${ap} estão desbotando`}: revise para a cor voltar.` : 'Nada desbotando agora.');
 }
-const MAIS = [['sombra', 'Sombra', 'Fale junto: repita as frases do professor'], ['plano', 'Meu plano', 'Rotina, agenda e previsão de término'], ['nivelamento', 'Por onde começar', 'Poucas perguntas para achar o seu cômodo'], ['prompts', 'Prompts', 'Leve sua aula para o ChatGPT ou o Claude'], ['avaliacoes', 'Avaliações de IA', 'Guarde o resultado das conversas com a IA']];
+const MAIS = [['palavras', 'Palavras', 'As que você guardou nos vídeos'], ['sombra', 'Sombra', 'Fale junto: repita as frases do professor'], ['plano', 'Meu plano', 'Rotina, agenda e previsão de término'], ['nivelamento', 'Por onde começar', 'Poucas perguntas para achar o seu cômodo'], ['prompts', 'Prompts', 'Leve sua aula para o ChatGPT ou o Claude'], ['avaliacoes', 'Avaliações de IA', 'Guarde o resultado das conversas com a IA']];
 function renderMais() {
   app.innerHTML = `<section class="band"><div class="wrap"><h1>Mais</h1><div class="mais">${MAIS.map(([h, t, d]) => `<a href="#${h}"><b>${t}</b><span class="muted">${d}</span></a>`).join('')}</div></div></section>`;
 }
@@ -2581,6 +2588,7 @@ document.addEventListener('click', async ev => {
   if (act.startsWith('ps-')) { passeioAcao(act, b); return; }
   if (act.startsWith('dv-')) { ditadoAcao(act, b); return; }
   if (act.startsWith('sb-')) { SOMBRA.acao(act, b); return; }
+  if (act.startsWith('fl-')) { FALAR.acao(act, b); return; }
   if (act.startsWith('tr0-')) { trocaAcao(act); return; }
   if (act.startsWith('tr-')) { treinoAcao(act, b); return; }
   if (act.startsWith('pv-')) { palavrasAcao(act, b); return; }
@@ -3009,7 +3017,7 @@ function render() {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
   if (!/^passeio/.test(h)) PS.hash = null;       // sair e voltar começa um passeio novo
   if (h !== 'ditado') dvEncerrar();
-  SOMBRA.sair();
+  SOMBRA.sair(); FALAR.sair();
   if (h !== 'treino') TR.hash = null;
   if (!/^palavras-/.test(h)) PV.hash = null;
   if (h !== 'nivelamento') NV.hash = null;
@@ -3022,6 +3030,7 @@ function render() {
   else if (/^passeio(-dia-\d+)?$/.test(h)) renderPasseio();
   else if (h === 'ditado') renderDitado();
   else if ((m = h.match(/^sombra(?:-(\d+))?$/))) SOMBRA.render(+m[1] || null);
+  else if (/^falar/.test(h)) FALAR.render(h);
   else if (h === 'treino') renderTreino();
   else if (h === 'palavras') renderPalavras();
   else if (h === 'palavras-treino' || h === 'palavras-livre') renderPalavrasTreino();
@@ -3035,7 +3044,7 @@ function render() {
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || /^palavras/.test(h) ? h : 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || /^palavras/.test(h) ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');

@@ -169,13 +169,13 @@
     return `${ctx.movelHTML(SB.l)}${fim ? '' : `<button class="btn honey" data-act="sb-ouvir" ${SB.pronto ? '' : 'disabled'}>${ICON.play} ${!SB.pronto ? 'Carregando o vídeo…' : SB.tocou ? 'Ouvir de novo' : SB.voz ? 'Ouvir a frase' : 'Ouvir o professor'}</button>`}`;
   }
   function metaHTML() {
-    const n = ctx.hoje(), m = F.META_DIA;
-    return `<span class="sb-meta" id="sb-meta"><span class="meter"><i style="width:${Math.min(100, Math.round(n / m * 100))}%"></i></span><b>${n >= m ? `${n} frases ditas hoje` : `${n} de ${m} frases hoje`}</b></span>`;
+    const n = ctx.hoje(), m = window.Palacio.fala.META_DIA;
+    return `<span class="sb-meta" id="sb-meta"><span class="meter"><i style="width:${Math.min(100, Math.round(n / m * 100))}%"></i></span><b>${n >= m ? `${n} falas hoje: meta cumprida` : `${n} de ${m} falas hoje`}</b></span>`;
   }
   function tela() {
     const l = SB.l, grupos = new Map(); for (const a of ctx.aulas()) { const g = ctx.grupo(a); (grupos.get(g) || grupos.set(g, []).get(g)).push(a); }
     app.innerHTML = `<section class="band sb"><div class="wrap">
-      <div class="sb-cab"><div><div class="kicker">Sombra</div><h1>Repita com o professor</h1></div>${metaHTML()}</div>
+      <div class="sb-cab"><div><a class="fl-voltar" href="#falar">← Falar</a><h1>Repita com o professor</h1></div>${metaHTML()}</div>
       <p class="lead">Ouça a frase e diga logo em seguida, copiando o ritmo e a melodia.</p>
       <div class="sb-duas"><div><div class="sb-palco"><div class="sb-video"><div id="sb-yt"></div></div><div class="sb-capa" id="sb-capa"></div></div>
         <p class="muted small" id="sb-aviso"></p>

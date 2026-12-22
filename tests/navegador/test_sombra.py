@@ -100,7 +100,8 @@ def test_caminhos_ate_a_sombra_e_largura(pagina):
     pg = pagina(init=PLAYER + FALA, estado=estado((1, 2, 3)), mobile=True)
     p = pg.abrir('dia-1')
     p.set_viewport_size({'width': 320, 'height': 700})
-    p.click('.ativs.hoje [href="#sombra"]')
+    p.click('.ativs.hoje [href="#falar"]')
+    p.click('.fl-duo [href="#sombra"]')
     p.wait_for_selector('#sb-aula')
     assert p.input_value('#sb-aula') == '3', 'abre na última aula estudada'
     assert sem_sobra(p)
