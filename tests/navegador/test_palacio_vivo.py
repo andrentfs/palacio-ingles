@@ -305,10 +305,12 @@ def test_menu_de_baixo_nao_rouba_o_toque_ao_sair_de_um_campo(pagina):
     p.locator('#importbox').focus()
     p.wait_for_function("getComputedStyle(document.querySelector('.abas')).visibility === 'hidden'")
     # o alvo fica onde o menu aparece; o dedo desce, o campo perde o foco e o dedo sobe
-    alvo = p.evaluate("""() => { const b = document.querySelector('[data-act=export]'); window.toques = 0; window.trilha = [];
+    p.evaluate("""() => { const b = document.querySelector('[data-act=export]'); window.toques = 0; window.trilha = [];
       for (const t of ['mousedown', 'mouseup', 'click']) addEventListener(t, e => trilha.push([t, e.target.dataset?.act || e.target.className || e.target.tagName, getComputedStyle(document.querySelector('.abas')).visibility]), true);
       b.addEventListener('click', () => window.toques++);
-      const r = b.getBoundingClientRect(); scrollBy({ top: r.bottom - innerHeight + 12, behavior: 'instant' }); const q = b.getBoundingClientRect(); return [q.left + 20, q.top + q.height / 2]; }""")
+      const r = b.getBoundingClientRect(); scrollBy({ top: r.bottom - innerHeight + 12, behavior: 'instant' }); }""")
+    p.wait_for_timeout(300)                              # o WebKit só acerta o alvo depois que a rolagem assenta
+    alvo = p.evaluate("() => { const q = document.querySelector('[data-act=export]').getBoundingClientRect(); return [q.left + 20, q.top + q.height / 2]; }")
     p.mouse.move(*alvo); p.mouse.down(); p.wait_for_timeout(120); p.mouse.up()
     assert p.evaluate('window.toques') == 1, (alvo, p.evaluate('[window.trilha, innerHeight, scrollY]'))
     p.evaluate('document.activeElement.blur()')
