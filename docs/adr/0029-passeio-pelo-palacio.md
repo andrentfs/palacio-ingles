@@ -28,7 +28,7 @@ agenda continua vindo só das questões verificadas. O limite é uma decisão de
 engenharia, a revisar com dados (como a ADR 0007).
 
 Sem IA e sem envio de texto: o texto digitado é um rascunho que **nem é salvo** (some ao trocar de passo).
-O roteiro (até 8 pontos) usa os cartões vencidos; sem vencidos, o dia atual; sem isso, as últimas aulas estudadas.
+O roteiro (até 10 pontos) usa os cartões vencidos; sem vencidos, o dia atual; sem isso, as últimas aulas estudadas.
 O atalho fica no painel "Revisar hoje".
 
 ## Alternativas
