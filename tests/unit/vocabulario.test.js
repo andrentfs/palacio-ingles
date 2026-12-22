@@ -78,7 +78,7 @@ test('voz do professor: em todo o curso, cada trecho oferecido contém a respost
     let ls; try { ls = ler(`legendas/${a.video.id}.json`); } catch (e) { continue; }
     for (const e of a.exercicios) {
       const d = L.doExercicio(ls, e); if (!d) continue; n++;
-      assert.ok(d.cobre >= .75 && d.fim > d.ini && d.fim - d.ini < 16, `${a.id} ${e.id}`);
+      assert.ok(d.cobre >= .75 && d.fim > d.ini && d.fim - d.ini < 20, `${a.id} ${e.id}`);
       if (e.tipo === 'lacuna' || e.tipo === 'escolha') assert.ok([].concat(e.resposta).some(r => ` ${S.norm(d.en)} `.includes(` ${S.norm(r)} `)), e.id);
     }
   }

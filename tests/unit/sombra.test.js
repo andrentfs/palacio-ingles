@@ -44,6 +44,16 @@ test('trechos: legenda cortada no meio, música e resto de frase ficam de fora',
   const ts = S.trechos(a, [], [l('and then we go to the', 'e então', 0), l('[Music] I like this song.', 'Música', 1), l('"I would like some tea.', '"Eu quero', 2), l('Works in a big bank.', 'trabalha num banco', 3), l('She works in a big bank.', 'Ela trabalha num banco.', 4)]);
   assert.deepStrictEqual(ts.map(t => t.en), ['She works in a big bank.']);
 });
+test('trechos: a fala nunca é cortada; onde o tempo é palpite, toca o bloco inteiro', () => {
+  for (const a of CURSO) {
+    const ls = legenda(a);
+    for (const t of S.trechos(a, DITADOS[a.id], ls)) {
+      if (!t.vid) continue;
+      const dentro = ls.filter(l => t.en.includes(l[3].trim()) && l[1] >= t.ini - .01 && l[2] <= t.fim + .01); assert.ok(dentro.length, `${a.id} ${t.en}`);
+      for (const l of dentro) { const [de, ate] = l[5] || [l[1], l[2]]; assert.ok(t.ini <= de + .01 && t.fim >= ate - .01, `${a.id}: ${t.en}`); }
+    }
+  }
+});
 test('registro: conta por dia e por aula, guarda o melhor resultado e passa na validação do progresso', () => {
   const st = E.vazio();
   for (let i = 0; i < 5; i++) S.registrar(st, { dia: '2026-12-06', aula: 3, score: [40, 90, 70, null, 10][i] }, '2026-12-06T13:00:00.000Z');

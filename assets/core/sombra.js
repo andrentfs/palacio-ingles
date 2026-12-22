@@ -7,7 +7,8 @@
   const m = fabrica(raiz);
   if (typeof module === 'object' && module.exports) module.exports = m;
   else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
-})(typeof globalThis !== 'undefined' ? globalThis : this, 'sombra', function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, 'sombra', function (raiz) {
+  const legenda = () => (typeof module === 'object' && module.exports) ? require('./legenda.js') : raiz.Palacio.legenda;
   /* ---------- texto ---------- */
   const UN = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
   const DEZ = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
@@ -67,7 +68,7 @@
   }
 
   /* ---------- trechos ---------- */
-  const POR_AULA = 6, MARGEM = 0.25, AFASTAMENTO = 8;
+  const POR_AULA = 6, MARGEM = 0.25, MARGEM_FIM = 0.4, AFASTAMENTO = 8, POUCAS = 3, SOBRA = 3.5;
   const VAZIAS = new Set('i you he she it we they a an the is am are my your his her to of and in on at do does not that this so'.split(' '));
   const uteis = t => norm(t).split(' ').filter(w => w && !VAZIAS.has(w));
   const aspasFechadas = t => (t.match(/["“”]/g) || []).length % 2 === 0;      // aspas abertas: a legenda cortou a frase no meio
@@ -84,22 +85,27 @@
    */
   function trechos(aula, doDitado, linhas) {
     const vocab = new Set(uteis([...(aula.regra || []).flat(), ...(aula.exemplos || [])].join(' '))), vid = aula.video && aula.video.id;
-    const out = (doDitado || []).filter((t, i, ts) => t.vid === vid && inteira(t.en, t.pt) && ts.findIndex(x => norm(x.en) === norm(t.en)) === i).slice(0, POR_AULA).map(t => ({ en: t.en, pt: t.pt || '', vid, ini: t.ini, fim: t.fim }));
-    const cand = (linhas || []).map((l, i) => ({ l, i })).filter(x => serve(x.l)).map(({ l, i }) => {
-      const ws = new Set(uteis(l[3])); let k = 0; for (const w of ws) if (vocab.has(w)) k++;
-      return { i, n: k / Math.sqrt(3 + ws.size), t: { en: l[3].trim(), pt: l[4] || '', vid, ini: Math.max(0, +(l[1] - MARGEM).toFixed(2)), fim: +(l[2] + MARGEM).toFixed(2) } };
-    }).sort((a, b) => b.n - a.n || a.i - b.i);
+    const out = (doDitado || []).filter((t, i, ts) => t.vid === vid && !t.folga && inteira(t.en, t.pt) && ts.findIndex(x => norm(x.en) === norm(t.en)) === i).slice(0, POR_AULA).map(t => ({ en: t.en, pt: t.pt || '', vid, ini: t.ini, fim: t.fim }));
     const vistos = new Set(out.map(t => norm(t.en)));
-    for (const { t } of cand) {
-      if (out.length >= POR_AULA) break;
-      if (vistos.has(norm(t.en)) || out.some(o => Math.abs(o.ini - t.ini) < AFASTAMENTO)) continue;
-      vistos.add(norm(t.en)); out.push(t);
-    }
+    const completar = (cs, ate) => {
+      const cand = cs.filter(x => serve(x.l)).map(({ l, ini, fim, folga }, i) => {
+        const ws = new Set(uteis(l[3])); let k = 0; for (const w of ws) if (vocab.has(w)) k++;
+        return { i, n: k / Math.sqrt(3 + ws.size), t: { en: l[3].trim(), pt: l[4] || '', vid, ini: Math.max(0, +(ini - MARGEM).toFixed(2)), fim: +(fim + MARGEM_FIM).toFixed(2), ...(folga ? { folga: true } : {}) } };
+      }).sort((a, b) => b.n - a.n || a.i - b.i);
+      for (const { t } of cand) {
+        if (out.length >= ate) break;
+        if (vistos.has(norm(t.en)) || out.some(o => Math.abs(o.ini - t.ini) < AFASTAMENTO)) continue;
+        vistos.add(norm(t.en)); out.push(t);
+      }
+    };
+    completar(legenda().exatos(linhas || []).map(l => ({ l, ini: l[1], fim: l[2] })), POR_AULA);
+    // poucas frases com tempo certo: vale tocar o bloco em que a frase está, com até 3,5 s de sobra de cada lado; cortar, nunca
+    if (out.length < POUCAS) completar((linhas || []).filter(l => l[5] && l[1] - l[5][0] <= SOBRA && l[5][1] - l[2] <= SOBRA).map(l => ({ l, ini: l[5][0], fim: l[5][1], folga: true })), POR_AULA);
     if (out.length) return out.sort((a, b) => a.ini - b.ini);
     return (aula.exemplos || []).map((en, i) => ({ en, pt: (aula.exemplos_pt || [])[i] || '', vid: null, ini: 0, fim: 0 }));
   }
   /** Segundos em que o professor fala, sem a margem do corte. */
-  const duracao = t => Math.max(0.6, t.fim - t.ini - 2 * MARGEM);
+  const duracao = t => Math.max(0.6, t.fim - t.ini - MARGEM - MARGEM_FIM);
 
   /* ---------- registro ---------- */
   const META_DIA = 12, MAX = 1e6;

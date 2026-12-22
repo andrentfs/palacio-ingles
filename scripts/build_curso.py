@@ -204,7 +204,10 @@ def main(argv=None):
             pt = dict(ln.split("\t", 1) for ln in tsv.read_text(encoding="utf-8").splitlines() if "\t" in ln)
             falta = [x[3] for x in leg if x[3] not in pt]
             if falta: print(f"aviso: vídeo {vid_id} (aulas {[a['id'] for a in grupo]}): {len(falta)} frases sem tradução (ex.: {falta[0][:50]})")
-            for x in leg: x.append(pt.get(x[3], ""))
+            for x in leg: x.insert(4, pt.get(x[3], ""))        # antes do [de, até], quando ele existe
+        else:
+            for x in leg:
+                if len(x) > 4: x.insert(4, "")
         arquivos.append((ROOT / "data" / "legendas" / f"{vid_id}.json", json.dumps(leg, ensure_ascii=False, separators=(",", ":"))))
         for a in grupo:
             a["video"]["legenda"] = True

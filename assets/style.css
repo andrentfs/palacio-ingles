@@ -542,7 +542,11 @@ textarea.wide.grow{display:block;resize:none;overflow:hidden;line-height:1.45;fo
   .av-exercicios dl{grid-template-columns:1fr;gap:0}
   .av-exercicios dt{font-size:14px;margin-top:8px}
 }
-.dvplayer{max-width:420px;margin:8px 0;border-radius:12px;overflow:hidden;background:var(--bg2)}
+.dvplayer{position:relative;max-width:420px;height:220px;margin:8px 0;border-radius:12px;overflow:hidden;background:var(--bg2)}
+.dv-video{height:100%}
+.dvplayer.parado .dv-video{visibility:hidden}
+.dv-capa{display:none;position:absolute;inset:0;place-items:center;color:var(--teal)}
+.dvplayer.parado .dv-capa{display:grid}
 .dvplayer iframe{display:block;width:100%;height:220px}
 .btn.small{min-height:40px;padding:6px 12px;font-size:14px}
 .btn.sel{border-color:var(--ink);background:var(--bg2)}

@@ -38,3 +38,14 @@ Depende do YouTube estar acessível no momento do ditado, ao contrário da voz s
 conteúdo já está no repositório (texto das legendas) e nada novo vai a terceiros. Testes: o
 trecho respeita início e fim, o script é determinístico, nenhum trecho vem de legenda não
 revisada, o fallback funciona sem rede.
+
+## Revisão de 22/12/2026: a fala saía cortada
+
+O André avisou que um trecho parava antes de "apricots". Muitas legendas dão um tempo só para um bloco com várias frases, e o site
+dividia esse tempo pelo tamanho das palavras. Dos 753 trechos, 461 tinham começo ou fim por palpite.
+
+- `data/legendas` passou a marcar essas linhas com `[de, até]`, os limites que a legenda garante.
+- O ditado e a Sombra ([ADR 0038](0038-sombra.md)) usam primeiro frases ou blocos inteiros com tempo certo. Só quando faltam, usam
+  frases com até 3,5 s de fala a mais de cada lado. O trecho toca inteiro, e o ditado diz quantas palavras escrever e a partir de qual.
+- Repetir a linha na aula, as palavras guardadas e a voz do professor na revisão tocam o bloco inteiro.
+- São 682 trechos em 160 aulas, 281 deles com fala a mais. O player para no segundo certo e sai da tela quando está parado.

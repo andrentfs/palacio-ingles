@@ -1,5 +1,5 @@
 /* Palácio do Inglês — legenda: navegar pelas linhas da legenda de uma aula (ADR 0034).
-   Cada linha é [aparece, começa, termina, inglês, português] (data/legendas/<vídeo>.json). Funções puras. */
+   Cada linha é [aparece, começa, termina, inglês, português, [de, até]?] (data/legendas/<vídeo>.json). Funções puras. */
 (function (raiz, nome, fabrica) {
   const m = fabrica(raiz);
   if (typeof module === 'object' && module.exports) module.exports = m;
@@ -20,10 +20,26 @@
     if (k < 0) return null;
     return t < linhas[k][2] + FOLGA || (limite != null && t - linhas[k][1] < 20) ? { i: k, linha: linhas[k] } : null;
   }
-  /** Trecho para repetir a linha `i`: começa um pouco antes, termina logo depois. */
+  /* Alguns vídeos têm um tempo só para um bloco com várias frases: ali o começo e o fim de cada uma são palpite, e a linha
+     traz [de, até] no fim (scripts/build_legendas.py). Quem toca áudio usa estes limites, senão corta a fala no meio. */
+  const TOL = 0.06;
+  const deCerto = l => l[5] ? Math.min(l[1], l[5][0]) : l[1], ateCerto = l => l[5] ? Math.max(l[2], l[5][1]) : l[2];
+  /** Linhas, ou grupos de até 3 seguidas, com começo e fim certos: [aparece, começa, termina, inglês, português]. */
+  function exatos(linhas) {
+    const out = [];
+    linhas.forEach((a, i) => {
+      if (deCerto(a) < a[1] - TOL) return;
+      for (let j = i; j < Math.min(i + 3, linhas.length); j++) {
+        if (ateCerto(linhas[j]) > linhas[j][2] + TOL) continue;
+        const g = linhas.slice(i, j + 1); out.push([a[0], a[1], linhas[j][2], g.map(l => l[3]).join(' '), g.map(l => l[4]).filter(Boolean).join(' ')]); return;
+      }
+    });
+    return out;
+  }
+  /** Trecho para repetir a linha `i`: começa um pouco antes, termina logo depois. Com tempo de palpite, toca o bloco inteiro. */
   function trecho(linhas, i) {
     const l = linhas[i];
-    return l ? { ini: Math.max(0, l[1] - 0.15), fim: l[2] + 0.2 } : null;
+    return l ? { ini: Math.max(0, deCerto(l) - 0.15), fim: ateCerto(l) + 0.3 } : null;
   }
   /** Linha vizinha: a partir da linha tocada (ou da última que passou), sem sair da lista. */
   function vizinha(linhas, t, passo) {
@@ -61,8 +77,8 @@
     }
     if (!melhor || melhor.y - melhor.x > 2) return null;
     const x = linhas[melhor.x], y = linhas[melhor.y];
-    if (y[2] - x[1] > 15) return null;
-    return { ini: Math.max(0, +(x[1] - 0.35).toFixed(2)), fim: +(y[2] + 0.45).toFixed(2), en: linhas.slice(melhor.x, melhor.y + 1).map(l => l[3]).join(' '), cobre: melhor.n / f.length };
+    const ini = deCerto(x), fim = ateCerto(y); if (fim - ini > 18) return null;
+    return { ini: Math.max(0, +(ini - 0.3).toFixed(2)), fim: +(fim + 0.4).toFixed(2), en: linhas.slice(melhor.x, melhor.y + 1).map(l => l[3]).join(' '), cobre: melhor.n / f.length };
   }
 
   /** As frases certas de uma questão, com a resposta no lugar: [[frase, resposta], ...]. Pergunta sem frase em inglês devolve []. */
@@ -76,5 +92,5 @@
   /** O trecho em que o professor diz a frase da questão (a mais completa), ou null. */
   const doExercicio = (linhas, e) => frases(e).map(f => fala(linhas, ...f)).filter(Boolean).sort((a, b) => b.cobre - a.cobre)[0] || null;
 
-  return { indice, visivel, trecho, vizinha, fala, frases, doExercicio };
+  return { indice, visivel, trecho, vizinha, exatos, fala, frases, doExercicio };
 });

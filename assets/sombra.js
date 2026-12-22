@@ -147,9 +147,9 @@
   }
   function resultadoHTML() {
     const r = SB.res, t = SB.ts[SB.i], prof = F.duracao(t), boa = r.semNota || r.score >= 80;
-    const lento = !SB.voz && r.seg > prof * 1.4 && r.score >= 80;
+    const lento = !SB.voz && !t.folga && r.seg > prof * 1.4 && r.score >= 80;
     return `<div class="sb-res ${boa ? 'ok' : 'no'}" id="sb-res"><p><b>${r.semNota ? 'Gravado.' : r.score >= 95 ? 'Perfeito.' : boa ? 'Boa.' : 'Mais uma vez.'}</b> ${r.semNota ? 'Ouça você, depois o professor. Ficou parecido?' : `Entendi ${r.score}% das palavras.`}${lento ? ' Agora ligue as palavras, sem parar entre elas.' : ''}</p>${!r.semNota && r.palavras.some(x => x.r < 2) ? '<p class="small">Toque na palavra sublinhada para ouvir como se fala.</p>' : ''}
-      ${!SB.voz && r.seg ? ritmoHTML(prof, r.seg) : ''}${SB.minha ? `<button class="btn small ghost" data-act="sb-minha">${ICON.play} Ouvir a minha voz</button>` : ''}</div>`;
+      ${!SB.voz && r.seg && !t.folga ? ritmoHTML(prof, r.seg) : ''}${SB.minha ? `<button class="btn small ghost" data-act="sb-minha">${ICON.play} Ouvir a minha voz</button>` : ''}</div>`;
   }
   function painelHTML() {
     if (SB.i >= SB.ts.length) {
@@ -189,7 +189,8 @@
     const f = document.activeElement, act = f && f.closest && f.closest('.sb') && f.dataset.act, digitado = ($('#sb-texto') || {}).value;
     $('.sb-palco').classList.toggle('tocando', SB.tocando);
     $('#sb-capa').innerHTML = SB.tocando ? '' : capaHTML(); box.innerHTML = painelHTML(); $('#sb-meta').outerHTML = metaHTML();
-    $('#sb-aviso').textContent = !SB.voz ? '' : SB.ts[0].vid ? 'O vídeo não abriu aqui: a frase é lida pela voz do navegador.' : 'A legenda desta aula não separa as frases, então quem lê é a voz do navegador.';
+    const atual = SB.ts[SB.i];
+    $('#sb-aviso').textContent = !SB.voz ? (atual && atual.folga ? 'Neste trecho o professor fala um pouco mais do que a frase escrita.' : '') : SB.ts[0].vid ? 'O vídeo não abriu aqui: a frase é lida pela voz do navegador.' : 'A legenda desta aula não separa as frases, então quem lê é a voz do navegador.';
     if (digitado && !SB.res && $('#sb-texto')) $('#sb-texto').value = digitado;
     if (act) { const e = document.querySelector(`.sb [data-act="${act}"]${f.dataset.k ? `[data-k="${f.dataset.k}"]` : ''}`); if (e && !e.disabled) e.focus({ preventScroll: true }); }
   }

@@ -2141,11 +2141,29 @@ function ytPronto() {
     setTimeout(() => falha(new Error('tempo esgotado')), 10000);
   });
 }
-function dvEncerrar() { DV.hash = null; if (DV.player) { try { DV.player.destroy(); } catch (e) { /* já fora da página */ } DV.player = null; } }
+function dvEncerrar() { DV.hash = null; dvParar(); if (DV.player) { try { DV.player.destroy(); } catch (e) { /* já fora da página */ } DV.player = null; } }
+const dvParar = () => { if (DV.parar) { DV.parar(); DV.parar = null; } };
 const dvModelo = () => ({ i: DV.i, n: DV.trechos.length, fase: DV.fase, modo: DV.modo, pronto: DV.pronto, ouvidas: DV.ouvidas, maxOuvidas: P.ditados.MAX_OUVIDAS, velocidade: DV.velocidade,
-  tocando: DV.tocando, resposta: DV.resposta, resultado: DV.resultado, erroPlayer: DV.erroPlayer });
-function dvAtualizar() { const c = $('#dv-controles'); if (c) c.innerHTML = P.memorizacaoTela.ditadoControlesHTML(dvModelo()); }
+  tocando: DV.tocando, parte: DV.trechos[DV.i] && DV.trechos[DV.i].folga ? P.ditados.parte(DV.trechos[DV.i].en) : null, resposta: DV.resposta, resultado: DV.resultado, erroPlayer: DV.erroPlayer });
+function dvAtualizar() {
+  const c = $('#dv-controles'); if (c) c.innerHTML = P.memorizacaoTela.ditadoControlesHTML(dvModelo());
+  const v = $('#dv-player'); if (v) v.classList.toggle('parado', !DV.tocando);      // parado, o player sai da tela (ADR 0037)
+}
+/* Toca um trecho do começo certo ao fim certo e avisa quando para (fim, pausa ou vídeo acabado). Devolve uma função que desiste. */
+function tocarTrecho(p, { ini, fim, taxa = 1 }, aoParar) {
+  let viu = false, parado = 0; const t0 = Date.now(), limite = (fim - ini) * 1000 / taxa + 25000;
+  try { p.setPlaybackRate(taxa); p.seekTo(ini, true); p.playVideo(); } catch (e) { /* o vigia espera o player responder */ }
+  const vig = setInterval(() => {
+    let x = 0, st = -1; try { x = p.getCurrentTime(); st = p.getPlayerState(); } catch (e) { /* saiu */ }
+    if (st === 1 && x >= ini - 1.5 && x < fim) viu = true;             // antes disso o player ainda informa a posição anterior
+    parado = viu && st === 2 ? parado + 1 : 0;
+    if (!(viu && (x >= fim || st === 0 || parado > 4)) && Date.now() - t0 < limite) return;
+    clearInterval(vig); try { p.pauseVideo(); } catch (e) { /* saiu */ } aoParar();
+  }, 60);
+  return () => clearInterval(vig);
+}
 function dvNovoTrecho() {
+  dvParar();
   if (DV.player) { try { DV.player.destroy(); } catch (e) { /* ignorar */ } DV.player = null; }
   Object.assign(DV, { fase: 'ouvir', pronto: false, tocando: false, ouvidas: 0, resposta: '', resultado: null, erroPlayer: '', modo: 'video', ocupado: false });
 }
@@ -2186,11 +2204,6 @@ async function dvMontarPlayer() {
     playerVars: { controls: 0, rel: 0, modestbranding: 1, playsinline: 1, disablekb: 1, fs: 0, cc_load_policy: 0, iv_load_policy: 3, origin: location.origin },
     events: {
       onReady: () => { DV.pronto = true; dvAtualizar(); },
-      onStateChange: e => {
-        if (e.data === 1) { DV.tocando = true; try { e.target.setPlaybackRate(DV.velocidade); } catch (x) { /* taxa indisponível */ } }
-        else if (e.data === 0 || e.data === 2) DV.tocando = false;
-        dvAtualizar();
-      },
       onError: () => cair('O vídeo não pôde ser tocado aqui. O ditado usa a voz sintética.'),
     },
   });
@@ -2210,6 +2223,7 @@ function dvRegistrar(ok, given) {
   if (ok) DV.acertos++;
   DV.resultado = { ok, en: t.en, pt: t.pt, aula: t.aula, diffHTML: !ok && given ? compareWords(t.en, given).html : '' };
   DV.fase = 'resultado';
+  dvParar();
   if (DV.player) { try { DV.player.stopVideo(); DV.player.destroy(); } catch (e) { /* ignorar */ } DV.player = null; }
   DV.tocando = false;
   save(); renderDitado();
@@ -2225,7 +2239,7 @@ function ditadoAcao(act, b) {
     if (DV.modo === 'voz') { dvFalarVoz(t.en, DV.velocidade === 0.75 ? 0.6 : 0.9); dvAtualizar(); }
     else if (DV.player) {
       DV.tocando = true;
-      try { DV.player.loadVideoById({ videoId: t.vid, startSeconds: t.ini, endSeconds: t.fim }); DV.player.setPlaybackRate(DV.velocidade); } catch (e) { DV.tocando = false; }
+      dvParar(); DV.parar = tocarTrecho(DV.player, { ini: t.ini, fim: t.fim, taxa: DV.velocidade }, () => { DV.parar = null; DV.tocando = false; dvAtualizar(); });
       dvAtualizar();
     }
     const r = $('#dv-resp'); if (r) r.focus({ preventScroll: true });
@@ -2292,7 +2306,7 @@ async function consultaAcao(act) {
    Player pequeno, só no trecho. Um por vez: abrir outro fecha o anterior. Terminou ou pausou, ele sai e um painel com “Repetir” fica no lugar (ADR 0037). */
 let CLIPE = null;
 function clipeFechar() {
-  const c = CLIPE; if (!c) return; CLIPE = null; clearInterval(c.vig);
+  const c = CLIPE; if (!c) return; CLIPE = null; if (c.parar) c.parar();
   try { if (c.player) c.player.destroy(); } catch (e) { /* já saiu da página */ }
   if (c.caixa.isConnected) c.caixa.innerHTML = c.antes;
 }
@@ -2300,7 +2314,7 @@ async function clipeAbrir(b) {
   const { vid, ajuda, en } = b.dataset, caixa = b.closest('[data-clipe]');
   if (ajuda && PV.fase === 'pergunta') PV.ajuda = true;
   clipeFechar();
-  const eu = CLIPE = { caixa, antes: caixa.innerHTML, player: null, vig: 0, ini: +b.dataset.ini, fim: +b.dataset.fim };
+  const eu = CLIPE = { caixa, antes: caixa.innerHTML, player: null, parar: null, ini: +b.dataset.ini, fim: +b.dataset.fim };
   caixa.innerHTML = P.treinosTela.clipeTelaHTML(en);
   const falhou = () => { if (CLIPE !== eu) return; clipeFechar(); toast('O vídeo não abriu agora. Confira a conexão.'); };
   try { await ytPronto(); } catch (e) { return falhou(); }
@@ -2312,17 +2326,9 @@ async function clipeAbrir(b) {
 /* Toca do começo do trecho. No fim (ou se o aluno pausar), o painel com "Repetir" ocupa o lugar do player. */
 function clipeTocar(taxa) {
   const eu = CLIPE; if (!eu || !eu.player) return;
-  const p = eu.player, quadro = eu.caixa.querySelector('.clipe-video'); let viu = false, parado = 0;
-  clearInterval(eu.vig); quadro.classList.remove('parado');
-  try { p.setPlaybackRate(taxa); p.seekTo(eu.ini, true); p.playVideo(); } catch (e) { /* o vigia espera o player responder */ }
-  eu.vig = setInterval(() => {
-    let x = 0, st = -1; try { x = p.getCurrentTime(); st = p.getPlayerState(); } catch (e) { /* saiu */ }
-    if (st === 1 && x >= eu.ini - 1.5 && x < eu.fim) viu = true;      // antes disso o player ainda informa a posição anterior
-    parado = viu && st === 2 ? parado + 1 : 0;
-    if (!viu || (x < eu.fim && st !== 0 && parado < 5)) return;
-    clearInterval(eu.vig); try { p.pauseVideo(); } catch (e) { /* saiu */ }
-    quadro.classList.add('parado'); quadro.querySelector('[data-act=clipe-repetir]').focus({ preventScroll: true });
-  }, 60);
+  const quadro = eu.caixa.querySelector('.clipe-video'); if (eu.parar) eu.parar();
+  quadro.classList.remove('parado');
+  eu.parar = tocarTrecho(eu.player, { ini: eu.ini, fim: eu.fim, taxa }, () => { quadro.classList.add('parado'); quadro.querySelector('[data-act=clipe-repetir]').focus({ preventScroll: true }); });
 }
 /* Depois da resposta: a frase certa em voz alta. Só diz "voz do professor" se ele diz mesmo esta frase na aula; senão, lê o navegador. */
 async function clipeOferecer(aula, e, dentro) {

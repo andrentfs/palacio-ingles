@@ -16,7 +16,7 @@ revisando, que é o que mais fixa, perdia a sequência.
 - **Sequência:** conta qualquer dia com aula concluída, revisão, tentativa, passeio, palavra revisada ou 5 minutos de vídeo.
 - Depois da resposta, na revisão e no treino, o aluno ouve a frase certa. "Voz do professor" só aparece quando ele diz aquela
   frase na aula, comparada palavra por palavra na legenda. Com pelo menos 75% dela, o botão diz "frase parecida". Nos outros casos,
-  que são a grande maioria (só 63 de 1.514 questões têm trecho), quem lê é a voz do navegador. Antes valia qualquer linha com
+  que são a grande maioria (só 62 de 1.514 questões têm trecho), quem lê é a voz do navegador. Antes valia qualquer linha com
   palavras em comum, e o trecho saía errado. No fim do trecho o player sai da tela e um
   painel com "Repetir" e "Devagar" fica no lugar ([ADR 0037](0037-player-dentro-das-regras.md)).
 
