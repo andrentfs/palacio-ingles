@@ -262,3 +262,38 @@ def test_progresso_exportado_com_as_novidades_volta_inteiro(pagina):
     p.fill('#importbox', json.dumps(ruim)); p.click('[data-act=import]')
     p.wait_for_function("/problemas/.test(document.querySelector('#toast').textContent)")
     assert pg.estado() == salvo
+
+
+def test_video_parado_sai_da_tela_em_vez_de_ser_coberto(pagina):
+    pg = pagina(init=PLAYER)
+    p = pg.abrir('aula-3')
+    p.wait_for_function('window.yt')
+    p.wait_for_timeout(1200)
+    assert p.locator('.video').is_visible(), 'antes do primeiro play, o player do YouTube está à vista'
+    p.evaluate('yt.t = 20; yt.st = 1'); p.wait_for_timeout(500)
+    p.evaluate('yt.st = 2')
+    p.wait_for_selector('#troca:not([hidden])')
+    assert not p.locator('.video').is_visible() and p.locator('#vcap .pal').count()
+    p.click('[data-act=tr0-quadro]')                     # ler o que está no quadro do professor
+    p.wait_for_timeout(1200)
+    assert p.locator('.video').is_visible() and not p.locator('#troca').is_visible()
+    p.evaluate('yt.st = 1'); p.wait_for_timeout(400); p.evaluate('yt.st = 2')
+    p.click('[data-act=tr0-volta]')
+    assert p.evaluate('yt.st') == 1 and p.evaluate('yt.t') == 15 and p.locator('.video').is_visible()
+    # arrastar a barra: pausado, mas com o tempo andando, não troca
+    for t in range(16, 24):
+        p.evaluate(f'yt.st = 2; yt.t = {t}'); p.wait_for_timeout(180)
+        assert p.locator('.video').is_visible()
+    # pergunta: entra no lugar do vídeo
+    pausa = CURSO[3]['paradas'][0]
+    p.evaluate(f"yt.st = 1; yt.t = {pausa['t'] + .2}")
+    p.wait_for_selector('#parada:not([hidden]) .opts')
+    p.wait_for_function("getComputedStyle(document.querySelector('.video')).display === 'none'")
+    p.click('[data-act=pz-skip]')
+    p.wait_for_function("getComputedStyle(document.querySelector('.video')).display !== 'none'")
+    # fim: para um instante antes
+    p.evaluate('yt.st = 1; yt.t = 599.3')
+    p.wait_for_selector('#troca:has-text("Fim do vídeo")')
+    assert p.evaluate('yt.st') == 2 and not p.locator('.video').is_visible()
+    p.click('#troca [data-act=viu]')
+    p.wait_for_selector('.ex')

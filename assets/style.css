@@ -292,7 +292,7 @@ input.wide,textarea.wide{width:100%;min-height:48px;padding:10px 12px;border-rad
 /* ---------- controles próprios do vídeo ---------- */
 .vwrap:fullscreen{background:var(--bg);padding:16px;display:flex;flex-direction:column;justify-content:safe center;overflow:auto}
 .vwrap:fullscreen .video{margin:0 auto}
-.vwrap:fullscreen :is(.video,.vctl,.parada,.vtaxa,.vleg){width:min(100%,max(320px,calc((100dvh - var(--controles,330px)) * 16 / 9)));margin-inline:auto;flex-shrink:0}
+.vwrap:fullscreen :is(.video,.troca,.vctl,.parada,.vtaxa,.vleg){width:min(100%,max(320px,calc((100dvh - var(--controles,330px)) * 16 / 9)));margin-inline:auto;flex-shrink:0}
 .vctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px}
 .vlinha{display:flex;align-items:center;gap:6px;margin-right:auto}
 .vlinha .btn{white-space:nowrap}
@@ -792,3 +792,16 @@ h2.sec{margin-top:34px}
   .vlinha .btn{flex:1}
   .mapa-qs{grid-template-columns:repeat(14,minmax(0,1fr))}
 }
+
+/* vídeo parado: o painel ocupa o lugar do player, que sai da página (ADR 0037) */
+.vwrap{display:flex;flex-direction:column}
+.vwrap.parado .video{display:none}
+.troca{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:16/9;padding:14px;border-radius:var(--r);background:var(--bg2);border:1px solid var(--line);text-align:center;overflow:auto}
+.troca[hidden]{display:none}
+.troca p{margin:0}
+.troca .row{justify-content:center}
+.troca-simb{font-size:clamp(34px,6vw,64px);line-height:1.3;letter-spacing:.12em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.vwrap.parado .parada{order:-1;margin-top:0}
+@media (min-width:601px){.vwrap.parado .parada{min-height:min(300px,40vh);display:flex;flex-direction:column;justify-content:center}.vwrap.parado .parada[hidden]{display:none}}
+@media (max-width:600px){.troca{aspect-ratio:auto;min-height:calc(56.25vw - 18px)}.troca-simb{font-size:30px}.troca .muted{display:none}.troca .row{gap:6px;margin-top:6px}.troca .btn{padding:8px 12px;font-size:14px}}
+@media (prefers-reduced-motion:no-preference){.troca:not([hidden]),.vwrap.parado .parada{animation:tinta 260ms ease}}

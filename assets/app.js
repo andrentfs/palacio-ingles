@@ -1296,6 +1296,7 @@ function stepWatch(l, s) {
        <a class="btn honey" href="${url}" target="_blank" rel="noopener">Assistir no YouTube ↗</a></div>`
     : `<div class="vwrap" id="vwrap">
         <div class="video"><div id="yt"></div></div>
+        <div class="troca" id="troca" hidden></div>
         ${l.video.legenda ? `<div class="vleg" id="vleg">
           <div class="vcap" id="vcap" lang="en" aria-live="off"><span class="vcap-vazia">A legenda aparece aqui. Toque em uma palavra para ver a tradução.</span></div>
           ${l.video.traducao ? `<div class="vpt" id="vpt" lang="pt-BR" ${ptOn() ? '' : 'hidden'}><span class="vpt-tag">${FLAG_BR} Tradução</span><span id="vpt-t"></span></div>` : ''}
@@ -1344,9 +1345,9 @@ function pzCard() {
   let html = '';
   if (pz.fase === 'aposta') {
     html = `<div class="kicker">Pausa ${n} · ${mmss(p.t)}</div><h3>${esc(p.frase)}</h3>
-      <p class="muted small">Aposte antes de ouvir. Errar aqui não conta ponto: o que importa é procurar a resposta na memória. Se preferir, é só dar play.</p>
+      <p class="muted small">Aposte antes de ouvir. Errar aqui não conta ponto: o que importa é procurar a resposta na memória.</p>
       <div class="opts">${p.opcoes.map(o => `<button data-act="pz-opt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>
-      <div class="row"><button class="btn ghost small" data-act="pz-skip">Pular e continuar</button></div>`;
+      <div class="row"><button class="btn ghost small" data-act="pz-skip">${ICON.play} Continuar sem responder</button></div>`;
   } else if (pz.fase === 'espera') {
     html = `<div class="kicker">Pausa ${n} · ${mmss(p.t)}</div><h3>${esc(p.frase)}</h3>
       <p>Sua aposta: <b>${esc(pz.escolha)}</b>. Continue o vídeo: a resposta vem nos próximos segundos.</p>
@@ -1368,7 +1369,46 @@ function burst() {
 function pzReveal(l) { const s = S(l.id), id = l.paradas[pz.i].id; s.reveladasId ||= []; if (!s.reveladasId.includes(id)) s.reveladasId.push(id); save(); pz.fase = 'resultado'; pzCard(); pzChips(l); }
 function pzClose() { pz = null; const box = $('#parada'); if (box) { box.hidden = true; box.innerHTML = ''; } }
 function pzChips(l) { const w = $('.pzlist'); if (w) w.outerHTML = paradasHTML(l, S(l.id)); }
+/* Vídeo parado: o player SAI da tela e o nosso painel entra no lugar dele, do mesmo tamanho (ADR 0037). Nada é posto por
+   cima: tocando, o player está inteiro; parado, não está na página. `livre` deixa o player à vista mesmo parado. */
+const PAR = { tocou: false, livre: false, modo: null, t: -1, desde: 0 };
+function parar(modo) {
+  if (PAR.modo === modo) return;
+  PAR.modo = modo;
+  const w = $('#vwrap'), c = $('#troca'), l = currentLesson(); if (!w || !c || !l) return;
+  w.classList.toggle('parado', !!modo); c.hidden = !modo || modo === 'pergunta';
+  if (c.hidden) { c.innerHTML = ''; return; }
+  const fim = modo === 'fim', simb = simbolosDe(l).map(esc).join(' ');
+  c.innerHTML = `<p class="troca-simb" aria-hidden="true">${simb}</p><h3>${fim ? 'Fim do vídeo' : 'Pausado'}</h3>
+    <p class="muted">${fim ? 'O que estes símbolos guardam? Lembre a regra antes de praticar.' : `${esc(l.movel)}: lembre a cena enquanto pensa.`}</p>
+    <div class="row">${fim ? '<button class="btn honey" data-act="viu">Ir para os exercícios →</button><button class="btn ghost" data-act="tr0-rever">Ver de novo</button>'
+      : `<button class="btn honey" data-act="tr0-ir">${ICON.play} Continuar</button><button class="btn ghost" data-act="tr0-volta">Voltar 5 s</button><button class="btn ghost" data-act="tr0-quadro">Ver a imagem parada</button>`}</div>`;
+}
+function vigiarParada(t) {
+  const st = player.getPlayerState(), agora = performance.now();
+  if (st === 1) {
+    PAR.tocou = true; PAR.livre = false; PAR.desde = 0;
+    const d = player.getDuration ? player.getDuration() : 0;
+    // para um instante antes do fim: as sugestões do YouTube só aparecem quando o vídeo termina
+    if (d > 10 && d - t < 1 && !LOOP) { player.pauseVideo(); return parar('fim'); }
+    return parar(null);
+  }
+  if (!PAR.tocou || PAR.livre || PAR.modo === 'fim' || (st !== 2 && st !== 0)) return;
+  if (st === 0) return parar('fim');
+  if (pz && pz.fase !== 'resultado') return parar('pergunta');
+  // arrastar a barra do YouTube também passa por "pausado": só troca quando o tempo fica quieto
+  if (!PAR.desde || Math.abs(t - PAR.t) > .3) { PAR.desde = agora; PAR.t = t; return; }
+  if (agora - PAR.desde > 700) parar('pausa');
+}
+function trocaAcao(act) {
+  if (!player) return;
+  if (act === 'tr0-quadro') { parar(null); PAR.livre = true; return; }
+  if (act === 'tr0-volta') player.seekTo(Math.max(0, player.getCurrentTime() - 5), true);
+  if (act === 'tr0-rever') player.seekTo(0, true);
+  tocar();
+}
 function vui(t, playing) {
+  vigiarParada(t);
   if (LOOP && !pz && playing && (t >= LOOP.fim || t < LOOP.ini - 1)) player.seekTo(LOOP.ini, true);
   const cl = currentLesson(); if (cl) vcaption(cl, t);
 }
@@ -1394,7 +1434,7 @@ function pzWatch(l) {
     const i = P.findIndex((p, k) => !fired.has(k) && t >= p.t && t < p.t + 1.5);
     if (i < 0) return;
     fired.add(i); player.pauseVideo();
-    pz = { i, fase: 'aposta', escolha: '' }; pzCard();
+    pz = { i, fase: 'aposta', escolha: '' }; pzCard(); PAR.tocou = true; PAR.livre = false; parar('pergunta');
     const box = $('#parada'); if (box && box.getBoundingClientRect().bottom > innerHeight) box.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
   }
 }
@@ -1958,7 +1998,7 @@ function vcaption(l, t) {
 }
 /* Texto em inglês com cada palavra tocável. */
 const palavrasHTML = txt => P.vocabulario.dividir(txt).map(x => x.palavra ? `<button class="pal" data-act="palavra" data-p="${esc(x.t)}">${esc(x.t)}</button>` : esc(x.t)).join('');
-function tocar() { if (player && player.playVideo) player.playVideo(); }
+function tocar() { parar(null); PAR.livre = true; if (player && player.playVideo) player.playVideo(); }
 /* Repetir a frase: o trecho entre o começo e o fim da linha toca em círculo até desligar. */
 function lacoPintar() { const b = $('#lin-rep'); if (b) { b.classList.toggle('sel', !!LOOP); b.setAttribute('aria-pressed', !!LOOP); b.innerHTML = `${ICON.rep} ${LOOP ? 'Parar de repetir' : 'Repetir a frase'}`; } }
 function irLinha(l, i, laco) {
@@ -1975,7 +2015,7 @@ function linhaAcao(act, l) {
 }
 function mountPlayer(l) {
   clearInterval(tick); clearInterval(pzTick); pz = null; player = null; capTxt = null; ptTxt = null;
-  LOOP = null; linhaAtual = -1; espiando = null;
+  LOOP = null; linhaAtual = -1; espiando = null; Object.assign(PAR, { tocou: false, livre: false, modo: null, desde: 0 });
   loadCaps(l);
   if (!$('#yt')) return;
   if (!window.YT || !window.YT.Player) {
@@ -2497,6 +2537,7 @@ document.addEventListener('click', async ev => {
   if (act.startsWith('rv-')) { revAcao(act, b); return; }
   if (act.startsWith('ps-')) { passeioAcao(act, b); return; }
   if (act.startsWith('dv-')) { ditadoAcao(act, b); return; }
+  if (act.startsWith('tr0-')) { trocaAcao(act); return; }
   if (act.startsWith('tr-')) { treinoAcao(act, b); return; }
   if (act.startsWith('pv-')) { palavrasAcao(act, b); return; }
   if (act.startsWith('nv-')) { nivelamentoAcao(act, b); return; }
