@@ -555,3 +555,26 @@ textarea.wide.grow{display:block;resize:none;overflow:hidden;line-height:1.45;fo
 :is(#passeio,#ditado) > .meter + h2{margin-top:14px}
 #passeio .verdict{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:600px){#passeio .verdict{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- esconder a coluna da direita: vídeo, legenda, tradução e textos crescem ----------
+   Só existe com duas colunas (acima de 980 px); abaixo disso o vídeo já ocupa a largura toda. */
+.painel-btn{display:none;align-items:center;gap:7px;flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap;
+  transition:transform 160ms var(--ease-out),border-color 150ms ease}
+.painel-btn:active{transform:scale(.97)}
+.mostrar-linha{display:none}
+.scene-topo{display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media (hover:hover) and (pointer:fine){.painel-btn:hover{border-color:var(--ink)}}
+@media (min-width:981px){
+  .scene-topo{margin-bottom:6px}
+  .scene .painel-btn,.lgrid.foco .painel-btn{display:inline-flex}
+  .lgrid.foco{grid-template-columns:minmax(0,1fr)}
+  .lgrid.foco > aside{display:none}
+  .lgrid.foco:not(:has(.vctl)) > .mostrar-linha{display:flex;justify-content:flex-end}
+  /* o vídeo cresce até a largura toda, desde que a tradução embaixo dele continue na tela */
+  .lgrid.foco .vwrap:not(:fullscreen){--tamanho-legenda:clamp(20px,2.35vw,30px);--abaixo:96px;width:min(100%,max(700px,calc((100dvh - var(--abaixo)) * 16 / 9)));margin-inline:auto}
+  .lgrid.foco .vwrap:not(:fullscreen):has(.vpt:not([hidden])){--abaixo:190px}
+  .vwrap:fullscreen .painel-btn{display:none!important}
+  .lgrid.foco .vpt-tag{font-size:14px}
+  .lgrid.foco .extext{font-size:20px}
+  .lgrid.foco #stepbox:not(:has(.vwrap)){zoom:1.15}
+}

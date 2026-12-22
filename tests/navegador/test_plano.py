@@ -217,3 +217,49 @@ def test_topo_em_uma_linha_e_titulo_sem_empurrar_os_botoes(pagina):
         assert m['topo'] < 70 and m['livre'] >= 0, (largura, m)
         # a fonte do site não carrega nos testes; a reserva pode ser mais larga: até 2 linhas, nunca além da largura
         assert m['linhas'] < 2.5 and m['sobra'] <= 0 and m['botoes'] <= 0 and m['larg'] <= 0, (largura, m)
+
+
+def test_esconder_o_painel_aumenta_o_video_sem_reiniciar(pagina):
+    """Esconder a coluna da direita: vídeo e textos crescem, o player é o mesmo, a dúvida digitada fica e a escolha vale nas outras aulas."""
+    pg = pagina(init=PLAYER)
+    p = pg.abrir('aula-3')
+    p.set_viewport_size({'width': 1440, 'height': 900})
+    p.wait_for_function('window.videoTeste')
+    p.evaluate('window.mesmoPlayer = videoTeste')
+    if not p.locator('#vpt').is_visible():
+        p.click('[data-act=pt]')
+    medir = """() => { const r = s => document.querySelector(s).getBoundingClientRect(), f = s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize);
+      return {video: r('.video').width, traducao: f('#vpt-t'), exemplo: f('.extext'), cabe: r('#vpt').bottom - r('.video').top, sobra: document.documentElement.scrollWidth - innerWidth}; }"""
+    antes = p.evaluate(medir)
+    p.fill('#ask', 'minha dúvida')
+    p.click('.scene [data-act=painel]')
+    assert p.locator('#painel').is_hidden() and p.locator('#ask').is_hidden()
+    depois = p.evaluate(medir)
+    assert depois['video'] > antes['video'] * 1.5 and depois['traducao'] > antes['traducao'] * 1.4 and depois['exemplo'] > antes['exemplo']
+    assert depois['cabe'] <= 900 - 76 and depois['sobra'] <= 0, depois
+    assert p.evaluate('videoTeste === mesmoPlayer')
+    assert p.evaluate("document.activeElement.closest('.vctl') && document.activeElement.dataset.act") == 'painel'
+    # vale nas outras aulas e depois de recarregar
+    pg.abrir('aula-4')
+    p.reload()
+    p.wait_for_selector('.vctl [data-act=painel]')
+    assert p.locator('#painel').is_hidden()
+    pg.abrir('aula-3')
+    p.click('.vctl [data-act=painel]')
+    assert p.locator('#painel').is_visible() and p.locator('.vctl [data-act=painel]').is_hidden()
+
+
+def test_painel_escondido_nas_outras_etapas_e_no_celular(pagina):
+    estado = {'aulas': {'3': {'viu': True, 'status': 'pendente', 'voz': {}}}, 'videos': {}, 'erros': {}}
+    pg = pagina(estado=estado)
+    p = pg.abrir('aula-3')
+    p.set_viewport_size({'width': 1280, 'height': 800})
+    p.wait_for_selector('#ans, .opts, .build')            # etapa Praticar
+    p.click('.scene [data-act=painel]')
+    assert p.locator('#painel').is_hidden() and p.locator('.mostrar-linha [data-act=painel]').is_visible()
+    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    p.set_viewport_size({'width': 390, 'height': 800})    # uma coluna só: nada para esconder
+    assert p.locator('#painel').is_visible() and not p.locator('[data-act=painel]:visible').count()
+    p.set_viewport_size({'width': 1280, 'height': 800})
+    p.click('.mostrar-linha [data-act=painel]')
+    assert p.locator('#painel').is_visible() and p.locator('.mostrar-linha').is_hidden()
