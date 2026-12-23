@@ -24,6 +24,7 @@ O cômodo começa sem cor. Cada aula concluída **pinta o seu móvel** e deixa n
 - **Minha cena:** na aula, troque a cena e os símbolos pelos seus. Eles aparecem no móvel e no Passeio.
 - **Passeio** (`#passeio`): a câmera anda pelo cômodo e você lembra o que guardou em cada móvel. Dá para ver só os símbolos antes da resposta.
 - **Palavras** (`#palavras`): toque em uma palavra da legenda ou dos exemplos para traduzir. Guarde, e ela volta na data certa dentro da frase em que o professor a disse ([ADR 0034](docs/adr/0034-palavras-e-legenda-interativa.md)).
+- **Perguntas no vídeo:** o vídeo pausa 2 ou 3 vezes para você apostar no que o professor vai dizer, em todas as 254 aulas com legenda. Dá para desligar ([ADR 0042](docs/adr/0042-perguntas-durante-o-video.md)).
 - **Repetir a frase:** repita uma linha do vídeo, com a legenda à vista ou escondida.
 - **Treino dos erros** (`#treino`): só o que você errou, até acertar ([ADR 0033](docs/adr/0033-treino-dos-erros-e-sequencia.md)).
 - **Por onde começar** (`#nivelamento`): poucas perguntas para achar o cômodo certo ([ADR 0035](docs/adr/0035-nivelamento.md)).
@@ -103,6 +104,7 @@ conteudo/semana-01..08.txt    conteúdo das aulas, uma semana por arquivo
 planilha/                     planilha original das 264 aulas (links, ambientes, transcrições)
 scripts/versionar.js          põe a versão dos arquivos no index.html; rode por último, depois de mudar assets/ ou data/ (ADR 0040)
 scripts/build_curso.py        junta planilha + conteúdo e valida tudo → data/curso.json
+scripts/perguntas_video.py    mostra os trechos da legenda e grava as perguntas do vídeo com os tempos certos (ADR 0042)
 scripts/baixar-legendas.sh    baixa as legendas dos vídeos com yt-dlp
 ```
 

@@ -11,6 +11,9 @@ M: Would you like ___ cake? {any/some*/a some} | Oferta usa SOME mesmo sendo per
 E: I want a chicken with rice. => I'd like chicken with rice. / I'll have the chicken with rice. | Pedido educado: I'd like ou I'll have.
 T: Eu sou vegetariano. => I'm vegetarian. / I am a vegetarian. | Vegetariano = vegetarian.
 F: Peça seu almoço ideal no restaurante da empresa.
+Q: ~3:37.0 > 3:56.6 | "I'm not KEEN ON tuna." A pessoa gosta de atum? {Adora/Nunca provou/Não gosta muito*} | NOT KEEN ON = não sou muito fã de.
+Q: ~6:39.4 > 6:54.1 | SOUR é o gosto de quê? {De chocolate/De mel/De limão*} | SOUR = azedo, como um limão.
+Q: ~10:44.9 > 11:00.1 | "This fish is RAW." Como está o peixe? {Queimado/Congelado/Cru*} | RAW = cru, não cozido.
 
 # 72
 C: Na cadeira giratória, um provador portátil gira com roupas de trabalho. Cada vez que para, uma vendedora pergunta: What size are you? Do you want to try it on? E você responde: It fits well. It doesn't suit me.
@@ -23,6 +26,9 @@ M: The jacket is too small. It doesn't ___ me. {suit/fit*/match} | Tamanho errad
 E: Can I prove this shirt? => Can I try on this shirt? / Can I try this shirt on? | Experimentar = try on.
 T: Você tem isso em tamanho grande? => Do you have this in a large? / Do you have this in large? | Em tamanho X = in a + size.
 F: Escreva um diálogo comprando uma roupa para o trabalho.
+Q: ~1:29.0 > 1:35.0 | COST e PRICE são parecidos. Qual deles é o número na etiqueta? {price*/cost} | PRICE é o valor. COST é quanto você tem que dar: How much does it cost?
+Q: ~3:02.2 > 3:15.6 | Você entrega o dinheiro e recebe o produto. Como se chama essa troca? {a traffic/a transaction*/a translation} | TRANSACTION = transação: uma coisa vai, outra vem.
+Q: ~7:38.2 > 7:48.9 | "If I buy five of these, can I get a ___?" O que você pede? {size/discount*/receipt} | DISCOUNT = desconto. SALE é a promoção da loja.
 
 # 73
 C: Na mesa de reunião, uma planilha de preços projetada no quadro. O gerente lê os valores: It's two hundred and fifty dollars, It costs about... Uma calculadora pergunta: Is it worth it? Can you give me a discount?
@@ -35,6 +41,9 @@ M: How much ___ this laptop cost? {is/does*/do} | Com o verbo cost: How much doe
 E: How much costs this chair? => How much does this chair cost? / How much is this chair? | Pergunta precisa de DOES: How much does it cost?
 T: Vale a pena. => It's worth it. / It is worth it. | Valer a pena = be worth it.
 F: Escreva como você negociaria o preço de um equipamento para o escritório.
+Q: ~1:08.2 > 1:26.9 | $10.75: como as pessoas dizem o preço no dia a dia? {ten comma seventy-five/ten dollars and seventy-five cents/ten seventy-five*} | Basta dizer os dois números: TEN SEVENTY-FIVE.
+Q: ~3:35.8 > 3:56.9 | Depois da compra, um amigo pergunta o preço. Como começa a resposta? {It was...*/I paid the money.../The cost is...} | No passado: IT WAS ten seventy-five.
+Q: ~4:06.9 > 4:20.8 | "The price is..." e "The cost is..." servem para responder quanto custou? {Sim, são os mais usados/Não, soam artificiais*} | O vídeo pede para não usar: diga só IT IS ou IT WAS.
 
 # 74
 C: No quadro branco, o dia de trabalho está desenhado como uma linha do tempo: clock in at 9, check emails, have meetings, take a break, clock out at 6. Cada marcador tem a cor de uma rotina.
@@ -47,6 +56,9 @@ M: She ___ her emails before the meeting. {checks*/check/checking} | Rotina com 
 E: I make a meeting every Monday. => I have a meeting every Monday. | Reunião: HAVE a meeting.
 T: Eu saio do escritório às seis. => I leave the office at six. | Sair de um lugar = leave.
 F: Descreva sua rotina de trabalho do começo ao fim do dia.
+Q: ~12:50.0 > 12:56.3 | "I'm going to HEAD TO work." O que é HEAD TO? {Pensar em/Ir para*/Sair de} | HEAD TO work = go to work.
+Q: ~18:43.3 > 18:54.7 | "I FINISH work at four." O que acontece às quatro? {Chega o chefe/Termina o meu expediente*/Começa a reunião} | FINISH WORK = fim do dia de trabalho.
+Q: ~26:33.5 > 26:55.8 | Depois do trabalho, "I like to UNWIND". O que a pessoa faz? {Faz compras/Trabalha mais/Relaxa*} | UNWIND = relaxar depois de um dia cheio.
 
 # 75
 C: Na janela com relógio de ponto, cada colega bate o ponto e ganha um crachá com sua personalidade: FRIENDLY, HARD-WORKING, OUTGOING, SHY, BOSSY. O relógio pergunta: What's he like?
@@ -59,6 +71,9 @@ M: What's your new boss ___? {as/like*/how} | Personalidade: What's he LIKE?
 E: How is your sister like? => What is your sister like? / What's your sister like? | A pergunta é What... like?
 T: Ela é muito extrovertida. => She's very outgoing. / She is very outgoing. | Extrovertido = outgoing.
 F: Descreva a personalidade de dois colegas ou amigos.
+Q: ~1:46.9 > 1:55.5 | Aberto a ideias novas: que adjetivo é esse? {wide-open/open-handed/open-minded*} | OPEN-MINDED = mente aberta. O contrário é NARROW-MINDED.
+Q: ~2:07.2 > 2:15.7 | Você sabe o que quer e vai até o fim. Que adjetivo é esse? {undetermined/terminated/determined*} | DETERMINED = determinado. O contrário é UNDETERMINED, indeciso.
+Q: ~4:29.2 > 4:44.4 | SENSITIVE é sensível. E SENSIBLE? {Também é sensível/Sensato, prático*/Sensacional} | Falso amigo: SENSIBLE = sensato, que pensa bem.
 
 # 76
 C: Na porta da recepção, um espelho de corpo inteiro descreve quem entra: He's TALL with SHORT DARK hair, She's in her thirties, He has a BEARD. A recepcionista usa o espelho para achar visitantes.
@@ -71,6 +86,9 @@ M: She's about 35. She's in her ___. {thirty/thirties*/thirtieth} | Faixa de ida
 E: She has 1.70 meters. => She is 1.70 meters tall. / She's 1.70 m tall. | Altura usa BE.
 T: Ele tem cabelo cacheado e olhos verdes. => He has curly hair and green eyes. / He's got curly hair and green eyes. | Cabelo e olhos com HAVE.
 F: Descreva a aparência de alguém do seu trabalho para que outra pessoa o reconheça.
+Q: ~2:28.0 > 2:35.8 | Nem alto, nem baixo: a pessoa é ___ height. {normal of/half/average ou medium*} | OF AVERAGE HEIGHT ou OF MEDIUM HEIGHT = estatura média.
+Q: ~3:53.0 > 4:05.7 | THIN pode soar negativo. Que palavra é um elogio? {skinny/slim*/bony} | SLIM e SLENDER = magro de um jeito positivo.
+Q: ~9:23.5 > 9:34.6 | STRAIGHT é cabelo liso. E o ondulado? {afro/wavy*/curly} | WAVY = ondulado. CURLY = cacheado.
 
 # 77
 C: Na cadeira giratória, a cadeira gira para trás no tempo: quando criança você COULD climb trees; hoje você CAN drive. Um patinete velho representa o COULD e uma chave de carro o CAN.
@@ -83,6 +101,9 @@ M: I ___ ride a bike when I was four. {can/could*/can't} | Passado: could.
 E: When I was young I can run very fast. => When I was young I could run very fast. | Passado: could.
 T: Eu não sabia nadar quando era criança. => I couldn't swim when I was a child. / I could not swim when I was a kid. | Negativa no passado: couldn't.
 F: Compare uma coisa que você sabia fazer quando criança e uma que sabe hoje.
+Q: ~1:37.4 > 1:45.5 | Qual é a negativa de "I can speak Chinese"? {I don't can speak Chinese/I not can speak Chinese/I can't speak Chinese*} | CAN'T: sem don't.
+Q: ~4:50.0 > 5:01.5 | "When I was a kid, I COULD swim all day." E hoje? {Está aprendendo/Provavelmente não consegue mais*/Consegue igual} | COULD fala de habilidade no passado.
+Q: ~7:06.6 > 7:16.2 | USED TO: como os nativos pronunciam? {Junto, sem o som do D*/Só o used/Separado: used, to} | O D e o T se juntam: "iústu".
 
 # 78
 C: Na mesa de reunião, dois relatórios lado a lado numa balança. Um é AS GOOD AS o outro (iguais). O mais leve NOT AS heavy AS. E o vencedor recebe MUCH BETTER: comparativos com força.
@@ -95,6 +116,9 @@ M: My laptop is the same ___ yours. {than/as*/like} | The same AS.
 E: He is so tall as his father. => He is as tall as his father. | Igualdade: as + adjetivo + as.
 T: Este escritório não é tão grande quanto o outro. => This office isn't as big as the other one. / This office is not as big as the other one. | Não tão... quanto = not as... as.
 F: Compare seu emprego atual com um anterior, ou duas empresas.
+Q: ~1:44.6 > 1:56.2 | Adjetivo curto, como YOUNG, no comparativo e no superlativo: {more young, most young/younger, youngest*/youngier, younger} | Uma sílaba: +ER e +EST.
+Q: ~4:21.0 > 4:26.5 | E com três sílabas ou mais, como EXPENSIVE? {expensiver/expensivest/more expensive*} | Longos: MORE e MOST antes do adjetivo.
+Q: ~8:05.1 > 8:10.6 | "She's not SO tall as my sister" muda algo em relação a "not AS tall as"? {Sim, é o contrário/Não, é a mesma coisa*} | NOT AS...AS e NOT SO...AS têm o mesmo sentido.
 
 # 79
 C: No quadro branco, um calendário corporativo cheio de convites coloridos: Would you like to join us for lunch? Are you free on Friday? Do you fancy a coffee? Ao lado, setas para RSVP: aceitar ou propor outra data.
@@ -107,6 +131,9 @@ M: Do you fancy ___ a drink after work? {have/having*/to have} | Do you fancy + 
 E: Are you free in Friday? => Are you free on Friday? | Dias da semana usam ON.
 T: Que tal na semana que vem? => How about next week? / What about next week? | Propor outra data: How about...?
 F: Convide um colega para algo depois do trabalho e proponha uma data.
+Q: ~0:58.9 > 1:05.2 | Convidaram você: "Can you come?" Como dizer "estarei lá"? {I'll be there*/I am there/I'll go there be} | I'LL BE THERE = pode contar comigo.
+Q: ~4:40.8 > 4:50.4 | "I'm sorry, I CAN'T MAKE IT." O que a pessoa disse? {Que não sabe fazer/Que não vai poder ir*/Que já chegou} | Make it = conseguir ir.
+Q: ~8:44.2 > 9:05.1 | Para recusar, basta dizer "no"? {Sim, é direto e educado/Não: suavize com "I'd love to, but..."*} | I'D LOVE TO COME, BUT UNFORTUNATELY... é mais gentil.
 
 # 80
 C: Na janela com relógio de ponto, uma moeda gira no ar enquanto o relógio corre. Quem decide na hora diz I'LL...; quem já tinha decidido diz I'M GOING TO... Quem ainda pensa diz I'M NOT SURE. I NEED TO THINK ABOUT IT.
@@ -119,6 +146,9 @@ M: A: Tea or coffee? B: Hmm, ___ have coffee. {I'm going to/I'll*/I} | Decisão 
 E: I need to think on it. => I need to think about it. | Pensar a respeito = think about.
 T: Eu tomei uma decisão. => I've made a decision. / I made a decision. | Tomar uma decisão = make a decision.
 F: Conte uma decisão importante que você já tomou e como decidiu.
+Q: ~1:16.6 > 1:29.5 | Tomar uma decisão: ___ a decision. {make*/take/do} | MAKE a decision, nunca DO.
+Q: ~2:51.6 > 2:58.9 | "Let's look at the PROS AND CONS." O que são? {Os preços/As vantagens e desvantagens*/As pessoas a favor} | PROS = vantagens. CONS = desvantagens.
+Q: ~10:27.8 > 10:40.1 | Comprou o celular sem ler nada sobre ele. Que decisão foi essa? {a tasty decision/a hasty decision*/a long decision} | HASTY = apressada. Depois vem o arrependimento.
 
 # 81
 C: Na porta da recepção, uma caixa misteriosa chega. Para descobrir o que tem dentro, todos descrevem: It's MADE OF plastic, It's USED FOR cutting, It LOOKS LIKE a pen. A descrição revela o objeto sem dizer o nome.
@@ -131,6 +161,9 @@ M: This table is made ___ wood. {from/of*/by} | Material visível: made OF.
 E: It's used for cut paper. => It's used for cutting paper. | Depois de used for, verbo com ING.
 T: É feito de vidro. => It's made of glass. / It is made of glass. | Feito de = made of.
 F: Descreva um objeto da sua mesa sem dizer o nome dele.
+Q: ~1:18.0 > 1:29.5 | Quadrado: como você descreve a forma? {It's square-shaped*/It's squared form/It has square} | Forma + SHAPED: square-shaped, heart-shaped.
+Q: ~4:30.4 > 4:47.4 | O que é COLOURFUL? {Com muitas cores*/Da cor certa/Sem cor} | COLOURFUL = cheio de cores. Nos Estados Unidos, colorful.
+Q: ~9:32.5 > 9:42.7 | "This is ___ glass." De que é feito? {made of*/done of/made by} | MADE OF + material: made of glass, made of wood.
 
 # 82
 C: Na cadeira giratória, um carrinho de compras corporativo gira entre setores. Ele pergunta: Can I pay by card? Do you deliver? Can I get a receipt? No fim, recebe a nota: Here's your receipt.
@@ -143,6 +176,9 @@ M: I'd like to return this and get a ___. {receipt/refund*/change} | Dinheiro de
 E: Can I pay with cash? => Can I pay in cash? | Em dinheiro = in cash.
 T: Vocês entregam? => Do you deliver? | Entregar = deliver.
 F: Escreva um diálogo comprando algo e pedindo a nota fiscal.
+Q: ~1:07.1 > 1:16.1 | Você gostou e vai levar três. O que diz ao vendedor? {I'm buy three/I'll take three*/I take three} | I'LL TAKE = vou levar. Decisão na hora pede WILL.
+Q: ~3:18.5 > 3:57.3 | "That will be sixty dollars PLUS TAX." O que é PLUS TAX? {Com desconto/Mais imposto*/Mais frete} | No exterior, o imposto costuma ser somado no caixa.
+Q: ~5:44.8 > 6:15.8 | Óculos é plural: "How much are they?" E para levar? {I'll take it/I'll take they/I'll take them*} | Plural: THEM. Sunglasses, jeans e shoes são THEM.
 
 # 83
 C: Na mesa de reunião, um dado gigante rola. Antes de parar, cada gerente aposta: It MIGHT rain, It COULD be expensive, It MAY happen, PERHAPS... Ninguém tem certeza: são possibilidades.
@@ -155,6 +191,9 @@ M: ___ he's in a meeting. {Might/Maybe*/May be} | No início da frase: Maybe (um
 E: It might to snow tomorrow. => It might snow tomorrow. | Depois de might, verbo base sem TO.
 T: Talvez eu chegue atrasado. => I might be late. / Maybe I'll be late. | Talvez = might ou maybe.
 F: Escreva três coisas que talvez aconteçam no seu trabalho esta semana.
+Q: ~2:50.2 > 3:03.9 | "It will ___ rain." Que palavra é como PROBABLY? {liking/likely*/like} | LIKELY = provavelmente: It will likely rain.
+Q: ~6:29.5 > 6:46.8 | Dá para dizer "It will unlikely rain"? {Sim/Não: unlikely é só adjetivo*} | Diga: Rain is UNLIKELY.
+Q: ~8:42.1 > 8:45.4 | "Actually, I seriously DOUBT we'll do that." Vai acontecer? {Já aconteceu/Com certeza/Muito provavelmente não*} | I DOUBT = duvido.
 
 # 84
 C: No quadro branco, alguém desenhou um poço dos desejos. Cada colega joga uma moeda e diz: I HOPE we get the contract, I HOPE SO, I HOPE NOT. Hope vem com o presente ou com TO + verbo.
@@ -167,6 +206,9 @@ M: A: Will we get the job? B: I hope ___. {it/so*/yes} | Resposta positiva curta
 E: I hope see you soon. => I hope to see you soon. | Hope + TO + verbo: I hope to see you.
 T: Espero que você melhore logo. => I hope you get better soon. / I hope you feel better soon. | Hope + presente.
 F: Escreva um e-mail curto para um colega com duas frases usando hope.
+Q: ~2:40.7 > 2:47.2 | "This is going to go on forever." "I hope NOT." O que a pessoa quer? {Tanto faz/Que continue/Que acabe logo*} | I HOPE NOT = espero que não.
+Q: ~3:38.6 > 3:43.3 | "There is a GLIMMER of hope." O que é um glimmer? {Uma esperança enorme/Nenhuma esperança/Um pouquinho de luz, de esperança*} | A GLIMMER OF HOPE = uma luz no fim do túnel.
+Q: ~4:34.0 > 4:47.9 | HOPE FOR THE BEST: o que essa pessoa faz? {Espera o pior/Pensa no lado bom, mesmo na dificuldade*/Desiste} | Hope for the best = torcer pelo melhor.
 
 # 85
 C: Na janela com relógio de ponto, uma agenda aberta mostra compromissos já marcados: I'M MEETING the client at 3. I'M FLYING to Rio on Monday. O relógio confirma: é futuro, mas usa ING porque já está combinado.
@@ -179,6 +221,9 @@ M: I ___ the dentist at 4 p.m. tomorrow. {see/am seeing*/saw} | Compromisso marc
 E: I meet my manager tomorrow at 10. => I'm meeting my manager tomorrow at 10. / I am meeting my manager tomorrow at 10. | Compromisso marcado: Present Continuous.
 T: Nós vamos viajar para Lisboa no sábado. => We're traveling to Lisbon on Saturday. / We are flying to Lisbon on Saturday. | Viagem marcada: Present Continuous.
 F: Escreva três compromissos marcados na sua agenda da próxima semana.
+Q: ~1:53.6 > 2:02.3 | "She's leaving Canada next week." Quão certo é esse plano? {Quase 100%*/50%/É só um desejo} | Presente contínuo no futuro = plano muito certo.
+Q: ~2:44.4 > 3:11.3 | "I'm going to GO shopping" repete o GO. O que é mais comum? {I'm going shopping*/I go to going shopping/I will to go shopping} | Com GO, use só: I'm GOING shopping.
+Q: ~3:46.4 > 3:52.8 | "What time are you going to come?" Qual é a forma mais comum? {What time do you going come?/What time you come?/What time are you coming?*} | COME também prefere o presente contínuo: are you COMING.
 
 # 86
 C: Na porta da recepção, um pódio corporativo com três degraus: o produto bom (good), o melhor que o outro (better than), e o campeão absoluto (the best of all). A escada de ER e EST sobe, e a de MORE e MOST sobe ao lado.
@@ -191,6 +236,9 @@ M: Which is ___, the train or the plane? {fast/faster*/the fastest} | Comparando
 E: This is the more important meeting of the year. => This is the most important meeting of the year. | Superlativo de longo: the most.
 T: Ela é a funcionária mais rápida do time. => She is the fastest employee on the team. / She's the fastest worker on the team. | Superlativo curto: the fastest.
 F: Compare três empresas ou produtos que você conhece usando comparativo e superlativo.
+Q: ~4:51.9 > 5:04.0 | "Cold, colder..." E o superlativo completo? {coldest, sem mais nada/the most cold/the coldest*} | Não esqueça o THE: THE coldest.
+Q: ~7:23.5 > 7:40.1 | MODERN tem duas sílabas. Como fica o comparativo? {more modern*/most modern/moderner} | MORE modern, THE MOST modern.
+Q: ~9:40.6 > 9:58.7 | Good, better, the best. E BAD? {bad, more bad, the most bad/bad, badder, the baddest/bad, worse, the worst*} | BAD, WORSE, THE WORST: a palavra muda toda.
 
 # 87
 C: Na cadeira giratória, uma ponte liga o passado ao presente. Quem atravessa carrega HAVE + particípio: I HAVE FINISHED the report (não importa quando, importa o resultado agora). JUST, ALREADY e YET ficam nos corrimãos.
@@ -203,6 +251,9 @@ M: He ___ just arrived. {have/has*/is} | He + HAS + particípio.
 E: I have finished the report yesterday. => I finished the report yesterday. | Com yesterday (tempo terminado), use Past Simple.
 T: Eu acabei de chegar. => I've just arrived. / I have just arrived. | Acabar de = have just + particípio.
 F: Diga o que você já fez hoje e o que ainda não fez.
+Q: ~1:40.1 > 1:45.9 | "I have called." Como as pessoas falam no dia a dia? {I've called*/I'ave call/I'm called} | Contração: I'VE, you'VE, he'S, she'S called.
+Q: ~3:59.4 > 4:09.0 | Que palavra mostra que você ACABOU de fazer algo? {just*/yet/ever} | JUST = acabei de: I have JUST finished the book.
+Q: ~5:29.5 > 5:38.4 | "You have called your mum." Como vira pergunta? {Have you called your mum?*/Did you have called your mum?/You called have your mum?} | Troque o lugar: HAVE + YOU + particípio.
 
 # 88
 C: Na mesa de reunião, um conselheiro de óculos ouve os problemas e responde com SHOULD: You should take a break. You shouldn't work so late. Quando a situação é séria: You'd better see a doctor.
@@ -215,6 +266,9 @@ M: You ___ drink so much coffee. {should/shouldn't*/should to} | Conselho negati
 E: You should to rest more. => You should rest more. | Depois de should, verbo base sem TO.
 T: O que eu devo dizer ao meu chefe? => What should I say to my boss? / What should I tell my boss? | Pedir conselho: What should I...?
 F: Dê três conselhos para um colega que está estressado.
+Q: ~0:52.2 > 0:57.8 | "I should go early" vira pergunta. Como? {Do I should go early?/Should I go early?*/I should to go early?} | SHOULD vai para o começo, sem DO.
+Q: ~1:12.3 > 1:27.7 | Para que serve SHOULD? {Proibir/Dar conselho*/Falar do passado} | SHOULD = conselho, uma obrigação fraca.
+Q: ~1:46.9 > 2:10.5 | Dê a sua opinião com SHOULD: "___ you should buy that shirt." {I want/I think*/I must} | I THINK you should... ou I DON'T THINK you should...
 
 # 89
 C: No quadro branco, três placas de obrigação: HAVE TO (regra de fora: the company says), MUST (regra que eu sinto: I must call mom) e NEED TO (necessidade). Uma quarta placa, DON'T HAVE TO, diz: não precisa, é opcional.
@@ -227,6 +281,9 @@ M: Visitors ___ sign in at the reception. It's the rule. {mustn't/must*/don't ha
 E: She have to work tomorrow. => She has to work tomorrow. | She + HAS to.
 T: Eu preciso terminar isso hoje. => I need to finish this today. / I have to finish this today. | Precisar = need to.
 F: Escreva duas regras do seu trabalho: uma obrigação e uma coisa que não é necessária.
+Q: ~6:06.9 > 6:23.4 | MUST e HAVE TO: qual é mais formal e menos usado na conversa? {have to/must*} | MUST é mais formal. Na fala, HAVE TO é o normal.
+Q: ~8:19.3 > 8:33.8 | Uma regra que vem de fora, da prova ou da escola: qual você usa? {must/may/have to*} | HAVE TO = autoridade de fora. MUST = obrigação pessoal.
+Q: ~10:40.1 > 10:55.5 | "You MUSTN'T smoke in the building." O que quer dizer? {É proibido fumar*/Pode fumar se quiser/Não precisa fumar} | MUSTN'T = proibido. DON'T HAVE TO = não precisa.
 
 # 90
 C: Na janela com relógio de ponto, uma janela embaçada só mostra silhuetas. Para descobrir, o vigia pergunta: What's she LIKE? (personalidade), What does she LOOK LIKE? (aparência), What does she LIKE? (gostos).
@@ -251,6 +308,9 @@ M: What time ___ the conference start tomorrow? {is/does*/will be} | Horário fi
 E: The bus is leaving at 7 every morning. => The bus leaves at 7 every morning. | Horário de tabela que se repete: Present Simple.
 T: A loja fecha às dez. => The store closes at ten. / The shop closes at ten. | Horário fixo com Present Simple.
 F: Escreva três horários fixos da sua semana (aula, ônibus, reunião).
+Q: ~1:00.0 > 1:14.5 | O present simple também fala do futuro. Quando? {Nunca/Quando há um horário marcado*/Quando é só um desejo} | Horário fixo: The train LEAVES at 8.
+Q: ~1:55.5 > 2:05.2 | Por que "The train leaves at 6" pode, mas para o seu carro é melhor "I'm leaving"? {O carro é mais rápido/O trem tem horário oficial*/O trem é plural} | Transporte público tem horário. Seu carro, não.
+Q: ~2:36.8 > 2:57.6 | "We're just KILLING TIME." O que estão fazendo? {Correndo contra o relógio/Matando o tempo, esperando*/Acertando o relógio} | KILL TIME = matar o tempo.
 
 # 92
 C: Na cadeira giratória, um kit de montar palavras: peças de final que transformam a raiz. ER faz a pessoa (teach → teacher), NESS faz o sentimento (happy → happiness), FUL e LESS fazem adjetivos (useful, useless), MENT faz o substantivo (develop → development).
@@ -275,6 +335,9 @@ M: I'm in charge ___ the budget. {for/of*/on} | In charge OF.
 E: I work in a bank as manager. => I work in a bank as a manager. / I work at a bank as a manager. | Cargo leva artigo: as a manager.
 T: Meu trabalho envolve muitas reuniões. => My job involves a lot of meetings. / My work involves many meetings. | Envolver = involve.
 F: Descreva seu trabalho: cargo, responsabilidades e empresa.
+Q: ~13:29.0 > 13:37.3 | O chefe pede: "Can you work OVERTIME?" O que ele quer? {Que você tire folga/Que você chegue tarde/Que você trabalhe horas extras*} | OVERTIME = hora extra.
+Q: ~16:55.0 > 17:02.2 | Como se chamam as pessoas que trabalham com você? {clients/colleagues ou co-workers*/bosses} | COLLEAGUES e CO-WORKERS são a mesma coisa.
+Q: ~24:35.6 > 24:40.6 | Quem procura emprego vai ___ a job. {apply to be/ask by/apply for*} | APPLY FOR a job = se candidatar a uma vaga.
 
 # 94
 C: No quadro branco, um mapa da cidade com rotas desenhadas: o metrô em azul, o ônibus em verde, o táxi em amarelo. Cada rota tem uma pergunta: How long does it take? How much is the fare? Where do I change?
@@ -287,6 +350,9 @@ M: I was late because I ___ the train. {lost/missed*/left} | Perder o transporte
 E: How much time it takes? => How long does it take? | Duração: How long does it take?
 T: Quanto é a passagem? => How much is the fare? / How much is the ticket? | Passagem de transporte = fare.
 F: Explique quanto tempo você leva para chegar ao trabalho e como vai.
+Q: ~7:15.7 > 7:27.9 | "What time do the buses run UNTIL?" O que a pessoa quer saber? {Até que horas tem ônibus*/Quando passa o primeiro/Quanto custa} | RUN UNTIL = funcionam até. É o horário do último.
+Q: ~10:35.7 > 10:39.7 | "A SECOND-HAND car." Que carro é esse? {De duas portas/Alugado/Usado*} | SECOND-HAND = USED = de segunda mão.
+Q: ~13:54.7 > 14:01.5 | "There's a seven-hour LAYOVER." O que é layover? {Um voo direto/Um atraso no pouso/Uma espera entre dois voos*} | LAYOVER = escala, a espera entre voos.
 
 # 95
 C: Na janela com relógio de ponto, uma mala de viagem de negócios gira na esteira. Etiquetas presas nela: book a flight, business trip, abroad, jet lag. Quem pega a mala diz: I'm going on a business trip next week.
@@ -299,6 +365,9 @@ M: Let's ___ the flight today. {make/book*/do} | Reservar = book.
 E: I went to abroad last year. => I went abroad last year. | Abroad não leva TO.
 T: Minha bagagem está pesada. => My luggage is heavy. / My baggage is heavy. | Luggage é incontável: is.
 F: Conte uma viagem que você fez ou vai fazer, a trabalho ou a passeio.
+Q: ~6:46.7 > 6:56.0 | O vendedor pergunta se pode ajudar, mas você só está olhando. O que diz? {Just looking, thanks*/Just watching you/I only see} | JUST LOOKING, THANKS: simples e educado.
+Q: ~49:29.6 > 49:38.1 | "I'm RIGHT NEXT TO my car." O que quer dizer? {Atrás do carro/Bem ao lado do carro*/À direita do carro} | RIGHT aqui é "bem": bem ao lado, sem direita nem esquerda.
+Q: ~60:21.6 > 60:38.7 | "Let's GRAB a coffee." Que convite é esse? {Para um jantar/Formal, de negócios/Informal e rápido*} | GRAB a coffee = tomar um café rápido, sem compromisso.
 
 # 96
 C: Na porta da recepção, um museu de invenções: a lâmpada, o telefone, o computador. Cada placa diz WAS INVENTED BY e IN: The telephone was invented by Bell in 1876. Uma máquina de café moderna diz IT'S USED TO make coffee.
@@ -311,6 +380,9 @@ M: The internet was invented ___ the 1960s. {on/in*/at} | Décadas e anos: IN.
 E: The printer was invent in 1440. => The printer was invented in 1440. / The printing press was invented in 1440. | Passiva usa particípio: invented.
 T: Esta máquina é usada para fazer café. => This machine is used to make coffee. / This machine is used for making coffee. | Serve para = is used to + verbo.
 F: Escolha uma invenção que mudou sua vida e explique para que serve.
+Q: ~2:38.0 > 2:43.6 | "Hybrid cars are catching on." E no passado? {caughted on/caught on*/catched on} | CATCH ON = pegar, virar moda. Passado: CAUGHT ON.
+Q: ~8:20.8 > 8:32.1 | "It TOOK everyone BY SURPRISE." O que aconteceu? {Todos se surpreenderam*/Todos ganharam presente/Todos já sabiam} | TAKE BY SURPRISE = surpreender.
+Q: ~13:28.1 > 13:34.7 | "It WON'T BE LONG BEFORE we all have one." Quando vai acontecer? {Nunca/Em breve*/Daqui a muito tempo} | It won't be long before = não vai demorar.
 
 # 97
 C: Na cadeira giratória, confetes caem do teto: é festa no escritório! Um bolo diz HAPPY BIRTHDAY, uma faixa diz CONGRATULATIONS e um calendário marca Christmas, New Year's Eve e Carnival. Cada festa tem seu verbo: celebrate, throw a party.
@@ -323,6 +395,9 @@ M: What do you do ___ Christmas? {in/at*/on} | Feriado sem a palavra Day: at Chr
 E: Happy Christmas and merry new year! => Merry Christmas and Happy New Year! | Merry Christmas e Happy New Year.
 T: Como vocês comemoram o Carnaval? => How do you celebrate Carnival? | Comemorar = celebrate.
 F: Descreva como você comemora uma data importante.
+Q: ~2:01.4 > 2:05.6 | "Halloween is ___ October 31st." {at/on*/in} | Data com dia leva ON: on October 31st.
+Q: ~4:12.8 > 4:22.1 | No aniversário, o que você faz com as velas? {Blow out the candles*/Close the candles/Turn off the candles} | BLOW OUT = apagar soprando.
+Q: ~4:55.8 > 4:59.9 | "Wear a cap and a gown." Em que comemoração? {No Natal/No Halloween/Na formatura*} | CAP AND GOWN = capelo e beca, na GRADUATION.
 
 # 98
 C: Na mesa de reunião, uma recepção de hotel em miniatura: uma campainha (ring the bell), uma chave de quarto (room key), um cartaz CHECK-IN 2 PM e CHECK-OUT 11 AM. O recepcionista pergunta: Do you have a reservation?
@@ -335,6 +410,9 @@ M: What time is ___? {checkout*/check of/the out} | Hora de sair do hotel: check
 E: I have a reserve for two nights. => I have a reservation for two nights. / I have a booking for two nights. | Reserva = reservation ou booking.
 T: Pode me acordar às seis? => Could I have a wake-up call at six? / Can you wake me up at six? | Serviço de despertar = wake-up call.
 F: Escreva o diálogo do seu check-in num hotel.
+Q: ~0:56.6 > 0:58.7 | O hotel oferece um quarto melhor. "I can ___ you to a business suite." {upgrade*/upload/update} | UPGRADE = passar para uma categoria melhor.
+Q: ~1:33.7 > 1:41.3 | "Could I have some form of ID?" O que você entrega? {Um documento*/Uma gorjeta/O cartão do quarto} | ID = documento de identidade: passport, driver's license.
+Q: ~2:06.6 > 2:10.8 | O recepcionista entrega a sua ROOM KEY. O que é? {A chave do quarto*/A conta/A senha da internet} | ROOM KEY = chave do quarto. You're in room 653.
 
 # 99
 C: No quadro branco, o regulamento da empresa em letras grandes: You MUST wear a badge. You CAN'T park here. You'RE ALLOWED TO work from home on Fridays. You'RE SUPPOSED TO arrive by nine.
@@ -347,6 +425,9 @@ M: We ___ wear a uniform. It's a rule. {can/have to*/are allowed} | Regra obriga
 E: We are not allow to use our phones. => We are not allowed to use our phones. / We aren't allowed to use our phones. | Allowed é particípio: be allowed to.
 T: Eu deveria chegar às oito. => I'm supposed to arrive at eight. / I am supposed to arrive at eight. | Deveria (esperado) = be supposed to.
 F: Escreva quatro regras do seu trabalho ou da sua casa.
+Q: ~0:42.1 > 1:00.2 | "It's OBLIGATORY to bring her home safe." O que é obligatory? {Opcional/Obrigatório, um dever*/Proibido} | OBLIGATORY = é o seu dever.
+Q: ~2:15.2 > 2:36.7 | Com HAVE TO de obrigação, dá para abreviar: "I've to teach you"? {Sim/Não, perde a força da obrigação*} | Diga inteiro: I HAVE TO teach you.
+Q: ~8:15.0 > 8:18.9 | MUST não tem futuro. O que você usa no lugar? {I'm must/I'll must/I'll have to*} | Passado: HAD TO. Futuro: WILL HAVE TO.
 
 # 100
 C: Na janela com relógio de ponto, um manual de instruções se abre em passos numerados com FIRST, THEN, NEXT, FINALLY. Cada passo começa com um verbo no imperativo: Click, Press, Turn on, Make sure.
@@ -359,6 +440,9 @@ M: Does that make ___? {meaning/sense*/clear} | Faz sentido? = Does that make se
 E: Don't forget lock the door. => Don't forget to lock the door. | Don't forget + TO + verbo.
 T: Primeiro, aperte o botão vermelho. => First, press the red button. | Instrução: imperativo.
 F: Explique em 4 passos como fazer algo que você sabe (ex.: preparar café, enviar um e-mail).
+Q: ~1:18.3 > 1:22.3 | Você ensina a pagar com cartão. Que palavra abre o primeiro passo? {After that/Finally/First*} | FIRST, THEN, NEXT, FINALLY: a sequência das instruções.
+Q: ~3:19.5 > 3:27.0 | "Once you've done that, look at the meter." Quando você olha? {Uma vez por dia/Depois de fazer aquilo*/Antes de fazer} | ONCE YOU'VE DONE THAT = assim que terminar isso.
+Q: ~4:17.0 > 4:20.6 | Último passo: "The last thing you do ___ twist the cap." {is*/are/does} | The last thing you do IS...: o sujeito é THE LAST THING.
 
 # 101
 C: Na porta da recepção, um mordomo com bandeja oferece ajuda a todos que entram: SHALL I take your coat? WOULD YOU LIKE some water? LET ME help you. I CAN do it for you.
@@ -371,6 +455,9 @@ M: A: Would you like some tea? B: ___ {No, thanks. I'm fine.*/No, I wouldn't lik
 E: Shall I to open the window? => Shall I open the window? | Depois de shall, verbo base.
 T: Quer que eu ligue para ele? => Shall I call him? / Do you want me to call him? | Oferecer: Shall I...?
 F: Escreva três ofertas de ajuda para um visitante no seu trabalho.
+Q: ~1:36.4 > 1:45.8 | Qual é a forma mais educada de oferecer chá? {Tea?/Shall I get you some tea?*/Do you want tea?} | SHALL I...? é a oferta mais formal. DO YOU WANT...? é para amigos.
+Q: ~6:33.1 > 6:47.6 | "Would you like me to...?" Qual é a versão informal? {You want that I...?/Do you want me to...?*/Do you like me to...?} | DO YOU WANT ME TO + verbo: nunca "want that I".
+Q: ~9:19.4 > 9:29.9 | "Can I TAKE SOMETHING OFF YOUR HANDS?" O que a pessoa oferece? {Ajuda para carregar*/Um creme para as mãos/Um presente} | Quer ajuda para carregar algo.
 
 # 102
 C: Na cadeira giratória senta um mentor experiente. Ele gira, aponta e aconselha: If I were you, I'd... Why don't you...? It might be a good idea to... You ought to... Cada frase é uma ferramenta de conselho.
@@ -383,6 +470,9 @@ M: Can you give me some ___? {advise/advice*/advices} | Substantivo conselho = a
 E: If I was you, I will study more. => If I were you, I'd study more. / If I were you, I would study more. | If I were you, I would...
 T: Se eu fosse você, eu iria. => If I were you, I'd go. / If I were you, I would go. | Se eu fosse você = If I were you.
 F: Dê um conselho com If I were you para alguém que quer mudar de emprego.
+Q: ~1:05.1 > 1:14.1 | "Why don't you take a day off?" Como soa esse conselho? {Como uma ordem/Mais suave*/Mais forte} | WHY DON'T YOU...? é um conselho leve.
+Q: ~5:39.4 > 5:43.1 | "Have you tried ___ glasses?" {to wearing/wear/wearing*} | HAVE YOU TRIED + ING = já tentou...? É um conselho em forma de pergunta.
+Q: ~6:33.5 > 6:50.5 | OUGHT TO quer dizer SHOULD. Qual é a diferença? {É só para o passado/É mais rude/É mais formal e menos usado*} | You OUGHT TO rest = you should rest, mais formal.
 
 # 103
 C: Na mesa de reunião, um balão de brainstorm flutua com ideias: Let's..., How about..., What if we...?, We could... Cada colega joga uma ideia no balão, e quem gosta diz: That's a great idea!
@@ -395,6 +485,8 @@ M: How about ___ the meeting to Monday? {move/moving*/to move} | How about + ING
 E: I suggest you to call the client. => I suggest you call the client. / I suggest calling the client. | Suggest + you + verbo ou suggest + ING.
 T: E se a gente trabalhasse de casa amanhã? => What if we worked from home tomorrow? | E se = What if.
 F: Sugira três ideias para melhorar seu ambiente de trabalho.
+Q: ~0:34.2 > 0:54.5 | "How about ___ a movie?" {to see/seeing*/see} | HOW ABOUT + ING: how about SEEING a movie?
+Q: ~2:17.7 > 2:26.8 | "What about going out to dinner?" Como você sugere ficar em casa? {Let's staying home/Let's to stay home/Let's stay home instead*} | LET'S + verbo base. INSTEAD = em vez disso.
 
 # 104
 C: No quadro branco, alguém apagou um gráfico importante por engano. Um balde de desculpas aparece: I'M SO SORRY. I APOLOGIZE. IT WON'T HAPPEN AGAIN. Quem desculpa responde: NO WORRIES. IT'S OK.
@@ -407,6 +499,9 @@ M: I'm sorry for ___ late. {be/being*/to be} | Sorry for + ING.
 E: Sorry, I am late because the traffic. => Sorry I'm late because of the traffic. / Sorry I'm late. The traffic was terrible. | Because of + substantivo.
 T: Peço desculpas pelo erro. => I apologize for the mistake. / I'm sorry for the mistake. | Formal: I apologize for.
 F: Escreva um pedido de desculpas a um cliente por um atraso na entrega.
+Q: ~3:45.4 > 4:01.7 | "I'm sorry FOR not calling you." O que vem depois do FOR? {O motivo da desculpa*/O nome da pessoa/A solução} | SORRY FOR + ING: sorry for BEING late.
+Q: ~7:14.0 > 7:26.9 | "Foi sem querer." Como se diz? {It was without want/I don't want it/I didn't mean to*} | I DIDN'T MEAN TO = não foi a minha intenção.
+Q: ~12:49.8 > 13:09.5 | "How can I MAKE IT UP TO YOU?" O que a pessoa quer? {Inventar uma história/Compensar o erro*/Fazer maquiagem} | Make it up to you = compensar você.
 
 # 105
 C: Na janela com relógio de ponto, fogos de artifício explodem às 6 da tarde: alguém foi promovido! Balões dizem CONGRATULATIONS ON your promotion! WELL DONE! YOU DESERVE IT! I'M SO HAPPY FOR YOU!
@@ -419,3 +514,6 @@ M: A: I passed the exam! B: ___ {Congratulation!/Well done!*/Good luck!} | Já p
 E: Congratulation for your wedding! => Congratulations on your wedding! | Sempre congratulations, e a preposição é ON.
 T: Estou muito feliz por você! => I'm so happy for you! / I am really happy for you! | Feliz por alguém = happy for you.
 F: Escreva uma mensagem de parabéns para um colega promovido.
+Q: ~2:28.1 > 2:34.0 | Parabéns em inglês: qual é a forma certa? {congrat/congratulation/congratulations*} | Sempre com S: CONGRATULATIONS.
+Q: ~5:14.6 > 5:18.2 | "Congratulations ___ getting the promotion!" {for the/on*/by} | Congratulations ON + ING ou substantivo.
+Q: ~7:38.4 > 8:00.8 | É aniversário de um amigo. Dá para dizer "congratulations"? {Sim, é o normal/Não: diga happy birthday*} | Em inglês, aniversário é só HAPPY BIRTHDAY.

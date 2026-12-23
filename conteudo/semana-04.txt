@@ -11,6 +11,9 @@ M: Next year, my son ___ ten years old. {is going/will be*/be} | Fato futuro: wi
 E: Tomorrow will to be sunny. => Tomorrow will be sunny. / It will be sunny tomorrow. | Will + verbo base, sem TO.
 T: O show vai começar às oito. => The show will start at eight. / The show starts at eight. | Fato futuro: will.
 F: Escreva três fatos que vão acontecer na sua vida no próximo ano.
+Q: ~5:05.1 > 5:18.3 | "ABC Company WILL OPEN a new factory." Que tipo de frase é essa? {Um convite/Uma dúvida/Um anúncio oficial*} | WILL aparece em anúncios e previsões formais.
+Q: ~24:16.8 > 24:23.9 | "They / make an announcement": como fica a pergunta? {Will they make an announcement?*/Do they will make an announcement?/They will make an announcement?} | Na pergunta, WILL vem primeiro.
+Q: ~27:24.5 > 27:46.3 | "The kids WANT go to sleep." O aluno quis dizer "não vão". Qual é a palavra? {willn't/wont't/won't*} | WON'T = will not. Cuidado para não escrever WANT.
 
 # 107
 C: Na banqueta do balcão, um filme está pausado: you WERE DRINKING coffee WHEN the phone RANG. A ação longa (was, were + ING) é o fundo da cena; a ação curta (Past Simple) é o interruptor que corta o filme.
@@ -23,6 +26,9 @@ M: While we ___ dinner, the band started to play. {had/were having*/was having} 
 E: I was cook when you called. => I was cooking when you called. | Past Continuous: was + ING.
 T: O que você estava fazendo às dez? => What were you doing at ten? | Ação em andamento: were + ING.
 F: Conte o que você estava fazendo ontem às 20h e o que aconteceu.
+Q: ~8:31.1 > 8:47.5 | "They were owning a big house." O que está errado? {Era para ser was/Falta o artigo/OWN não vai para o ING*} | Verbos de posse não usam o contínuo: They OWNED a big house.
+Q: ~13:13.1 > 13:20.8 | "He was working." Como vira pergunta? {He did working?/Was he working?*/Did he was working?} | WAS vai para o começo, sem DID.
+Q: ~28:07.5 > 28:17.1 | "When you were going to call?" Como corrigir? {When did you were going to call?/When you was going to call?/When were you going to call?*} | Na pergunta, WERE vem antes de YOU.
 
 # 108
 C: Na mesa do jantar, um prato vazio com migalhas mostra o resultado: I'VE EATEN all the cake! Não importa quando foi, importa que agora o prato está vazio. Um guardanapo com EVER, NEVER e JUST fica ao lado.
@@ -35,6 +41,9 @@ M: Have you ever ___ Japanese food? {ate/eaten*/eat} | Particípio de eat: eaten
 E: I have went to that restaurant. => I have been to that restaurant. / I've been to that restaurant. | Particípio de go para experiência: been.
 T: Eles acabaram de chegar. => They've just arrived. / They have just arrived. | Acabar de = have just.
 F: Diga duas comidas que você já experimentou e uma que nunca experimentou.
+Q: ~1:19.5 > 1:29.8 | O que o present perfect mostra? {Uma ação só do futuro/Uma rotina/Uma ação passada com efeito no presente*} | Liga o passado ao agora: I've lost my keys (e ainda não achei).
+Q: ~19:00.2 > 19:10.6 | Numa pergunta com WHEN, qual tempo você usa? {Past simple*/Present perfect/Os dois} | WHEN pede data: When DID you arrive?
+Q: ~48:52.6 > 49:03.1 | "Have you ever fly in first class?" Como corrigir? {Have you ever flown...?*/Have you ever flew...?/Did you ever flown...?} | FLY, FLEW, FLOWN: com HAVE vai o particípio.
 
 # 109
 C: No palco da banda, o vocalista prevê o futuro de duas formas. Com GOING TO, ele aponta para nuvens reais: It's going to rain (há evidência). Com WILL, ele só acha: I think it will be a great night (opinião).
@@ -47,6 +56,9 @@ M: Watch out! The glass ___ fall! {will/is going to*/goes to} | Evidência visí
 E: I think it will to rain tomorrow. => I think it will rain tomorrow. | Depois de will, verbo base sem TO.
 T: Acho que ele não vai vir. => I don't think he'll come. / I don't think he will come. | A negativa vai no think.
 F: Faça duas previsões: uma com evidência (going to) e uma opinião (will).
+Q: ~6:26.0 > 6:35.5 | Qual é a forma curta de WILL NOT? {wan't/won't*/willn't} | WILL NOT = WON'T: He won't work.
+Q: ~12:48.8 > 12:53.5 | A visita à Espanha ainda não é certa. Como você diz? {We'll probably visit Spain*/We visited Spain/We're going to visit Spain, it's booked} | Sem certeza: WILL + PROBABLY.
+Q: ~20:54.9 > 21:15.8 | "They ___ probably get married." Não está planejado. {went/'ll*/are going} | Sem plano: THEY'LL probably get married.
 
 # 110
 C: Na varanda com vista, um espelho mágico reflete quem fala: I see MYSELF, she sees HERSELF, they see THEMSELVES. Quem faz algo sozinho diz BY MYSELF. O espelho aponta de volta para o sujeito.
@@ -59,6 +71,9 @@ M: Did you make this cake ___? {yourself*/you/yours} | Ênfase: você mesmo = yo
 E: They enjoyed theirselves at the beach. => They enjoyed themselves at the beach. | They: themselves.
 T: Eu moro sozinho. => I live by myself. / I live alone. | Sozinho = by myself ou alone.
 F: Escreva duas coisas que você aprendeu sozinho (by myself).
+Q: ~2:08.0 > 2:16.6 | "She is looking at him." Por que aqui não vai HERSELF? {Porque look não aceita/Porque him é homem/Porque são duas pessoas diferentes*} | O reflexivo só entra quando a pessoa faz a ação nela mesma.
+Q: ~5:15.4 > 5:26.3 | "They taught ___ how to speak German." {themself/themselves*/theirselves} | THEY pede THEMSELVES: aprenderam sozinhos.
+Q: ~7:42.0 > 7:51.2 | "I enjoyed at the party." O que falta? {me/my/myself*} | Se divertir = enjoy MYSELF: I enjoyed myself at the party.
 
 # 111
 C: Na porta do café, dois baristas com aventais diferentes. O de avental SO serve só adjetivos (so good!, so tired). O de avental SUCH serve um substantivo com adjetivo (such a good coffee!, such nice people).
@@ -71,6 +86,9 @@ M: The music was ___ loud that we left. {such/so*/such a} | Só adjetivo (loud):
 E: She is such nice. => She is so nice. / She is such a nice person. | Só adjetivo: so. Com substantivo: such a.
 T: Foi uma noite tão divertida! => It was such a fun night! / It was such a great night! | Such a + adjetivo + substantivo.
 F: Descreva seu restaurante favorito com uma frase com so e uma com such.
+Q: ~0:57.9 > 1:11.4 | "He's so tall" e "He's such a tall man". O que vem depois de SUCH? {Um verbo/Adjetivo + substantivo*/Só o adjetivo} | SO + adjetivo. SUCH + (a) adjetivo + SUBSTANTIVO.
+Q: ~2:49.9 > 3:06.4 | "He drives so carefully." O que é CAREFULLY aqui? {um substantivo/um advérbio*/um adjetivo} | SO também vai com advérbio: so carefully, so slowly.
+Q: ~5:09.8 > 5:34.3 | "You look ___ tired." SO ou SUCH? {such/so*/such a} | TIRED é só adjetivo: SO tired.
 
 # 112
 C: Na banqueta do balcão, o café É SERVIDO por um garçom invisível: o foco é no café, não em quem serve. O cardápio diz: Coffee IS SERVED all day. Breakfast WAS MADE by the chef. BE + particípio.
@@ -83,6 +101,9 @@ M: English ___ spoken here. {are/is*/be} | English é singular: is spoken.
 E: The dinner was prepare by the chef. => The dinner was prepared by the chef. | Passiva usa particípio: prepared.
 T: O restaurante foi construído em 1990. => The restaurant was built in 1990. | Built = particípio de build.
 F: Escreva três frases na passiva sobre a sua cidade (ex.: foi fundada em...).
+Q: ~1:35.4 > 1:45.7 | Como se forma a voz passiva? {BE + particípio*/HAVE + ING/DO + verbo base} | BE + verbo na 3ª forma: The cake WAS MADE.
+Q: ~3:52.2 > 4:00.6 | "The building was VANDALIZED." O que aconteceu com o prédio? {Foi vendido/Foi danificado de propósito*/Foi reformado} | VANDALIZE = depredar. Quem fez? Não se sabe: por isso a passiva.
+Q: ~5:06.3 > 5:16.5 | "The airplane was invented in 1903." Em quem está o foco? {No inventor/No ano/No avião*} | A passiva põe na frente o que importa: THE AIRPLANE.
 
 # 113
 C: Na mesa do jantar, um globo gira entre os pratos e mostra o CLIMA de cada lugar: tropical, dry, humid, mild. O garçom explica: Weather é o tempo hoje; Climate é como costuma ser o ano todo.
@@ -107,6 +128,9 @@ M: He is about 70. He is ___. {middle-aged/elderly*/in his twenties} | Idoso = e
 E: She is having blue eyes. => She has blue eyes. / She's got blue eyes. | Have para posse não vai no continuous.
 T: Ele usa óculos e tem barba. => He wears glasses and has a beard. / He wears glasses and he's got a beard. | Usar óculos = wear glasses.
 F: Descreva alguém famoso para que um amigo adivinhe quem é.
+Q: ~0:50.1 > 1:03.8 | "What does she LOOK LIKE?" Sobre o que é a pergunta? {Os gostos dela/A aparência*/A personalidade} | LOOK LIKE = aparência: She's tall, she's pretty.
+Q: ~2:07.6 > 2:21.3 | "He's in his ___ 20s." Ele tem uns 22 anos. {young/early*/first} | EARLY 20s = 20 e poucos. MID = no meio. LATE = perto dos 30.
+Q: ~4:10.7 > 4:23.8 | "What IS he like?" E agora, o que querem saber? {Como ele é por dentro, a personalidade*/Como ele se veste/Do que ele gosta} | What is he like? He's honest and kind.
 
 # 115
 C: Na varanda com vista, um sofá de repouso com um termômetro. Quem deita conta os sintomas: I've got a temperature, I feel sick, I've been coughing. Um médico de pijama aconselha: Take some medicine and stay in bed.
@@ -119,6 +143,9 @@ M: I ___ sick. I think I ate something bad. {am feeling*/feel me/have feel} | Se
 E: I'm with a headache. => I have a headache. / I've got a headache. | Sintoma: have, não be with.
 T: Tome o remédio duas vezes por dia. => Take the medicine twice a day. | Tomar remédio = take medicine.
 F: Descreva a última vez que você ficou doente e o que fez para melhorar.
+Q: ~0:44.8 > 0:56.1 | ILL e SICK: qual combina mais com uma doença séria? {ill*/sick} | ILL é mais médico e sério. SICK = passando mal.
+Q: ~2:10.6 > 2:27.4 | Pegar gripe: "I ___ the flu." {take ou hold/catch ou get*} | CATCH the flu, GET the flu, HAVE the flu.
+Q: ~4:36.1 > 4:47.6 | "My arm HURTS." Qual é o passado de HURT? {hurted/hurten/hurt*} | HURT, HURT, HURT: as três formas são iguais.
 
 # 116
 C: Na porta do café, uma jukebox toca um estilo diferente a cada moeda: rock, jazz, pop, samba, classical. No cartaz ao lado: The band is playing live tonight! Tickets sold out!
@@ -131,6 +158,9 @@ M: I love ___ music, especially Mozart. {classic/classical*/classy} | Música er
 E: I went to a show of jazz yesterday. => I went to a jazz concert yesterday. / I went to a jazz show yesterday. | O estilo vem antes: a jazz concert.
 T: Que tipo de música você gosta? => What kind of music do you like? / What type of music do you like? | Tipo = kind of.
 F: Fale sobre seu estilo de música favorito e o melhor show que você já viu.
+Q: ~4:15.5 > 4:27.1 | HEAVY METAL é um tipo de rock. Qual é a marca dele? {É muito alto e agressivo*/É lento e romântico/Só tem piano} | LOUD = com som alto: extremely loud.
+Q: ~5:20.8 > 5:24.4 | Quem canta hip-hop é chamado de...? {rapper*/hopper/roper} | RAPPER vem de RAP.
+Q: ~8:37.7 > 8:43.5 | A música está horrível. O que você diz? {That sounds lovely/That sounds awesome/That sounds awful*} | AWFUL = horrível. AWESOME = incrível. Não troque!
 
 # 117
 C: Na banqueta do balcão, eletrodomésticos fazem fila para trabalhar: o microwave esquenta, a dishwasher lava, o vacuum cleaner aspira. Cada um tem um botão: TURN ON, TURN OFF, PLUG IN.
@@ -143,6 +173,8 @@ M: My washing machine is ___. It doesn't work. {breaking/broken*/broke} | Quebra
 E: Can you open the TV? => Can you turn on the TV? | Ligar aparelho = turn on.
 T: A geladeira está fazendo barulho. => The fridge is making noise. / The refrigerator is making a noise. | Geladeira = fridge.
 F: Liste os eletrodomésticos da sua casa e diga qual é o mais útil.
+Q: ~1:16.4 > 1:25.4 | Aspirador de pó: como se diz? {dust cleaner/vacuum cleaner*/floor sucker} | VACUUM CLEANER = aspirador de pó.
+Q: ~4:46.8 > 4:50.4 | Máquina de lavar louça: como se diz? {washing machine/dishwasher*/plate machine} | DISHWASHER lava louça. WASHING MACHINE lava roupa.
 
 # 118
 C: Na mesa do jantar, um livro de biografia aberto como cardápio: WAS BORN IN 1950, GREW UP in a small town, STUDIED at..., GOT MARRIED in..., DIED in... Cada prato é um capítulo da vida.
@@ -155,6 +187,9 @@ M: I ___ born in 1990. {am/was*/did} | Nascer em inglês: was born.
 E: I born in São Paulo. => I was born in São Paulo. | Nascer usa o verbo BE: I was born.
 T: Ela se formou em 2010. => She graduated in 2010. | Se formar = graduate.
 F: Escreva uma mini biografia sua com 4 marcos da vida.
+Q: ~1:42.0 > 1:50.7 | A pessoa conta a PRÓPRIA vida. Como se chama esse livro? {autobiography*/bibliography/biography} | AUTOBIOGRAPHY = escrita pela própria pessoa.
+Q: ~3:04.5 > 3:11.0 | Uma nota biográfica usa qual pessoa? {he ou she*/you/I} | Terceira pessoa: HE ou SHE, porque outra pessoa escreve.
+Q: ~4:59.3 > 5:02.2 | Na nota biográfica, o que vem depois da vida pessoal? {A assinatura/A bibliografia/A vida profissional*} | Do pessoal para o profissional, na ordem do tempo.
 
 # 119
 C: No palco da banda, o cenário mostra monumentos famosos: a tower, a cathedral, a bridge, a statue. Um guia turístico de chapéu aponta: It WAS BUILT in the 19th century. It's the tallest building in the city.
@@ -167,6 +202,9 @@ M: This city is famous ___ its old churches. {by/for*/of} | Famoso por = famous 
 E: The castle was build in 1200. => The castle was built in 1200. | Passiva com particípio: built.
 T: Fica no centro da cidade. => It's located in the city center. / It is in the city centre. | Fica localizado = is located.
 F: Descreva um monumento ou prédio famoso da sua cidade.
+Q: ~1:51.0 > 2:07.0 | SUBWAY nos Estados Unidos. Como é o nome mais comum na Europa? {the tube line/the metro*/the train} | SUBWAY, UNDERGROUND ou METRO: tudo é metrô.
+Q: ~5:35.9 > 5:45.2 | O que é A SQUARE em uma cidade? {Um prédio quadrado/Um quarteirão/Uma praça*} | SQUARE = praça, um espaço aberto no centro.
+Q: ~9:28.6 > 9:38.1 | Onde você paga para lavar e secar a sua roupa? {the laundromat*/the dry cleaners/the bathroom} | LAUNDROMAT = lavanderia self-service. DRY CLEANERS = lavagem a seco.
 
 # 120
 C: Na varanda com vista, uma agenda de couro está aberta com compromissos combinados: I'M HAVING dinner with Ana on Friday. WE'RE MEETING at the café at 8. Arranjos já confirmados com outras pessoas.
@@ -179,6 +217,9 @@ M: My parents ___ us next Sunday. {visit/are visiting*/visited} | Visita combina
 E: I meet Carlos tomorrow at noon. => I'm meeting Carlos tomorrow at noon. / I am meeting Carlos tomorrow at noon. | Arranjo combinado: Present Continuous.
 T: Podemos remarcar para segunda? => Can we reschedule for Monday? / Can we move it to Monday? | Remarcar = reschedule.
 F: Escreva três compromissos combinados para os próximos dias.
+Q: ~3:49.0 > 4:01.5 | Combinado para uma data certa: qual tempo você usa? {Present perfect/Past simple/Present continuous*} | Future arrangement = BE + ING + tempo futuro.
+Q: ~4:44.6 > 4:56.7 | O que costuma aparecer no fim dessa frase? {Um nome/Uma expressão de passado, como yesterday/Uma expressão de futuro, como tomorrow*} | O verbo parece presente. Quem mostra o futuro é TONIGHT, TOMORROW...
+Q: ~6:04.9 > 6:16.2 | "Who is going out tonight?" Como você responde que é você? {I'm going out tonight*/I go out tonight yes/I going out tonight} | Não esqueça o AM: I'M going out tonight.
 
 # 121
 C: Na porta do café, um microfone de entrevista se aproxima: Where do you live? What do you do for fun? Are you married? Have you got any kids? Cada pergunta começa com o auxiliar certo.
@@ -191,6 +232,9 @@ M: ___ do you do in your free time? {What*/How/Where} | O que você faz = What d
 E: Where you live? => Where do you live? | Pergunta com verbo comum precisa de DO.
 T: Você tem animais de estimação? => Do you have any pets? / Have you got any pets? | Animais de estimação = pets.
 F: Escreva cinco perguntas pessoais para conhecer um novo colega.
+Q: ~2:53.7 > 3:23.4 | Perguntam o seu endereço e você não quer dizer. Qual é a resposta? {That's personal*/That's person/It's my own} | THAT'S PERSONAL = isso é pessoal.
+Q: ~4:49.0 > 4:58.1 | "Are you married?" Qual é a resposta curta certa? {Yes, I'm/Yes, I do/Yes, I am*} | Pergunta com ARE, resposta com AM: Yes, I AM.
+Q: ~6:09.1 > 6:30.9 | "How much do you WEIGH?" O que querem saber? {O seu peso*/O seu caminho/A sua altura} | WEIGH = pesar: I weigh 75 kilograms.
 
 # 122
 C: Na banqueta do balcão, um barman serve histórias em copos. Cada cliente conta uma experiência: I've been to..., Once I..., The best thing that ever happened to me was... A história começa no Present Perfect e continua no Past Simple.
@@ -203,6 +247,9 @@ M: I've been to Chile. I ___ there in 2018. {have gone/went*/go} | Detalhe com d
 E: I have visited Rome in 2015. => I visited Rome in 2015. | Com data definida, use Past Simple.
 T: No começo eu estava nervoso. => At first I was nervous. | No começo = at first.
 F: Conte uma experiência marcante usando Have you ever e depois o Past Simple.
+Q: ~3:58.6 > 4:12.0 | "Have you ___ sushi?" Que forma do verbo vai com HAVE? {eaten, o particípio*/eat/ate} | HAVE + verbo na 3ª forma: eat, ate, EATEN.
+Q: ~6:51.0 > 7:03.6 | "I haven't never been there." O que está errado? {Falta o DO/Falta o EVER/NEVER já é negativo, não precisa do NOT*} | Uma negativa só: I have NEVER been there.
+Q: ~10:08.4 > 10:35.8 | "Have you ever been abroad?" "Yes." Como você pergunta quando foi? {When was that?*/When have it?/When has that been?} | Detalhe com data vai no PASSADO: When WAS that?
 
 # 123
 C: Na mesa do jantar, um mapa de guardanapo com setas de molho de tomate: GO DOWN this street, TAKE THE SECOND LEFT, IT'S ON YOUR RIGHT. Um turista pergunta: Excuse me, could you tell me how to get to...?
@@ -215,6 +262,9 @@ M: Could you tell me where the station ___? {is*/is it/it is the} | Pergunta ind
 E: Can you tell me where is the bank? => Can you tell me where the bank is? | Pergunta indireta: sujeito antes do verbo.
 T: Fica longe daqui? => Is it far from here? | Longe = far.
 F: Explique a um turista como chegar a um restaurante perto da sua casa.
+Q: ~1:48.2 > 1:59.2 | "Can you tell me where..." Como termina essa pergunta indireta? {where the bank is*/where does the bank/where is the bank} | Na pergunta indireta, o verbo vai para o fim: where the bank IS.
+Q: ~9:06.1 > 9:22.5 | "Go past the bank." O que você faz com o banco? {Entra nele/Para antes dele/Passa por ele e segue*} | GO PAST = passar por e continuar.
+Q: ~15:23.4 > 15:34.4 | "You can't MISS it." O que quer dizer? {Você vai sentir falta/Você não pode perder a hora/É impossível não ver*} | MISS aqui é não notar: não tem como não ver.
 
 # 124
 C: No palco da banda, cada músico tem um holofote de uma cor que mostra o caráter: o baterista é OUTGOING, a pianista é SENSITIVE, o guitarrista é EASYGOING e o produtor é AMBITIOUS. Opostos ficam em lados contrários do palco.
@@ -227,6 +277,9 @@ M: The opposite of patient is ___. {unpatient/impatient*/dispatient} | Prefixo c
 E: She is a very sensible person, she cries easily. => She is a very sensitive person, she cries easily. | Sensível = sensitive. Sensible = sensato.
 T: Ela é muito educada. => She is very polite. / She's very polite. | Educado (boas maneiras) = polite.
 F: Descreva sua própria personalidade com três adjetivos.
+Q: ~0:45.7 > 1:04.8 | O que é A TRAIT? {Um traço, uma característica*/Um truque/Um tratamento} | Positive traits = qualidades. Negative traits = defeitos.
+Q: ~6:58.9 > 7:17.0 | "He's so FUSSY about pens!" Como é essa pessoa? {Exigente demais*/Distraída/Generosa} | FUSSY = PICKY = cheio de exigências.
+Q: ~10:22.2 > 10:32.3 | MISERLY: "No, you can't have any money." Que defeito é esse? {Ser fofoqueiro/Ser pão-duro*/Ser preguiçoso} | MISERLY = pão-duro, que não gosta de gastar.
 
 # 125
 C: Na varanda com vista, um balcão de agência de viagens montado ao ar livre: I'd like to book a flight to Lisbon. Is breakfast included? Can I get a window seat? O agente imprime: Your booking is confirmed.
@@ -239,6 +292,9 @@ M: I prefer an ___ seat to walk easily. {aisle*/isle/window} | Assento do corred
 E: I want to reserve a flight for Paris. => I'd like to book a flight to Paris. | Book a flight TO + destino.
 T: O café da manhã está incluído? => Is breakfast included? | Incluído = included.
 F: Escreva o diálogo de reserva de uma viagem: voo, hotel e assento.
+Q: ~0:37.3 > 0:49.3 | "BOOK a flight" e "RESERVE a flight": qual é a diferença? {Book é pagar, reserve é grátis/Book é só para hotel/Nenhuma, é guardar o lugar*} | BOOK = RESERVE = garantir o lugar.
+Q: ~1:45.5 > 1:58.1 | Alugar um carro: americanos dizem RENT. E os britânicos? {borrow/lend/hire*} | RENT a car (EUA), HIRE a car (Reino Unido).
+Q: ~6:11.4 > 6:25.4 | "Do you have anything to DECLARE?" O que é DECLARE na alfândega? {Pedir ajuda/Mostrar a passagem/Dizer o que comprou*} | DECLARE = informar à alfândega o que você traz.
 
 # 126
 C: Na porta do café, um garçom de gravata borboleta abre o cardápio: Are you ready to order? Você responde: I'd like..., Could I have...?, For the main course... No fim, levanta a mão: Could we have the check, please?
@@ -251,6 +307,9 @@ M: Could we have the ___, please? We're done. {account/bill*/note} | Conta do re
 E: I want a coke without ice. => I'd like a coke without ice. / Could I have a coke without ice? | Pedido educado: I'd like ou Could I have.
 T: Vocês têm opções vegetarianas? => Do you have any vegetarian options? | Opções = options.
 F: Escreva o diálogo completo de um jantar: chegar, pedir e pagar.
+Q: ~0:55.0 > 1:01.2 | STARTERS ou APPETIZERS: o que são? {Os pratos principais/As entradas, porções pequenas*/As bebidas} | Vêm antes do prato principal: soups, salads.
+Q: ~3:30.9 > 3:37.9 | CHICKEN no prato é incontável. Como você pede uma parte? {a chicken/a piece of chicken*/one chickens} | A PIECE OF chicken. "A chicken" é o bicho inteiro!
+Q: ~4:21.1 > 4:36.5 | A garçonete pergunta "What would you like?" Como você pede? {I'll have the soup*/I want have soup/Give soup} | I'LL HAVE THE... é o jeito natural de pedir.
 
 # 127
 C: Na banqueta do balcão, dois relógios disputam: WHEN marca um momento curto (When the bell rang...) e WHILE marca um período longo em andamento (While I was waiting...). O relógio WHILE sempre gira com ING.
@@ -275,6 +334,9 @@ M: That ___ be John. He's in Paris this week. {must/can't*/might} | Impossível:
 E: She mustn't be at home, her car isn't here. => She can't be at home, her car isn't here. | Dedução negativa: can't be, não mustn't.
 T: Ele deve estar no trânsito. => He must be in traffic. / He must be stuck in traffic. | Dedução: must be.
 F: Olhe ao redor e faça três deduções com must, might e can't.
+Q: ~1:47.0 > 2:03.3 | "He MUST be tired" ou "He MIGHT be tired": em qual há mais certeza? {might/must*} | MUST = quase certeza. MIGHT = é possível.
+Q: ~3:16.9 > 3:33.7 | E para deduzir sobre o PASSADO, como fica? {modal + ing/modal + did/modal + have + particípio*} | He must HAVE FORGOTTEN = ele deve ter esquecido.
+Q: ~6:04.0 > 6:24.8 | Você tem certeza de que ele NÃO sabia da reunião. "He ___ have known." {mustn't/might/can't*} | Certeza de que não: CAN'T HAVE + particípio.
 
 # 129
 C: No palco da banda, o baterista espera o sinal: AS SOON AS the lights go off, the show will start. A banda só toca no instante seguinte. AS SOON AS = assim que, e a frase dele fica no presente.
@@ -287,6 +349,8 @@ M: As soon as the food ___, we'll eat. {will arrive/arrives*/arriving} | Present
 E: As soon as I will finish, I'll send it. => As soon as I finish, I'll send it. | Sem will depois de as soon as.
 T: Assim que ele chegou, a festa começou. => As soon as he arrived, the party started. | Assim que = as soon as.
 F: Escreva duas promessas com as soon as sobre esta semana.
+Q: ~0:29.6 > 0:40.6 | "As soon as I ___ to work, I will call you." {got/get*/will get} | Depois de AS SOON AS, use o presente, mesmo falando do futuro.
+Q: ~0:58.8 > 1:12.7 | E no passado: "As soon as he ___ to work, he called me." {will get/gets/got*} | No passado, AS SOON AS + past simple.
 
 # 130
 C: Na varanda com vista, um personagem com mochila de alpinista usa BE ABLE TO como ferramenta para todos os tempos: I WILL BE ABLE TO climb, I'VE BEEN ABLE TO..., I WAS ABLE TO reach the top. Onde CAN não cabe, BE ABLE TO entra.
@@ -299,6 +363,9 @@ M: I'm sorry, I haven't ___ able to call you. {be/been*/being} | Present Perfect
 E: I will can speak English fluently. => I will be able to speak English fluently. | Will + be able to (nunca will can).
 T: Consegui terminar o trabalho a tempo. => I was able to finish the work on time. / I managed to finish the work on time. | Conseguiu numa situação = was able to.
 F: Escreva uma coisa que você vai conseguir fazer no futuro graças ao inglês.
+Q: ~1:52.3 > 2:10.9 | CAN é habilidade geral. E BE ABLE TO, no presente? {Algo impossível/Algo específico, de um momento ou lugar*/Algo proibido} | I'm not able to swim TODAY: um caso específico.
+Q: ~3:59.6 > 4:06.1 | CAN só tem presente e passado. Em que tempos BE ABLE TO funciona? {Só no passado/Em todos: passado, presente e futuro*/Só no futuro} | I WILL BE ABLE TO, I HAVE BEEN ABLE TO...
+Q: ~6:02.2 > 6:12.5 | "The lifeguard needs to ___ swim." {can/be able to*/could} | Depois de TO não cabe CAN: use BE ABLE TO.
 
 # 131
 C: Na porta do café, um quadro de medalhas: GOOD AT cooking, BAD AT singing, GREAT AT math. Todas as medalhas usam AT, e o que vem depois é substantivo ou verbo com ING.
@@ -311,6 +378,9 @@ M: I'm terrible at ___. {draw/drawing*/to draw} | Depois de at, verbo com ING.
 E: I'm good in math. => I'm good at math. | A preposição é AT.
 T: Eu não sou bom em esportes. => I'm not good at sports. / I'm not very good at sports. | Bom em = good at.
 F: Escreva três coisas em que você é bom e uma em que é ruim.
+Q: ~0:59.7 > 1:04.9 | "She's good ___ cooking." {in/at*/on} | GOOD AT + verbo com ING.
+Q: ~1:49.5 > 2:08.6 | "Good IN math." GOOD IN costuma ir com o quê? {Pessoas/Verbos/Matérias de estudo*} | GOOD IN + substantivo, em geral matéria. Good at math também é muito comum.
+Q: ~3:02.0 > 3:03.8 | Como você pergunta "No que você é bom?" {In what you are good?/What are you good at?*/What good are you?} | O AT vai para o fim: What are you good AT?
 
 # 132
 C: Na banqueta do balcão, um dominó de duas peças: a primeira diz IF it rains (presente), a segunda cai e diz we'll stay inside (WILL). É uma situação real e possível no futuro: o 1º condicional.
@@ -323,6 +393,9 @@ M: If I have time, I ___ you tomorrow. {visit/will visit*/visited} | Resultado: 
 E: If it will rain, we will stay home. => If it rains, we will stay home. / If it rains, we'll stay home. | Depois de IF, presente (sem will).
 T: Se você vier, eu cozinho. => If you come, I'll cook. / If you come, I will cook. | 1º condicional: if + presente, will.
 F: Escreva três frases com o 1º condicional sobre seus planos do fim de semana.
+Q: ~0:54.3 > 1:06.0 | "If it is sunny, we ___ to the beach." {would went/go will/will go*} | IF + presente, WILL + verbo.
+Q: ~1:17.4 > 1:29.8 | E se a frase começa pelo WILL, precisa de vírgula antes do IF? {Sim/Não*} | We will go to the beach IF it is sunny: sem vírgula.
+Q: ~2:01.9 > 2:07.8 | "If you ___ the bus, you will be late." {will miss/missed/miss*} | Depois do IF, nada de WILL: if you MISS the bus.
 
 # 133
 C: Na mesa do jantar, um álbum velho mostra hábitos que acabaram: I USED TO smoke, We USED TO live in Rio, She DIDN'T USE TO like coffee. Hoje a página está em branco: não faz mais.
@@ -335,6 +408,9 @@ M: Did you ___ to have long hair? {used/use*/using} | Pergunta com did: use to (
 E: I use to go to the beach when I was young. => I used to go to the beach when I was young. | Hábito passado: used to (com D).
 T: Eu costumava trabalhar à noite. => I used to work at night. | Costumava = used to.
 F: Escreva três hábitos que você tinha e não tem mais.
+Q: ~4:44.5 > 4:57.9 | "I'm USED TO getting up early." O que quer dizer? {Eu costumava acordar cedo/Estou acostumado a acordar cedo*/Vou acordar cedo} | BE USED TO + ING = estar acostumado.
+Q: ~7:15.3 > 7:33.8 | Em USED TO, como fica o som do D? {Bem forte/Quase não se ouve*/Vira um Z} | O D some no T: "iúst tu".
+Q: ~7:47.9 > 8:01.5 | "I USED TO live in London." E hoje? {Não mora mais*/Está de mudança/Mora lá} | USED TO + verbo = fazia antes, não faz mais.
 
 # 134
 C: No palco da banda, um camarim cheio de acessórios: a watch, earrings, a necklace, a belt, sunglasses. Cada acessório tem uma etiqueta: matches your outfit (combina), goes with your shoes.
@@ -347,6 +423,9 @@ M: Is the dress code formal or ___? {casually/casual*/casualty} | Tipo de roupa:
 E: I'm using a necklace today. => I'm wearing a necklace today. | Acessório no corpo: wear.
 T: Esse cinto combina com o seu sapato. => That belt matches your shoes. / That belt goes with your shoes. | Combinar = match ou go with.
 F: Descreva sua roupa e seus acessórios favoritos para uma festa.
+Q: ~10:05.3 > 10:07.3 | A TANK TOP dos americanos é a regata. E em inglês britânico? {a vest*/a jumper/a coat} | Regata: VEST (Reino Unido), TANK TOP (EUA).
+Q: ~14:06.9 > 14:18.2 | Calça de moletom: JOGGERS no Reino Unido. E nos Estados Unidos? {sweatpants*/jeggings/shorts} | SWEATPANTS: de SWEAT, suor.
+Q: ~18:38.9 > 18:43.1 | "A hat with a PEAK." Que chapéu é esse, com aba na frente? {a beret/a bow/a cap*} | CAP = boné. PEAK = a aba.
 
 # 135
 C: Na varanda com vista, um telão mostra números enormes: 1,500 (one thousand five hundred), 2,000,000 (two million), 7.8 billion people. Uma vírgula separa milhares em inglês, e o ponto é para decimais.
@@ -359,6 +438,9 @@ M: How do you say 1,200? {one thousand two hundred*/one two hundred/twelve thous
 E: Two millions people live here. => Two million people live here. | Million não vai para o plural com número.
 T: Mais de mil pessoas vieram ao show. => Over a thousand people came to the concert. / More than one thousand people came to the show. | Mais de = over ou more than.
 F: Escreva a população da sua cidade e do seu país em inglês.
+Q: ~3:06.8 > 3:16.3 | Quarto 205 é "two-O-five". E 205 livros? {two zero five books/two-O-five books/two hundred and five books*} | Para contar, use o número inteiro. "Two-O-five" é para quarto e modelo.
+Q: ~6:01.6 > 6:03.8 | "It costs five GRAND." Quanto é um GRAND? {um milhão/cem/mil*} | GRAND = 1.000, só para dinheiro.
+Q: ~13:40.3 > 13:47.8 | "He was born in 1854." Como se diz esse ano? {eighteen fifty-four*/one thousand eight hundred fifty-four/one eight five four} | Ano se lê de dois em dois: EIGHTEEN FIFTY-FOUR.
 
 # 136
 C: Na porta do café, uma placa de informações turísticas com mochileiros: go sightseeing, take a tour, visit attractions, buy souvenirs. Um guia aponta: It's worth visiting. It's a tourist trap.
@@ -371,6 +453,9 @@ M: Let's ask a ___ for a good restaurant. {touristic/local*/sightseeing} | Morad
 E: We did a tour in the city. => We took a tour of the city. / We went on a city tour. | Fazer um passeio guiado = take a tour.
 T: Fomos passear pela cidade. => We went sightseeing in the city. / We went sightseeing around the city. | Passear para conhecer = go sightseeing.
 F: Recomende um lugar turístico da sua região e diga por que vale a pena.
+Q: ~1:59.5 > 2:10.4 | O que são TRAVEL DOCUMENTS? {Passaporte e documento de identidade*/As fotos da viagem/Os mapas da viagem} | Travel documents = passport e ID do governo.
+Q: ~5:55.4 > 6:05.2 | "Que moeda usam lá?" Qual é a pergunta certa? {Which coin they have?/What currency do they use?*/What money is the name?} | CURRENCY = moeda de um país. COIN é a moedinha.
+Q: ~13:02.7 > 13:17.5 | "It's just a TOURIST TRAP." O que é isso? {Um hotel barato/Um lugar caro, feito só para turistas*/Um passeio de barco} | TRAP = armadilha: caro, e quem mora lá não vai.
 
 # 137
 C: Na banqueta do balcão, uma escada de carreira sobe até o teto: apply for a job, get hired, get promoted, change careers, retire. Em cada degrau, um crachá novo.
@@ -383,6 +468,9 @@ M: She got a ___ and now earns more. {rise/raise*/race} | Aumento de salário = 
 E: She applied to the job last week. => She applied for the job last week. | Candidatar-se a uma vaga = apply FOR.
 T: Ele pediu demissão. => He resigned. / He quit his job. | Pedir demissão = resign ou quit.
 F: Conte sua trajetória profissional em quatro frases.
+Q: ~3:55.2 > 4:09.3 | Quem trabalha com carne, em uma loja pequena, é o...? {bather/baker/butcher*} | BUTCHER = açougueiro. BAKER = padeiro.
+Q: ~6:51.9 > 7:06.4 | No futebol, quem apita é o REFEREE. E no beisebol? {the umpire*/the judge/the empire} | UMPIRE no beisebol e no tênis. REFEREE no futebol e no basquete.
+Q: ~8:58.2 > 9:02.5 | Quem trabalha na ambulância, atendendo as pessoas? {a mailman/a paramedic*/a mechanic} | PARAMEDIC = paramédico, socorrista.
 
 # 138
 C: Na mesa do jantar, cada convidado trouxe um objeto do seu hobby: uma câmera (photography), uma raquete (tennis), um livro (reading), um controle (video games). A anfitriã pergunta: What do you do in your free time?
@@ -395,6 +483,9 @@ M: I'm really ___ video games. {in/into*/on} | Curtir algo = be into.
 E: In my free times I read books. => In my free time I read books. | Free time é incontável: sem S.
 T: Eu adoro fazer trilha. => I love hiking. / I love going hiking. | Fazer trilha = hiking.
 F: Fale sobre seus hobbies e quando começou cada um.
+Q: ~2:05.4 > 2:15.6 | O hobby de COLLECTING: o que a pessoa faz? {Vende coisas usadas/Junta coisas de um mesmo tipo*/Cobra dívidas} | COLLECT = colecionar: collect stamps, collect coins.
+Q: ~8:02.1 > 8:17.0 | "What do you do in your SPARE time?" O que é SPARE? {extra, livre*/perdido/curto} | SPARE TIME = tempo livre. Spare = que sobra.
+Q: ~9:19.0 > 9:36.2 | "When you have TIME OFF": folga de quê? {Do celular/Do trabalho*/De casa} | TIME OFF = folga do trabalho.
 
 # 139
 C: No palco da banda, um coral de formandos com becas canta as fases da educação: primary school, high school, university, a degree, a master's. O maestro diz: I graduated in..., I'm studying..., I majored in...
@@ -407,6 +498,9 @@ M: She graduated ___ Harvard. {in/from*/of} | Formar-se em uma instituição = g
 E: I made a course of English. => I took an English course. / I did an English course. | Fazer curso = take a course.
 T: Eu passei na prova! => I passed the exam! / I passed the test! | Passar na prova = pass.
 F: Descreva sua formação e um curso que você gostaria de fazer.
+Q: ~2:14.5 > 2:30.6 | "The University of Toronto" leva THE. E "York University"? {Também leva/Não leva*} | Nome + University: sem THE. The University of...: com THE.
+Q: ~2:41.7 > 2:50.8 | "Tom graduated ___ the University of Toronto." {in/from*/at} | GRADUATE FROM + universidade.
+Q: ~5:18.2 > 5:23.7 | "Olga OBTAINED a master's." O que é OBTAINED? {abandonou/conseguiu*/começou} | OBTAIN = GET, mais formal.
 
 # 140
 C: Na varanda com vista, um trem de marcos da vida passa: get married, have a baby, move house, change jobs, retire. Cada vagão leva uma foto e um verbo com GET ou HAVE.
@@ -419,3 +513,5 @@ M: We ___ house three times. {changed/moved*/turned} | Mudar de casa = move hous
 E: She married with Paulo. => She married Paulo. / She got married to Paulo. | Married sem with: married someone ou got married to.
 T: Isso mudou a minha vida. => It changed my life. / That changed my life. | Mudar a vida = change my life.
 F: Conte dois marcos importantes da sua vida e como eles mudaram você.
+Q: ~1:15.5 > 1:26.4 | "My COMMUTE is two hours." O que é COMMUTE? {O horário de almoço/O trajeto de casa ao trabalho*/A reunião} | COMMUTE = ir e voltar do trabalho todo dia.
+Q: ~2:53.4 > 3:00.3 | A Ronnie diz que é "ALLERGIC to malls". Ela gosta de shopping? {Detesta*/Adora/Trabalha em um} | Exagero divertido: allergic to = não suporto.

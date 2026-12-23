@@ -69,7 +69,8 @@ def words_of(text):
     for i in range(len(W) - 1): W[i][1] = min(W[i][1], W[i + 1][0])
     return W
 
-def chunks(W, cuts=()):
+def chunks(W, cuts=(), pausas=()):
+    """`cuts` cortam a frase no tempo da pausa. `pausas` não cortam: só seguram a frase seguinte até depois delas."""
     cuts = sorted(cuts); out, cur = [], []
     def flush():
         if cur: out.append([cur[0][0], cur[-1][1], " ".join(w[2] for w in cur), cur[0][4], cur[-1][5]]); cur.clear()
@@ -79,9 +80,9 @@ def chunks(W, cuts=()):
         n, txt = len(cur), w[2]
         if w[3] or (re.search(r"[.?!…]$", txt) and n >= 3) or n >= MAXW or (re.search(r"[,;:]$", txt) and n >= 7): flush()
     flush()
-    res, prev_end = [], -1
+    res, prev_end, todas = [], -1, sorted([*cuts, *pausas])
     for a, b, t, de, ate in out:
-        cut_before = max([c for c in cuts if c <= a + 0.05] or [-1])
+        cut_before = max([c for c in todas if c <= a + 0.05] or [-1])
         show = max(a - LEAD, prev_end + 0.05, cut_before + 0.5 if cut_before >= 0 else 0, 0)   # nunca antes de uma pausa (com folga)
         certo = a - de < 0.06 and ate - b < 0.06                # começo e fim vêm da legenda, não do palpite
         b = min(b, a + 0.6 * len(t.split()) + 1.5)              # não fica parada na tela durante música ou silêncio
@@ -89,5 +90,5 @@ def chunks(W, cuts=()):
         res.append(linha if certo else linha + [[round(de, 2), round(ate, 2)]])
     return res
 
-def convert(path, cuts=()):
-    return chunks(words_of(path.read_text(encoding="utf-8")), cuts)
+def convert(path, cuts=(), pausas=()):
+    return chunks(words_of(path.read_text(encoding="utf-8")), cuts, pausas)

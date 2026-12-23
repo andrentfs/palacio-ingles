@@ -11,6 +11,9 @@ M: Meals and drinks are included. It's ___. {half board/all-inclusive*/self-cate
 E: The views are very breathtaking. => The views are absolutely breathtaking. / The views are breathtaking. | Adjetivo forte não usa very.
 T: O hotel fica a uma curta caminhada da praia. => The hotel is within walking distance of the beach. / The hotel is a short walk from the beach. | Dá para ir a pé = within walking distance.
 F: Escreva o texto de um folheto de viagem para a sua cidade.
+Q: ~2:34.3 > 2:39.5 | O que é A BOARDING PASS? {A senha do Wi-Fi/O passaporte/O cartão de embarque*} | BOARDING PASS = cartão que deixa você entrar no avião.
+Q: ~9:16.0 > 9:25.1 | "Do you have anything for CARRY-ON?" O que é? {O lanche/A mala despachada/A bagagem de mão*} | CARRY-ON = o que vai com você na cabine.
+Q: ~11:19.8 > 11:25.2 | HOTEL e HOSTEL: quem costuma ficar em um HOSTEL? {Estudantes, por ser mais barato*/Reféns/Empresários} | HOSTEL = albergue. Refém é HOSTAGE!
 
 # 177
 C: Na maca do consultório, o médico examina com estetoscópio e vai nomeando: You've got an infection. It's nothing serious. You'll need antibiotics. Na parede, um cartaz: symptoms, diagnosis, treatment, recovery.
@@ -23,6 +26,9 @@ M: The doctor ___ me some medicine. {prescribed*/described/subscribed} | Receita
 E: I'm allergic of peanuts. => I'm allergic to peanuts. | Alérgico A = allergic to.
 T: Não é nada grave. => It's nothing serious. | Nada grave = nothing serious.
 F: Descreva uma doença que você teve: sintomas, diagnóstico e tratamento.
+Q: ~5:55.9 > 6:11.4 | Cólica ou cãibra: qual é a palavra? {clamps/crumbs/cramps*} | CRAMPS = cólicas. Cãibra na perna: a leg cramp.
+Q: ~6:44.5 > 7:09.0 | COUGH (tosse): como termina o som? {Com som de F*/Com som de G/Mudo} | COUGH soa "cóf". O GH vira F, como em LAUGH.
+Q: ~11:27.9 > 11:47.0 | O contrário de DIARRHEA é...? {congestion/a cold/constipation*} | Falso amigo: CONSTIPATION = prisão de ventre, não resfriado.
 
 # 178
 C: Na mesa do médico, um nutricionista cozinha ao vivo enquanto explica: chop the vegetables, steam the broccoli, grill the fish, season with salt. Cada técnica é mais saudável que fritar: deep-fry.
@@ -35,6 +41,9 @@ M: Cooking food with hot water vapor is called ___. {boiling/steaming*/frying} |
 E: Fry the onion until it's gold. => Fry the onion until it's golden. | A cor do alimento dourado = golden.
 T: Rale o queijo e coloque por cima. => Grate the cheese and put it on top. | Ralar = grate.
 F: Escreva uma receita saudável em 5 passos.
+Q: ~0:50.1 > 0:53.8 | Entre amigos, "What's cookin'?" também quer dizer...? {Está com fome?/O que está rolando?*/Quem cozinhou?} | Gíria: What's happening? O que conta de novo?
+Q: ~4:24.5 > 4:32.1 | BOIL é ferver com força. E SIMMER? {Assar no forno/Fritar no óleo/Fogo baixo, borbulhas pequenas*} | SIMMER = cozinhar em fogo baixo, sem ferver forte.
+Q: ~6:07.5 > 6:13.1 | CHOP e DICE são pedaços pequenos. E SLICE? {Fatias, pedaços maiores*/Pó/Purê} | SLICE = cortar em fatias.
 
 # 179
 C: No espelho da academia aparece o reflexo de um apartamento inteiro: um sofá-cama (sofa bed), uma cômoda (chest of drawers), uma estante (bookcase) e eletrodomésticos com selo de energia: energy-efficient.
@@ -59,6 +68,9 @@ M: A funny TV series with the same characters in each episode is a ___. {thrille
 E: I'm reading a romance of Machado de Assis. => I'm reading a novel by Machado de Assis. | Romance (livro) = novel; de autor = by.
 T: O final foi muito previsível. => The ending was very predictable. | Previsível = predictable.
 F: Recomende um livro, filme ou série e diga do que trata, sem contar o final.
+Q: ~1:53.7 > 1:58.5 | "He TREMBLED." O que ele fez? {Tremeu*/Gritou/Correu} | TREMBLE e SHUDDER = tremer, muitas vezes de medo.
+Q: ~2:57.2 > 3:07.1 | "She opened the door CAUTIOUSLY." Como ela abriu? {Com cuidado*/Com raiva/Com pressa} | CAUTIOUS = cuidadoso, com cautela.
+Q: ~7:33.9 > 7:44.2 | "All of a sudden" é outro jeito de dizer...? {finally/suddenly*/slowly} | ALL OF A SUDDEN = SUDDENLY = de repente.
 
 # 181
 C: Na porta da clínica há uma delegacia improvisada. Um ladrão (thief) foi preso (arrested), vai a julgamento (trial) e recebe uma sentença (sentence): a fine ou prison. O policial anota: commit a crime, break the law.
@@ -71,6 +83,9 @@ M: Someone who breaks into houses is a ___. {robber/burglar*/thief of house} | L
 E: He made a crime last year. => He committed a crime last year. | Cometer crime = commit a crime.
 T: Ela pagou uma multa por estacionar errado. => She paid a fine for parking illegally. / She got a parking fine. | Multa = fine.
 F: Explique em inglês qual seria uma punição justa para um crime comum.
+Q: ~1:29.1 > 1:44.9 | O que é SHOPLIFTING? {Carregar compras/Furtar em loja, escondendo o produto*/Comprar demais} | SHOPLIFTING = furto em loja. É um crime menor.
+Q: ~3:08.0 > 3:12.2 | "Cometer um crime": ___ a crime. {do/make/commit*} | COMMIT a crime. BREAK the law = violar a lei.
+Q: ~5:18.2 > 5:27.4 | "He was convicted ___ murder." {by/for to/of*} | CONVICTED OF, SUSPECTED OF. Mas CHARGED WITH.
 
 # 182
 C: Na maca do consultório, um "check-up" de países: o médico mede a saúde da democracia. Três órgãos aparecem: o Executive (governa), o Legislative (faz leis) e o Judiciary (julga). Separation of powers mantém o paciente saudável.
@@ -83,6 +98,9 @@ M: The power that judges laws is the ___. {executive/legislative/judiciary*} | J
 E: The elections are made every four years. => The elections are held every four years. | Realizar eleições = hold elections.
 T: O prefeito é eleito pelo povo. => The mayor is elected by the people. | Prefeito = mayor.
 F: Compare o sistema político do Brasil com o de outro país.
+Q: ~0:29.8 > 0:38.4 | Em uma DEMOCRACY, quem escolhe os governantes? {The army/The people*/The judges} | DEMOCRACY = o povo escolhe quem governa.
+Q: ~1:38.6 > 2:01.5 | Em uma democracia PARLAMENTAR, quem escolhe o primeiro-ministro? {O povo, em voto direto/Os membros do parlamento*/O presidente anterior} | O povo elege o parlamento, e o parlamento escolhe o PRIME MINISTER.
+Q: ~4:13.7 > 4:18.1 | "Never SET IN STONE." O que quer dizer? {Que é feito de pedra/Que nunca é definitivo, pode mudar*/Que é muito antigo} | SET IN STONE = gravado em pedra, definitivo.
 
 # 183
 C: Na mesa do médico, um paciente recusa cada sugestão com educação: I'm afraid I can't. Thanks, but I'd rather not. That's kind of you, but... Cada recusa tem um amortecedor: agradecer, lamentar, explicar.
@@ -95,6 +113,8 @@ M: A: Would you like more wine? B: ___ {No, I don't want./No, thanks. I'm fine.*
 E: I'm afraid I can't to go. => I'm afraid I can't go. | Depois de can't, verbo base.
 T: Infelizmente, não posso ir. => Unfortunately, I can't go. / Unfortunately, I can't make it. | Infelizmente = unfortunately.
 F: Recuse com educação um convite de trabalho no fim de semana.
+Q: ~1:25.5 > 1:31.2 | Para recusar com educação, qual é o primeiro passo? {Agradecer o convite*/Mudar de assunto/Dar o motivo} | Agradeça, recuse com jeito e dê um motivo.
+Q: ~2:17.7 > 2:29.2 | "I'm afraid I'VE GOT SOMETHING ON." O que a Katie quer dizer? {Que já tem compromisso*/Que está com medo/Que está vestida} | Have something on = estar ocupado, ter um compromisso.
 
 # 184
 C: No espelho da academia, um personal trainer resume o treino em 3 frases antes de você ir embora: TO SUM UP, today we worked legs. IN SHORT, you did great. OVERALL, you're improving. Resumo = poucas palavras, ideias principais.
@@ -107,6 +127,8 @@ M: ___, the plan is good but expensive. {To summary/In short*/Shortly} | Em resu
 E: Resuming, the meeting was productive. => To sum up, the meeting was productive. / In summary, the meeting was productive. | Resumindo = to sum up (resume é outra coisa).
 T: Em resumo, precisamos de mais pessoas. => In short, we need more people. / To sum up, we need more people. | Em resumo = in short.
 F: Resuma em três frases o seu último mês.
+Q: ~1:46.0 > 2:00.5 | O que é fazer A SUMMARY? {Juntar as informações e dizer o essencial*/Copiar o texto inteiro/Traduzir o texto} | SUMMARY = resumo: this is basically what it means.
+Q: ~5:26.8 > 5:47.2 | "VISUALIZE" ajuda a resumir. O que você faz? {Decora as frases/Lê em voz alta/Desenha a ideia na mente*} | VISUALIZE = criar a imagem na cabeça. Igual ao seu palácio!
 
 # 185
 C: Na janela do spa, um paciente olha para trás no tempo e suspira: I WISH I HAD exercised more. I SHOULD HAVE eaten better. IF ONLY I HAD listened. Lamentar o passado: verbo dois passos atrás.
@@ -119,6 +141,9 @@ M: I wish I ___ harder at school. {studied/had studied*/have studied} | Lamento 
 E: I regret to not go to the party. => I regret not going to the party. | Regret + ING para arrependimento.
 T: Eu deveria ter dormido mais cedo. => I should have gone to bed earlier. / I should have slept earlier. | Deveria ter = should have.
 F: Escreva dois arrependimentos e o que você faria diferente.
+Q: ~2:00.3 > 2:08.3 | Depois de REGRET, como fica o verbo? "I regret ___ out in the sun." {to stay/staying*/stayed} | REGRET + ING para lamentar o que já passou.
+Q: ~4:37.6 > 4:41.9 | "If I ___ to Tessa, we wouldn't have broken down." {listened/had listened*/would listen} | Lamentar o passado: IF I HAD + particípio.
+Q: ~8:28.5 > 8:37.8 | "I wish I ___ the weather forecast." {check/had checked*/have checked} | I WISH + HAD + particípio: queria ter feito, mas não fiz.
 
 # 186
 C: Na porta da clínica, uma médica lê exames e tira conclusões: The results SUGGEST that..., THEREFORE you need rest. THIS MEANS THAT... Cada dado leva a uma conclusão, como uma seta.
@@ -131,6 +156,8 @@ M: The data ___ that people are sleeping less. {suggests*/suggest to/is suggesti
 E: Therefore that, we decided to stop. => Therefore, we decided to stop. | Therefore sozinho, com vírgula.
 T: Isso significa que precisamos de mais tempo. => This means that we need more time. / That means we need more time. | Isso significa que = this means that.
 F: A partir de um dado do seu dia a dia, tire uma conclusão em inglês.
+Q: ~1:11.2 > 1:20.2 | Fatos do texto + o que você já sabe = o quê? {Uma conclusão*/Um resumo/Uma pergunta} | DRAW A CONCLUSION = tirar uma conclusão.
+Q: ~2:21.2 > 2:35.6 | "Don't JUMP TO CONCLUSIONS." O que não se deve fazer? {Demorar para decidir/Concluir sem saber todos os fatos*/Pular o fim da história} | Jump to conclusions = tirar conclusão precipitada.
 
 # 187
 C: Na maca do consultório, uma fileira de dominós de saúde: lack of sleep LEADS TO stress, stress CAUSES headaches, AS A RESULT you feel tired. Cada peça derruba a próxima: causa e efeito.
@@ -143,6 +170,9 @@ M: The accident was caused ___ the rain. {of/by*/from} | Causado por = caused by
 E: Because of I was sick, I stayed home. => Because I was sick, I stayed home. / Because of my illness, I stayed home. | Because + frase; because of + substantivo.
 T: O jogo foi cancelado por causa da chuva. => The game was cancelled because of the rain. / The match was cancelled due to the rain. | Por causa de = because of.
 F: Explique as causas e os efeitos de um hábito ruim.
+Q: ~0:39.4 > 0:52.2 | CAUSE é o motivo. E EFFECT? {O resultado*/O começo/A opinião} | EFFECT = o que acontece por causa daquilo.
+Q: ~4:25.2 > 4:44.7 | BECAUSE pode começar a frase? {Sim: Because I ate the cake, I have a stomach ache*/Não, nunca} | Pode! Só ponha a vírgula no fim da primeira parte.
+Q: ~7:14.3 > 7:36.0 | Em um texto formal, o que usar no lugar de SO? {As a result*/Like/Anyway} | AS A RESULT, AS A CONSEQUENCE e DUE TO são formais.
 
 # 188
 C: Na mesa do médico, cada remédio tem uma etiqueta de finalidade: TO reduce pain, IN ORDER TO sleep better, SO THAT you can breathe, FOR headaches. Finalidade responde: para quê?
@@ -155,6 +185,8 @@ M: I'm saving money ___ I can travel next year. {for/so that*/to} | Finalidade c
 E: I went to the gym for lose weight. => I went to the gym to lose weight. | Finalidade com verbo: to, não for.
 T: Ela estuda inglês para conseguir um emprego melhor. => She studies English to get a better job. / She studies English in order to get a better job. | Para + verbo = to.
 F: Diga três coisas que você faz e com qual finalidade.
+Q: ~1:05.4 > 1:10.6 | "Vou a Bangkok PARA visitar a família." I'm going there ___ my family. {for to visit/for visit/to visit*} | Finalidade com verbo: TO + verbo, nunca "for visit".
+Q: ~3:01.0 > 3:09.6 | "I'm leaving now not to be late." Qual é o certo? {to don't be late/for not be late/so as not to be late*} | Na negativa: SO AS NOT TO ou IN ORDER NOT TO.
 
 # 189
 C: No espelho da academia, um halterofilista levanta palavras pesadas para dar ênfase: I DO love this place! It was SUCH a good class. WHAT I need is rest. The thing that matters IS consistency. Ênfase aumenta o peso da frase.
@@ -179,6 +211,9 @@ M: I ___ got time today. {don't have/haven't*/hasn't} | Negativa com I: haven't 
 E: Do you have got a towel? => Have you got a towel? / Do you have a towel? | Não misture do com have got.
 T: Eu tenho dor de cabeça. => I've got a headache. / I have a headache. | Ter (sintoma) = have ou have got.
 F: Escreva três frases sobre o que você tem, uma com have e duas com have got.
+Q: ~2:30.1 > 2:38.3 | "Do you have a car?" Qual é a mesma pergunta com GOT? {Do you got a car?/Have you got a car?*/Have you a got car?} | HAVE + YOU + GOT: sem DO.
+Q: ~3:41.4 > 3:54.7 | No PASSADO, "I had to do this" leva GOT? {Sim/Não*} | GOT só no presente: I HAD, nunca "I had got to".
+Q: ~5:05.3 > 5:14.7 | E no futuro: "I ___ onion soup tomorrow." {have got/will have*/will have got} | Futuro: WILL HAVE. Sem GOT.
 
 # 191
 C: Na porta da clínica, um segurança com duas placas: ALLOWED TO (pode, há permissão) e SUPPOSED TO (deveria, é o esperado, mas nem sempre acontece). You're not allowed to use your phone. You're supposed to arrive 15 minutes early.
@@ -191,6 +226,8 @@ M: Visitors ___ allowed to enter after 8 p.m. {aren't*/don't/isn't} | Visitors: 
 E: We don't allowed to park here. => We aren't allowed to park here. / We're not allowed to park here. | Be allowed to, com o verbo BE.
 T: Era para ele chegar às oito. => He was supposed to arrive at eight. | Era para = was supposed to.
 F: Escreva duas regras de uma academia com allowed e uma expectativa com supposed to.
+Q: ~2:23.2 > 2:25.8 | "You're not ALLOWED TO smoke here." ALLOWED fala de quê? {Conselho/Habilidade/Permissão*} | BE ALLOWED TO = ter permissão.
+Q: ~6:53.2 > 7:05.2 | "You MUSTN'T wear a tie." Isso é uma regra ou um conselho? {Uma opção/Uma regra: é proibido*/Um conselho} | MUSTN'T = NOT ALLOWED TO.
 
 # 192
 C: Na maca do consultório, o médico conta comprimidos. A FEW pills (alguns, o suficiente) e FEW pills (poucos, quase nada) para contáveis; A LITTLE water (um pouco) e LITTLE water (pouca, insuficiente) para incontáveis. O A deixa o copo meio cheio.
@@ -203,6 +240,9 @@ M: The class was empty. ___ students came. {A few/Few*/A little} | Negativo e co
 E: I need a few informations. => I need a little information. / I need some information. | Information é incontável: a little.
 T: Tenho alguns amigos em Londres. => I have a few friends in London. / I've got a few friends in London. | Alguns (contável) = a few.
 F: Escreva duas frases com a few e duas com a little sobre a sua semana.
+Q: ~1:05.4 > 1:31.8 | A FEW vai com que tipo de palavra? {Incontáveis: water, money/Contáveis no plural: lemons, books*} | A FEW lemons. A LITTLE water.
+Q: ~3:01.2 > 3:18.4 | "I have A FEW lemons." É positivo ou negativo? {Negativo: quase não tenho/Positivo: tenho alguns*} | Com o A é positivo: tenho alguns, dá para usar.
+Q: ~3:52.5 > 4:07.1 | E "I have LITTLE money", sem o A? {Tenho pouco, quase nada*/Tenho um pouco, dá} | Sem o A é negativo: falta.
 
 # 193
 C: Na mesa do médico, três frascos de remédio para contrastes: ALTHOUGH (+ frase), DESPITE (+ substantivo ou ING) e IN SPITE OF (+ substantivo ou ING). Despite the pain, he ran. Although he was in pain, he ran.
@@ -215,6 +255,9 @@ M: ___ she was sick, she went to work. {Despite/Although*/In spite of} | Com fra
 E: Despite of the traffic, we arrived on time. => Despite the traffic, we arrived on time. / In spite of the traffic, we arrived on time. | Despite sem OF.
 T: Apesar de estar cansado, ele treinou. => Despite being tired, he trained. / Although he was tired, he worked out. | Despite + ING.
 F: Escreva três frases de contraste sobre sua rotina de saúde.
+Q: ~0:36.4 > 0:47.9 | O que uma CLAUSE precisa ter? {Sujeito e verbo*/Um advérbio/Só um substantivo} | Depois de ALTHOUGH vem uma clause: although IT WAS cold.
+Q: ~2:17.2 > 2:30.9 | "It was hard, ___." Qual pode ficar no fim da frase? {although/though*/despite} | Só THOUGH termina a frase. É informal.
+Q: ~8:36.7 > 8:47.5 | "___ being tired, she trained." Qual cabe aqui? {Although/Though/Despite*} | DESPITE + ING ou substantivo. ALTHOUGH + sujeito e verbo.
 
 # 194
 C: No espelho da academia, o reflexo sempre devolve uma perguntinha no fim da frase: It's hot today, ISN'T IT? You don't smoke, DO YOU? Frase positiva, tag negativa; frase negativa, tag positiva.
@@ -227,6 +270,9 @@ M: She hasn't finished yet, ___? {hasn't she/has she*/did she} | Negativa com ha
 E: You are a doctor, isn't it? => You are a doctor, aren't you? | A tag repete o auxiliar e o sujeito: aren't you.
 T: Vamos começar, certo? => Let's start, shall we? | Let's... shall we?
 F: Escreva quatro frases com question tags para puxar conversa na academia.
+Q: ~1:06.0 > 1:13.0 | "That IS Henry's car, ___?" {is it/isn't it*/doesn't it} | Frase positiva, tag negativa: ISN'T IT?
+Q: ~1:49.0 > 2:01.0 | "It WASN'T a nice day, ___?" {wasn't it/was it*/did it} | Frase negativa, tag positiva: WAS IT?
+Q: ~5:32.0 > 5:38.0 | "He has a car, ___?" {hasn't he/isn't he/doesn't he*} | HAVE de posse usa DO: DOESN'T he?
 
 # 195
 C: Na janela do spa, um calendário avança até o futuro e mostra a duração: By next June, I WILL HAVE BEEN WORKING here for ten years. Will have been + ING mede quanto tempo algo vai estar acontecendo num ponto do futuro.
@@ -239,6 +285,9 @@ M: By 6 p.m., we ___ waiting for four hours. {will be/will have been*/have been}
 E: By next year, I will have been work here for 5 years. => By next year, I will have been working here for 5 years. | Will have been + ING.
 T: Em dezembro, vou estar estudando inglês há um ano. => In December, I will have been studying English for a year. / By December, I'll have been studying English for a year. | Duração até o futuro.
 F: Escreva duas frases sobre durações que você vai completar no futuro.
+Q: ~2:54.1 > 3:14.5 | Você começou há 10 anos. "By next July, I will have been working here for ___ years." {nine/eleven*/ten} | O tempo conta até o ponto no FUTURO: dez mais um.
+Q: ~15:27.3 > 15:35.2 | "I ___ the piano for 15 years." Em um ponto do futuro: {will been playing/will have been playing*/will have playing} | WILL HAVE BEEN + ING.
+Q: ~24:12.6 > 24:39.4 | "By 1:00, the athletes ___ for four hours." {will have been running*/will running/have running} | BY + hora futura, e FOR + duração.
 
 # 196
 C: Na porta da clínica, um paciente chega suado ao consultório. A enfermeira deduz o que vinha acontecendo antes: He HAD BEEN RUNNING. She was tired because she HAD BEEN WORKING all night. Had been + ING = duração antes de outro passado.
@@ -251,6 +300,9 @@ M: When I arrived, they ___ for two hours. {were waiting/had been waiting*/have 
 E: I was tired because I had been work all day. => I was tired because I had been working all day. | Had been + ING.
 T: Fazia anos que ele estava doente. => He had been sick for years. / He had been ill for years. | Duração antes do passado.
 F: Conte uma situação em que você estava cansado e explique o que vinha fazendo.
+Q: ~11:46.3 > 12:02.2 | "You had been working." Como vira pergunta? {Were you had working?/Did you had been working?/Had you been working?*} | Só HAD troca de lugar: HAD YOU BEEN working?
+Q: ~21:03.8 > 21:29.0 | "Had he been waiting?" Qual é a resposta curta? {Yes, he had*/Yes, he did/Yes, he been} | Pergunta com HAD, resposta com HAD.
+Q: ~35:51.2 > 36:14.7 | "The police had been looking for him ___ two months." {during of/for*/since} | FOR + período. SINCE + início.
 
 # 197
 C: Na maca do consultório, uma árvore genealógica médica mostra laços e relações: stepfather, half-brother, in-laws, ex-wife. O médico pergunta: Do you get along with your family? Who are you close to?
@@ -263,6 +315,9 @@ M: My mother's husband, but not my father, is my ___. {half-father/stepfather*/f
 E: I get along good with my boss. => I get along well with my boss. | Get along well with.
 T: Ela foi criada pela avó. => She was brought up by her grandmother. / She was raised by her grandmother. | Criar = bring up ou raise.
 F: Descreva sua relação com três pessoas da sua família.
+Q: ~0:38.8 > 0:44.3 | Irmãos e irmãs, em uma palavra só: {brothers/cousins/siblings*} | SIBLINGS = irmãos, sem dizer se é homem ou mulher.
+Q: ~1:37.2 > 1:46.0 | A mãe da sua esposa é a sua...? {mother-in-law*/grandmother/stepmother} | IN-LAW = parente pelo casamento, "na lei". Madrasta é STEPMOTHER.
+Q: ~3:16.2 > 3:19.9 | O pai do seu avô é o seu...? {great grandpa*/big grandpa/old father} | GREAT GRANDPA = bisavô. Cada geração ganha mais um GREAT.
 
 # 198
 C: Na mesa do médico, um veterinário atende ao lado: um cachorro abana o rabo (wag its tail), um gato ronrona (purr), um papagaio fala. O veterinário explica: Pets need care, vaccines and walks.
@@ -275,6 +330,9 @@ M: A dog ___ when a stranger comes. {purrs/barks*/meows} | Cachorro late = barks
 E: My dog is very cute, he loves when I scratch it's belly. => My dog is very cute, he loves when I scratch his belly. | Possessivo de it é its; para o pet, use his ou her.
 T: Adotei um cachorro de rua. => I adopted a stray dog. | Cachorro de rua = stray dog.
 F: Descreva um animal de estimação que você tem ou teve.
+Q: ~0:56.4 > 1:00.9 | Como se chama o pelo dos animais? {hair/fur*/wool cap} | FUR = pelo de gato, cachorro, coelho.
+Q: ~2:36.9 > 2:44.9 | Em inglês, o cachorro faz "woof". Qual é o verbo? {bark*/meow/park} | BARK = latir.
+Q: ~4:27.3 > 4:37.4 | "I like chicken", sem S. O que isso quer dizer? {Gosto de galinhas, os bichos/Gosto de comer frango*} | Com S, você gosta dos animais: I like dogS. Sem S, vira comida!
 
 # 199
 C: No espelho da academia, uma central de atendimento aparece refletida: Press 1 for billing. Your call is important to us. I'd like to cancel my subscription. Clientes reclamam, pedem reembolso e esperam na linha.
@@ -287,6 +345,9 @@ M: They charged me twice. I was ___. {undercharged/overcharged*/charged over} | 
 E: I want to talk with the responsible. => I'd like to speak to the person in charge. / I want to speak to a manager. | Responsável = the person in charge.
 T: Minha encomenda não chegou. => My order hasn't arrived. / My order didn't arrive. | Encomenda = order.
 F: Escreva o que você diria ao atendimento para resolver uma cobrança errada.
+Q: ~1:03.9 > 1:10.7 | "Wait a minute" soa seco. O que um bom atendente diz? {Just a moment, please*/Stop/Hold it} | JUST A MOMENT, PLEASE.
+Q: ~2:09.7 > 2:15.9 | "Is that it?" Qual é a versão educada? {What more?/Will there be anything else?*/Finish?} | WILL THERE BE ANYTHING ELSE? = mais alguma coisa?
+Q: ~3:48.6 > 3:58.6 | "How do you wanna pay?" Versão educada: {How want you pay?/How would you like to pay?*/How you pay?} | WOULD YOU LIKE TO troca o WANNA.
 
 # 200
 C: Na janela do spa, um folheto de hotel desdobra suas instalações: a gym, a heated pool, a sauna, a business center, free parking, 24-hour room service. O recepcionista pergunta: Is there anything else you need?
@@ -299,6 +360,9 @@ M: A bus that takes guests to the airport is a ___. {taxi/shuttle*/tour} | Trasl
 E: The hotel has a pool heated. => The hotel has a heated pool. | Adjetivo antes do substantivo.
 T: O café da manhã é servido das seis às dez. => Breakfast is served from six to ten. | Servido = served.
 F: Descreva as instalações do hotel ideal para você.
+Q: ~7:07.0 > 7:14.2 | "COMPLIMENTARY breakfast." O que é complimentary? {De graça*/Elogiado/Completo} | COMPLIMENTARY = incluído, sem pagar a mais.
+Q: ~8:35.5 > 8:39.8 | "How long will you be staying?" O que o hotel quer saber? {Qual é a sua altura/Quantas noites*/A que horas você chega} | HOW LONG = por quanto tempo. O mesmo que How many nights?
+Q: ~12:33.8 > 12:45.0 | Você bebeu algo do MINI BAR. É grátis? {Sim, já que está no quarto/Não, vai para a conta*} | O mini bar é cobrado no check-out.
 
 # 201
 C: Na porta da clínica, um cirurgião de palavras opera com peças: prefixos na frente (UN, RE, MIS, OVER) e sufixos atrás (ABLE, NESS, IZE). Unhappy, redo, misunderstand, overwork, readable, kindness, modernize.
@@ -311,6 +375,10 @@ M: The opposite of honest is ___. {unhonest/dishonest*/inhonest} | Prefixo certo
 E: Your idea is unpossible. => Your idea is impossible. | Antes de P, o prefixo é IM: impossible.
 T: Por favor, refaça o exercício. => Please redo the exercise. / Please do the exercise again. | Fazer de novo = redo.
 F: Crie cinco palavras com prefixos e use duas em frases.
+Q: ~0:37.2 > 0:42.6 | O prefixo UN quer dizer o quê? {antes/não*/de novo} | UN = não: UNhappy, UNavailable.
+Q: ~1:20.8 > 1:25.6 | "MISunderstand." O que é MIS? {errado*/depois/muito} | MIS = de um jeito errado: MIStake, MISunderstand.
+Q: ~1:35.4 > 1:40.7 | "Wireless", "harmless". O que é o sufixo LESS? {cheio de/sem*/menos um pouco} | LESS = sem: wireLESS, sem fio.
+Q: ~2:10.6 > 2:13.7 | E o prefixo PRE, como em PREVIEW? {contra/antes*/fora} | PRE = antes: PREview, ver antes.
 
 # 202
 C: Na maca do consultório, palavras vêm em pares como gêmeos que nunca se separam: HEAVY rain (não strong rain), MAKE a decision, TAKE a break, STRONG coffee, FAST food. São as collocations: combinações naturais.
@@ -323,6 +391,9 @@ M: We had ___ rain yesterday. {strong/heavy*/big} | Chuva forte = heavy rain.
 E: I need to do a decision. => I need to make a decision. | Tomar decisão = make a decision.
 T: Vamos fazer uma pausa. => Let's take a break. | Fazer pausa = take a break.
 F: Escreva cinco collocations que você usa no trabalho em frases completas.
+Q: ~1:14.8 > 1:21.3 | "Hard traffic" soa errado. Como se diz trânsito pesado? {fat traffic/strong traffic/heavy traffic*} | HEAVY traffic, HEAVY rain. É uma collocation.
+Q: ~2:55.9 > 2:58.1 | Cometer um erro: ___ a mistake. {commit to/make*/do} | MAKE a mistake, sempre MAKE.
+Q: ~4:38.0 > 4:49.2 | Prestar atenção: ___ attention. {give in/pay*/make} | PAY attention, como se você pagasse.
 
 # 203
 C: Na mesa do médico, um medidor de pressão mede o estresse do trabalho: long hours, overtime, a heavy workload, flexible hours, a good work-life balance. O médico receita: Ask for remote work.
@@ -335,6 +406,8 @@ M: Extra hours you work after your normal schedule are ___. {overwork/overtime*/
 E: My job gives me a good balance of work and life. => My job gives me a good work-life balance. | Expressão fixa: work-life balance.
 T: Trabalho de casa duas vezes por semana. => I work from home twice a week. / I work remotely twice a week. | De casa = from home.
 F: Descreva as condições do seu trabalho: horas, benefícios e ambiente.
+Q: ~0:48.6 > 0:51.3 | Trabalhar muitas horas: "They work ___ hours." {large/big/long*} | LONG HOURS = jornada longa.
+Q: ~4:42.9 > 4:50.5 | "JOB SECURITY is number one." O que ele quer para os funcionários? {Estabilidade no emprego*/Um segurança na porta/Uma senha} | JOB SECURITY = não ter medo de perder o emprego.
 
 # 204
 C: No espelho da academia, o reflexo mostra o oposto: o lado esquerdo diz ON THE ONE HAND, the gym is expensive; o direito diz ON THE OTHER HAND, it's very good. No meio, WHEREAS e WHILE ligam os dois lados.
@@ -347,6 +420,9 @@ M: It's expensive. On the ___ hand, it's very good. {another/other*/second} | On
 E: In the other hand, it's cheaper. => On the other hand, it's cheaper. | A preposição é ON.
 T: Por um lado, é longe; por outro, é tranquilo. => On the one hand, it's far; on the other hand, it's quiet. / On the one hand it's far, but on the other hand it's quiet. | Por um lado... por outro.
 F: Compare dois tipos de exercício usando on the one hand e whereas.
+Q: ~2:06.8 > 2:17.2 | THOUGH e ALTHOUGH: qual é a diferença? {Although é errado/Têm sentidos opostos/Though é um pouco mais informal*} | O sentido é o mesmo.
+Q: ~6:19.3 > 6:35.0 | O resultado foi o contrário do esperado, um contraste forte. Qual você usa? {because/even though*/so} | EVEN THOUGH it was easy, I failed.
+Q: ~8:21.3 > 8:27.1 | "DESPITE being on time, we weren't admitted." O que é isso? {Porque chegamos na hora/Mesmo tendo chegado na hora*/Antes da hora} | DESPITE + ING = apesar de.
 
 # 205
 C: Na janela do spa, uma esteira de toalhas vai somando benefícios: The spa is relaxing. IN ADDITION, it's affordable. MOREOVER, the staff is kind. ON TOP OF THAT, there's free tea. Cada toalha empilha mais uma informação.
@@ -359,6 +435,9 @@ M: He is not only smart ___ also very kind. {and/but*/or} | Not only... but also
 E: She speaks English and also French too. => She speaks English and also French. / She speaks English and French too. | Não use also e too juntos.
 T: Além disso, o preço é ótimo. => In addition, the price is great. / Moreover, the price is great. | Além disso = in addition, moreover.
 F: Convença alguém a ir ao seu lugar favorito, somando três argumentos.
+Q: ~3:00.1 > 3:12.1 | ALSO no começo da frase, em texto formal: é recomendado? {Sim/Não*} | Prefira no meio: We ALSO spoke about sales. No começo, use In addition.
+Q: ~3:26.4 > 3:38.1 | "We NOT ONLY spoke about training ___ about sales." {but also*/also but/and too} | NOT ONLY... BUT ALSO = não só... mas também.
+Q: ~6:39.8 > 6:45.3 | MOREOVER e FURTHERMORE: qual é a diferença? {Moreover é negativo/Furthermore é pergunta/Nenhuma, dá para trocar*} | Os dois = além disso, em tom formal.
 
 # 206
 C: Na porta da clínica, uma enfermeira acolhe quem recebeu má notícia: I'M SO SORRY TO HEAR THAT. THAT MUST BE HARD. IF THERE'S ANYTHING I CAN DO... Commiserating é mostrar empatia com palavras.
@@ -371,6 +450,8 @@ M: A: I failed my driving test. B: ___ {Congratulations!/Oh no, that's too bad!*
 E: I'm sorry for hear that. => I'm sorry to hear that. | Sorry TO hear.
 T: Sinto muito pela sua perda. => I'm sorry for your loss. / I'm so sorry for your loss. | Pêsames = I'm sorry for your loss.
 F: Escreva uma mensagem de apoio para um amigo que perdeu o emprego.
+Q: ~2:21.2 > 2:31.4 | Um amigo perdeu o emprego. Dá para dizer "my condolences"? {Sim/Não, é só para morte*} | CONDOLENCES = pêsames. Diga: I'm so sorry to hear that.
+Q: ~4:52.2 > 5:00.7 | ACT é agir. E REACT? {Agir de novo igual/Parar de agir/Agir em resposta a algo*} | RE = de volta: como você responde ao que aconteceu.
 
 # 207
 C: Na maca do consultório, o paciente não entendeu a receita e pede esclarecimento: Sorry, what do you mean by...? Could you say that again? So, you mean I should...? O médico repete: What I mean is...
@@ -383,6 +464,9 @@ M: Sorry, could you ___ that, please? I didn't hear you. {repeat again/say again
 E: What means this word? => What does this word mean? | Pergunta com DOES: What does it mean?
 T: Em outras palavras, precisamos esperar. => In other words, we need to wait. / In other words, we have to wait. | Em outras palavras = in other words.
 F: Escreva um diálogo pedindo esclarecimento sobre uma instrução confusa.
+Q: ~1:55.8 > 2:03.3 | "Would you mind ___ that for me again?" {to repeat/repeating*/repeat} | WOULD YOU MIND + ING: repeating, explaining.
+Q: ~2:23.9 > 2:26.9 | "Could you RUN IT BY ME one more time?" O que você está pedindo? {Que corra comigo/Que explique de novo*/Que me deixe em paz} | RUN IT BY ME = me conte, me explique.
+Q: ~4:09.7 > 4:20.4 | Por que terminar com uma pergunta, como "Is that right?" {Para encerrar o assunto/Para parecer nervoso/Para a pessoa confirmar ou corrigir*} | Repita com as suas palavras e pergunte: evita mal-entendido.
 
 # 208
 C: Na mesa do médico, os argumentos de um relatório estão numerados como fichas de prontuário: FIRSTLY..., SECONDLY..., MOREOVER..., FINALLY... Organizar os argumentos ajuda o ouvinte a seguir o raciocínio.
@@ -395,6 +479,9 @@ M: ___, let me explain the problem. {Begin/To begin with*/Beginning} | Para come
 E: At first, I'd like to talk about costs. Second, about time. => First, I'd like to talk about costs. Second, about time. / Firstly, I'd like to talk about costs. Secondly, about time. | Para ordenar argumentos: first ou firstly (at first = no começo de uma história).
 T: Em conclusão, o projeto é viável. => In conclusion, the project is viable. / To conclude, the project is feasible. | Em conclusão = in conclusion.
 F: Defenda uma ideia com três argumentos ordenados.
+Q: ~3:40.1 > 3:54.2 | "The vast MAJORITY of people." Quantas pessoas? {Metade/A grande maioria*/Quase ninguém} | VAST MAJORITY = a imensa maioria.
+Q: ~6:15.9 > 6:24.6 | "This is ___ because it shows that..." Que palavra mostra que o ponto importa? {significant*/similar/simple} | SIGNIFICANT = importante. Explica por que o argumento vale.
+Q: ~8:26.7 > 8:40.2 | MOREOVER serve para quê? {Concluir/Acrescentar outra ideia*/Discordar} | MOREOVER = além disso.
 
 # 209
 C: No espelho da academia, um treinador mostra exemplos de exercícios na tela: FOR EXAMPLE, squats. SUCH AS push-ups and lunges. LIKE running. TAKE yoga, FOR INSTANCE. Exemplos tornam a ideia concreta.
@@ -407,6 +494,9 @@ M: Take my brother, ___ instance. {in/for*/by} | For instance.
 E: There are many sports, as football and tennis. => There are many sports, such as football and tennis. / There are many sports, like football and tennis. | Para exemplos: such as ou like.
 T: Por exemplo, você pode nadar. => For example, you can swim. / For instance, you can go swimming. | Por exemplo = for example.
 F: Explique uma ideia sobre saúde e dê dois exemplos.
+Q: ~1:10.6 > 1:17.1 | Só um substantivo depois: LIKE ou AS? "They cook ___ professional chefs." {as/like*} | LIKE + substantivo.
+Q: ~4:30.4 > 4:37.0 | E quando depois vem uma frase com VERBO? {as*/like} | AS + sujeito + verbo: I cook AS my mother does.
+Q: ~7:32.2 > 7:35.6 | "Such as" e "like" dão exemplos. Qual é mais formal? {like/such as*} | SUCH AS fica melhor no trabalho e na escrita.
 
 # 210
 C: Na janela do spa, dois especialistas discordam com educação. Um diz: Actually, that's not quite right. O outro: I'm afraid I disagree. On the contrary... Contradizer sem brigar: suavizar antes de corrigir.
@@ -419,3 +509,6 @@ M: A: Coffee is bad for you. B: ___, in moderation it's fine. {Actually*/Current
 E: I don't agree with you, actually you are wrong completely. => I don't agree with you. Actually, you're completely wrong. | Advérbio antes do adjetivo: completely wrong.
 T: Na verdade, é o contrário. => Actually, it's the other way around. / Actually, it's the opposite. | Ao contrário = the other way around.
 F: Contradiga com educação uma opinião sobre saúde com a qual você não concorda.
+Q: ~3:05.0 > 3:21.5 | Que expressão tem o mesmo sentido de ALTHOUGH? {even so that/as though/even though*} | EVEN THOUGH = ALTHOUGH = embora.
+Q: ~7:00.2 > 7:17.2 | DESPITE é diferente de ALTHOUGH. O que vem depois dele? {Sujeito e verbo/Só um substantivo*} | DESPITE the money. ALTHOUGH I have money.
+Q: ~7:45.9 > 8:02.6 | "Some people like the city; ___, I prefer the country." {nevertheless*/because/despite} | NEVERTHELESS = mesmo assim. Começa a segunda ideia.
