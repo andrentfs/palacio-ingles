@@ -100,6 +100,7 @@ data/dicionario.json          dicionário das legendas, gerado de conteudo/dicio
 assets/fontes/                Fredoka e Nunito Sans (OFL), com licenças
 conteudo/semana-01..08.txt    conteúdo das aulas, uma semana por arquivo
 planilha/                     planilha original das 264 aulas (links, ambientes, transcrições)
+scripts/versionar.js          põe a versão dos arquivos no index.html; rode por último, depois de mudar assets/ ou data/ (ADR 0040)
 scripts/build_curso.py        junta planilha + conteúdo e valida tudo → data/curso.json
 scripts/baixar-legendas.sh    baixa as legendas dos vídeos com yt-dlp
 ```

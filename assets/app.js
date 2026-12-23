@@ -1977,7 +1977,7 @@ function ytCaptionsOff() { try { player.unloadModule('captions'); player.unloadM
 function loadCaps(l) {
   if (!l.video.legenda || caps[l.video.id]) return;
   caps[l.video.id] = [];
-  fetch(`data/legendas/${l.video.id}.json`).then(r => r.ok ? r.json() : []).then(d => { caps[l.video.id] = d; }).catch(() => {});
+  fetch(P.versao.dado(`data/legendas/${l.video.id}.json`)).then(r => r.ok ? r.json() : []).then(d => { caps[l.video.id] = d; }).catch(() => {});
 }
 let capTxt = null, ptTxt = null, espiando = null, LOOP = null;
 // cada linha: [aparece, começa, termina, frase, tradução]. Parado numa pausa, nada do que vem depois dela aparece.
@@ -2130,7 +2130,7 @@ function passeioAcao(act, b) {
 const DV = { hash: null, dados: null, falhou: false, trechos: [], i: 0, fase: 'ouvir', modo: 'video', pronto: false, tocando: false, ouvidas: 0, velocidade: 1,
   resposta: '', resultado: null, acertos: 0, erroPlayer: '', sessao: null, player: null, ocupado: false };
 let DITADOS_P = null;
-const carregarDitados = () => (DITADOS_P ||= fetch('data/ditados.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { DITADOS_P = null; throw e; }));
+const carregarDitados = () => (DITADOS_P ||= fetch(P.versao.dado('data/ditados.json')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { DITADOS_P = null; throw e; }));
 function ytPronto() {
   return new Promise((ok, falha) => {
     if (window.YT && window.YT.Player) return ok();
@@ -2256,7 +2256,7 @@ function ditadoAcao(act, b) {
 }
 
 /* ---------- sombra: repetir com o professor (ADR 0038); a tela fica em assets/sombra.js ---------- */
-const legendaDe = async l => { if (l.video.legenda && !(caps[l.video.id] || []).length) { try { const r = await fetch(`data/legendas/${l.video.id}.json`); if (r.ok) caps[l.video.id] = await r.json(); } catch (e) { /* sem legenda: valem os exemplos */ } } return caps[l.video.id] || []; };
+const legendaDe = async l => { if (l.video.legenda && !(caps[l.video.id] || []).length) { try { const r = await fetch(P.versao.dado(`data/legendas/${l.video.id}.json`)); if (r.ok) caps[l.video.id] = await r.json(); } catch (e) { /* sem legenda: valem os exemplos */ } } return caps[l.video.id] || []; };
 const SOMBRA = P.telaSombra({ $, esc, ICON, toast, app, anunciar: t => anunciar(t), ytPronto, voz: (t, taxa) => dvFalarVoz(t, taxa), noArtefato: () => inArtifact,
   aulas: () => LESSONS, grupo: a => `${envOf(a).n}. ${envOf(a).nome}`, hoje: () => P.fala.doDia(ST, today()).n,
   aulaPadrao: () => LESSONS.filter(l => P.passeio.jaEstudada(ST, l.id)).sort((a, b) => (S(a.id).data || '').localeCompare(S(b.id).data || '') || a.id - b.id).at(-1) || LESSONS[0],
@@ -2274,7 +2274,7 @@ const FALAR = P.telaFalar({ $, esc, ICON, toast, anunciar: t => anunciar(t), app
 
 /* ---------- palavras: tocar, traduzir e guardar (ADR 0034) ---------- */
 let DIC = null, DIC_P = null;
-const carregarDicionario = () => (DIC_P ||= fetch('data/dicionario.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (DIC = d)).catch(e => { DIC_P = null; throw e; }));
+const carregarDicionario = () => (DIC_P ||= fetch(P.versao.dado('data/dicionario.json')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (DIC = d)).catch(e => { DIC_P = null; throw e; }));
 let CX = null;                // consulta aberta: { palavra, achado, linha, aula, botao }
 async function abrirConsulta(b, l) {
   const palavra = b.dataset.p;
@@ -3094,8 +3094,8 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pai
 
 // Duas falhas diferentes, duas mensagens: aulas que não carregam (servidor) e progresso que não abre.
 // Os símbolos das cenas são um apoio: se não carregarem, o site segue sem eles.
-Promise.all([fetch('data/curso.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-  fetch('data/simbolos.json').then(r => (r.ok ? r.json() : null)).catch(() => null)]).then(([d, sb]) => {
+Promise.all([fetch(P.versao.dado('data/curso.json')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  fetch(P.versao.dado('data/simbolos.json')).then(r => (r.ok ? r.json() : null)).catch(() => null)]).then(([d, sb]) => {
   SIMBOLOS = (sb && sb.aulas) || {};
   DATA = d; LESSONS = d.aulas; BYID = new Map(LESSONS.map(l => [l.id, l])); DAYS = Math.max(...LESSONS.map(l => l.dia));
   for (const l of LESSONS) {
