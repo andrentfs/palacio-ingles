@@ -49,7 +49,7 @@
   const OBJ = x => !!x && typeof x === 'object' && !Array.isArray(x), INT = x => Number.isInteger(x) && x >= 0;
   const DIA = x => /^\d{4}-\d{2}-\d{2}$/.test(x), ISO = x => typeof x === 'string' && !isNaN(Date.parse(x));
   function valido(f) {
-    return OBJ(f) && f.v === 1 && OBJ(f.dias) && OBJ(f.cartoes) && OBJ(f.conversas) && OBJ(f.sons) && Array.isArray(f.minutos)
+    return OBJ(f) && f.v === 1 && OBJ(f.dias) && OBJ(f.cartoes) && OBJ(f.conversas) && OBJ(f.sons) && Array.isArray(f.minutos) && (f.trilha === undefined || f.trilha === 'ti')
       && Object.entries(f.dias).every(([k, d]) => DIA(k) && OBJ(d) && INT(d.n) && INT(d.s))
       && Object.values(f.cartoes).every(c => OBJ(c) && INT(c.caixa) && c.caixa < CAIXAS.length && ISO(c.vence) && INT(c.n) && INT(c.erros))
       && Object.values(f.conversas).every(c => OBJ(c) && INT(c.n) && INT(c.estrelas) && c.estrelas <= 3 && ISO(c.t))
@@ -128,11 +128,22 @@
     f.minutos.push(r); if (f.minutos.length > 200) f.minutos.splice(0, f.minutos.length - 200);
     return { ...r, porMinuto: m.porMinuto };
   }
-  /** Por onde continuar: a primeira ainda não feita; com todas feitas, a primeira sem três estrelas. */
-  function proximaConversa(estado, conversas) {
-    const f = (estado.fala && estado.fala.conversas) || {};
-    return conversas.find(c => !f[c.id]) || conversas.find(c => f[c.id].estrelas < 3) || conversas[0];
+  /** As conversas de uma trilha ('ti') ou, sem ela, as do dia a dia. */
+  const daTrilha = (conversas, trilha) => conversas.filter(c => (c.trilha || '') === (trilha || ''));
+  /**
+   * Por onde continuar: a primeira ainda não feita; com todas feitas, a primeira sem três estrelas.
+   * Quem pediu a trilha de TI (`fala.trilha`) alterna uma dela e uma do dia a dia, até acabar uma das duas.
+   * `trilha` fixa uma das listas ('' ou 'ti').
+   */
+  function proximaConversa(estado, conversas, trilha) {
+    const fala = estado.fala || {}, f = fala.conversas || {}, nova = l => l.find(c => !f[c.id]);
+    const daqui = l => nova(l) || l.find(c => f[c.id].estrelas < 3) || l[0], dia = daTrilha(conversas, ''), ti = daTrilha(conversas, 'ti');
+    if (trilha !== undefined) return daqui(trilha ? ti : dia);
+    if (fala.trilha !== 'ti' || !ti.length) return daqui(dia);
+    const ultima = conversas.filter(c => f[c.id]).sort((a, b) => f[a.id].t.localeCompare(f[b.id].t)).at(-1);
+    const [vez, outra] = ultima && ultima.trilha === 'ti' ? [dia, ti] : [ti, dia];
+    return nova(vez) || nova(outra) || daqui(vez);
   }
 
-  return { norm, canon, comparar, melhor, numeros, temChave, avaliarTurno, vazia, valido, de, contar, doDia, META_DIA, sequencia, CAIXAS, SESSAO, responder, frases, sessao, vencidas, firmes, estrelas, registrarConversa, registrarSom, medir, registrarMinuto, proximaConversa };
+  return { norm, canon, comparar, melhor, numeros, temChave, avaliarTurno, vazia, valido, de, contar, doDia, META_DIA, sequencia, CAIXAS, SESSAO, responder, frases, sessao, vencidas, firmes, estrelas, registrarConversa, registrarSom, medir, registrarMinuto, daTrilha, proximaConversa };
 });

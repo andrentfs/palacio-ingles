@@ -3,7 +3,7 @@ const F = require('../../assets/core/fala.js'), P = require('../../assets/core/p
 const D = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/fala.json'))), C = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/curso.json')));
 
 test('toda resposta-modelo das conversas é aceita, e a de outra fala não', () => {
-  assert.equal(D.conversas.length, 30);
+  assert.equal(D.conversas.length, 40);
   for (const c of D.conversas) for (const t of c.turnos) {
     for (const m of t.modelos) assert.ok(F.avaliarTurno(t, [m]).ok, `${c.id}: ${m}`);
     assert.ok(!F.avaliarTurno(t, ['the purple lamp jumps']).ok, `${c.id}: aceita qualquer coisa em "${t.meta}"`);

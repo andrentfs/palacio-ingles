@@ -1,0 +1,169 @@
+# 31 | The daily stand-up | ti
+P: Sam | o líder técnico | m
+S: Reunião rápida da manhã com o time de infraestrutura, em inglês.
+O: contar o andamento do meu trabalho na daily
+N: Morning, everyone. What did you work on yesterday? | Bom dia, pessoal. No que você trabalhou ontem?
+T: Diga que corrigiu um bug no deploy. | fixed/solved/resolved ; bug/issue/problem/error | Yesterday I fixed a bug in the deployment. || I solved an issue with the deploy script.
+N: Nice. Is it already in production? | Boa. Já está em produção?
+T: Diga que ainda não: está esperando a revisão. | not/no ; review*/approv*/waiting/approve | Not yet. I'm waiting for a code review. || No, the pull request is still in review.
+N: OK, I'll review it after this call. What's next? | Certo, eu reviso depois desta reunião. O que vem agora?
+T: Diga que hoje vai atualizar o cluster. | update/upgrade/updating/upgrading ; cluster/kubernetes/servers/server | Today I'm going to upgrade the cluster. || I'll update the Kubernetes cluster.
+N: Good. Any blockers? | Certo. Algum impedimento?
+T: Diga que precisa de acesso ao servidor. | need*/do not have/waiting ; access/permission* | Yes, I need access to the server. || I don't have permission to access the server.
+N: I'll ask the security team. How long will the upgrade take? | Vou pedir ao time de segurança. Quanto tempo leva a atualização?
+T: Diga que leva umas duas horas. | two hours/2 hours | It'll take about two hours. || Around two hours, I think.
+N: Great. Let me know if anything breaks. | Ótimo. Me avise se algo quebrar.
+T: Diga que vai avisar o time quando terminar. | let you/let the/tell/message/update/post/write/inform/will | Sure, I'll let you know when it's done. || I'll post a message when I finish.
+
+# 32 | The site is down | ti
+P: Maya | gerente de produto | f
+S: São três da tarde e o site caiu. A Maya entra na chamada preocupada.
+O: explicar um incidente enquanto ele acontece
+N: The website is down! What's going on? | O site caiu! O que está acontecendo?
+T: Diga que vocês já estão investigando. | investigat*/looking into/looking at/checking/working on | We're looking into it right now. || We're already investigating the problem.
+N: Since when is it down? | Desde quando está fora?
+T: Diga que está fora há dez minutos. | ten minutes/10 minutes | It's been down for ten minutes. || For about ten minutes.
+N: Do you know the cause? | Vocês sabem a causa?
+T: Diga que o banco de dados está sem espaço em disco. | database ; space/disk/full/storage | The database ran out of disk space. || The database disk is full.
+N: Are all our customers affected? | Todos os clientes foram afetados?
+T: Diga que só os clientes da Europa. | europe* | No, only customers in Europe. || Only European customers are affected.
+N: How long until it's fixed? | Quanto tempo até resolver?
+T: Dê uma estimativa: uns quinze minutos. | fifteen/quarter | It should be back in about fifteen minutes. || Fifteen minutes, I hope.
+N: OK. How will I know when it's back? | Certo. Como vou saber quando voltar?
+T: Diga que manda notícias a cada cinco minutos. | five minutes/5 minutes ; update*/message*/tell/let you/write/post/send/inform | I'll send you an update every five minutes. || I'll post updates every five minutes in the channel.
+
+# 33 | Calling cloud support | ti
+P: Arjun | suporte do provedor de nuvem | m
+S: Uma máquina virtual não responde e você abre um chamado por telefone.
+O: descrever um problema técnico ao suporte
+N: Thank you for calling support. How can I help you? | Obrigado por ligar para o suporte. Como posso ajudar?
+T: Diga que não consegue se conectar ao servidor. | can not connect/not connect/can not access/can not reach/unable to ; server/machine*/instance/it | Hi, I can't connect to my server. || I'm unable to access one of our machines.
+N: I'm sorry about that. What error message do you see? | Sinto muito. Que mensagem de erro aparece?
+T: Diga que a conexão expira (timeout). | timeout/time out/timed out/times out | The connection times out. || I get a timeout error.
+N: Did you change anything recently? | Você mudou alguma coisa recentemente?
+T: Diga que mudou uma regra do firewall ontem. | changed/updated/added/edited ; firewall/rule* | Yes, I changed a firewall rule yesterday. || We updated the firewall yesterday.
+N: That could be the reason. Have you tried restarting the machine? | Pode ser isso. Você já tentou reiniciar a máquina?
+T: Diga que já reiniciou duas vezes, sem resultado. | restarted/rebooted/tried/yes/did ; twice/two times/2 times | Yes, I've restarted it twice, but it didn't help. || I rebooted it two times and nothing changed.
+N: All right. I can see that port 22 is blocked. | Certo. Vejo aqui que a porta 22 está bloqueada.
+T: Pergunte como liberar a porta. | how/can you/could you ; open/unblock/allow/fix/enable | How can I open it? || Could you help me unblock the port?
+N: I've just sent you the steps by email. Anything else? | Acabei de mandar o passo a passo por e-mail. Mais alguma coisa?
+T: Peça para deixar o chamado aberto até você testar. | open/not close ; ticket/case/until/test*/try/check | Please keep the ticket open until I test it. || Could you leave the case open? I need to test it first.
+
+# 34 | The code review | ti
+P: Elena | desenvolvedora sênior | f
+S: A Elena está revisando o seu código e quer conversar sobre ele.
+O: explicar uma decisão e aceitar uma crítica
+N: Hey, do you have a minute to talk about your pull request? | Oi, tem um minuto para falar do seu pull request?
+T: Diga que sim, claro. | sure/yes/of course/yeah/go ahead/absolutely | Sure, go ahead. || Yes, of course.
+N: Why did you write this function from scratch? | Por que você escreveu esta função do zero?
+T: Explique: a biblioteca era lenta demais. | because/library/was ; slow* | Because the library was too slow. || The library was very slow, so I wrote my own.
+N: Makes sense. But there are no tests for it. | Faz sentido. Mas não tem nenhum teste para ela.
+T: Reconheça: você tem razão e vai adicionar testes. | right/true/sorry/good point/agree/forgot/okay ; add*/write/test* | You're right. I'll add some tests. || Good point, I forgot. I'll write the tests today.
+N: Thanks. Also, this name is a bit confusing. | Obrigada. Outra coisa, este nome está meio confuso.
+T: Peça uma sugestão de nome. | suggest*/what would/better/idea*/what name/how would/prefer/recommend | What would you call it? || Do you have a better suggestion?
+N: Maybe "retry count"? It says what it does. | Talvez "retry count"? Diz o que faz.
+T: Concorde e diga que é mais claro. | clear*/better/agree/good/like/great/makes sense | I like it. It's much clearer. || I agree, that's better.
+N: Perfect. When can you push the changes? | Perfeito. Quando você consegue subir as mudanças?
+T: Diga que sobe até o fim do dia. | end of the day/today/tonight/this afternoon/end of day | By the end of the day. || I'll push them this afternoon.
+
+# 35 | Explaining the system | ti
+P: Leo | novo colega de time | m
+S: É a primeira semana do Leo, e você mostra como o sistema funciona.
+O: explicar uma arquitetura de forma simples
+N: So, how does the application work? | Então, como a aplicação funciona?
+T: Diga que ela roda na nuvem, em contêineres. | run*/work*/live*/is ; cloud/container*/kubernetes/aws/docker | It runs in the cloud, in containers. || The app runs on Kubernetes in the cloud.
+N: Cool. Where do you keep the data? | Legal. Onde vocês guardam os dados?
+T: Diga que é em um banco de dados, com cópia todo dia. | database ; backup*/copy/copies/every day/daily | In a database, and we back it up every day. || We use a database with daily backups.
+N: What happens when there are too many users? | O que acontece quando tem usuário demais?
+T: Diga que o sistema cria mais servidores sozinho. | more/new/add*/create*/scale*/start* ; server*/instance*/machine*/automatic*/copies/container* | It automatically starts more servers. || The system scales up and adds new instances.
+N: Smart! How do I know if something is wrong? | Esperto! Como eu sei se algo está errado?
+T: Diga que ele recebe um alerta no celular. | alert*/notification*/message*/alarm* | You get an alert on your phone. || We receive alerts when something goes wrong.
+N: Even at night? | Até de noite?
+T: Diga que sim, se ele estiver de plantão (on call). | on call/on duty | Yes, if you're on call. || Only when you're on call.
+N: OK… Where can I read more about all this? | Certo… Onde posso ler mais sobre isso?
+T: Diga que a documentação está no repositório e ofereça ajuda. | documentation/docs/wiki/readme/repository/repo ; ask/help/question*/show/let me/read/find | The documentation is in the repository. Ask me if you have questions. || Read the docs in the repo, and I can help you.
+
+# 36 | Planning a migration | ti
+P: Robert | diretor de tecnologia | m
+S: Você quer levar um sistema antigo para a nuvem e precisa convencer o diretor.
+O: defender um projeto com vantagens, custo e risco
+N: So, why should we move to the cloud? | Então, por que devemos ir para a nuvem?
+T: Diga que é mais barato e mais confiável. | cheap*/less/save*/reliab*/safer/faster/secure/stable ; and/more/because/also/cheaper/money | Because it's cheaper and more reliable. || We'll save money, and the system will be more stable.
+N: How much will it cost? | Quanto vai custar?
+T: Diga que custa uns três mil dólares por mês. | three thousand/3000 | It'll cost about three thousand dollars a month. || Around three thousand dollars per month.
+N: Hmm. And how long will it take? | Hum. E quanto tempo vai levar?
+T: Diga que leva três meses. | three months/3 months | It'll take three months. || About three months.
+N: What's the biggest risk? | Qual é o maior risco?
+T: Diga que é perder dados. | los*/data/downtime ; data/downtime/information/time | The biggest risk is losing data. || We could lose data during the migration.
+N: That worries me. What if something goes wrong? | Isso me preocupa. E se algo der errado?
+T: Diga que, se algo der errado, vocês voltam para o sistema antigo. | go back/roll back/rollback/return/switch back/old ; old/system/previous/back/minutes/version | If something goes wrong, we'll go back to the old system. || We can roll back in a few minutes.
+N: All right, you convinced me. What do you need to start? | Está bem, você me convenceu. Do que você precisa para começar?
+T: Peça mais duas pessoas no time. | two/2 ; people/engineer*/developer*/person*/members | I need two more people on the team. || I'd need two more engineers.
+
+# 37 | An impossible deadline | ti
+P: Victoria | cliente importante | f
+S: A cliente quer uma funcionalidade nova para amanhã. Não dá.
+O: dizer não com educação e propor uma saída
+N: We need the new report by tomorrow. | Precisamos do relatório novo até amanhã.
+T: Diga que entende que é urgente. | understand/see/know/i get ; urgent/important/need/priority | I understand that it's urgent. || I know this is important for you.
+N: Great, so it'll be ready? | Ótimo, então vai estar pronto?
+T: Diga que infelizmente não é possível para amanhã. | not/afraid/unfortunately/impossible/sorry ; tomorrow/possible/can not/time/ready/finish | I'm afraid it's not possible by tomorrow. || Unfortunately, we can't finish it by tomorrow.
+N: Why not? It looks simple. | Por que não? Parece simples.
+T: Explique que precisam testar antes. | test* | Because we need to test it first. || It looks simple, but we have to test it.
+N: So when can I have it? | Então quando posso ter?
+T: Proponha entregar a primeira versão na quarta-feira. | wednesday | You can have the first version on Wednesday. || We could deliver a first version by Wednesday.
+N: Wednesday... And what will the first version include? | Quarta... E o que vem na primeira versão?
+T: Diga que vem a parte mais importante; o resto, na semana que vem. | important/main/basic/essential/sales/numbers/data ; next week/later/rest/after | The most important part. The rest will come next week. || The main data first, and everything else next week.
+N: OK, that works for me. Can you put that in an email? | Tudo bem, me atende. Pode colocar isso em um e-mail?
+T: Diga que envia o e-mail hoje e agradeça a compreensão. | send/write/email/sure/of course/will ; thank*/today/understanding/now | Of course, I'll send it today. Thank you for understanding. || Sure, I'll write it now. Thanks!
+
+# 38 | After the incident | ti
+P: Hiro | gerente de engenharia | m
+S: Ontem o sistema ficou fora por uma hora. Hoje é a reunião para entender o que houve.
+O: contar o que aconteceu no passado, sem culpar ninguém
+N: Thanks for joining. What happened yesterday? | Obrigado por vir. O que aconteceu ontem?
+T: Diga que o sistema parou de responder às duas da tarde. | stopped/went down/crashed/failed/was down ; two/2 | The system stopped responding at two p.m. || Our service went down at two in the afternoon.
+N: How did you find out? | Como vocês descobriram?
+T: Diga que um cliente ligou antes do alerta. | customer*/client*/user* ; called/told/reported/complained/phoned/before/wrote | A customer called us before the alert. || A client reported it before we saw the alert.
+N: That's not good. What was the root cause? | Isso não é bom. Qual foi a causa raiz?
+T: Diga que uma configuração errada foi para produção. | configuration/config/setting*/mistake/change ; wrong/production/bad/incorrect/deployed/error | A wrong configuration was deployed to production. || Someone deployed a bad config, and it caused the problem.
+N: How did you fix it? | Como vocês corrigiram?
+T: Diga que voltaram para a versão anterior. | rolled back/went back/reverted/returned/roll back/restored ; version/change/previous/it/back/old | We rolled back to the previous version. || We reverted the change.
+N: What could we do better next time? | O que podemos fazer melhor da próxima vez?
+T: Sugira testar as mudanças antes (we should…). | should/could/need to/must/let us/have to ; test*/check*/review*/alert*/monitor* | We should test every change before we deploy it. || We need to improve our alerts.
+N: I agree. Who can take care of that? | Concordo. Quem pode cuidar disso?
+T: Ofereça-se para fazer até sexta. | i can/i will/me/i would ; friday | I can do it by Friday. || I'll take care of it by Friday.
+
+# 39 | The SRE interview, part 1 | ti
+P: Rebecca | recrutadora técnica | f
+S: Entrevista por vídeo para uma vaga de SRE em uma empresa de fora.
+O: falar da minha experiência técnica
+N: Hi! Could you tell me about your background? | Oi! Pode me contar a sua trajetória?
+T: Diga há quantos anos trabalha com infraestrutura. | years ; infrastructure/devops/cloud/servers/systems/linux/operations/sre/it | I've worked in infrastructure for ten years. || I have ten years of experience in DevOps.
+N: Which tools do you use every day? | Que ferramentas você usa todo dia?
+T: Diga duas ou três ferramentas. | use/work/kubernetes/docker/terraform/linux/aws/git/python/ansible/jenkins/grafana ; and/also | I use Kubernetes and Terraform every day. || I work with Docker, Linux and AWS.
+N: Great. What was your biggest challenge at work? | Ótimo. Qual foi o seu maior desafio no trabalho?
+T: Conte no passado: um desafio e o resultado. | was/had/moved/migrated/reduced/built/created/did/needed/changed ; and/so/but/in/then/without ; we/i | We had to move fifty servers to the cloud, and we did it without downtime. || I built a new monitoring system, so we found problems faster.
+N: Impressive. How do you handle stress during an incident? | Impressionante. Como você lida com a pressão em um incidente?
+T: Diga que fica calmo e segue um passo de cada vez. | calm/step*/breathe/priorit*/focus*/checklist/plan/runbook/communicat* | I stay calm and go step by step. || I focus on the most important thing first.
+N: Good answer. Are you OK with being on call? | Boa resposta. Tudo bem para você ficar de plantão?
+T: Diga que sim e que já está acostumado (used to). | used to/yes/sure/fine/okay/problem/experience/no problem | Yes, I'm used to it. || Sure, that's no problem. I'm on call now.
+N: Perfect. Why are you looking for a new job? | Perfeito. Por que você está procurando outro emprego?
+T: Diga que quer trabalhar em um time internacional. | want/would like/looking/because/to ; international/learn*/grow*/new/challenge*/bigger/english | Because I'd like to work in an international team. || I'm looking for a new challenge.
+
+# 40 | The SRE interview, part 2 | ti
+P: Martin | engenheiro principal | m
+S: Segunda etapa: um engenheiro faz perguntas técnicas e abre espaço para as suas.
+O: raciocinar em voz alta e negociar
+N: Imagine a website is slow. What do you check first? | Imagine que um site está lento. O que você verifica primeiro?
+T: Diga o que olha primeiro e depois. | first/start/check/look ; then/and/after/next/second/also | First I check the metrics, then I look at the logs. || I'd start with the dashboard, and after that the database.
+N: And if the metrics look normal? | E se as métricas parecerem normais?
+T: Diga que testaria a rede (I would…). | would/will/could/can/i check ; network/connection/dns/latency | I would check the network. || Then I'd test the connection and the DNS.
+N: Good. How would you explain a server crash to a non-technical person? | Certo. Como você explicaria a queda de um servidor a alguém que não é técnico?
+T: Explique com palavras simples. | like/computer/stopped/work*/imagine/it means/machine/simple/restaurant/car | It's like a computer that stopped working. || Imagine a restaurant that suddenly closes its kitchen.
+N: I like that! Do you have any questions about the job? | Gostei! Tem alguma pergunta sobre a vaga?
+T: Pergunte se o trabalho é remoto. | remote/from home/office/hybrid | Yes. Is the job fully remote? || Can I work from home?
+N: Yes, it's fully remote. What are your salary expectations? | Sim, é totalmente remoto. Qual é a sua pretensão salarial?
+T: Diga um valor por mês ou devolva a pergunta. | thousand/range/budget/depends/dollars/month/year/negotiable/what is | I'm looking for around six thousand dollars a month. || What's the range for this position?
+N: That's within our range. When could you start? | Está dentro da nossa faixa. Quando você poderia começar?
+T: Diga que precisa avisar a empresa com trinta dias. | thirty days/30 days/month/four weeks/notice | I need to give thirty days' notice. || I could start in one month.

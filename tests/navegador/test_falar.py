@@ -127,7 +127,7 @@ def test_menu_palacio_e_volta_da_sombra(falar):
     p = falar('#palacio')
     p.click('.nav [data-nav=falar]')
     p.wait_for_selector('.fl-conv')
-    assert p.locator('.fl-conv').count() == 30 and p.locator('.fl-missao a').count() == 3
+    assert p.locator('#fl-dia .fl-conv').count() == 30 and p.locator('#fl-ti .fl-conv').count() == 10 and p.locator('.fl-missao a').count() == 3
     assert 'on' in p.get_attribute('.nav [data-nav=falar]', 'class')
     p.click('.fl-duo a[href="#sombra"]')
     p.wait_for_selector('#sb-meta')
