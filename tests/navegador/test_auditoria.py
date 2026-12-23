@@ -277,7 +277,7 @@ def test_A5_apostas_seguem_a_pausa_mesmo_se_a_ordem_mudar(pagina):
     pg = pagina(estado=estado)
     aula1['paradas'] = list(reversed(paradas))
     corpo = json.dumps(curso)
-    pg.page.route('**/data/curso.json', lambda r: r.fulfill(status=200, content_type='application/json', body=corpo))
+    pg.page.route('**/data/curso.json*', lambda r: r.fulfill(status=200, content_type='application/json', body=corpo))
     p = pg.abrir('aula-1')
     p.click('[data-act=step][data-n="1"]')
     chips = p.eval_on_selector_all('.pzchip', 'cs => cs.map(c => c.className)')
@@ -334,7 +334,7 @@ def test_A8_questao_que_muda_de_versao_no_meio_interrompe_a_sessao(pagina):
         for e in a['exercicios'] + a.get('paradas', []):
             if e['id'] in sx['questoes']:
                 e['v'] += 1                                # a equipe corrigiu o conteúdo
-    p.route('**/data/curso.json', lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps(curso)))
+    p.route('**/data/curso.json*', lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps(curso)))
     p.reload()
     questao_atual(p)
     st = pg.estado()

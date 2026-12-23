@@ -17,7 +17,7 @@
 
   /* ---------- dados ---------- */
   let D = null, DP = null, erroDados = false;
-  const carregar = () => (DP ||= fetch('data/fala.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (D = d)).catch(e => { DP = null; throw e; }));
+  const carregar = () => (DP ||= fetch(window.Palacio.versao.dado('data/fala.json')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (D = d)).catch(e => { DP = null; throw e; }));
 
   /* ---------- voz (o site fala) ---------- */
   const F_NOMES = /samantha|victoria|karen|moira|tessa|zira|jenny|aria|ava|allison|susan|serena|female|woman|google us english/i, M_NOMES = /\b(alex|daniel|fred|david|mark|guy|tom|aaron|arthur|oliver|rishi|male|man)\b/i;
