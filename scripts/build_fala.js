@@ -5,7 +5,7 @@
     node scripts/build_fala.js --verifica # confere se está em dia
 
 conteudo/conversas-*.txt
-    # <número> | <título em inglês>
+    # <número> | <título em inglês> [| trilha]     trilha "ti": fica na seção Inglês para TI
     P: nome | quem é (português) | f ou m
     S: situação
     O: o que a pessoa passa a saber fazer
@@ -28,7 +28,7 @@ function conversas() {
   for (const arq of fs.readdirSync(path.join(RAIZ, 'conteudo')).filter(f => /^conversas-.*\.txt$/.test(f)).sort()) {
     ler(arq).split('\n').forEach((ln, i) => {
       const onde = `${arq}:${i + 1}`; if (!ln.trim()) return;
-      if (ln.startsWith('# ')) { const [n, t] = partes(ln.slice(2), '|'); out.push(cur = { id: +n, titulo: t, turnos: [] }); return; }
+      if (ln.startsWith('# ')) { const [n, t, trilha] = partes(ln.slice(2), '|'); out.push(cur = { id: +n, titulo: t, ...(trilha ? { trilha } : {}), turnos: [] }); return; }
       const k = ln[0], v = ln.slice(2).trim();
       if (k === 'P') { const [nome, quem, voz] = partes(v, '|'); if (!/^[fm]$/.test(voz)) falha(`${onde}: voz`); Object.assign(cur, { nome, quem, voz }); }
       else if (k === 'S') cur.situacao = v;

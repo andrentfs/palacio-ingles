@@ -304,7 +304,10 @@ function baixar(nome, texto, tipo = 'application/json') {
   a.download = nome; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
 }
-const baixarProgresso = () => baixar(`palacio-ingles-progresso-${today()}.json`, JSON.stringify(ST, null, 1));
+const baixarProgresso = () => {
+  if (!GRAVAR_BLOQUEADO) { P.estudo.de(ST).copia = agoraIso(); save(); }      // para o aviso de "faz mais de 7 dias" (ADR 0041)
+  baixar(`palacio-ingles-progresso-${today()}.json`, JSON.stringify(ST, null, 1));
+};
 
 /* Troca o progresso inteiro. Valida antes; o atual vira o backup e o novo vira o principal na
    mesma transação. Só depois do commit a tela muda e o sucesso é anunciado. */
@@ -900,7 +903,7 @@ function renderMeta() {
   const seq = streak(), dias = seq === 1 ? 'dia' : 'dias';
   $('#meta').innerHTML = `<span class="geral" title="${esc(env.nome)}">Dia <b>${d}</b>/${DAYS}</span><span title="Aulas concluídas hoje">Hoje <b>${feitas}/${dayLessons(d).length}</b></span><span class="geral" title="Aulas concluídas no curso">Total <b>${doneCount()}/${DATA.total}</b></span><span class="seq" title="Sequência: ${seq} ${dias}">${FLAME}<span class="sr-only">Sequência: </span><b>${seq}</b><span class="sr-only"> ${dias}</span></span>`;
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
-  const secao = /^(dia|aula)-/.test(h) ? 'palacio' : /^(revisar|ditado|treino|passeio|palavras)/.test(h) ? 'revisao' : /^(falar|sombra)/.test(h) ? 'falar' : h;
+  const secao = /^((dia|aula)-|estudo-fim)/.test(h) ? 'palacio' : /^(revisar|ditado|treino|passeio|palavras)/.test(h) ? 'revisao' : /^(falar|sombra)/.test(h) ? 'falar' : h;
   // celular: Palavras tem aba própria e o que não cabe na barra fica em Mais
   const aba = /^palavras/.test(h) ? 'palavras' : /^(plano|prompts|avaliacoes|nivelamento)$/.test(h) ? 'mais' : secao;
   const devidas = RV().resumo(ST, new Date(), aulaExiste).disponiveis + P.vocabulario.resumo(ST, new Date()).disponiveis;
@@ -911,6 +914,7 @@ function renderMeta() {
     if (ativa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     if (ativa) { const nav = a.parentElement; if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }   // celular: o menu rola até a seção atual
   });
+  ESTUDAR.atualizar();
 }
 function contextoPlano(p, agora) {
   const A = P.plano, chave = A.data(agora);
@@ -954,7 +958,8 @@ function renderPalace(dia) {
     <div class="casa-acoes">
       <div class="daybar" role="progressbar" aria-label="Aulas do dia" aria-valuemin="0" aria-valuemax="${ls.length}" aria-valuenow="${feitas}"><i style="transform:scaleX(${feitas / ls.length})"></i></div>
       <div class="daynums"><span>${feitas} de ${ls.length} aulas do dia</span><span>${pctTotal.toLocaleString('pt-BR')}% das ${DATA.total}</span></div>
-      <div class="row">${prox ? `<a class="btn honey" href="#aula-${prox.id}">${feitas ? 'Continuar' : 'Começar'}: ponto ${prox.ponto}</a>` : desbotando ? `<a class="btn honey" href="#revisar">Revisar agora</a>` : nx ? `<a class="btn honey" href="#dia-${nx.dia}">Ir para o Dia ${nx.dia}</a>` : `<a class="btn honey" href="#revisao">Revisar o palácio</a>`}
+      ${ESTUDAR.inicioHTML()}
+      <div class="row">${prox ? `<a class="btn ghost" href="#aula-${prox.id}">${feitas ? 'Continuar' : 'Começar'}: ponto ${prox.ponto}</a>` : desbotando ? `<a class="btn ghost" href="#revisar">Revisar agora</a>` : nx ? `<a class="btn ghost" href="#dia-${nx.dia}">Ir para o Dia ${nx.dia}</a>` : `<a class="btn honey" href="#revisao">Revisar o palácio</a>`}
         ${feitas ? `<a class="btn ghost" href="#passeio-dia-${dia}">Passear</a>` : nova ? '<a class="btn ghost" href="#nivelamento">Já sei um pouco</a>' : ''}</div>
       <div class="dias-nav">${dia > 1 ? `<a href="#dia-${dia - 1}">← Dia ${dia - 1}</a>` : '<span></span>'}${dia < DAYS ? `<a href="#dia-${dia + 1}">Dia ${dia + 1} →</a>` : ''}</div>
       ${ST.plano ? checkinsHTML() : ''}
@@ -986,6 +991,7 @@ function renderPalace(dia) {
       </div>
     </div>
   </div></section>`;
+  ESTUDAR.preparar();
 }
 
 /* ---------- fila de exercícios ---------- */
@@ -1537,7 +1543,7 @@ function stepSpeak(l, s) {
   const rec = canRecord();
   return `<div class="panel"><h2>Fale em voz alta</h2>
     <p class="muted">Ouça, repita no microfone e veja quais palavras bateram.${rec ? '' : ' (Reconhecimento de voz indisponível aqui: use o Chrome para gravar.)'}</p>
-    <a class="btn sb-ir" href="#sombra-${l.id}">${ICON.mic} Repetir com o professor</a>
+    <div class="row"><a class="btn sb-ir" href="#sombra-${l.id}">${ICON.mic} Repetir com o professor</a><a class="btn ghost sb-ir" href="#falar-minuto-aula-${l.id}">Falar da sua vida</a></div>
     <div>${l.exemplos.map((e, i) => { const row = `${l.id}-${i}`, best = s.voz[i]; return `<div class="say">
       <div class="phrase">${esc(e)}</div>
       <button class="icon" data-act="say" data-text="${esc(e)}" aria-label="Ouvir">${ICON.play}</button>
@@ -2272,6 +2278,21 @@ const FALAR = P.telaFalar({ $, esc, ICON, toast, anunciar: t => anunciar(t), app
   destinos: act => P.promptsTela.destinos(act), abrirPrompt: (b, t, privado) => abrirPrompt(b, t, privado), copiar: (t, b) => copy(t, b),
   redesenhar: () => { if (/^#falar/.test(location.hash)) render(); } });
 
+/* ---------- estudar agora: a sessão guiada (ADR 0041); a tela e a barra ficam em assets/estudar.js ---------- */
+const fimDeAmanha = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(23, 59, 59, 0); return d; };
+const ESTUDAR = P.telaEstudar({ $, esc, toast, app, anunciar: t => anunciar(t), estado: () => ST, falar: () => FALAR, hoje: () => today(), atividades: () => atividades(),
+  aula: id => BYID.get(id), feita: id => !!id && done(id), concluidas: () => doneCount(), passos: () => roteiroPasseio(null).length,
+  proximaAula: () => { const l = nextLesson(); if (!l) return null;
+    const p = ST.plano || { config: P.plano.padrao(), tempos: {} };
+    return { id: l.id, min: P.plano.tarefas(p, LESSONS, ST.aulas, P.duracoes.segundos).lista.filter(x => x.id === l.id).reduce((n, x) => n + x.min, 0) }; },
+  ultimaAula: () => (LESSONS.filter(l => P.passeio.jaEstudada(ST, l.id)).sort((a, b) => (S(a.id).data || '').localeCompare(S(b.id).data || '') || a.id - b.id).at(-1) || {}).id || null,
+  volta: id => { const e = ST.fsrs.cartoes[id]; return e && e.cartao ? `volta ${quando(e.cartao.dueAt)}` : ''; },
+  amanha: () => { const d = fimDeAmanha(); return { revisar: RV().resumo(ST, d, aulaExiste).disponiveis, palavras: P.vocabulario.resumo(ST, d).disponiveis }; },
+  horaPadrao: () => { const m = ST.plano ? ST.plano.config.inicio : 19 * 60 + 30; return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; },
+  presente: () => player?.getPlayerState?.() === 1 || performance.now() - ultimaAcao < 90000,
+  gravar: () => { save(); renderMeta(); }, gravarSilencioso: () => save(), baixar: (n, t, tipo) => baixar(n, t, tipo), baixarCopia: () => baixarProgresso(),
+  redesenhar: () => render() });
+
 /* ---------- palavras: tocar, traduzir e guardar (ADR 0034) ---------- */
 let DIC = null, DIC_P = null;
 const carregarDicionario = () => (DIC_P ||= fetch(P.versao.dado('data/dicionario.json')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (DIC = d)).catch(e => { DIC_P = null; throw e; }));
@@ -2589,6 +2610,7 @@ document.addEventListener('click', async ev => {
   if (act.startsWith('dv-')) { ditadoAcao(act, b); return; }
   if (act.startsWith('sb-')) { SOMBRA.acao(act, b); return; }
   if (act.startsWith('fl-')) { FALAR.acao(act, b); return; }
+  if (act.startsWith('es-')) { ESTUDAR.acao(act, b); return; }
   if (act.startsWith('tr0-')) { trocaAcao(act); return; }
   if (act.startsWith('tr-')) { treinoAcao(act, b); return; }
   if (act.startsWith('pv-')) { palavrasAcao(act, b); return; }
@@ -2950,6 +2972,11 @@ function renderPlano(editar = false, indice = 0) {
   const r=calcular(p);
   const sim=[30,60,120,180,240].map(n=>[n,calcular(p,n).fim]);
   raiz.innerHTML=T.html(p,r,sinais,BYID,esc,indice,sim);
+  if (!indice) {   // a sessão guiada é o caminho principal; o botão do plano continua ali, sem competir
+    $('.pl-top').insertAdjacentHTML('afterend','<section class="panel est-plano-caixa" aria-label="Estudar agora">'+ESTUDAR.inicioHTML()+'</section>');
+    raiz.querySelector('.pl-hoje .btn.honey')?.classList.replace('honey','ghost');
+    ESTUDAR.preparar();
+  }
   $('#pl-editar').onclick=()=>renderPlano(true);
   if (!indice) $('#pl-hoje').onsubmit=e=>{
     e.preventDefault();
@@ -2971,6 +2998,7 @@ function renderPlano(editar = false, indice = 0) {
       if (k!=='intervalos') hoje.ativo+=60*x.min;
       guardar({...p,hoje});
     }
+    if (d.act?.startsWith('es-')) return;
     if (d.plIr==null || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (x.tipo==='conversa') {
       PR.config={...PR.config,modalidade:'conversacao',foco:'auto',duracao:x.min>=15?15:x.min>=10?10:5};
@@ -3031,6 +3059,7 @@ function render() {
   else if (h === 'ditado') renderDitado();
   else if ((m = h.match(/^sombra(?:-(\d+))?$/))) SOMBRA.render(+m[1] || null);
   else if (/^falar/.test(h)) FALAR.render(h);
+  else if (h === 'estudo-fim') ESTUDAR.renderFim();
   else if (h === 'treino') renderTreino();
   else if (h === 'palavras') renderPalavras();
   else if (h === 'palavras-treino' || h === 'palavras-livre') renderPalavrasTreino();

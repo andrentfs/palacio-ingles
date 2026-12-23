@@ -1019,3 +1019,71 @@ h2.sec{margin-top:34px}
 @media (prefers-reduced-motion:reduce){.fl-mic.on{animation:none;box-shadow:0 0 0 8px color-mix(in srgb,var(--coral) 25%,transparent)}.fl-missao a:active,.fl-conv:active,.fl-mic:active{transform:none}.fl-meta circle{transition:none}}
 .fl-mod .sb-pal{font-weight:700}
 @media (max-width:820px){.fl-duo,.fl-hero{grid-template-columns:minmax(0,1fr)}}
+
+/* ==================== Estudar agora (ADR 0041) ==================== */
+.est{display:grid;gap:10px;margin:14px 0 12px}
+.est h2{font-size:22px}
+.est>p{margin:0}
+.est-tempos{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--card) 70%,var(--bg2));border:1px solid var(--line)}
+.est-tempos button{min-height:44px;border:0;border-radius:10px;background:none;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;transition:background-color 150ms ease,color 150ms ease}
+.est-tempos button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.est-ir{min-height:54px;font-size:18px}
+.est-plano{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:0;font-size:15px}
+.est-plano li{position:relative;display:flex;justify-content:space-between;gap:12px;padding:4px 0 4px 22px}
+.est-plano li::before{content:"";position:absolute;left:3px;top:11px;width:9px;height:9px;border-radius:50%;background:var(--honey)}
+.est-plano li:not(:last-child)::after{content:"";position:absolute;left:7px;top:22px;bottom:-9px;border-left:2px dotted var(--muted);opacity:.6}
+.est-plano span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.est-plano i{flex:none;font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.est-copia{color:var(--muted)}
+.est-copia .fl-link{padding-inline:2px;color:var(--ink)}
+.est-plano-caixa{margin-bottom:16px}
+.est-plano-caixa .est{margin:0}
+@media (min-width:821px){.est-plano-caixa .est{grid-template-columns:260px minmax(0,1fr);align-items:start;column-gap:28px}.est-plano-caixa .est-tempos,.est-plano-caixa .est-ir{grid-column:1}.est-plano-caixa .est-plano{grid-column:2;grid-row:1/span 3}.est-plano-caixa .est:has(h2){grid-template-columns:minmax(0,1fr)}}
+
+/* computador: faixa presa sob o topo, para não cobrir a legenda do vídeo. Celular: embaixo, no lugar do menu */
+.guia{position:sticky;z-index:9;top:60px;background:var(--card);border-bottom:2px solid var(--honey)}
+.guia[hidden]{display:none}
+.guia-in{display:grid;grid-template-columns:minmax(110px,220px) minmax(0,1fr) auto;gap:8px 18px;align-items:center;width:min(1180px,92vw);margin:0 auto;padding:6px 0}
+.guia-passos{list-style:none;display:flex;gap:5px;margin:0;padding:0}
+.guia-passos li{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.guia-passos li.on{background:var(--honey)}
+.guia-passos li.ok{background:var(--teal)}
+.guia-passos li.pulou{background:var(--muted);opacity:.5}
+.guia-tx b{display:flex;align-items:center;gap:6px;line-height:1.25}
+.guia-tx b svg{flex:none;color:var(--teal)}
+.guia-tx b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.guia-tx .small{display:block;color:var(--muted);line-height:1.3}
+.guia-ac{display:flex;align-items:center;gap:6px}
+.guia-x{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--muted)}
+html:has(.com-guia){scroll-padding-top:136px}
+.com-guia .palco-caixa{top:138px}
+@media (min-width:821px){.com-guia .lgrid.foco .vwrap:not(:fullscreen){--abaixo:288px}.com-guia .lgrid.foco .vwrap:not(:fullscreen):has(.vpt:not([hidden])){--abaixo:372px}}
+@media (hover:hover) and (pointer:fine){.guia-x:hover{background:var(--bg2);color:var(--ink)}.est-tempos button:not([aria-pressed=true]):hover{color:var(--ink)}}
+@media (max-width:820px){
+  /* no celular a barra ocupa o lugar do menu: durante a sessão há um só caminho, e o X devolve o menu */
+  .com-guia .abas{display:none}
+  .guia{position:fixed;z-index:21;inset:auto 0 0;border-width:2px 0 0;border-top:2px solid var(--honey);border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -14px 30px -24px rgba(23,32,45,.7)}
+  .guia-longo{display:none}
+  .guia-in{width:auto;grid-template-columns:minmax(0,1fr) auto;padding:9px 6px 8px 14px;gap:7px 8px}
+  .guia-passos{grid-column:1/-1;margin-right:6px}
+  html:has(.com-guia){scroll-padding-top:76px;scroll-padding-bottom:104px}
+  .com-guia .toast{bottom:104px}
+  .com-guia .conquista{bottom:112px}
+  .guia-ac{gap:0}
+  .guia-ac .btn{padding-inline:14px}
+  .guia-extra{display:none}
+  .com-guia{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .com-guia.teclado .guia{visibility:hidden}
+}
+.est-fim{display:grid;gap:clamp(18px,3vw,40px);align-items:start}
+@media (min-width:900px){.est-fim{grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr)}}
+.est-fim h2{margin-top:18px}
+.est-mudou{list-style:none;margin:10px 0 16px;padding:0;border-top:1px solid var(--line)}
+.est-mudou li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.est-mudou span{color:var(--muted)}
+.est-lado{display:grid;gap:14px}
+.est-lado .panel{margin:0}
+.est-lado input{min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.fl-trilha{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.fl-trilha input{width:20px;height:20px;flex:none;accent-color:var(--teal)}
+.fl-convs + .fl-tit{margin-top:34px}
