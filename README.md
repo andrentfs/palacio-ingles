@@ -19,7 +19,7 @@ Na seção **Prompts** (`#prompts`) o app gera, a partir do que você já estudo
 
 ## O palácio mostra a sua memória
 
-O cômodo começa sem cor. Cada aula concluída **pinta o seu móvel** e deixa nele os símbolos da cena. A cor desbota quando a revisão vence e volta quando você revisa. Na tela Revisão, o **mapa da memória** mostra as 264 aulas na mesma escala ([ADR 0032](docs/adr/0032-palacio-vivo.md)).
+O cômodo começa desenhado a lápis. Cada aula concluída **pinta o seu móvel** e deixa nele os símbolos da cena. A cor desbota quando a revisão vence e volta quando você revisa. Na tela Revisão, o **mapa da memória** mostra as 264 aulas na mesma escala ([ADR 0032](docs/adr/0032-palacio-vivo.md)).
 
 - **Minha cena:** na aula, troque a cena e os símbolos pelos seus. Eles aparecem no móvel e no Passeio.
 - **Passeio** (`#passeio`): a câmera anda pelo cômodo e você lembra o que guardou em cada móvel. Dá para ver só os símbolos antes da resposta.

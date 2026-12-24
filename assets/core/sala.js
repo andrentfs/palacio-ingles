@@ -1,5 +1,6 @@
 /* Palácio do Inglês — sala: o desenho dos 8 ambientes, a pintura por memória, os símbolos e a câmera (ADR 0032).
-   O cômodo é desenhado duas vezes: embaixo sem cor, em cima colorido e recortado por uma máscara com uma mancha por móvel.
+   A parede e o chão têm sempre a cor do ambiente. Os móveis são desenhados duas vezes: embaixo a lápis, em branco (o CSS troca
+   preenchimento e traço em .semcor), em cima coloridos e recortados por uma máscara com uma mancha por móvel (ADR 0043).
    A opacidade de cada mancha é o `brilho` da aula daquele ponto (forca.js): aprender pinta, esquecer desbota.
    Funções puras: recebem um modelo e devolvem SVG. */
 (function (raiz, nome, fabrica) {
@@ -36,7 +37,7 @@
   }
 
   /* cada ambiente tem o seu desenho; os 5 objetos ficam sempre nas mesmas regiões dos 5 pinos */
-  const WALLFLOOR = (extra = '') => `<rect width="1000" height="430" fill="var(--wall)"/><polygon points="0,430 1000,430 1000,600 0,600" fill="var(--floor)"/>${extra}`;
+  const WALLFLOOR = (extra = '') => `<g class="casco"><rect width="1000" height="430" fill="var(--wall)"/><polygon points="0,430 1000,430 1000,600 0,600" fill="var(--floor)"/>${extra}</g>`;
   const SCENES = [
     // 1. Sua Casa: porta, sofá, mesa de centro, estante com TV, janela com relógio
     () => `${WALLFLOOR('<rect y="424" width="1000" height="10" fill="var(--wood)" opacity=".55"/>')}
@@ -188,20 +189,20 @@
   }
   const simbolos = (n, lista, classe = '') => `<g class="simbolos ${classe}" aria-hidden="true">${(lista || []).slice(0, 4).map((s, i) => { const [x, y] = LUGARES[n - 1][i]; return `<g class="simb" style="--i:${i}"><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="46">${esc(s)}</text></g>`; }).join('')}</g>`;
 
-  const cores = env => { const W = c => `light-dark(${c},color-mix(in srgb,${c} 16%,#141a26))`, F = c => `light-dark(${c},color-mix(in srgb,${c} 28%,#10141c))`; return `--wall:${W(env.parede)};--floor:${F(env.chao)}`; };
+  const cores = env => { // à noite a parede escurece para o tom do chão, que não vira oliva como o amarelo
+    return `--amb:${env.parede};--amb-chao:${env.chao};--wall:light-dark(var(--amb),color-mix(in srgb,var(--amb-chao) 36%,#141a2a));--floor:light-dark(var(--amb-chao),color-mix(in srgb,var(--amb-chao) 17%,#0e131c))`; };
   const cena = env => (SCENES[env.n - 1] || SCENES[0])();
   /** As duas camadas do cômodo. `manchas`: brilho por ponto (0 a 1); `uid` separa máscaras quando há mais de um desenho na página. */
   function camadas(env, manchas, uid, { pintar = 0, chama = 0 } = {}) {
     const todas = manchas.length === 5 && manchas.every(b => b > 0) ? Math.min(...manchas) : 0;
     return `<defs>
-      <filter id="cinza-${uid}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.06"/><feComponentTransfer><feFuncR type="linear" slope=".62" intercept=".3"/><feFuncG type="linear" slope=".62" intercept=".3"/><feFuncB type="linear" slope=".62" intercept=".31"/></feComponentTransfer></filter>
       <radialGradient id="borda-${uid}"><stop offset="0" stop-color="#fff"/><stop offset=".58" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <mask id="tinta-${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="${L}" height="${A}"><rect width="${L}" height="${A}" fill="#000"/>
         ${todas ? `<rect width="${L}" height="${A}" fill="#fff" opacity="${todas.toFixed(2)}"/>` : ''}
         ${manchas.map((b, i) => { const m = MANCHAS[i], n = i + 1; if (!(b > 0) && chama !== n) return '';
           return `<ellipse class="mancha${pintar === n ? ' pintando' : ''}${!(b > 0) ? ' chama' : ''}" style="--b:${(b > 0 ? b : .5).toFixed(2)};--i:${i}" cx="${m.x}" cy="${m.y}" rx="${m.rx}" ry="${m.ry}" fill="url(#borda-${uid})"/>`; }).join('')}
       </mask></defs>
-      <g class="semcor" filter="url(#cinza-${uid})">${cena(env)}</g>
+      <g class="semcor">${cena(env)}</g>
       <g class="comcor" mask="url(#tinta-${uid})">${cena(env)}</g>`;
   }
   const TRILHA = '<path class="trilha" d="M120 112C200 170 280 210 360 252S600 420 640 492C760 420 730 250 695 160S820 80 880 44" fill="none" stroke="var(--ink)" stroke-width="4" stroke-dasharray="1 12" stroke-linecap="round"/>';
@@ -247,5 +248,13 @@
       ${camadas(m.env, [1, 2, 3, 4, 5].map(k => (k === m.n ? m.brilho : 0)), m.uid, { pintar: m.pintar ? m.n : 0 })}${simbolos(m.n, m.simbolos, m.pintar ? 'novos' : '')}</svg>`;
   }
 
-  return { L, A, PINOS, INTEIRA, camera, transformar, quadro, linhas, diaSVG, palcoSVG, movelSVG };
+  /**
+   * Miniatura de um ambiente, para cartões: sem máscara nem ids. `n` enquadra um móvel; sem ele, o cômodo inteiro.
+   * `brilho` de 0 (só o lápis) a 1 (pintado).
+   */
+  function miniSVG(env, brilho, n) {
+    return `<svg class="mini" viewBox="${(n ? camera(n) : INTEIRA).join(' ')}" preserveAspectRatio="xMid${n === 3 ? 'YMax' : 'YMid'} slice" aria-hidden="true" style="${cores(env)}"><g class="semcor">${cena(env)}</g>${brilho > 0 ? `<g class="comcor" opacity="${brilho.toFixed(2)}">${cena(env)}</g>` : ''}</svg>`;
+  }
+
+  return { miniSVG, cores, L, A, PINOS, INTEIRA, camera, transformar, quadro, linhas, diaSVG, palcoSVG, movelSVG };
 });

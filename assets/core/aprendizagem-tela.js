@@ -113,7 +113,7 @@
         <label>Período <select id="ap-periodo">${opcoes([[7,'Últimos 7 dias'],[30,'Últimos 30 dias'],[0,'Todo o histórico']],m.dias)}</select></label>
       </div>
       <div class="ap-hoje">
-        <div><small>PRÓXIMO PASSO</small><h2>${revisar ? qtd(r.disponiveis, 'aula para revisar', 'aulas para revisar') : titulo ? esc(titulo) : 'Curso concluído'}</h2>
+        <div><small>Próximo passo</small><h2>${revisar ? qtd(r.disponiveis, 'aula para revisar', 'aulas para revisar') : titulo ? esc(titulo) : 'Curso concluído'}</h2>
         <p>${contexto}</p>
         <div class="row"><a class="btn honey" href="${revisar ? '#revisao' : titulo ? '#aula-' + id : '#palacio'}">${revisar ? 'Revisar agora' : titulo ? 'Abrir aula ' + id : 'Ver Palácio'} →</a>
         ${titulo ? `<a href="#prompts" data-foco-ap="${id}">Preparar prompt da aula ${id}</a>` : ''}</div></div>

@@ -898,7 +898,14 @@ function roomSVG(dia) {
 
 /* ---------- topo ---------- */
 const FLAME = '<svg width="15" height="17" viewBox="0 0 24 27" aria-hidden="true"><path d="M13 1c1 5 8 8 8 15a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5 1-4 0-8 3-12z" fill="currentColor"/></svg>';
+/** A página toda toma a cor do ambiente: o do dia ou da aula aberta; nas outras telas, o do dia atual. */
+function vestir(h) {
+  const m = /^(dia|aula|sombra)-(\d+)/.exec(h), n = m && +m[2];
+  const env = (m && (m[1] === 'dia' ? DATA.ambientes.length && LESSONS.some(l => l.dia === n) && envOfDay(n) : BYID.has(n) && envOf(BYID.get(n)))) || envOfDay(currentDay());
+  document.documentElement.style.setProperty('--amb', env.parede); document.documentElement.style.setProperty('--amb-chao', env.chao);
+}
 function renderMeta() {
+  vestir(location.hash.replace('#', ''));
   const d = currentDay(), env = envOfDay(d), feitas = dayLessons(d).filter(l => done(l.id)).length;
   const seq = streak(), dias = seq === 1 ? 'dia' : 'dias';
   $('#meta').innerHTML = `<span class="geral" title="${esc(env.nome)}">Dia <b>${d}</b>/${DAYS}</span><span title="Aulas concluídas hoje">Hoje <b>${feitas}/${dayLessons(d).length}</b></span><span class="geral" title="Aulas concluídas no curso">Total <b>${doneCount()}/${DATA.total}</b></span><span class="seq" title="Sequência: ${seq} ${dias}">${FLAME}<span class="sr-only">Sequência: </span><b>${seq}</b><span class="sr-only"> ${dias}</span></span>`;
@@ -943,7 +950,7 @@ function renderPalace(dia) {
   const pctTotal = Math.round(doneCount() / DATA.total * 1000) / 10;
   const desbotando = ls.filter(l => done(l.id) && forcaDe(l.id).nivel === 'apagando').length;
   const titulo = feitas === ls.length ? (desbotando ? (desbotando === 1 ? 'Um móvel está desbotando' : `${desbotando} móveis estão desbotando`) : 'Cômodo pintado') : feitas ? 'Continue o passeio pelo cômodo' : 'Entre e percorra os 5 pontos';
-  const lead = nova ? 'O cômodo começa sem cor. Cada aula que você conclui pinta um móvel e deixa nele as imagens que ajudam a lembrar.'
+  const lead = nova ? 'O cômodo começa a lápis. Cada aula que você conclui pinta um móvel e deixa nele as imagens que ajudam a lembrar.'
     : desbotando ? 'A cor some quando a memória enfraquece. Revise para pintar de novo.'
     : `Foco da semana: ${env.foco}.`;
   app.innerHTML = `
@@ -954,14 +961,15 @@ function renderPalace(dia) {
       <p class="lead">${esc(lead)}</p>
     </div>
     <div class="casa-sala" id="sala">${roomSVG(dia)}
-      <p class="legenda-sala small muted" aria-hidden="true"><span class="lg firme">firme</span><span class="lg forte">bem guardada</span><span class="lg apagando">desbotando</span></p></div>
+      <div class="casa-pe">
+      <div class="row">${prox ? `<a class="btn ghost" href="#aula-${prox.id}">${feitas ? 'Continuar' : 'Começar'}: ponto ${prox.ponto}</a>` : desbotando ? `<a class="btn ghost" href="#revisar">Revisar agora</a>` : nx ? `<a class="btn ghost" href="#dia-${nx.dia}">Ir para o Dia ${nx.dia}</a>` : `<a class="btn honey" href="#revisao">Revisar o palácio</a>`}
+        ${feitas ? `<a class="btn ghost" href="#passeio-dia-${dia}">Passear</a>` : nova ? '<a class="btn ghost" href="#nivelamento">Já sei um pouco</a>' : ''}</div>
+      <p class="legenda-sala small" aria-hidden="true"><span class="lg firme">firme</span><span class="lg forte">bem guardada</span><span class="lg apagando">desbotando</span></p>
+      <div class="dias-nav">${dia > 1 ? `<a href="#dia-${dia - 1}">← Dia ${dia - 1}</a>` : '<span></span>'}${dia < DAYS ? `<a href="#dia-${dia + 1}">Dia ${dia + 1} →</a>` : ''}</div></div></div>
     <div class="casa-acoes">
       <div class="daybar" role="progressbar" aria-label="Aulas do dia" aria-valuemin="0" aria-valuemax="${ls.length}" aria-valuenow="${feitas}"><i style="transform:scaleX(${feitas / ls.length})"></i></div>
       <div class="daynums"><span>${feitas} de ${ls.length} aulas do dia</span><span>${pctTotal.toLocaleString('pt-BR')}% das ${DATA.total}</span></div>
       ${ESTUDAR.inicioHTML()}
-      <div class="row">${prox ? `<a class="btn ghost" href="#aula-${prox.id}">${feitas ? 'Continuar' : 'Começar'}: ponto ${prox.ponto}</a>` : desbotando ? `<a class="btn ghost" href="#revisar">Revisar agora</a>` : nx ? `<a class="btn ghost" href="#dia-${nx.dia}">Ir para o Dia ${nx.dia}</a>` : `<a class="btn honey" href="#revisao">Revisar o palácio</a>`}
-        ${feitas ? `<a class="btn ghost" href="#passeio-dia-${dia}">Passear</a>` : nova ? '<a class="btn ghost" href="#nivelamento">Já sei um pouco</a>' : ''}</div>
-      <div class="dias-nav">${dia > 1 ? `<a href="#dia-${dia - 1}">← Dia ${dia - 1}</a>` : '<span></span>'}${dia < DAYS ? `<a href="#dia-${dia + 1}">Dia ${dia + 1} →</a>` : ''}</div>
       ${ST.plano ? checkinsHTML() : ''}
     </div>
   </div></section>
@@ -970,6 +978,7 @@ function renderPalace(dia) {
     <h2>As aulas do Dia ${dia}</h2>
     <div class="lessons">${ls.map(l => { const s = S(l.id), d = done(l.id); return `
       <a class="lcard${d ? ' done' : ''}" href="#aula-${l.id}">
+        ${P.sala.miniSVG(env, d ? forcaDe(l.id).brilho || .8 : 0, l.ponto)}
         <span class="n"><span class="badge">${d ? '✓' : l.ponto}</span>${esc(l.movel)}</span>
         <h3>${esc(l.titulo)}</h3>
         <span class="lsimb${d ? '' : ' fraco'}" aria-hidden="true">${simbolosDe(l).map(esc).join(' ')}</span>
@@ -978,7 +987,7 @@ function renderPalace(dia) {
     <h2 style="margin-top:28px">Semana ${sem}</h2>
     <div class="days">${semDays.map(d => { const dl = dayLessons(d), f = dl.filter(l => done(l.id)).length; return `<a href="#dia-${d}" class="dchip${d === dia ? ' on' : ''}${f === dl.length ? ' full' : ''}"><b>Dia ${d}</b><span>${f}/${dl.length}</span></a>`; }).join('')}</div>
     <h2 style="margin-top:28px">Os 8 ambientes do palácio</h2>
-    <div class="envs">${DATA.ambientes.map(a => { const al = LESSONS.filter(l => l.semana === a.n), f = al.filter(l => done(l.id)).length; const d0 = al.length ? al[0].dia : 1; return `<a href="#dia-${d0}" class="env${a.n === sem ? ' on' : ''}" style="--c:${a.parede}"><span class="sw"></span><b>${a.n}. ${esc(a.nome)}</b><span class="muted small">Dias ${al.length ? al[0].dia + '–' + al[al.length - 1].dia : '—'} · ${f}/${al.length}</span><i style="width:${al.length ? f / al.length * 100 : 0}%"></i></a>`; }).join('')}</div>
+    <div class="envs">${DATA.ambientes.map(a => { const al = LESSONS.filter(l => l.semana === a.n), f = al.filter(l => done(l.id)).length; const d0 = al.length ? al[0].dia : 1; return `<a href="#dia-${d0}" class="env${a.n === sem ? ' on' : ''}" style="${P.sala.cores(a)}">${P.sala.miniSVG(a, f ? Math.max(.25, f / al.length) : 0)}<b>${a.n}. ${esc(a.nome)}</b><span class="muted small">Dias ${al.length ? al[0].dia + '–' + al[al.length - 1].dia : '—'} · ${f}/${al.length}</span><i style="width:${al.length ? f / al.length * 100 : 0}%"></i></a>`; }).join('')}</div>
     <div class="cols2" style="margin-top:22px">
       <div class="panel"><h3>Como cada aula funciona</h3>
         <p><b>1. Assistir:</b> o vídeo e a cena do palácio lado a lado.</p>
@@ -1767,7 +1776,7 @@ function focarRevisao() {
 
 function cartaoHTML(sx, q) {
   const aula = BYID.get(sx.aula), naFila = RV().fila(ST, new Date(), RV().LIMITE_POR_SESSAO, aulaExiste).length;
-  const topo = `<section class="band hero"><div class="wrap">
+  const topo = `<section class="band hero com-movel"><div class="wrap">${P.sala.miniSVG(envOf(aula), 0, aula.ponto)}
     <div class="kicker">Revisão espaçada${naFila ? ` · ${naFila} ${naFila === 1 ? 'aula' : 'aulas'} na fila` : ''}</div>
     <h1>Dia ${aula.dia} · ${esc(aula.movel)}</h1>
     <p class="lead" style="max-width:60ch">Lembre a cena deste ponto do palácio: <b>${esc(aula.titulo)}</b>. Responda sem consultar; a regra aparece no fim.</p>
