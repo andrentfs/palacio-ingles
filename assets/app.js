@@ -932,6 +932,17 @@ function contextoPlano(p, agora) {
   const calcular = (plano,sim) => A.montar(plano,percurso(),ST.aulas,P.duracoes.segundos,agora,sinais,sim);
   return { sinais, calcular };
 }
+/** O dia de hoje no plano, para o Estudar agora (ADR 0044): minutos, previsão de término e a previsão se hoje passar em branco. */
+function resumoPlano(agora = new Date()) {
+  const p = ST.plano, A = P.plano; if (!p) return null;
+  const { calcular } = contextoPlano(p, agora), r = calcular(p), d = r.semana[0], chave = A.data(agora);
+  if (!r.carga) return null;
+  const semHoje = d.meta > d.usado ? calcular({ ...p, hoje: { ...A.dia(p, chave), meta: d.usado } }).fim : null;
+  // dias de estudo inteiros sem nenhum minuto desde a última vez
+  let faltou = 0;
+  for (const x = new Date(p.hoje.data + 'T12:00'); faltou < 999;) { x.setDate(x.getDate() + 1); if (A.data(x) >= chave) break; if (p.config.dias[x.getDay()]) faltou++; }
+  return { meta: d.meta, usado: d.usado, bloco: p.config.bloco, pausa: p.config.pausa, fim: r.fim, fimSemHoje: semHoje, faltou };
+}
 function checkinsHTML() {
   const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
   if (ST.plano) {
@@ -2291,9 +2302,14 @@ const FALAR = P.telaFalar({ $, esc, ICON, toast, anunciar: t => anunciar(t), app
 const fimDeAmanha = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(23, 59, 59, 0); return d; };
 const ESTUDAR = P.telaEstudar({ $, esc, toast, app, anunciar: t => anunciar(t), estado: () => ST, falar: () => FALAR, hoje: () => today(), atividades: () => atividades(),
   aula: id => BYID.get(id), feita: id => !!id && done(id), concluidas: () => doneCount(), passos: () => roteiroPasseio(null).length,
-  proximaAula: () => { const l = nextLesson(); if (!l) return null;
-    const p = ST.plano || { config: P.plano.padrao(), tempos: {} };
-    return { id: l.id, min: P.plano.tarefas(p, LESSONS, ST.aulas, P.duracoes.segundos).lista.filter(x => x.id === l.id).reduce((n, x) => n + x.min, 0) }; },
+  /** As próximas aulas, em ordem, com os minutos que faltam de cada uma. */
+  proximasAulas: () => { const ls = LESSONS.filter(l => !done(l.id)).slice(0, 6), n = nextLesson(); if (!n) return [];
+    const p = ST.plano || { config: P.plano.padrao(), tempos: {} }, { lista } = P.plano.tarefas(p, LESSONS, ST.aulas, P.duracoes.segundos);
+    return [n, ...ls.filter(l => l.id !== n.id)].map(l => ({ id: l.id, min: lista.filter(x => x.id === l.id).reduce((t, x) => t + x.min, 0) })); },
+  plano: () => resumoPlano(), dur: n => P.planoTela.dur(n), data: d => P.planoTela.data(d),
+  /** A pausa entre blocos conta como intervalo do plano, até o tamanho combinado. */
+  pausar: seg => { if (!ST.plano) return; const p = ST.plano, ch = today(); if (p.hoje.data !== ch) p.hoje = P.plano.novoDia(ch);
+    p.hoje.intervalos = Math.min(86400, p.hoje.intervalos + Math.max(0, Math.min(seg, p.config.pausa * 60))); },
   ultimaAula: () => (LESSONS.filter(l => P.passeio.jaEstudada(ST, l.id)).sort((a, b) => (S(a.id).data || '').localeCompare(S(b.id).data || '') || a.id - b.id).at(-1) || {}).id || null,
   volta: id => { const e = ST.fsrs.cartoes[id]; return e && e.cartao ? `volta ${quando(e.cartao.dueAt)}` : ''; },
   amanha: () => { const d = fimDeAmanha(); return { revisar: RV().resumo(ST, d, aulaExiste).disponiveis, palavras: P.vocabulario.resumo(ST, d).disponiveis }; },
@@ -3031,7 +3047,8 @@ setInterval(()=>{
   if (!segundos) return;
   ultimaMedicao+=segundos*1000;
   if (!ST.plano || GRAVAR_BLOQUEADO || document.hidden || segundos>5) return;
-  const l=currentLesson(), etapa=l && curStep[l.id];
+  const l=currentLesson(), outro=/^#(falar-|sombra|palavras-(treino|livre)|treino|passeio|ditado)/.test(location.hash);
+  const etapa=l ? curStep[l.id] : outro ? 'outro' : null;
   if (!etapa && (location.hash!=='#revisar' || !ST.revisaoAtual)) return;
   if (etapa===1 ? (!$('#yt') || player?.getPlayerState?.()!==1) : agora-ultimaAcao>90000) return;
   const chave=today(), d=ST.plano.hoje;

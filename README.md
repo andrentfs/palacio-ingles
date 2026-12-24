@@ -28,7 +28,7 @@ O cômodo começa desenhado a lápis. Cada aula concluída **pinta o seu móvel*
 - **Repetir a frase:** repita uma linha do vídeo, com a legenda à vista ou escondida.
 - **Treino dos erros** (`#treino`): só o que você errou, até acertar ([ADR 0033](docs/adr/0033-treino-dos-erros-e-sequencia.md)).
 - **Por onde começar** (`#nivelamento`): poucas perguntas para achar o cômodo certo ([ADR 0035](docs/adr/0035-nivelamento.md)).
-- **Estudar agora:** escolha 10, 20 ou 40 minutos e o site conduz a sessão: rever o que está desbotando, a próxima aula, falar e um passeio. No fim, mostra o que volta e quando, e oferece a cópia do progresso e um lembrete para o calendário ([ADR 0041](docs/adr/0041-estudar-agora.md)).
+- **Estudar agora:** escolha 10, 20 ou 40 minutos (ou um bloco do seu plano) e o site conduz a sessão: rever o que está desbotando, a próxima aula, falar e um passeio. No fim, mostra o que volta e quando, e oferece a cópia do progresso e um lembrete para o calendário ([ADR 0041](docs/adr/0041-estudar-agora.md)).
 - **Falar:** 30 conversas de situações reais e 10 de inglês para TI, frases de memória, 14 sons difíceis para brasileiros e um minuto falando, com o microfone do navegador ([ADR 0039](docs/adr/0039-area-falar.md)).
 - **Sombra:** ouça uma frase do professor, repita e veja quais palavras saíram, com o seu ritmo ao lado do dele ([ADR 0038](docs/adr/0038-sombra.md)).
 - **Inglês ouvido:** horas de escuta em Progresso ([ADR 0036](docs/adr/0036-horas-de-escuta.md)).

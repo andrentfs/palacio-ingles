@@ -12,31 +12,36 @@
   const TEMPOS = [10, 20, 40], PADRAO = 20, TIPOS = ['revisar', 'palavras', 'treino', 'aula', 'conversa', 'frases', 'vida', 'passeio'];
   const MIN = { revisar: 3, palavra: 0.5, erro: 0.5 };       // minutos por aula revista, por palavra e por questão
   const AULA_MINIMA = 6, META_FRASES = 6, DIAS_COPIA = 7;
+  const tempoValido = n => Number.isInteger(n) && n >= 10 && n <= 90;
   const teto = (n, max) => Math.max(0, Math.min(n, max));
 
   /**
    * As etapas de uma sessão.
-   * d: { minutos, revisar, palavras, erros, aula: { id, min } | null, frases, conversa: id | null, passeio: nº de passos, vida: bool }
-   *   `aula.min` é o que falta da próxima aula; `vida` diz se já existe uma aula estudada para falar dela.
+   * d: { minutos, revisar, palavras, erros, aulas: [{ id, min }], frases, conversa: id | null, passeio: nº de passos, vida: bool }
+   *   `aulas` são as próximas, em ordem, e `min` é o que falta de cada uma; `vida` diz se já existe uma aula estudada para falar dela.
    */
   function montar(d) {
-    const T = TEMPOS.includes(d.minutos) ? d.minutos : PADRAO, out = [];
+    const T = tempoValido(d.minutos) ? d.minutos : PADRAO, out = [], aulas = d.aulas || (d.aula ? [d.aula] : []);
     const por = (tipo, min, extra = {}) => { out.push({ tipo, min: Math.max(1, Math.round(min)), seg: 0, ...extra }); };
     const usado = () => out.reduce((n, e) => n + e.min, 0);
     // 1. lembrar: até um terço do tempo no que está desbotando; sem revisão, as palavras ou os erros
-    const cabe = Math.max(1, Math.floor(T / 3 / MIN.revisar));
+    const cabe = Math.max(1, Math.min(10, Math.floor(T / 3 / MIN.revisar)));
     if (d.revisar) { const n = teto(d.revisar, cabe); por('revisar', n * MIN.revisar, { n }); }
     else if (d.palavras) { const n = teto(d.palavras, 10); por('palavras', n * MIN.palavra, { n }); }
     else if (d.erros) { const n = teto(d.erros, 6); por('treino', n * MIN.erro, { n }); }
     // 2 a 4: o fim é reservado antes, para a aula ocupar o que sobra
-    const falar = d.frases >= META_FRASES && (T === 10 || T === 40) ? 'frases' : d.conversa ? 'conversa' : null;
-    const fala = falar ? 4 : 0, vida = T >= 20 && d.vida ? 2 : 0, passeio = T >= 40 && d.passeio ? 3 : 0;
-    const resto = T - usado() - fala - vida - passeio;
-    if (d.aula && (resto >= AULA_MINIMA || (T === 10 && !out.length))) {
-      const min = T === 10 && !out.length ? T - fala : resto;
-      por('aula', Math.min(min, Math.max(1, d.aula.min)), { aula: d.aula.id, continua: d.aula.min > min });
+    const falar = d.frases >= META_FRASES && (T < 20 || T >= 40) ? 'frases' : d.conversa ? 'conversa' : null;
+    const duas = T >= 45 && falar === 'frases' && d.conversa;      // sessão longa: frases e conversa
+    const fala = duas ? 8 : falar ? 4 : 0, vida = T >= 20 && d.vida ? 2 : 0, passeio = T >= 40 && d.passeio ? 3 : 0;
+    let resto = T - usado() - fala - vida - passeio;
+    const so = T < 20 && !out.length;                              // 10 minutos sem nada a lembrar: vale começar a aula
+    for (const a of aulas) {
+      if (resto < (so ? 1 : AULA_MINIMA)) break;
+      const min = Math.min(resto, Math.max(1, a.min));
+      por('aula', min, { aula: a.id, continua: a.min > resto }); resto -= min;
     }
-    if (falar === 'frases') por('frases', 4, { n: META_FRASES }); else if (falar) por('conversa', 4, { conversa: d.conversa });
+    if (falar === 'frases') por('frases', 4, { n: META_FRASES }); 
+    if (falar === 'conversa' || duas) por('conversa', 4, { conversa: d.conversa });
     if (vida) por('vida', vida);
     if (passeio) por('passeio', passeio, { n: Math.min(5, d.passeio) });
     // sobrou tempo (sem aula, por exemplo): o que ainda dá para reforçar
@@ -46,6 +51,17 @@
     if (sobra() >= 3 && !tem('passeio') && d.passeio) por('passeio', 3, { n: Math.min(5, d.passeio) });
     return out;
     function inserir(tipo, min, extra) { por(tipo, min, extra); const e = out.pop(), k = out.findIndex(x => !['revisar', 'palavras', 'treino'].includes(x.tipo)); out.splice(k < 0 ? out.length : k, 0, e); }
+  }
+
+  /**
+   * O que o plano do dia oferece no Estudar agora (ADR 0044). d: { meta, usado, bloco } em minutos.
+   * `sessao` é um bloco do plano, ou só o que falta; sem nada a cumprir, voltam os tempos comuns.
+   */
+  function doPlano({ meta, usado, bloco }) {
+    const falta = Math.max(0, meta - usado);
+    if (!falta) return { falta: 0, sessao: null, opcoes: TEMPOS };
+    const sessao = Math.max(10, Math.min(bloco, falta));
+    return { falta, sessao, opcoes: [...new Set([10, 20, sessao])].sort((a, b) => a - b).filter(n => n <= Math.max(10, falta)) };
   }
 
   /* ---------- o que já foi feito ---------- */
@@ -116,7 +132,7 @@
   const DIA = k => typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k) && !isNaN(Date.parse(k)), ISO = t => typeof t === 'string' && !isNaN(Date.parse(t));
   const etapaValida = e => OBJ(e) && TIPOS.includes(e.tipo) && INT(e.min, 720) && INT(e.seg, 86400) && (e.n === undefined || INT(e.n)) && (e.aula === undefined || INT(e.aula)) && (e.conversa === undefined || INT(e.conversa));
   function valido(s) {
-    if (!OBJ(s) || s.v !== 1 || !TEMPOS.includes(s.minutos) || !OBJ(s.dias)) return false;
+    if (!OBJ(s) || s.v !== 1 || !tempoValido(s.minutos) || !OBJ(s.dias)) return false;
     if (!Object.entries(s.dias).every(([k, d]) => DIA(k) && OBJ(d) && INT(d.n) && INT(d.min))) return false;
     if (s.copia !== undefined && !ISO(s.copia)) return false;
     if (s.lembrete !== undefined && !/^\d{2}:\d{2}$/.test(s.lembrete)) return false;
@@ -125,5 +141,5 @@
       && INT(a.i) && a.i < a.etapas.length && OBJ(a.base) && Object.values(a.base).every(n => INT(n)) && OBJ(a.antes) && INT(a.antes.aulas) && INT(a.antes.falas));
   }
 
-  return { TEMPOS, PADRAO, TIPOS, META_FRASES, montar, contar, progresso, vazia, de, comecar, atual, segundos, encerrar, pedeCopia, lembrete, valido };
+  return { TEMPOS, PADRAO, TIPOS, META_FRASES, montar, doPlano, contar, progresso, vazia, de, comecar, atual, segundos, encerrar, pedeCopia, lembrete, valido };
 });

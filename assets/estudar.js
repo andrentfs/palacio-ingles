@@ -12,14 +12,29 @@
 
   /* ---------- montar ---------- */
   function dados(min) {
-    const a = ctx.atividades(), aula = ctx.proximaAula(), d = FL().dados(), agr = agora();
-    return { minutos: min, revisar: a.revisar, palavras: a.palavras.disponiveis, erros: a.erros, aula, frases: d ? F.sessao(ST(), FL().todasFrases(), agr).length : 0,
+    const a = ctx.atividades(), aulas = ctx.proximasAulas(), d = FL().dados(), agr = agora();
+    return { minutos: min, revisar: a.revisar, palavras: a.palavras.disponiveis, erros: a.erros, aulas, frases: d ? F.sessao(ST(), FL().todasFrases(), agr).length : 0,
       conversa: d ? F.proximaConversa(ST(), d.conversas).id : null, passeio: ctx.passos(), vida: !!ctx.ultimaAula() };
   }
   const FL = () => ctx.falar();
-  const tempo = () => minutos || (ST().estudo && E.valido(ST().estudo) ? ST().estudo.minutos : E.PADRAO);
+  /** Os tempos oferecidos e o marcado: com plano, um bloco dele; sem plano, o último usado. */
+  function tempos(pl = ctx.plano()) {
+    const o = pl ? E.doPlano(pl) : { opcoes: E.TEMPOS, sessao: null, falta: 0 }, ultimo = ST().estudo && E.valido(ST().estudo) ? ST().estudo.minutos : 0;
+    const marcado = [minutos, o.sessao, ultimo, E.PADRAO].find(n => n && o.opcoes.includes(n)) || o.opcoes[0];
+    return { ...o, marcado };
+  }
+  const falta = n => `${n === 1 || n === 60 ? 'Falta' : 'Faltam'} ${ctx.dur(n)}`;
+  /** O dia dentro do plano: quanto falta, quando o curso termina e o que muda se hoje não der. */
+  function planoHTML(pl) {
+    if (!pl) return '';
+    const f = Math.max(0, pl.meta - pl.usado), fim = pl.fim && ctx.data(pl.fim), sem = pl.fimSemHoje && ctx.data(pl.fimSemHoje);
+    const titulo = f ? `${falta(f)} do seu plano hoje` : pl.meta ? 'Você cumpriu o plano de hoje' : 'Hoje é dia de descanso no seu plano';
+    return `<div class="est-dia"><b>${titulo}</b>
+      ${pl.meta ? `<div class="est-barra" role="progressbar" aria-label="Plano de hoje, em minutos" aria-valuemin="0" aria-valuemax="${pl.meta}" aria-valuenow="${Math.min(pl.meta, pl.usado)}"><i style="transform:scaleX(${Math.min(1, pl.usado / pl.meta)})"></i></div>` : ''}
+      <p class="small">${pl.faltou ? `Você ficou ${s(pl.faltou, 'dia', 'dias')} de estudo sem vir, e o plano já se refez. ` : ''}${fim ? `Previsão de terminar o curso: <strong>${fim}</strong>.` : ''}${f ? (sem && sem !== fim ? ` Se hoje não der, passa para ${sem}. Sem problema: o plano se refaz sozinho.` : ' Se hoje não der, sem problema: o plano se refaz sozinho.') : ''}</p></div>`;
+  }
   /** A aula de que se fala no fim: a da sessão, se já terminou; senão, a última estudada. */
-  function aulaDaVida(ss) { const e = ss && ss.etapas.find(x => x.tipo === 'aula'); return e && ctx.feita(e.aula) ? e.aula : ctx.ultimaAula(); }
+  function aulaDaVida(ss) { const e = ss && ss.etapas.filter(x => x.tipo === 'aula' && ctx.feita(x.aula)).at(-1); return e ? e.aula : ctx.ultimaAula(); }
   const conversaDe = id => { const d = FL().dados(); return d && d.conversas.find(c => c.id === id); };
   function titulo(e) {
     switch (e.tipo) {
@@ -64,15 +79,15 @@
 
   /* ---------- começo (página do palácio e Meu plano) ---------- */
   function inicioHTML() {
-    const ss = E.atual(ST(), ctx.hoje());
+    const ss = E.atual(ST(), ctx.hoje()), pl = ctx.plano();
     if (ss) {
       const e = ss.etapas[ss.i];
-      return `<div class="est" id="est"><h2>Sua sessão está aberta</h2><p>Etapa ${ss.i + 1} de ${ss.etapas.length}: ${esc(titulo(e))}</p>
+      return `<div class="est" id="est">${planoHTML(pl)}<h2>Sua sessão está aberta</h2><p>Etapa ${ss.i + 1} de ${ss.etapas.length}: ${esc(titulo(e))}</p>
         <div class="row"><button class="btn honey" data-act="es-voltar">Continuar a sessão</button><button class="btn ghost" data-act="es-fim">Encerrar</button></div></div>`;
     }
-    const T = tempo(), etapas = E.montar(dados(T)), total = etapas.reduce((n, e) => n + e.min, 0);
-    return `<div class="est" id="est">
-      <div class="est-tempos" role="group" aria-label="Quanto tempo você tem agora?">${E.TEMPOS.map(m => `<button data-act="es-min" data-m="${m}" aria-pressed="${m === T}">${m} min</button>`).join('')}</div>
+    const op = tempos(pl), T = op.marcado, etapas = E.montar(dados(T)), total = etapas.reduce((n, e) => n + e.min, 0);
+    return `<div class="est" id="est">${planoHTML(pl)}
+      <div class="est-tempos" role="group" aria-label="Quanto tempo você tem agora?">${op.opcoes.map(m => `<button data-act="es-min" data-m="${m}" aria-pressed="${m === T}">${m} min${m === op.sessao ? '<small>do plano</small>' : ''}</button>`).join('')}</div>
       <button class="btn honey est-ir" data-act="es-ir">Estudar agora</button>
       <ol class="est-plano" aria-label="O que vem nesta sessão, cerca de ${total} minutos">${etapas.map(e => `<li><span>${esc(titulo(e))}</span><i>${e.min} min</i></li>`).join('')}</ol>
       ${avisoCopia(5)}</div>`;
@@ -112,10 +127,10 @@
   /* ---------- andar ---------- */
   function ir(h) { if (hash() === h) ctx.redesenhar(); else location.hash = h; }
   function comecar() {
-    const T = tempo(), etapas = E.montar(dados(T));
+    const T = tempos().marcado, etapas = E.montar(dados(T));
     if (!etapas.length) return toast('Nada para estudar agora. Escolha uma aula no palácio.');
     if (ST().estudo && ST().estudo.atual) E.encerrar(ST(), ctx.hoje());          // a de ontem, que ficou aberta
-    const ss = E.comecar(ST(), T, etapas, ctx.hoje(), agora()); RES = null; ctx.gravar();
+    const ss = E.comecar(ST(), T, etapas, ctx.hoje(), agora()); RES = null; minutos = null; ctx.gravar();
     anunciar(`Sessão de ${T} minutos, ${s(etapas.length, 'etapa', 'etapas')}. Primeira: ${titulo(etapas[0])}.`);
     ir(destino(ss, etapas[0]));
   }
@@ -129,15 +144,16 @@
   }
   function terminar() {
     const ss = E.atual(ST(), ctx.hoje()); if (!ss) return ir('palacio');
-    const cartoes = [...new Set(ST().fsrs.revlog.filter(r => r.t >= ss.inicio).map(r => r.aula))], aula = ss.etapas.find(e => e.tipo === 'aula');
+    const cartoes = [...new Set(ST().fsrs.revlog.filter(r => r.t >= ss.inicio).map(r => r.aula))], aulas = ss.etapas.filter(e => e.tipo === 'aula' && ctx.feita(e.aula)).map(e => e.aula);
     ss.etapas.forEach(e => { e.titulo = titulo(e); });
-    RES = { ...E.encerrar(ST(), ctx.hoje()), cartoes, aula: aula && aula.aula }; ctx.gravar(); ir('estudo-fim');
+    RES = { ...E.encerrar(ST(), ctx.hoje()), cartoes, feitas: aulas, em: Date.now() }; ctx.gravar(); ir('estudo-fim');
   }
 
   /* ---------- fim ---------- */
   function fimHTML() {
-    const r = RES, am = ctx.amanha(), nx = ctx.proximaAula(), nota = [];
-    if (r.aulas) nota.push([ctx.feita(r.aula) ? `Aula ${r.aula} concluída` : s(r.aulas, 'aula concluída', 'aulas concluídas'), ctx.feita(r.aula) ? `${ctx.aula(r.aula).movel}: ganhou cor no cômodo` : 'ganharam cor no palácio']);
+    const r = RES, am = ctx.amanha(), nx = ctx.proximasAulas()[0], pl = ctx.plano(), op = tempos(pl), nota = [];
+    for (const id of r.feitas) nota.push([`Aula ${id} concluída`, `${ctx.aula(id).movel}: ganhou cor no cômodo`]);
+    if (r.aulas > r.feitas.length) nota.push([s(r.aulas - r.feitas.length, 'outra aula concluída', 'outras aulas concluídas'), '']);
     for (const id of r.cartoes.slice(0, 6)) nota.push([ctx.aula(id).titulo, ctx.volta(id)]);
     if (r.cartoes.length > 6) nota.push([`E mais ${s(r.cartoes.length - 6, 'aula revista', 'aulas revistas')}`, '']);
     if (r.palavras > 0) nota.push([s(r.palavras, 'palavra lembrada', 'palavras lembradas'), 'cada uma volta no seu dia']);
@@ -150,7 +166,8 @@
         ${nota.length ? `<h2>O que você treinou</h2><ul class="est-mudou">${nota.map(([a, b]) => `<li><b>${esc(a)}</b>${b ? `<span>${esc(b)}</span>` : ''}</li>`).join('')}</ul>` : ''}
         ${ficou.length && r.fez ? `<p class="muted">Ficou para depois: ${ficou.map(e => esc(e.titulo)).join('; ')}.</p>` : ''}
         <p><b>Amanhã:</b> ${amanha.length ? esc(amanha.join(' · ')) : 'um passeio pelo que você já aprendeu'}.</p>
-        <div class="row"><a class="btn honey" href="#palacio">Ver o palácio</a><button class="btn ghost" data-act="es-outra">Mais 10 minutos</button></div></div>
+        ${planoHTML(pl)}${r.fez && op.falta && pl.pausa ? `<p>Antes de continuar, faça uma pausa de ${pl.pausa} minutos.</p>` : ''}
+        <div class="row"><a class="btn ${op.falta ? 'ghost' : 'honey'}" href="#palacio">Ver o palácio</a><button class="btn ${op.falta ? 'honey' : 'ghost'}" data-act="es-outra" data-m="${op.sessao || 10}">${op.falta ? `Próximo bloco: ${op.sessao} min` : 'Mais 10 minutos'}</button></div></div>
       <div class="est-lado">
         ${E.pedeCopia(ST(), agora()) ? `<div class="panel" id="es-copia"><h3>Guarde uma cópia</h3><p>Seu progresso só existe neste navegador. Se você limpar os dados ou trocar de aparelho, a cópia traz tudo de volta.</p><button class="btn" data-act="es-copia">Baixar cópia</button></div>` : ''}
         <div class="panel"><h3>Lembrete de estudo</h3><p>${ST().estudo.lembrete ? `Você criou um para ${ST().estudo.lembrete}. Para mudar, apague o antigo no calendário e crie outro.` : 'Um aviso por dia no calendário do seu celular ou computador.'}</p>
@@ -171,7 +188,7 @@
     const a = act.slice(3);
     if (a === 'min') { minutos = +b.dataset.m; repintar(); const x = $(`[data-act="es-min"][data-m="${minutos}"]`); if (x) x.focus({ preventScroll: true }); return anunciar(`${minutos} minutos: ${E.montar(dados(minutos)).map(titulo).join('; ')}.`); }
     if (a === 'ir') return comecar();
-    if (a === 'outra') { minutos = 10; return comecar(); }
+    if (a === 'outra') { if (RES) ctx.pausar(Math.round((Date.now() - RES.em) / 1000)); minutos = +b.dataset.m; return comecar(); }
     if (a === 'voltar') { const ss = E.atual(ST(), ctx.hoje()); return ss ? ir(destino(ss, ss.etapas[ss.i])) : ctx.redesenhar(); }
     if (a === 'prox') return proxima();
     if (a === 'fim') return terminar();
