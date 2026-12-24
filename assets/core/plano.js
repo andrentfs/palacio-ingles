@@ -82,7 +82,8 @@
     const ritmo = {leve:15,regular:10,intensivo:5}[c.ritmo];
     let revisao = sinais.revisoes ? Math.max(1,sinais.revisoes*4-Math.floor((sinais.parcial || 0)/60)) : 0;
     let reforco = sinais.alvo ? Math.max(0,ritmo-Math.floor(hoje.reforco/60)) : 0;
-    const conversa = c.conversa ? (c.objetivo==='fala'?15:10) : 0;
+    const conversa = c.conversa ? sinais.conversa?.min ?? (c.objetivo==='fala'?15:10) : 0;
+    const conversaHoje = sinais.conversa ? (sinais.conversa.feita?0:conversa) : Math.max(0,conversa-Math.floor(hoje.conversa/60));
     // Limite para calendários inviáveis (ex. um minuto por semana).
     for (let n=0; n<3660 && (n<7 || indice<lista.length); n++,cursor.setDate(cursor.getDate()+1)) {
       const semanal = c.dias[cursor.getDay()];
@@ -116,7 +117,7 @@
       reforco -= encaixar({tipo:'reforco',id:sinais.alvo},reforco);
       if (tempo && indice<lista.length) {
         diasEstudo++;
-        const reserva = Math.min(Math.floor(tempo/3),n ? conversa : Math.max(0,conversa-Math.floor(hoje.conversa/60)));
+        const reserva = Math.min(Math.floor(tempo/3),n ? conversa : conversaHoje);
         if (reserva>=5) encaixar({tipo:'conversa'},5*Math.floor(reserva/5));
         while (tempo && indice<lista.length) {
           const x = lista[indice];

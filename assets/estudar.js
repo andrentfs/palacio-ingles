@@ -14,7 +14,7 @@
   function dados(min) {
     const a = ctx.atividades(), aulas = ctx.proximasAulas(), d = FL().dados(), agr = agora();
     return { minutos: min, revisar: a.revisar, palavras: a.palavras.disponiveis, erros: a.erros, aulas, frases: d ? F.sessao(ST(), FL().todasFrases(), agr).length : 0,
-      conversa: d ? F.proximaConversa(ST(), d.conversas).id : null, passeio: ctx.passos(), vida: !!ctx.ultimaAula() };
+      conversa: d ? F.proximaConversa(ST(), d.conversas).id : null, passeio: ctx.passos(), vida: !!ctx.ultimaAula(), ia: ctx.conversaIa() };
   }
   const FL = () => ctx.falar();
   /** Os tempos oferecidos e o marcado: com plano, um bloco dele; sem plano, o último usado. */
@@ -45,12 +45,13 @@
       case 'conversa': { const c = conversaDe(e.conversa); return c ? `Conversa: ${c.titulo}` : 'Uma conversa'; }
       case 'frases': return `${e.n} frases de memória`;
       case 'vida': return 'Falar da sua vida';
+      case 'ia': return 'Conversar com a IA';
       default: return 'Passeio pelo cômodo';
     }
   }
   function destino(ss, e) {
     return e.tipo === 'aula' ? `aula-${e.aula}` : e.tipo === 'conversa' ? `falar-conversa-${e.conversa}` : e.tipo === 'vida' ? `falar-minuto-aula-${aulaDaVida(ss)}`
-      : { revisar: 'revisar', palavras: 'palavras-treino', treino: 'treino', frases: 'falar-frases', passeio: 'passeio' }[e.tipo];
+      : { revisar: 'revisar', palavras: 'palavras-treino', treino: 'treino', frases: 'falar-frases', passeio: 'passeio', ia: 'conversar-ia' }[e.tipo];
   }
   /** As telas que contam como estar na etapa (a sombra faz parte da aula). */
   function naEtapa(ss, e, h = hash()) {

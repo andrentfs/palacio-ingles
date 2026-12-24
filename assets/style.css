@@ -1160,3 +1160,11 @@ html:has(.com-guia){scroll-padding-top:136px}
 .est-fim .est-dia{max-width:560px;margin:14px 0;padding:14px;border-radius:16px;background:var(--card)}
 @media (min-width:821px){.est-plano-caixa .est .est-dia{grid-column:1/-1}.est-plano-caixa .est-plano{grid-row:auto/span 3}}
 .casa-acoes:has(.est-dia) .daybar{display:none}      /* com plano, a barra que vale é a dos minutos do dia */
+
+/* conversar com a IA (ADR 0045) */
+.ci{max-width:760px}
+.ci-passos{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.ci-passos .panel,.ci .panel{margin:0}
+.ci h2{font-size:20px;margin:0 0 6px}
+.ci details{margin-top:12px}.ci summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.ci textarea{font-size:16px}
