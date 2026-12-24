@@ -48,6 +48,8 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0040](0040-versao-dos-arquivos.md) | Versão no endereço dos arquivos | Implementado localmente |
 | [0041](0041-estudar-agora.md) | Estudar agora: a sessão guiada | Implementado localmente |
 | [0042](0042-perguntas-durante-o-video.md) | Perguntas durante o vídeo em todas as aulas | Implementado localmente |
+| [0043](0043-o-comodo-como-pagina.md) | O cômodo como página: cor por ambiente e móvel a lápis | Implementado localmente |
+| [0044](0044-plano-no-estudar-agora.md) | O plano dentro do Estudar agora | Implementado localmente |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);

@@ -61,7 +61,7 @@ test('lembrete diário em iCalendar', () => {
   assert.ok(t.split('\r\n').every(l => Buffer.byteLength(l) <= 75), 'linhas de até 75 bytes');
 });
 test('estado: sessão inválida vai para a quarentena', () => {
-  for (const estudo of [{ v: 1, minutos: 15, atual: null, dias: {} }, { v: 1, minutos: 20, atual: { i: 9 }, dias: {} }, { v: 1, minutos: 20, atual: null, dias: { ontem: { n: 1, min: 1 } } }]) {
+  for (const estudo of [{ v: 1, minutos: 9, atual: null, dias: {} }, { v: 1, minutos: 20, atual: { i: 9 }, dias: {} }, { v: 1, minutos: 20, atual: null, dias: { ontem: { n: 1, min: 1 } } }]) {
     const st = EST.vazio(); st.estudo = estudo; assert.ok(EST.validarCompleto(st).some(x => /estudo/.test(x)));
   }
   const st = EST.vazio(); E.de(st); assert.deepEqual(EST.validarCompleto(st), []);
@@ -76,4 +76,19 @@ test('conversas de TI só entram na sessão de quem pediu, alternando com as do 
   assert.equal(prox(), 2); F.registrarConversa(st, 2, { dicas: 0 }, '2026-12-22T13:00:00Z'); assert.equal(prox(), 3);      // TI acabou
   assert.equal(F.proximaConversa(st, D.conversas, 'ti').id, 31);
   st.fala.trilha = 'x'; assert.ok(!F.valido(st.fala));
+});
+test('bloco do plano: sessão longa leva mais de uma aula, na ordem, sem passar do tempo', () => {
+  const aulas = [{ id: 7, min: 25 }, { id: 8, min: 28 }, { id: 9, min: 30 }];
+  for (const minutos of [25, 37, 50, 90]) for (const revisar of [0, 4, 30]) for (const frases of [0, 12]) {
+    const e = E.montar({ ...base, aula: undefined, aulas, minutos, revisar, frases }), as = e.filter(x => x.tipo === 'aula');
+    assert.ok(e.reduce((n, x) => n + x.min, 0) <= minutos + 1); assert.deepEqual(as.map(x => x.aula), aulas.slice(0, as.length).map(a => a.id));
+    assert.ok(as.slice(0, -1).every(x => !x.continua), 'só a última pode ficar para depois');
+  }
+  assert.equal(E.montar({ ...base, aula: undefined, aulas, minutos: 90 }).filter(x => x.tipo === 'aula').length, 3);
+});
+test('o plano oferece um bloco, ou só o que falta; cumprido ou de folga, volta ao comum', () => {
+  assert.deepEqual(E.doPlano({ meta: 180, usado: 0, bloco: 50 }), { falta: 180, sessao: 50, opcoes: [10, 20, 50] });
+  assert.deepEqual(E.doPlano({ meta: 180, usado: 150, bloco: 50 }), { falta: 30, sessao: 30, opcoes: [10, 20, 30] });
+  assert.deepEqual(E.doPlano({ meta: 180, usado: 177, bloco: 50 }), { falta: 3, sessao: 10, opcoes: [10] });
+  for (const d of [{ meta: 60, usado: 60 }, { meta: 60, usado: 90 }, { meta: 0, usado: 0 }]) assert.deepEqual(E.doPlano({ ...d, bloco: 50 }), { falta: 0, sessao: null, opcoes: [10, 20, 40] });
 });

@@ -178,3 +178,64 @@ def test_aula_concluida_oferece_falar_da_propria_vida(estudar):
     p.click('a[href="#falar-minuto-aula-3"]')
     p.wait_for_selector('.fl-tema')
     assert 'Fale da sua vida' in p.inner_text('.fl')
+
+
+def com_plano(ativo=0, data='2026-12-07', dias=None, **config):
+    """Segunda-feira, 7/12/2026: 180 minutos por dia, domingo de folga."""
+    c = {'dias': dias or [0, 180, 180, 180, 180, 180, 180], 'inicio': 1140, 'velocidade': 1, 'bloco': 50, 'pausa': 10, 'objetivo': 'geral', 'ritmo': 'regular', 'conversa': False, **config}
+    return {'plano': {'v': 1, 'config': c, 'hoje': {'data': data, 'ativo': ativo, 'intervalos': 0, 'reforco': 0, 'conversa': 0, 'revisao': 0}, 'tempos': {}}}
+
+
+SEGUNDA = '2026-12-07T13:00:00Z'
+
+
+def test_com_plano_mostra_quanto_falta_a_previsao_e_oferece_o_bloco(estudar):
+    p = estudar(estado=estado(**com_plano(ativo=50 * 60)), relogio=SEGUNDA)
+    p.wait_for_selector('.est-dia')
+    t = p.inner_text('.est-dia')
+    assert 'Faltam 2h 10 min do seu plano hoje' in t
+    fim, sem = p.evaluate("[...document.querySelector('.est-dia p').textContent.matchAll(/(\\d\\d)\\/(\\d\\d)\\/(\\d{4})/g)].map(m => m[3] + m[2] + m[1])")
+    assert sem > fim and 'o plano se refaz' in t
+    assert p.locator('[data-act=es-min]').all_inner_texts() == ['10 min', '20 min', '50 min\ndo plano']
+    assert p.get_attribute('[data-act=es-min][data-m="50"]', 'aria-pressed') == 'true'
+    p.evaluate("location.hash = '#plano'")
+    p.wait_for_selector('.est-plano-caixa .est-dia')
+    assert fim[6:] + '/' + fim[4:6] + '/' + fim[:4] in p.inner_text('.pl aside'), 'a mesma data da jornada'
+
+
+def test_plano_cumprido_descanso_e_volta_depois_de_dias(estudar):
+    p = estudar(estado=estado(**com_plano(ativo=180 * 60)), relogio=SEGUNDA)
+    p.wait_for_selector('.est-dia')
+    assert 'Você cumpriu o plano de hoje' in p.inner_text('.est-dia') and p.locator('[data-act=es-min]').all_inner_texts() == ['10 min', '20 min', '40 min']
+    p = estudar(estado=estado(**com_plano(dias=[180, 0, 180, 180, 180, 180, 180])), relogio=SEGUNDA)
+    p.wait_for_selector('.est-dia')
+    assert 'dia de descanso' in p.inner_text('.est-dia')
+    p = estudar(estado=estado(**com_plano(ativo=900, data='2026-12-03')), relogio=SEGUNDA)      # quinta; faltou sexta e sábado, domingo é folga
+    p.wait_for_selector('.est-dia')
+    assert 'Você ficou 2 dias de estudo sem vir, e o plano já se refez.' in p.inner_text('.est-dia')
+
+
+def test_sem_plano_nada_muda(estudar):
+    p = estudar()
+    p.wait_for_selector('.est-tempos')
+    assert p.locator('.est-dia').count() == 0
+
+
+def test_tempo_de_conversa_conta_no_dia_e_o_fim_oferece_o_proximo_bloco(estudar):
+    p = estudar(estado=estado(**com_plano()), relogio=SEGUNDA)
+    p.wait_for_selector('.est-dia')
+    p.click('[data-act=es-ir]')
+    p.wait_for_selector('.guia-in')
+    p.evaluate("location.hash = '#falar-conversa-1'")
+    p.wait_for_selector('[data-act=fl-cv-comecar]')
+    p.click('[data-act=fl-cv-comecar]')
+    p.wait_for_function("document.querySelector('#guia').hidden === false")
+    p.wait_for_timeout(3300)
+    p.click('#guia [data-act=es-fim]')
+    p.wait_for_selector('#es-fim')
+    s = salvo(p)
+    assert s['plano']['hoje']['ativo'] >= 2 and s['plano']['hoje']['revisao'] == 0
+    assert 'Próximo bloco: 50 min' in p.inner_text('.est-fim')
+    p.click('[data-act=es-outra]')
+    p.wait_for_selector('.guia-in')
+    assert salvo(p)['estudo']['atual']['minutos'] == 50

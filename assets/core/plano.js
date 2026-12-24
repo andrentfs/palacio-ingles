@@ -31,7 +31,7 @@
     else if (id) {
       const t = p.tempos[id] ||= [0,0,0,0];
       t[etapa-1] = Math.min(864000,t[etapa-1]+segundos);
-    } else d.revisao = Math.min(86400,d.revisao+segundos);
+    } else if (etapa!=='outro') d.revisao = Math.min(86400,d.revisao+segundos);   // 'outro': conversa, palavras, treino… só somam no dia
   }
   // Uma amostra por segundo pode atravessar várias faixas de 1% a 2×.
   // Nunca preencher um salto maior que a reprodução normal entre duas amostras.

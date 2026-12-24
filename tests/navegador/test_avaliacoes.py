@@ -517,7 +517,7 @@ def test_exclusao_por_teclado_e_painel_acessivel(pagina):
 def contraste(p, seletor):
     return p.evaluate("""(sel) => {
       const el = document.querySelector(sel); const cs = getComputedStyle(el);
-      const rgb = c => (c.match(/[\\d.]+/g) || []).slice(0, 3).map(Number);
+      const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); const rgb = c => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3); };
       const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
       let fundo = el, bg;
       while (fundo) { bg = getComputedStyle(fundo).backgroundColor; if (!/rgba?\\(.*, 0\\)$|transparent/.test(bg)) break; fundo = fundo.parentElement; }
