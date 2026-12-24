@@ -14,7 +14,8 @@ O Meu plano já reservava tempo para conversar com uma IA externa, mas o Estudar
   conversas e 15 depois de 30, com 5 a mais para quem escolheu Conversação. Se as três últimas avaliações tiverem mais erros do que acertos,
   desce um degrau. O mesmo número define o tamanho do pedido à IA. São valores de partida, sem estudo por trás.
 - A conversa é a última etapa da sessão, a partir de 20 minutos. Nas sessões curtas, toma o lugar das outras falas.
-- A tela `#conversar-ia` tem o pedido pronto, para abrir ou copiar, e o botão Terminei. Ela leva a avaliação colada para o importador de sempre.
+- A tela `#conversar-ia` tem o pedido pronto, para abrir ou copiar, e o botão Terminei. O pedido manda a IA
+  começar perguntando e conduzir em tempo real até o fim, por texto ou voz. A tela leva a avaliação colada para o importador de sempre.
 - Conta quando a pessoa toca em Terminei **ou** importa a avaliação da conversa, uma vez por dia.
 
 ## Consequências

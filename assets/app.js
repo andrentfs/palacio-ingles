@@ -761,10 +761,10 @@ function renderConversaIa() {
   conversaIaTexto();
   app.innerHTML = `${topo}<p class="lead">Use o que você estudou em uma conversa de verdade, no ChatGPT ou no Claude. ${ligada ? `Conta ${min} minutos no seu plano de hoje.` : `Reserve uns ${min} minutos.`}</p>
     <ol class="ci-passos">
-      <li class="panel"><h2>Abra a conversa</h2><p>O pedido já vai pronto, com as suas aulas e os seus erros recentes. Para treinar a fala, use o modo de voz do aplicativo.</p>
+      <li class="panel"><h2>Clique no ChatGPT ou no Claude para começar</h2><p>A conversa acontece lá, em tempo real. O pedido já vai pronto, com as suas aulas e os seus erros recentes. Se ele não for enviado sozinho, toque em enviar.</p>
         <div class="row">${P.promptsTela.destinos('ci-abrir', 'Abrir no')}<button class="btn ghost" data-act="ci-copiar">Copiar o pedido</button></div>
         <details><summary>Ver o pedido</summary><textarea class="wide" readonly rows="10" aria-label="Pedido para a IA">${esc(CI.texto)}</textarea></details></li>
-      <li class="panel"><h2>Converse até a IA encerrar</h2><p>No fim ela manda um resumo e um bloco com a avaliação. Copie essa resposta.</p></li>
+      <li class="panel"><h2>Responda e siga conversando</h2><p>A IA pergunta, você responde em inglês, e ela continua até o fim. Pode ser digitando ou pelo modo de voz do aplicativo. Quando acabar, ela manda um resumo e um bloco com a avaliação: copie essa resposta.</p></li>
       <li class="panel"><h2>Volte aqui</h2>${ligada ? `<p>Toque em Terminei para somar os ${min} minutos no seu dia.</p><button class="btn honey" data-act="ci-fim">Terminei a conversa</button>`
         : `<p>A conversa com IA está desligada no seu plano, então o tempo dela não é contado.</p><div class="row"><a class="btn" href="#plano">Abrir meu plano</a><a class="btn ghost" href="#avaliacoes">Importar a avaliação</a></div>`}</li>
     </ol></div></section>`;

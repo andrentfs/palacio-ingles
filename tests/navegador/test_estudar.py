@@ -257,6 +257,7 @@ def test_conversa_com_ia_entra_na_sessao_soma_no_dia_e_leva_a_avaliacao(estudar)
     p.wait_for_selector('.ci-passos')
     assert 'Conta 5 minutos' in p.inner_text('.ci')
     texto = p.input_value('.ci-passos textarea')
+    assert 'Clique no ChatGPT ou no Claude para começar' in p.inner_text('.ci') and 'em tempo real' in texto
     assert 'conversa guiada' in texto and '"modalidade":"conversacao"' in texto
     p.click('[data-act=ci-fim]')
     p.wait_for_selector('#ci-texto')
