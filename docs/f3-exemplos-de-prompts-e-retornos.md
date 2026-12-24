@@ -130,7 +130,7 @@ Contrato (o app recusa o que fugir dele e nunca corta texto):
 
 ## Conversação guiada
 
-Configuração: 10 minutos, contexto viagem. 6554 de 7000 caracteres.
+Configuração: 10 minutos, contexto viagem. 6826 de 7000 caracteres.
 
 ### Prompt
 
@@ -171,6 +171,7 @@ Estratégia: conversa guiada em situações de viagem (aeroporto, hotel, restaur
 1. Faça UMA pergunta ou fala por vez e espere minha resposta. Comece simples.
 2. Corrija de forma contextualizada: primeiro continue a conversa, depois mostre a forma mais natural e explique o motivo em uma frase.
 3. Se eu usar uma estrutura que ainda não estudei, aceite se for compreensível e avise com gentileza.
+4. Conduza como uma conversa em tempo real, por texto ou por voz: comece já na primeira mensagem, use falas curtas, reaja ao que eu disser e puxe a próxima pergunta até completar as trocas. Por voz, entregue o resumo e a avaliação por escrito, sem ler código em voz alta.
 
 Como interagir:
 - Faça uma pergunta de cada vez e espere minha resposta antes de continuar.

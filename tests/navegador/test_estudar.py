@@ -239,3 +239,68 @@ def test_tempo_de_conversa_conta_no_dia_e_o_fim_oferece_o_proximo_bloco(estudar)
     p.click('[data-act=es-outra]')
     p.wait_for_selector('.guia-in')
     assert salvo(p)['estudo']['atual']['minutos'] == 50
+
+
+def avaliacao(sid):
+    return 'Resumo.\n```json\n' + json.dumps({'schema': 'palacio/avaliacao-ia', 'versao': 2, 'sessao': {'id': sid, 'modalidade': 'conversacao', 'estado': 'concluida', 'aulas': [1]},
+                                               'exercicios': [{'ordem': 1, 'aula': 1, 'resultado': 'independente', 'resposta': 'I am ready'}]}) + '\n```'
+
+
+def test_conversa_com_ia_entra_na_sessao_soma_no_dia_e_leva_a_avaliacao(estudar):
+    """ADR 0045: só com a opção marcada no plano; estimativa do site, uma vez por dia."""
+    p = estudar(estado=estado(**com_plano(conversa=True)), relogio=SEGUNDA)
+    p.wait_for_selector('.est-dia')
+    assert p.locator('.est-plano li').last.inner_text().split('\n')[0] == 'Conversar com a IA'
+    p.click('[data-act=es-ir]')
+    p.wait_for_selector('.guia-in')
+    p.evaluate("location.hash = '#conversar-ia'")
+    p.wait_for_selector('.ci-passos')
+    assert 'Conta 5 minutos' in p.inner_text('.ci')
+    texto = p.input_value('.ci-passos textarea')
+    assert 'Clique no ChatGPT ou no Claude para começar' in p.inner_text('.ci') and 'em tempo real' in texto
+    assert 'conversa guiada' in texto and '"modalidade":"conversacao"' in texto
+    p.click('[data-act=ci-fim]')
+    p.wait_for_selector('#ci-texto')
+    h = salvo(p)['plano']['hoje']
+    assert h['conversa'] == 300 and 300 <= h['ativo'] < 330
+    sid = __import__('re').search(r'"id":"(ia-[a-z0-9]{12})"', texto).group(1)
+    p.fill('#ci-texto', avaliacao(sid))
+    p.click('[data-act=ci-avaliar]')
+    p.wait_for_selector('#ai-confirmar')
+    p.click('#ai-confirmar')
+    p.wait_for_selector('#ai-msg')
+    s = salvo(p)
+    assert s['conversaIa'] == {'v': 1, 'n': 1, 'ultima': '2026-12-07'} and s['plano']['hoje']['conversa'] == 300, 'importar depois não conta de novo'
+
+
+def test_importar_a_avaliacao_ja_conta_a_conversa_do_dia(estudar):
+    p = estudar('avaliacoes', estado=estado(**com_plano(conversa=True)), relogio=SEGUNDA)
+    p.fill('#ai-texto', avaliacao('ia-abcdef123456'))
+    p.click('#ai-conferir')
+    p.click('#ai-confirmar')
+    p.wait_for_selector('#ai-msg')
+    assert '5 minutos estimados' in p.inner_text('#ai-msg') and salvo(p)['plano']['hoje']['conversa'] == 300
+
+
+def test_sem_a_opcao_no_plano_a_conversa_com_ia_nao_entra_nem_conta(estudar):
+    p = estudar(estado=estado(**com_plano()), relogio=SEGUNDA)
+    p.wait_for_selector('.est-dia')
+    assert 'Conversar com a IA' not in p.inner_text('.est-plano')
+    p.evaluate("location.hash = '#conversar-ia'")
+    p.wait_for_selector('.ci-passos')
+    assert p.locator('[data-act=ci-fim]').count() == 0 and 'desligada no seu plano' in p.inner_text('.ci')
+    p.evaluate("location.hash = '#avaliacoes'")
+    p.wait_for_selector('#ai-texto')
+    p.fill('#ai-texto', avaliacao('ia-abcdef123456'))
+    p.click('#ai-conferir')
+    p.click('#ai-confirmar')
+    p.wait_for_selector('#ai-msg')
+    s = salvo(p)
+    assert 'conversaIa' not in s and s['plano']['hoje']['conversa'] == 0
+
+
+def test_conversa_com_ia_no_celular_nao_estoura(estudar):
+    p = estudar('conversar-ia', estado=estado(**com_plano(conversa=True)), relogio=SEGUNDA)
+    p.set_viewport_size({'width': 360, 'height': 740})
+    p.wait_for_selector('.ci-passos')
+    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')

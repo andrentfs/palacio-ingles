@@ -18,8 +18,8 @@
   const VERSAO = 2;
   // avaliações externas (F3, ADR 0012): carregadas só quando precisam validar a coleção
   const avaliacoes = () => (typeof module === 'object' && module.exports) ? require('./avaliacoes.js') : raiz.Palacio.avaliacoes;
-  // coleções opcionais acrescentadas depois (ADRs 0034 a 0036, 0038, 0039 e 0041): ausentes até o primeiro uso; presentes, são validadas pelo próprio módulo
-  const COLECOES = { vocab: 'vocabulario', escuta: 'escuta', nivelamento: 'nivelamento', sombra: 'sombra', fala: 'fala', estudo: 'estudo' };
+  // coleções opcionais acrescentadas depois (ADRs 0034 a 0036, 0038, 0039, 0041 e 0045): ausentes até o primeiro uso; presentes, são validadas pelo próprio módulo
+  const COLECOES = { vocab: 'vocabulario', escuta: 'escuta', nivelamento: 'nivelamento', sombra: 'sombra', fala: 'fala', estudo: 'estudo', conversaIa: 'conversaIa' };
   const modulo = n => (typeof module === 'object' && module.exports) ? require(`./${n}.js`) : raiz.Palacio[n];
   const colecoesInvalidas = e => Object.keys(COLECOES).filter(k => k in e && !modulo(COLECOES[k]).valido(e[k]));
   const planoValido = p => (typeof module === 'object' && module.exports ? require('./plano.js') : raiz.Palacio.plano).valido(p);

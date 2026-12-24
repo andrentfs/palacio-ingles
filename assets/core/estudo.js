@@ -9,7 +9,7 @@
   else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
 })(typeof globalThis !== 'undefined' ? globalThis : this, 'estudo', function (raiz) {
   const dep = n => (typeof module === 'object' && module.exports) ? require(`./${n}.js`) : raiz.Palacio[n];
-  const TEMPOS = [10, 20, 40], PADRAO = 20, TIPOS = ['revisar', 'palavras', 'treino', 'aula', 'conversa', 'frases', 'vida', 'passeio'];
+  const TEMPOS = [10, 20, 40], PADRAO = 20, TIPOS = ['revisar', 'palavras', 'treino', 'aula', 'conversa', 'frases', 'vida', 'passeio', 'ia'];
   const MIN = { revisar: 3, palavra: 0.5, erro: 0.5 };       // minutos por aula revista, por palavra e por questão
   const AULA_MINIMA = 6, META_FRASES = 6, DIAS_COPIA = 7;
   const tempoValido = n => Number.isInteger(n) && n >= 10 && n <= 90;
@@ -17,8 +17,9 @@
 
   /**
    * As etapas de uma sessão.
-   * d: { minutos, revisar, palavras, erros, aulas: [{ id, min }], frases, conversa: id | null, passeio: nº de passos, vida: bool }
-   *   `aulas` são as próximas, em ordem, e `min` é o que falta de cada uma; `vida` diz se já existe uma aula estudada para falar dela.
+   * d: { minutos, revisar, palavras, erros, aulas: [{ id, min }], frases, conversa: id | null, passeio: nº de passos, vida: bool, ia: minutos }
+   *   `aulas` são as próximas, em ordem, e `min` é o que falta de cada uma; `vida` diz se já existe uma aula estudada para falar dela;
+   *   `ia` é a estimativa da conversa com IA de hoje (0 sem a opção no plano, ou já feita). Ela fecha a sessão e, nas curtas, toma o lugar das outras falas.
    */
   function montar(d) {
     const T = tempoValido(d.minutos) ? d.minutos : PADRAO, out = [], aulas = d.aulas || (d.aula ? [d.aula] : []);
@@ -30,10 +31,11 @@
     else if (d.palavras) { const n = teto(d.palavras, 10); por('palavras', n * MIN.palavra, { n }); }
     else if (d.erros) { const n = teto(d.erros, 6); por('treino', n * MIN.erro, { n }); }
     // 2 a 4: o fim é reservado antes, para a aula ocupar o que sobra
-    const falar = d.frases >= META_FRASES && (T < 20 || T >= 40) ? 'frases' : d.conversa ? 'conversa' : null;
+    const ia = T >= 20 ? Math.min(d.ia || 0, 5 * Math.floor(T / 15)) : 0, curta = ia && T < 40;
+    const falar = curta ? null : d.frases >= META_FRASES && (T < 20 || T >= 40) ? 'frases' : d.conversa ? 'conversa' : null;
     const duas = T >= 45 && falar === 'frases' && d.conversa;      // sessão longa: frases e conversa
-    const fala = duas ? 8 : falar ? 4 : 0, vida = T >= 20 && d.vida ? 2 : 0, passeio = T >= 40 && d.passeio ? 3 : 0;
-    let resto = T - usado() - fala - vida - passeio;
+    const fala = duas ? 8 : falar ? 4 : 0, vida = T >= 20 && !curta && d.vida ? 2 : 0, passeio = T >= 40 && d.passeio ? 3 : 0;
+    let resto = T - usado() - fala - vida - passeio - ia;
     const so = T < 20 && !out.length;                              // 10 minutos sem nada a lembrar: vale começar a aula
     for (const a of aulas) {
       if (resto < (so ? 1 : AULA_MINIMA)) break;
@@ -44,11 +46,13 @@
     if (falar === 'conversa' || duas) por('conversa', 4, { conversa: d.conversa });
     if (vida) por('vida', vida);
     if (passeio) por('passeio', passeio, { n: Math.min(5, d.passeio) });
+    if (ia) por('ia', ia);
     // sobrou tempo (sem aula, por exemplo): o que ainda dá para reforçar
     const tem = t => out.some(e => e.tipo === t), sobra = () => T - usado();
     if (sobra() >= 3 && !tem('palavras') && d.palavras) { const n = teto(d.palavras, Math.min(10, Math.floor(sobra() / MIN.palavra))); inserir('palavras', n * MIN.palavra, { n }); }
     if (sobra() >= 3 && !tem('treino') && d.erros) { const n = teto(d.erros, Math.min(10, Math.floor(sobra() / MIN.erro))); inserir('treino', n * MIN.erro, { n }); }
     if (sobra() >= 3 && !tem('passeio') && d.passeio) por('passeio', 3, { n: Math.min(5, d.passeio) });
+    if (ia) out.push(...out.splice(out.findIndex(e => e.tipo === 'ia'), 1));      // a conversa com IA é sempre a última
     return out;
     function inserir(tipo, min, extra) { por(tipo, min, extra); const e = out.pop(), k = out.findIndex(x => !['revisar', 'palavras', 'treino'].includes(x.tipo)); out.splice(k < 0 ? out.length : k, 0, e); }
   }
@@ -71,6 +75,7 @@
     if (tipo === 'palavras') return lista(dep('vocabulario').itens(estado)).reduce((n, i) => n + (i.n || 0), 0);
     if (tipo === 'frases') return lista(estado.fala && estado.fala.cartoes).reduce((n, c) => n + c.n, 0);
     if (tipo === 'conversa') return lista(estado.fala && estado.fala.conversas).reduce((n, c) => n + c.n, 0);
+    if (tipo === 'ia') return dep('conversaIa').feitas(estado);
     if (tipo === 'revisar') return estado.fsrs.revlog.length;
     return 0;
   }
@@ -90,7 +95,7 @@
   const vazia = () => ({ v: 1, minutos: PADRAO, atual: null, dias: {} });
   const de = estado => (estado.estudo && valido(estado.estudo) ? estado.estudo : (estado.estudo = vazia()));
   function comecar(estado, minutos, etapas, dia, agora) {
-    const s = de(estado), base = {}; for (const t of ['revisar', 'palavras', 'frases', 'conversa']) base[t] = contar(estado, t);
+    const s = de(estado), base = {}; for (const t of ['revisar', 'palavras', 'frases', 'conversa', 'ia']) base[t] = contar(estado, t);
     s.minutos = minutos;
     return (s.atual = { inicio: agora, dia, minutos, i: 0, etapas, base, antes: { aulas: concluidas(estado), falas: dep('fala').doDia(estado, dia).n } });
   }
