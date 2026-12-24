@@ -1331,7 +1331,7 @@ function stepWatch(l, s) {
           ${pt ? `<button class="icon flagbtn" data-act="expt" data-i="${i}" aria-pressed="false" aria-label="Ver em português" title="Ver em português">${FLAG_BR}</button>` : ''}</div>`; }).join('')}
     </div>`;
 }
-/* ---------- paradas no vídeo (piloto: aulas 1 a 9) ---------- */
+/* ---------- perguntas durante o vídeo (todas as aulas com legenda) ---------- */
 const PAUSAS_KEY = 'palacio-pausas';
 const pausasOn = () => { try { return localStorage.getItem(PAUSAS_KEY) !== '0'; } catch (e) { return true; } };
 document.addEventListener('change', ev => { if (!ev.target.matches || !ev.target.matches('[data-pausas]')) return; try { localStorage.setItem(PAUSAS_KEY, ev.target.checked ? '1' : '0'); } catch (e) { /* vale só nesta visita */ } if (!ev.target.checked && pz && pz.fase !== 'resultado') pzClose(); toast(ev.target.checked ? 'O vídeo vai pausar nas perguntas' : 'O vídeo não vai mais pausar'); });

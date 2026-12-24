@@ -16,6 +16,7 @@ Formato de cada aula em conteudo/semana-XX.txt:
   T: frase em português => tradução / alternativa | explicação           (traduzir)
   F: tarefa da frase própria
   Q: m:ss > m:ss | pergunta {opção/opção certa*/opção} | explicação        (parada no vídeo: pausa > fala que responde)
+     Com ~ antes do tempo (Q: ~m:ss > m:ss), a pausa já cai entre duas linhas da legenda e não corta nenhuma: é o que scripts/perguntas_video.py grava.
 L, M, E, T e Q podem se repetir: as repetições viram exercícios extras.
 """
 import csv, json, re, sys, pathlib
@@ -115,12 +116,16 @@ def secs(v, where):
     if not m: fail(f"{where} tempo inválido: {v}")
     return round(int(m.group(1)) * 60 + float(m.group(2)), 1)
 
+SEM_CORTE = set()            # tempos das pausas que não cortam a legenda (zerado a cada aula)
+
 def build_parada(v, where):
     parts = [p.strip() for p in v.split("|")]
     if len(parts) != 3 or " > " not in parts[0]: fail(f"{where} Q precisa de 'pausa > resposta | pergunta {{...}} | explicação'")
-    a, b = [secs(x, where) for x in parts[0].split(" > ")]
+    livre = parts[0].startswith("~")
+    a, b = [secs(x, where) for x in parts[0].lstrip("~").split(" > ")]
     if b <= a: fail(f"{where} Q: a resposta precisa vir depois da pausa")
     e = build_ex("M", parts[1] + " | " + parts[2], where)
+    if livre: SEM_CORTE.add(a)
     return {"t": a, "fim": b, "frase": e["frase"], "opcoes": e["opcoes"], "resposta": e["resposta"], "explica": e["explica"]}
 
 def gravar_arquivos(arquivos):
@@ -144,7 +149,7 @@ def main(argv=None):
     arquivos = []                     # (caminho, conteúdo): nada é gravado antes de tudo validar
     if len(rows) != 264: print(f"aviso: {len(rows)} aulas na planilha")
     blocks = parse_blocks()
-    aulas, faltando = [], []
+    aulas, faltando, livres = [], [], {}
     for r in rows:
         n = int(r["Nº Aula"]); b = blocks.get(n)
         if not b: faltando.append(n); continue
@@ -167,7 +172,9 @@ def main(argv=None):
                   E[0], T[0],
                   {"tipo": "ditado", "en": ex[3], "explica": "Exemplo-chave da aula: ouça de novo e repare em cada palavra."}]
         extras = L[1:] + M[1:] + E[1:] + T[1:]
+        SEM_CORTE.clear()
         paradas = [build_parada(v, where) for v in b["Q"]]
+        livres[n] = set(SEM_CORTE)
         if any(paradas[i]["t"] >= paradas[i + 1]["t"] for i in range(len(paradas) - 1)): fail(f"{where} Q fora de ordem")
         ponto = int(r["Ponto do Cômodo & Âncora Visual"].split(".")[0])
         sem = int(re.search(r"\d+", r["Semana"]).group())
@@ -196,8 +203,8 @@ def main(argv=None):
     for vid_id, grupo in por_video.items():
         src = [f for f in (ROOT / "legendas").glob(f"{vid_id}.*") if f.suffix in (".srt", ".vtt")]
         if not src: continue
-        cuts = sorted({q["t"] for a in grupo for q in a.get("paradas", [])})
-        leg = build_legendas.convert(src[0], cuts)
+        cuts = sorted({q["t"] for a in grupo for q in a.get("paradas", []) if q["t"] not in livres[a["id"]]})
+        leg = build_legendas.convert(src[0], cuts, sorted({t for a in grupo for t in livres[a["id"]]}))
         tsv = ROOT / "legendas" / "pt" / f"{vid_id}.tsv"
         trad = tsv.exists()
         if trad:                                               # tradução: casada pelo texto em inglês da frase

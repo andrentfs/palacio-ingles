@@ -50,7 +50,8 @@ def test_sessao_inteira_conduz_resume_e_oferece_copia_e_lembrete(estudar):
     p.wait_for_selector('.est-plano li:nth-child(4)')
     assert [x.split('\n')[0] for x in p.locator('.est-plano li').all_inner_texts()] == ['Rever 2 aulas', f'Aula 4: {AULAS[4]["titulo"]}', f'Conversa: {D["conversas"][0]["titulo"]}', 'Falar da sua vida']
     p.click('[data-act=es-ir]')
-    p.wait_for_function("location.hash === '#revisar'")
+    p.wait_for_selector('.guia-in')                                     # o endereço muda antes de a tela ser desenhada
+    assert p.evaluate('location.hash') == '#revisar'
     assert '1 de 4' in p.inner_text('#guia') and 'Pular' in p.inner_text('#guia')
     rever(p, 2)
     p.wait_for_function("/Feito/.test(document.querySelector('#guia').innerText)")

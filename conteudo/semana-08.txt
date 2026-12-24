@@ -11,6 +11,9 @@ M: I can't stand ___ in long lines. {wait/waiting*/to waiting} | Can't stand + I
 E: It makes me nervous when people are late, it gets in my nerves. => It annoys me when people are late, it gets on my nerves. | Get ON my nerves; nervous = ansioso, não irritado.
 T: Isso me deixa louco! => It drives me crazy! / That drives me mad! | Deixa louco = drives me crazy.
 F: Reclame de duas coisas que te irritam em eventos públicos.
+Q: ~0:41.3 > 0:44.3 | "He's MAD at me." No dia a dia, o que mad quer dizer? {cansado/apaixonado/bravo*} | MAD = angry, com raiva.
+Q: ~8:14.7 > 8:22.0 | Falar de um jeito DIPLOMATIC é falar como? {Com educação, sem ofender*/Muito rápido/Com gírias} | DIPLOMATIC = cuidadoso com as palavras.
+Q: ~10:13.9 > 10:21.2 | "The boss is NOT TOO HAPPY with you." O que isso quer dizer? {Que ele está bravo*/Que ele está feliz/Que ele não liga} | Um jeito suave de dizer que há problema.
 
 # 247
 C: Na poltrona da plateia, um telão divide a tela em duas cidades: BOTH have great museums, but WHILE one is cheap, the other is expensive. They're SIMILAR IN size but DIFFER IN culture. Comparar e contrastar no mesmo quadro.
@@ -23,6 +26,9 @@ M: The two plans are ___ in many ways. {similar*/same/like} | Parecidos = simila
 E: Rio is more big than Goiânia. => Rio is bigger than Goiânia. | Adjetivo curto: bigger.
 T: Ambos têm vantagens e desvantagens. => Both have advantages and disadvantages. / Both of them have pros and cons. | Ambos = both.
 F: Compare e contraste duas cidades ou dois empregos.
+Q: ~1:59.4 > 2:16.1 | "___ Canada and England have a queen." Os dois têm. {Both*/Every/Either} | BOTH X AND Y = tanto um quanto o outro. O vídeo é da época da rainha.
+Q: ~4:47.2 > 5:03.2 | LIKEWISE começa uma frase que mostra o quê? {Consequência/Diferença/Semelhança*} | LIKEWISE = SIMILARLY = da mesma forma.
+Q: ~7:36.3 > 7:58.4 | "Similar TO" ou "the same AS": qual é mais forte? {similar to/the same as*} | THE SAME AS = igual. SIMILAR TO = parecido.
 
 # 248
 C: No púlpito do palestrante, um apresentador descreve um convidado com riqueza de detalhes: a WELL-RESPECTED, SOFT-SPOKEN man IN HIS LATE SIXTIES, KNOWN FOR his generosity. Adjetivos compostos pintam o retrato completo.
@@ -35,6 +41,9 @@ M: She's 58. She's in her ___ fifties. {early/late*/middle of} | 58 = late fifti
 E: He is a person very open mind. => He is a very open-minded person. | Adjetivo composto com hífen, antes do substantivo.
 T: Ela é conhecida por sua inteligência. => She's known for her intelligence. / She is famous for her intelligence. | Conhecida por = known for.
 F: Descreva uma figura pública que você admira usando adjetivos compostos.
+Q: ~1:00.4 > 1:16.7 | "I am open-mind." O que falta? {O ED: open-minded*/O artigo A/O S} | Compostos assim levam ED: open-mindED, absent-mindED.
+Q: ~3:45.6 > 4:00.0 | "She's ABSENT-MINDED." Como ela é? {Distraída*/Ausente da aula/Muito focada} | ABSENT-MINDED = com a cabeça em outro lugar.
+Q: ~9:38.4 > 9:58.5 | "He's TWO-FACED." O que ele faz? {Tem um irmão gêmeo/Usa maquiagem/É legal na frente e fala mal por trás*} | TWO-FACED = falso, de duas caras.
 
 # 249
 C: No telão de notícias, um objeto gira em 360 graus enquanto um narrador o descreve: a SLEEK, LIGHTWEIGHT device MADE OF aluminum, roughly THE SIZE OF a book, WITH a touch screen. Forma, material, tamanho e função.
@@ -47,6 +56,9 @@ M: A big and heavy object is ___. {sleek/bulky*/lightweight} | Volumoso = bulky.
 E: It's a device very light made from plastic. => It's a very light device made of plastic. / It's a very light plastic device. | Ordem: adjetivo antes do substantivo.
 T: É projetado para uso ao ar livre. => It's designed for outdoor use. | Projetado para = designed for.
 F: Descreva um objeto que você usa todo dia como se estivesse vendendo.
+Q: ~1:20.6 > 1:36.2 | Para descrever um jacaré, por onde começar? {Pela cor/Pela categoria: it's a reptile*/Pelo preço} | Primeiro o tipo geral, depois o que o torna diferente.
+Q: ~4:57.1 > 5:14.2 | "About a cow book" está errado. Onde vai a parte com preposição? {Depois do substantivo: a book about a cow*/Antes do substantivo} | Em inglês: a book ABOUT A COW ON THE COUCH.
+Q: ~13:01.4 > 13:06.6 | "Para que serve?" Qual é a pergunta? {For what use it?/What is it used for?*/What does it used?} | IT IS USED FOR + ING: used for building.
 
 # 250
 C: Na cabine de imprensa, um repórter descreve a situação ao vivo: The atmosphere is TENSE. Things are GETTING OUT OF HAND. It's a WIN-WIN situation for both sides. Situações têm clima, rumo e resultado.
@@ -59,6 +71,9 @@ M: An uncomfortable, embarrassing silence is ___. {chaotic/awkward*/win-win} | C
 E: The situation is getting out of the hands. => The situation is getting out of hand. | Expressão fixa: out of hand.
 T: Foi um momento decisivo. => It was a turning point. / It was a decisive moment. | Ponto de virada = turning point.
 F: Descreva uma situação tensa que você viveu e como ela terminou.
+Q: ~1:59.5 > 2:07.2 | "I was ALL SET TO go on holiday." Como estavam os planos? {Tudo cancelado/Nada decidido/Tudo pronto*} | ALL SET = com tudo arranjado.
+Q: ~3:16.0 > 3:33.9 | "I WOULD HAVE called you, but my phone wasn't working." A pessoa ligou? {Sim/Não: queria, mas não deu*} | WOULD HAVE + particípio, BUT... = o plano que falhou.
+Q: ~5:14.2 > 5:31.4 | "She FOUND OUT about the party." O que aconteceu? {Ela perdeu a festa/Ela descobriu a festa*/Ela saiu da festa} | FIND OUT = descobrir uma informação.
 
 # 251
 C: Na porta do auditório, dois desconhecidos descobrem que nasceram no mesmo dia: WHAT A COINCIDENCE! IT'S A SMALL WORLD! As if by chance, they BUMPED INTO each other again on the street the next day.
@@ -71,6 +86,9 @@ M: I found the book ___ chance. {for/by*/with} | Por acaso = by chance.
 E: I found with my cousin in the supermarket. => I bumped into my cousin at the supermarket. / I ran into my cousin at the supermarket. | Encontrar por acaso = bump into.
 T: Acabou que ela era minha vizinha. => It turned out that she was my neighbor. / It turned out she was my neighbour. | Acabou que = it turned out that.
 F: Conte uma coincidência que aconteceu com você.
+Q: ~1:29.7 > 1:37.4 | "I went to buy a new wallet, and on the way I LOST MY MONEY." O que é essa situação? {Irônica*/Romântica/Comum} | IRONY = o contrário do que se esperava, com um toque amargo.
+Q: ~2:19.2 > 2:41.9 | O que é A COINCIDENCE? {Um acidente grave/Uma coisa planejada/Duas coisas que acontecem juntas, por acaso*} | Reaja com: What a coincidence!
+Q: ~3:21.7 > 3:26.0 | "I BUMPED INTO a former colleague." O que aconteceu? {Encontrei por acaso*/Bati o carro nele/Briguei com ele} | BUMP INTO = encontrar sem planejar.
 
 # 252
 C: Na poltrona da plateia, um debate sobre educação: state schools x private schools, tuition fees, compulsory education, distance learning. Um professor no palco diz: Education should be lifelong.
@@ -83,6 +101,9 @@ M: A school paid by the government is a ___ school. {private/state*/boarding} | 
 E: In Brazil, the public universities don't charge taxes. => In Brazil, public universities don't charge tuition fees. | Mensalidade = tuition fees; taxes = impostos.
 T: Estou fazendo uma pós-graduação a distância. => I'm doing a postgraduate course online. / I'm taking a distance learning postgraduate course. | Pós-graduação = postgraduate.
 F: Compare o sistema educacional do Brasil com o de outro país.
+Q: ~1:49.1 > 1:58.5 | "Sophomore" é o aluno do segundo ano. Que som tem o PH? {F*/P/mudo} | PH soa F: "SÓF-mor". O segundo O quase some.
+Q: ~2:39.2 > 2:47.1 | Freshman, sophomore, junior... E no quarto ano? {doctor/senior*/master} | SENIOR = aluno do último ano da faculdade.
+Q: ~10:54.3 > 10:59.3 | O que faz AN ADVISOR na universidade? {Cuida da limpeza/Dá conselhos sobre os estudos*/Dá aulas de reforço} | ADVISOR vem de ADVICE, conselho.
 
 # 253
 C: No púlpito do palestrante, um orador mostra dois lados de um mesmo hábito: o atual (I'm USED TO SPEAKING in public) e o antigo que já foi (I USED TO BE shy). Particípios viram adjetivos: a WRITTEN speech, a SPOKEN language.
@@ -95,6 +116,9 @@ M: The test is ___, not oral. {writing/written*/wrote} | Particípio como adjeti
 E: I am used to wake up at 6. => I am used to waking up at 6. / I'm used to waking up at 6. | Be used to + ING.
 T: Eu costumava ter medo de falar em público. => I used to be afraid of speaking in public. | Costumava = used to.
 F: Compare um hábito antigo seu com um hábito atual ao qual você já se acostumou.
+Q: ~1:27.2 > 1:39.6 | "They are ALWAYS holding parties!" Por que o presente contínuo aqui? {Porque é no futuro/Porque o hábito irrita*/Porque é só hoje} | ALWAYS + ING = reclamação.
+Q: ~3:37.6 > 3:47.2 | "Sally USED TO smoke." E hoje? {Vai começar/Fuma mais/Não fuma mais*} | USED TO = hábito antigo que acabou.
+Q: ~5:19.3 > 5:30.3 | "We WOULD sing every night" pode. E "We would be happy"? {Sim, é igual/Não: WOULD não serve para estados*} | WOULD para ações repetidas. Estados: USED TO be happy.
 
 # 254
 C: No telão de notícias, a manchete mostra resultado e processo de uma campanha: The team HAS RAISED one million (resultado). They'VE BEEN WORKING on it for months (processo). Simple conta o feito; continuous conta o esforço.
@@ -107,6 +131,9 @@ M: I'm tired. I ___ all day. {have worked/have been working*/work} | Atividade c
 E: I've been knowing her since school. => I've known her since school. | Know é verbo de estado: have known.
 T: Tenho estudado muito ultimamente. => I've been studying a lot lately. / I have been studying hard recently. | Atividade recente: have been + ING.
 F: Fale de um projeto seu: o que já conseguiu e há quanto tempo está trabalhando nele.
+Q: ~4:06.2 > 4:09.2 | "How long ___ this?" A ação ainda continua. {did you do/are you doing/have you been doing*} | Duração até agora: HAVE YOU BEEN + ING.
+Q: ~11:21.0 > 11:34.0 | WANT é verbo de estado, mas é uma exceção. Por quê? {Não tem passado/Pode ir com o contínuo: I've been wanting*/Nunca vai com HAVE} | I've been wanting to see you: está certo.
+Q: ~14:27.6 > 14:35.2 | "You've called FIVE TIMES." Por que só o simple serve? {Porque é futuro/Porque é negativo/Porque há um número, um resultado*} | Quantidade pede o PRESENT PERFECT SIMPLE.
 
 # 255
 C: Na cabine de imprensa, o editor encurta frases longas com particípios: HAVING FINISHED the article, she sent it. WRITTEN in 1990, the book is still popular. Particípios economizam palavras e dão ritmo profissional.
@@ -119,6 +146,9 @@ M: ___ in English, the report was easy to read. {Writing/Written*/Wrote} | Passi
 E: Having eat lunch, we went back to work. => Having eaten lunch, we went back to work. | Having + particípio: eaten.
 T: Tendo terminado o trabalho, fui para casa. => Having finished the work, I went home. / Having finished work, I went home. | Tendo terminado = having finished.
 F: Reescreva três frases longas suas usando particípios no início.
+Q: ~4:52.6 > 4:57.2 | "Marie, standing near the window, smiled." Para que servem as vírgulas? {Marcam uma pergunta/São um erro/Marcam uma informação extra*} | Sem elas, a informação serviria para identificar qual Marie.
+Q: ~10:09.9 > 10:16.3 | "Walking home, I saw an accident." Quem estava andando? {Ninguém/O acidente/O sujeito da frase principal: I*} | O particípio e a frase principal têm o MESMO SUJEITO.
+Q: ~12:22.0 > 12:31.0 | "She refused to cooperate ___ targeted by the media." Que palavra deixa claro o "enquanto"? {unless/while*/than} | Na dúvida, mantenha a conjunção: WHILE targeted.
 
 # 256
 C: Na porta do auditório, um painel mostra todos os tempos contínuos como filmes em andamento: IS SPEAKING (agora), WAS SPEAKING (no passado), WILL BE SPEAKING (no futuro), HAS BEEN SPEAKING (até agora). Contínuo = ação em progresso, temporária ou irritante.
@@ -131,6 +161,9 @@ M: I ___ to know him better these days. {get/am getting*/got} | Processo em anda
 E: I am knowing the answer. => I know the answer. | Know é verbo de estado: não vai no contínuo.
 T: Os preços estão subindo muito. => Prices are rising a lot. / Prices are going up a lot. | Mudança em andamento: are rising.
 F: Escreva uma frase para cada tempo contínuo sobre a sua vida.
+Q: ~1:21.8 > 1:42.0 | Todo tempo CONTINUOUS tem uma coisa em comum. O que é? {Verbo com ING*/O verbo have/A palavra now} | Continuous ou progressive = verbo + ING.
+Q: ~4:35.6 > 4:49.9 | "She is sleeping." O que muda para virar passado? {Tudo/Só o verbo TO BE: was*/O ING} | IS vira WAS, ARE vira WERE. O ING fica.
+Q: ~8:11.2 > 8:29.1 | E no futuro? "I ___ eating at eight." {am will/will been/will be*} | WILL BE + ING: I will be eating.
 
 # 257
 C: Na poltrona da plateia, WOULD aparece com cinco chapéus: pedido educado (WOULD you...?), hipótese (I WOULD go if...), hábito antigo (We WOULD play...), futuro no passado (She said she WOULD come) e recusa (The door WOULDN'T open).
@@ -143,6 +176,9 @@ M: The door ___ open, no matter how hard I pushed. {won't/wouldn't*/didn't would
 E: If I would know, I would tell you. => If I knew, I would tell you. / If I knew, I'd tell you. | No IF, passado simples, sem would.
 T: Quando eu era criança, nós íamos à praia todo verão. => When I was a child, we would go to the beach every summer. / When I was a kid, we used to go to the beach every summer. | Hábito passado: would ou used to.
 F: Escreva uma frase para três usos diferentes de would.
+Q: ~3:28.5 > 3:43.5 | "I would give some to charity." Por que WOULD, e não WILL? {Porque é passado/Porque é só imaginação, não é certo*/Porque é mais curto} | WOULD = situação imaginada.
+Q: ~11:33.2 > 12:00.8 | "I'd SOONER drink tea" quer dizer o mesmo que...? {I'd drink tea earlier/I'd stop drinking tea/I'd rather drink tea*} | WOULD SOONER = WOULD RATHER = prefiro.
+Q: ~15:21.2 > 15:43.9 | "I woulda called." O que é WOULDA? {would to/would have, do jeito que se fala*/would not} | Só na fala. Escreva WOULD HAVE, nunca "would of".
 
 # 258
 C: No púlpito do palestrante, a história é contada de trás para frente. O orador volta a fita: By the time I arrived, the speech HAD ALREADY STARTED. I realized I HAD LEFT my notes at home. Had + particípio volta mais um passo no passado.
@@ -155,6 +191,9 @@ M: I ___ the movie before, so I knew the ending. {saw/had seen*/have seen} | Ant
 E: When I arrived, they already left. => When I arrived, they had already left. | Ação anterior: had + particípio.
 T: Eu já tinha jantado quando ele ligou. => I had already had dinner when he called. / I'd already eaten when he called. | Já tinha = had already.
 F: Conte uma situação em que você chegou tarde e algo já tinha acontecido.
+Q: ~2:13.4 > 2:35.0 | Duas coisas aconteceram no passado. O que o past perfect mostra? {Qual veio primeiro*/Qual foi mais longa/Qual foi melhor} | HAD + particípio = a que aconteceu antes.
+Q: ~3:37.4 > 3:46.8 | Chegamos ao aeroporto às 6. O voo saiu às 5. "When we arrived, the flight ___." {leaves/has left/had left*} | Saiu ANTES de chegarmos: HAD LEFT.
+Q: ~8:02.1 > 8:26.6 | "Before Jane arrived, the kids ___ the house." {had clean/had cleaned*/have cleaned} | HAD + particípio: a limpeza veio antes.
 
 # 259
 C: No telão de notícias, os advérbios fazem fila na ordem certa no fim da frase: MODO, LUGAR, TEMPO. She spoke CLEARLY AT THE CONFERENCE YESTERDAY. Quem fura a fila deixa a frase estranha.
@@ -167,6 +206,9 @@ M: Choose the correct order: She sang ___. {yesterday beautifully at the party/b
 E: I yesterday went to the bank. => I went to the bank yesterday. / Yesterday I went to the bank. | Tempo no fim ou no início, não no meio.
 T: Ele falou com calma na reunião hoje. => He spoke calmly at the meeting today. | Modo, lugar, tempo.
 F: Escreva três frases com modo, lugar e tempo na ordem certa.
+Q: ~3:13.3 > 3:28.8 | Onde fica ALWAYS com o verbo TO BE? {Depois: She was always polite*/Antes: She always was polite} | Com BE, o advérbio vem DEPOIS.
+Q: ~4:10.5 > 4:23.4 | E com os outros verbos, como SPOKE? {Antes: She always spoke politely*/Depois: She spoke always politely} | Com os demais verbos, o advérbio vem ANTES.
+Q: ~8:59.0 > 9:20.2 | "You should confirm your flight." Onde entra ALWAYS? {You should always confirm*/Always you should confirm/You always should to confirm} | Verbo em duas partes: o advérbio fica NO MEIO.
 
 # 260
 C: Na cabine de imprensa, um entrevistado diferente de todos usa um chapéu roxo e meias de cores diferentes. A repórter o descreve: He's ECCENTRIC, a bit QUIRKY, and proud TO STAND OUT FROM THE CROWD. Ser você mesmo: individuality.
@@ -191,6 +233,9 @@ M: A sudden important discovery is a ___. {breakdown/breakthrough*/break-in} | A
 E: He had a very creative idea and came with a solution. => He had a very creative idea and came up with a solution. | Come UP WITH.
 T: Estou sem ideias. => I've run out of ideas. / I'm out of ideas. | Sem ideias = run out of ideas.
 F: Descreva como você costuma ter ideias criativas no trabalho ou na vida.
+Q: ~6:46.0 > 7:01.4 | Em vez de "very big", qual palavra é mais precisa? {bigly/enormous*/more big} | Troque VERY + adjetivo por uma palavra forte: ENORMOUS.
+Q: ~10:45.5 > 11:05.4 | "Aidan felt nervous." Como MOSTRAR isso em vez de dizer? {Aidan said he was nervous/Aidan was very, very nervous/Aidan's hand trembled*} | SHOW, DON'T TELL: a mão tremendo mostra o nervosismo.
+Q: ~16:34.6 > 16:44.4 | Como é o primeiro rascunho (FIRST DRAFT) de quase todo mundo? {Desnecessário/Terrível, e tudo bem*/Perfeito} | DRAFT = rascunho. Continue escrevendo.
 
 # 262
 C: Na poltrona da plateia, gerações diferentes sentam lado a lado: Baby Boomers, Gen X, Millennials, Gen Z. Cada uma traz hábitos da sua cultura. O mediador lembra: generation gap, culture shock, respect differences.
@@ -203,6 +248,9 @@ M: The feeling of being confused in a new culture is ___. {culture shock*/cultur
 E: In Brazil we have the costume of kissing on the cheek. => In Brazil we have the custom of kissing on the cheek. | Costume (hábito) = custom; costume = fantasia.
 T: Cada cultura tem suas tradições. => Every culture has its own traditions. / Each culture has its traditions. | Its = possessivo de it.
 F: Compare um costume da sua geração com o da geração dos seus pais.
+Q: ~3:30.0 > 3:41.9 | "POST-millennials." O que quer dizer POST? {antes/contra/depois*} | POST = depois. É a Generation Z.
+Q: ~5:40.9 > 5:50.4 | "OK, BOOMER": por que essa frase pode ofender? {Fala de dinheiro/Usa a idade para criticar a pessoa*/É um palavrão} | Boomer = quem nasceu entre 1946 e 1964. Pode soar como preconceito de idade.
+Q: ~10:25.6 > 10:38.0 | Quem nasceu entre 1965 e 1980 é de qual geração? {Baby boomers/Generation X*/Millennials} | GENERATION X vem depois dos baby boomers.
 
 # 263
 C: No púlpito do palestrante, um painel sobre igualdade usa linguagem inclusiva: chairperson em vez de chairman, firefighter em vez de fireman, e they para alguém sem gênero definido. A palestrante fala de gender equality e equal pay.
@@ -215,6 +263,8 @@ M: A neutral word for "fireman" is ___. {firewoman/firefighter*/fireperson man} 
 E: Women and men should receive the same payment for the same work. => Women and men should receive equal pay for the same work. | Igualdade salarial = equal pay.
 T: Alguém esqueceu o guarda-chuva. => Someone forgot their umbrella. / Somebody left their umbrella. | Someone + their.
 F: Reescreva três frases trocando palavras com gênero por palavras neutras.
+Q: ~4:45.9 > 4:56.0 | POLICEMAN deu lugar a uma palavra neutra. Qual? {police people/police officer*/polician} | POLICE OFFICER serve para homem e mulher.
+Q: ~5:08.6 > 5:15.2 | SALESMAN virou...? {salesperson*/salesboy/sailor} | SALESPERSON: troque MAN por PERSON.
 
 # 264
 C: No telão de notícias, a última aula do palácio: um grande debate político com mediador neutro. Cada lado apresenta propostas, a plateia ouve argumentos, e o mediador lembra: debate the issue, not the person. Política se discute com dados e respeito.
@@ -227,3 +277,6 @@ M: A plan of action by a government is a ___. {politic/policy*/politics plan} | 
 E: The politic of the government is controversial. => The policy of the government is controversial. / The government's policy is controversial. | Política (plano) = policy.
 T: Precisamos encontrar um ponto em comum. => We need to find common ground. / We need to find some common ground. | Ponto em comum = common ground.
 F: Escreva um parágrafo neutro apresentando os dois lados de um tema político atual.
+Q: ~2:17.0 > 2:28.0 | O que é A DICTATORSHIP? {Não existe governo/Uma pessoa controla o governo e todo o poder*/O povo vota em tudo} | DICTATORSHIP = ditadura.
+Q: ~5:07.0 > 5:21.0 | "She has MODERATE views." Como são as ideias dela? {Secretas/Equilibradas, nem demais nem de menos*/Extremas} | MODERATE = moderado. O oposto é RADICAL ou EXTREMIST.
+Q: ~6:18.2 > 6:30.4 | "Politicians SPIN bad news." O que eles fazem com a notícia ruim? {Fazem parecer boa*/Escondem para sempre/Repetem várias vezes} | SPIN = girar: dar a versão que convém.

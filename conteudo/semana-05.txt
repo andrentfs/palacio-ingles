@@ -11,6 +11,9 @@ M: I prefer beaches ___ mountains. {than/to*/that} | Prefer A TO B.
 E: I'd rather to stay home tonight. => I'd rather stay home tonight. | Would rather + verbo base, sem TO.
 T: Eu prefiro chá a café. => I prefer tea to coffee. | Prefer A to B.
 F: Diga suas preferências de viagem usando prefer e would rather.
+Q: ~2:03.0 > 2:20.6 | "I WOULD prefer tea": quando você usa o WOULD? {No passado/Nesta situação, agora*/Sempre, em geral} | I PREFER = em geral. I'D PREFER = desta vez.
+Q: ~5:34.1 > 5:48.6 | "Would you prefer to stand?" Qual é a resposta curta? {No, I'm not/No, I don't/No, I wouldn't*} | Pergunta com WOULD, resposta com WOULD.
+Q: ~6:35.6 > 6:51.3 | "Would you rather go?" Como dizer que prefere não? {I not rather/I rather don't/I'd rather not*} | I'D RATHER NOT = prefiro não. O NOT vem depois.
 
 # 142
 C: Na poltrona do avião, uma tela de entretenimento pergunta antes de cada filme: Which would you prefer? Os passageiros respondem com nuances: I'm not too keen on horror. I'm a big fan of comedies. Either is fine.
@@ -23,6 +26,9 @@ M: A: Chicken or fish? B: I don't ___. Either is fine. {care/mind*/matter} | Tan
 E: I'm very fan of jazz. => I'm a big fan of jazz. | Ser fã = be a big fan of.
 T: Não é muito a minha praia. => It's not really my thing. | Não é a minha praia = not my thing.
 F: Expresse três preferências com intensidades diferentes.
+Q: ~1:06.3 > 1:24.1 | "I prefer coffee TO tea." De qual ela gosta mais? {coffee*/tea} | PREFER A TO B: gosto mais de A.
+Q: ~4:31.8 > 4:37.4 | "I would prefer ___ to New York." {go/going to/to go*} | WOULD PREFER + TO + verbo.
+Q: ~13:12.5 > 13:29.2 | "I prefer coffee THAN tea." Qual palavra está errada? {than: o certo é to*/prefer/coffee} | PREFER combina com TO, não com THAN.
 
 # 143
 C: No balcão do check-in, a atendente investiga as malas como uma detetive. Etiqueta de Paris? You MUST have been on holiday. Mala leve demais? You CAN'T have packed much. Passado deduzido: modal + HAVE + particípio.
@@ -47,6 +53,9 @@ M: She ___ won't come. She's very busy. {definitely probably/probably*/likely} |
 E: It's likely that will rain. => It's likely to rain. / It's likely that it will rain. | Likely to + verbo ou likely that + frase completa.
 T: Os preços provavelmente vão subir. => Prices will probably go up. / Prices are likely to go up. | Provavelmente = probably.
 F: Faça três previsões sobre viagens no futuro, com graus de certeza diferentes.
+Q: ~5:26.6 > 5:37.3 | "She WON'T come." O que é WON'T? {will not*/would not/want not} | WON'T = will not.
+Q: ~13:14.9 > 13:23.8 | "I will probably ___ my time." {wasted/wasting/waste*} | Depois de WILL PROBABLY, verbo na forma básica.
+Q: ~31:41.3 > 31:58.8 | "I BET she's going to win." O quanto a pessoa acredita nisso? {Duvida/Está bem confiante*/Não faz ideia} | I BET = aposto que. Combina com GOING TO.
 
 # 145
 C: Na janela do quarto de hotel, um concierge debruçado sugere passeios: Why don't you visit the old town? You could try the local food. If I were you, I'd take a boat tour. Have you thought about...?
@@ -59,6 +68,8 @@ M: It might be worth ___ early. {to leave/leaving*/leave} | Worth + ING.
 E: Why you don't take a taxi? => Why don't you take a taxi? | A ordem é Why don't you + verbo?
 T: Você poderia alugar uma bicicleta. => You could rent a bike. | Sugestão: You could.
 F: Dê três sugestões para um turista que vai visitar a sua cidade.
+Q: ~5:27.3 > 5:40.0 | "I WOULDN'T MIND going to the pub." A pessoa quer ir? {Já foi/Não quer/Quer sim, disse de um jeito indireto*} | I wouldn't mind = até que eu gostaria.
+Q: ~6:26.2 > 6:43.0 | "What do you FEEL LIKE doing?" O que a pessoa quer saber? {O que você está com vontade de fazer*/Com quem você se parece/Como você se sente} | FEEL LIKE + ING = estar com vontade de.
 
 # 146
 C: No portão de embarque, um carregador de malas oferece ajuda a todos: Would you like me to carry that? I'll get you a trolley. Do you want me to call a taxi? Want someone to do something = WANT + pessoa + TO.
@@ -71,6 +82,9 @@ M: Do you want me ___ you to the hotel? {take/to take*/taking} | Want me TO + ve
 E: Do you want that I help you? => Do you want me to help you? | Want + pessoa + to + verbo.
 T: Quer que eu reserve um táxi? => Do you want me to book a taxi? / Would you like me to book a taxi? | Want me to.
 F: Ofereça três tipos de ajuda a um amigo que acabou de chegar de viagem.
+Q: ~0:33.0 > 0:48.4 | "Do you want me to take your coat?" é informal. E "Would you like me to..."? {Mais educado, serve com qualquer pessoa*/Mais rude/Só para crianças} | WOULD YOU LIKE ME TO...? é a opção segura.
+Q: ~11:14.8 > 11:23.4 | "Do you want a drink?" entre amigos. O que dá para cortar? {Só o drink/Nada/Do you: fica "Want a drink?"*} | Na fala rápida: WANT a drink?
+Q: ~15:36.3 > 15:39.3 | "Take one!" Como deixar essa oferta mais educada? {Falar please*/Falar must/Falar mais alto} | "Please, take one": uma palavra muda o tom.
 
 # 147
 C: Na poltrona do avião, os avisos luminosos acendem: You MUST fasten your seatbelt. Passengers ARE REQUIRED TO switch off devices. You DON'T NEED TO show your passport again. Regras de bordo em vários níveis.
@@ -83,6 +97,9 @@ M: You ___ bring your passport. It's an international flight. {don't have to/hav
 E: I must to check in online. => I must check in online. | Depois de must, verbo base.
 T: Os passageiros são obrigados a usar máscara. => Passengers are required to wear a mask. | Obrigado oficialmente = be required to.
 F: Escreva as regras de um voo: duas obrigações e uma coisa que não é necessária.
+Q: ~2:08.9 > 2:17.3 | "I need to GET MY CAR FIXED." Quem conserta o carro? {Eu mesmo/Outra pessoa, para mim*} | GET + coisa + particípio = mandar fazer: get my car FIXED.
+Q: ~2:53.2 > 3:03.9 | Em situação formal, "I'm ___ to call my boss if I'm sick." {must/request/required*} | BE REQUIRED TO = ser obrigado a, em regra ou lei.
+Q: ~4:28.0 > 4:37.6 | "It's IMPERATIVE that we stop pollution." O quanto isso é importante? {Pouco/Muito, é urgente*/Mais ou menos} | IMPERATIVE = essencial, sem discussão. É formal.
 
 # 148
 C: No balcão do check-in, etiquetas ligam informações às malas: The man WHO lost his bag. The suitcase WHICH is red. The hotel WHERE we stayed. WHOSE ligado ao dono. As etiquetas são orações relativas.
@@ -95,6 +112,9 @@ M: The passenger ___ passport was lost is waiting. {who/whose*/which} | Posse: w
 E: The man which sits next to me is a doctor. => The man who sits next to me is a doctor. / The man that sits next to me is a doctor. | Pessoas: who ou that.
 T: O voo que eu peguei estava atrasado. => The flight that I took was delayed. / The flight I took was late. | Coisa: that ou which.
 F: Descreva uma viagem usando who, which e where.
+Q: ~3:54.2 > 4:09.4 | "The man is my brother." Por que essa frase pode ficar incompleta? {Falta o verbo/Falta uma vírgula/Não se sabe QUAL homem*} | A oração relativa identifica: The man WHO LIVES ACROSS THE STREET...
+Q: ~7:36.5 > 7:43.0 | "The car ___ I bought." O nome é uma COISA. O que você usa? {that ou which*/who/where} | THAT ou WHICH para coisas. WHO para pessoas.
+Q: ~15:54.4 > 16:07.3 | "He failed the test, WHICH means summer school." WHICH se refere a quê? {A he/À frase inteira*/Só a test} | WHICH com vírgula pode retomar tudo o que veio antes.
 
 # 149
 C: No painel de voos, duas informações opostas piscam juntas: ALTHOUGH the flight was delayed, we arrived on time. The hotel was expensive. HOWEVER, it was worth it. Contraste numa frase ou entre duas frases.
@@ -107,6 +127,8 @@ M: The room was small. ___, it was very clean. {Although/However*/But although} 
 E: Although it was late, but we went out. => Although it was late, we went out. | Não use although e but juntos.
 T: Embora estivesse cansado, ele dirigiu. => Although he was tired, he drove. / Even though he was tired, he drove. | Embora = although.
 F: Conte uma viagem com um problema e um lado bom, usando although e however.
+Q: ~1:10.3 > 1:30.4 | "It rained. HOWEVER___ we went out." O que vem logo depois de HOWEVER? {A palavra that/Uma vírgula*/Nada} | However, + frase: a vírgula é obrigatória.
+Q: ~2:33.2 > 2:55.5 | E depois de ALTHOUGH, vai vírgula logo em seguida? {Sim/Não, nunca*} | Although it rained, we went out: a vírgula fica no fim da primeira parte.
 
 # 150
 C: Na janela do quarto de hotel, um cartão-postal antigo: We USED TO stay here every summer. Ao lado, outro diz: I'M USED TO the noise now (acostumado). Dois USED TO diferentes: hábito antigo x estar acostumado.
@@ -119,6 +141,9 @@ M: When I was a child, I ___ go fishing with my dad. {am used to/used to*/use to
 E: I am used to wake up early. => I am used to waking up early. / I'm used to waking up early. | Be used to + ING.
 T: Estou me acostumando com a comida daqui. => I'm getting used to the food here. | Acostumar-se = get used to.
 F: Escreva uma coisa que você costumava fazer e uma com a qual já está acostumado.
+Q: ~1:49.3 > 2:04.2 | "I used to ___ hats." Como fica o verbo? {wear, sem mudar nada*/wearing/wore} | USED TO + verbo na base: I used to WEAR.
+Q: ~6:12.3 > 6:19.8 | "Antigamente eu ouvia CDs." Como se diz? {I used to listen to CDs*/I was used listen CDs/I use to listening CDs} | USED TO = fazia no passado e não faz mais.
+Q: ~7:39.1 > 7:43.8 | "I used to eat junk food." E agora? {Now, I ate healthy/Now, I try to eat healthy*/Now, I used eat healthy} | USED TO para antes, presente simples para agora.
 
 # 151
 C: No portão de embarque, dois relógios: um parado numa data (I VISITED Paris IN 2019) e outro ainda girando até agora (I'VE VISITED Paris three times). Tempo terminado = Past Simple. Sem tempo ou até agora = Present Perfect.
@@ -131,6 +156,9 @@ M: She ___ never flown business class. {did/has*/was} | Experiência até agora:
 E: I have arrived yesterday. => I arrived yesterday. | Com yesterday, Past Simple.
 T: Até agora, visitamos três cidades. => So far, we've visited three cities. / So far we have visited three cities. | Até agora: Present Perfect.
 F: Diga três lugares onde você já esteve e quando foi a cada um.
+Q: ~1:24.0 > 1:45.2 | "I spoke with my friend yesterday." Por que não "I have spoken"? {Porque spoke é futuro/Porque terminou e tem data: yesterday*/Porque friend é singular} | Tempo definido no passado = PAST SIMPLE.
+Q: ~2:47.8 > 3:04.2 | O que o present perfect liga? {O passado ao presente*/O presente ao futuro/Duas pessoas} | I HAVE BEEN to India: a experiência ainda importa hoje.
+Q: ~6:08.4 > 6:22.2 | "You went to Bangladesh?" ou "Have you ever been to Bangladesh?": qual pergunta sobre experiência de vida? {You went...?/Have you ever been...?*} | Experiência de vida = PRESENT PERFECT.
 
 # 152
 C: Na poltrona do avião, dois passageiros concordam como espelhos: I'm tired. SO AM I. I don't like turbulence. NEITHER DO I. O espelho repete o auxiliar da frase original, invertido.
@@ -143,6 +171,9 @@ M: A: I can't swim. B: ___ {So can I./Neither can I.*/Neither can't I.} | Negati
 E: A: I love coffee. B: So I do. => A: I love coffee. B: So do I. | A ordem é So + auxiliar + sujeito.
 T: Nem eu. (respondendo a: I'm not hungry.) => Neither am I. / Me neither. | Nem eu = Neither am I (formal) ou Me neither (informal).
 F: Responda concordando: I love traveling. I don't like airports. I've never been to Asia.
+Q: ~2:56.2 > 3:08.5 | "I don't speak Klingon." Você também não. O que diz? {Me too not/So do I/Neither do I*} | Negativa: NEITHER + auxiliar + I.
+Q: ~6:53.7 > 7:06.1 | "I CAN play the piano." Você também. Qual auxiliar entra na resposta? {So do I/So can I*/So am I} | Repita o auxiliar da frase: CAN, So CAN I.
+Q: ~9:30.6 > 9:43.0 | "I have never been to Antarctica." Você também não: {Neither am I/Neither do I/Neither have I*} | Frase com HAVE, resposta com HAVE.
 
 # 153
 C: No balcão do check-in, uma caixa de ferramentas com os modais: CAN (habilidade), COULD (pedido educado), MAY (permissão formal), MUST (obrigação), SHOULD (conselho), MIGHT (possibilidade). Todos sem TO e sem S.
@@ -155,6 +186,9 @@ M: She ___ speak four languages. {cans/can*/can to} | Modal nunca tem S nem TO.
 E: He should to take a taxi. => He should take a taxi. | Modal + verbo base.
 T: Posso ver sua passagem? => May I see your ticket? / Can I see your ticket? | Formal: May I.
 F: Escreva uma frase com cada um destes modais: can, should, might e must.
+Q: ~1:50.9 > 2:07.9 | "She would" abreviado fica...? {she'd*/she'll/she's} | WOULD vira 'D. WILL vira 'LL.
+Q: ~4:31.5 > 4:55.2 | Qual é a contração de SHOULD NOT? {shan't/shoudn/shouldn't*} | SHOULDN'T. SHAN'T é de shall not, bem raro.
+Q: ~6:09.8 > 6:22.0 | "You must not smoke here." O que MUST NOT mostra? {Conselho/Proibição*/Falta de obrigação} | MUST NOT = é proibido.
 
 # 154
 C: No painel de voos, uma mensagem de ontem é repetida hoje com um passo para trás no tempo. Ela disse: I AM tired. Hoje: She SAID (THAT) she WAS tired. O verbo recua, como as letras do painel voltando.
@@ -167,6 +201,9 @@ M: She said that she ___ come tomorrow. {will/would*/is} | Will recua para would
 E: He said me that he was busy. => He told me that he was busy. / He said that he was busy. | Said não leva pessoa direto; told sim.
 T: Ela disse que estava cansada. => She said she was tired. / She said that she was tired. | Discurso indireto: was.
 F: Conte duas coisas que alguém te disse ontem, em discurso indireto.
+Q: ~1:52.8 > 1:59.7 | Billy: "I'm feeling sick." Você conta: "He said that he ___ sick." {is feeling/was feeling*/will feel} | No discurso indireto, o presente recua para o passado.
+Q: ~3:33.0 > 3:52.6 | "Billy ___ me that you were late." {said/spoke/told*} | TELL + pessoa: told ME. SAY sem pessoa: said that.
+Q: ~4:00.0 > 4:06.8 | E "He said me that..." está certo? {Sim/Não: é said that, sem ME*} | SAID não aceita ME direto: He said THAT...
 
 # 155
 C: Na janela do quarto de hotel, a TV mostra o noticiário político do país visitado: elections, a new government, the president was elected. Bandeiras mudam ao vento: REFORM, DEMOCRACY, CHANGE.
@@ -179,6 +216,9 @@ M: The UK has a king and a parliament. It's a ___. {dictatorship/constitutional 
 E: The president was elect last year. => The president was elected last year. | Passiva: was elected.
 T: O governo aprovou uma nova lei. => The government passed a new law. / The government approved a new law. | Aprovar lei = pass a law.
 F: Explique em inglês como funciona o sistema político do Brasil.
+Q: ~9:26.0 > 9:43.2 | Como se chama o segundo maior partido, que fiscaliza o governo? {the opposition*/the position/the option} | THE OPPOSITION critica e questiona o governo.
+Q: ~11:17.0 > 11:27.2 | "They have a small MAJORITY." O que é MAJORITY? {O prefeito/A maioria*/A idade mínima} | MAJORITY = mais da metade das cadeiras. Prefeito é MAYOR.
+Q: ~17:39.0 > 17:58.5 | O que é A PROTEST VOTE? {Votar em alguém só para mostrar insatisfação*/Votar duas vezes/Votar pelo correio} | A pessoa não gosta de ninguém e vota em protesto.
 
 # 156
 C: No portão de embarque, um zoológico de bagagem espera o voo: um cachorro numa caixa (pet), um cavalo no porão (farm animal), um leão de pelúcia (wild animal). Cada animal tem o nome do filhote: puppy, kitten, calf.
@@ -191,6 +231,9 @@ M: Which one is NOT a farm animal? {cow/pig/lion*} | Lion é selvagem.
 E: I saw three sheeps on the farm. => I saw three sheep on the farm. | Sheep não muda no plural.
 T: Você tem algum animal de estimação? => Do you have any pets? / Have you got any pets? | Pet = animal de estimação.
 F: Fale sobre os animais que você tem ou gostaria de ter.
+Q: ~0:44.8 > 0:54.0 | Avestruz em inglês é...? {eagle/ostrich*/turkey} | OSTRICH = avestruz.
+Q: ~2:17.0 > 2:25.0 | Foca em inglês é...? {seal*/whale/focus} | SEAL = foca. WHALE = baleia.
+Q: ~3:18.3 > 3:27.1 | Tartaruga em inglês é...? {tartar/snail/turtle*} | TURTLE = tartaruga. SNAIL = caracol.
 
 # 157
 C: Na poltrona do avião, um guia de bolso lista os lugares para curtir no destino: a bistro, a pub, a nightclub, a theater, an amusement park. Cada um tem uma frase: It's a great place to... It has a nice atmosphere.
@@ -203,6 +246,9 @@ M: A small, warm and comfortable café is ___. {crowded/cozy*/trendy} | Aconcheg
 E: It's a great place for relax. => It's a great place to relax. | A great place TO + verbo.
 T: Você precisa reservar com antecedência. => You need to book in advance. / You have to book in advance. | Com antecedência = in advance.
 F: Recomende um bar, café ou restaurante da sua cidade e descreva o ambiente.
+Q: ~2:14.5 > 2:24.0 | "I would like to have..." é formal. Qual outra forma também funciona? {I will have a...*/I want have/Give me} | I'LL HAVE + pedido: natural e educado.
+Q: ~3:42.3 > 3:51.2 | Você precisa chamar o garçom. O que diz? {Psiu!/Excuse me, please*/Hello, hey!} | EXCUSE ME é o jeito educado.
+Q: ~8:32.6 > 8:49.2 | "Could I have a DOGGY BAG?" O que você está pedindo? {Embalagem para levar a sobra*/Uma sacola para o cachorro/A conta separada} | DOGGY BAG = levar para casa o que sobrou.
 
 # 158
 C: No balcão do check-in, uma câmera de reconhecimento facial descreve cada passageiro: She LOOKS young for her age. He SEEMS tired. She's GOOD-LOOKING. As aparências podem enganar: Appearances can be deceiving.
@@ -215,6 +261,9 @@ M: My grandfather is very ___. All the ladies like him. {pretty/handsome*/beauti
 E: She looks like tired. => She looks tired. | Look + adjetivo, sem like.
 T: Ele parece mais velho do que é. => He looks older than he is. | Parecer mais velho = look older.
 F: Descreva a aparência de alguém e se ela combina com a personalidade.
+Q: ~1:32.7 > 1:41.2 | "You look like a million BUCKS." O que é BUCKS? {dólares*/cavalos/livros} | BUCK = dólar, na gíria. É um elogio: você está incrível!
+Q: ~3:22.2 > 3:28.1 | "You look like a MESS." Como você está? {Bravo/Desarrumado*/Elegante} | MESS = bagunça: cabelo e roupa fora do lugar.
+Q: ~10:00.3 > 10:07.3 | BEAUTIFUL se diz mais de mulheres. E para homens? {handsome*/cute girl/pretty} | HANDSOME = bonito, para homens.
 
 # 159
 C: No painel de voos, em vez de destinos aparecem traços de caráter: RELIABLE, TRUSTWORTHY, MODEST, ARROGANT, CONSIDERATE. Cada um tem um voo oposto: modest ↔ arrogant, considerate ↔ selfish.
@@ -227,6 +276,9 @@ M: She never shows off. She's very ___. {arrogant/modest*/proud of} | Modesta = 
 E: He is a very trustable person. => He is a very trustworthy person. | Confiável (de confiança) = trustworthy.
 T: Foi muito atencioso da sua parte. => It was very considerate of you. / That was very thoughtful of you. | Atencioso = considerate.
 F: Descreva o caráter de alguém que você admira.
+Q: ~1:11.0 > 1:13.6 | A Ronnie vai explicar a personalidade pela BIRTH ORDER. O que é isso? {O signo/O mês do nascimento/A ordem em que os filhos nasceram*} | BIRTH ORDER = o primeiro, o do meio, o caçula.
+Q: ~10:36.6 > 10:41.6 | "They try to IMITATE the older brother." O que eles fazem? {Protegem/Irritam/Copiam*} | IMITATE = copiar o que o outro faz.
+Q: ~14:49.7 > 14:58.0 | O que é A DAREDEVIL? {Alguém muito malvado/Alguém que faz coisas perigosas*/Alguém tímido} | DAREDEVIL = quem gosta de risco. DARE = ousar.
 
 # 160
 C: Na janela do quarto de hotel, duas camareiras dividem o trabalho. MAKE cria coisas novas: make the bed, make coffee, make a mistake. DO faz tarefas e atividades: do the laundry, do homework, do business.
@@ -239,6 +291,9 @@ M: I need to ___ a decision today. {do/make*/take a do} | Tomar decisão = make 
 E: I did a mistake in the report. => I made a mistake in the report. | Cometer erro = make a mistake.
 T: Ela ganha muito dinheiro. => She makes a lot of money. | Ganhar dinheiro = make money.
 F: Escreva duas frases com make e duas com do sobre o seu dia.
+Q: ~1:27.6 > 1:40.7 | "Can you ___ me a favor?" {do*/make/give} | DO a favor. Também: DO your best, DO the dishes.
+Q: ~1:54.7 > 2:05.0 | MAKE combina com que ideia? {Construir, criar*/Descansar/Repetir uma tarefa} | MAKE = criar algo novo: make coffee, make a dress.
+Q: ~2:39.6 > 2:49.3 | "Fazer uma ligação": ___ a phone call. {give to/make*/do} | MAKE a phone call, MAKE a decision, MAKE money.
 
 # 161
 C: No portão de embarque, antes de viajar, você deixa a casa arrumada. Um robô doméstico lista as tarefas: do the dishes, take out the trash, vacuum the floor, iron the clothes, tidy up. Quem divide as tarefas diz: It's your turn!
@@ -251,6 +306,9 @@ M: Who's going to ___ the laundry today? {make/do*/wash the} | Lavar roupa = do 
 E: I hate to make the dishes. => I hate doing the dishes. / I hate to do the dishes. | Lavar a louça = do the dishes.
 T: É a sua vez de cozinhar. => It's your turn to cook. | Sua vez = your turn.
 F: Descreva como as tarefas de casa são divididas onde você mora.
+Q: ~1:07.1 > 1:22.2 | O som do P em inglês vibra na garganta? {Sim/Não, sai só o ar*} | P é surdo (voiceless): solte o ar com força, PAN.
+Q: ~2:34.6 > 3:02.9 | Para fazer o som do F, onde ficam os dentes de cima? {Na língua/Perto do lábio de baixo, com o ar saindo*/Longe dos lábios} | F: o ar passa pelo lábio de baixo. FAN, não PAN.
+Q: ~7:16.7 > 7:36.3 | "Two FEET." E um só? {one feet/one foot*/one foots} | FOOT = um pé. FEET = os dois.
 
 # 162
 C: Na poltrona do avião, o botão de chamar a comissária acende. Cada passageiro pede de um jeito: Could I have a blanket? Would it be possible to change seats? I was wondering if you could... Quanto mais delicado o pedido, mais rodeio.
@@ -263,6 +321,9 @@ M: Would it be possible ___ a window seat? {have/to have*/having} | Would it be 
 E: Would you mind to bring me water? => Would you mind bringing me some water? / Would you mind bringing me water? | Would you mind + ING.
 T: Seria possível trocar de quarto? => Would it be possible to change rooms? | Seria possível = Would it be possible to.
 F: Escreva três pedidos para a recepção de um hotel, do simples ao muito educado.
+Q: ~1:03.9 > 1:18.1 | "Can you...?" ou "Could you...?" Qual é mais educado? {Could you*/Can you} | COULD YOU serve em qualquer situação. CAN YOU é casual.
+Q: ~1:45.2 > 2:04.2 | "Would you mind opening the window?" Você topa abrir. O que responde? {Yes/No, no problem*} | Would you mind = você se importa? NO = não me importo.
+Q: ~4:17.4 > 4:30.4 | Depois de "Would you mind", como fica o verbo? {com ING*/na base/com TO} | WOULD YOU MIND + ING: fillING in this form.
 
 # 163
 C: No balcão do check-in, um painel de achados e perdidos descreve tudo com precisão: a small black bag WITH a red label, the man IN the blue jacket, the café NEXT TO gate 5. WITH, IN e NEXT TO deixam a descrição exata.
@@ -275,6 +336,9 @@ M: The pharmacy is ___ the bank, across the street. {next/opposite*/between} | D
 E: The taxi is waiting in front the hotel. => The taxi is waiting in front of the hotel. | Em frente a = in front OF.
 T: A farmácia fica atrás do hotel. => The pharmacy is behind the hotel. | Atrás de = behind.
 F: Descreva um objeto que você perdeu ou uma pessoa num lugar cheio.
+Q: ~1:17.9 > 1:26.6 | "She leaves her things all over the floor. She's very ___." {messy*/tidy/cozy} | MESSY = bagunceira. TIDY = organizada.
+Q: ~2:31.1 > 2:43.2 | "What does she LOOK LIKE?" Que resposta você espera? {She has long dark hair*/She's very friendly/She likes pizza} | LOOK LIKE = aparência. WHAT IS SHE LIKE = personalidade.
+Q: ~4:39.0 > 4:47.5 | O professor é calado e intimida. O que ele deveria ser? {more messy/more communicative and supportive*/more quiet and tall} | SUPPORTIVE = que apoia. COMMUNICATIVE = que se comunica.
 
 # 164
 C: No painel de voos, dois comentaristas debatem destinos: I'd much rather go to Italy. Personally, I'd choose Japan. If it were up to me, we'd go to Chile. Preferência e opinião misturadas com argumentos.
@@ -287,6 +351,9 @@ M: From my point ___ view, it's the best city. {in/of*/at} | Point OF view.
 E: In my point of view, it's too far. => From my point of view, it's too far. / In my view, it's too far. | From my point of view ou In my view.
 T: Se dependesse de mim, a gente viajaria amanhã. => If it were up to me, we'd travel tomorrow. / If it were up to me, we would travel tomorrow. | Se dependesse de mim = If it were up to me.
 F: Defenda sua opinião sobre o melhor destino de férias, com dois argumentos.
+Q: ~6:12.8 > 6:20.6 | "I'd prefer to walk." Como fica a pergunta? {Are you prefer to walk?/Would you prefer to walk?*/Do you would prefer walk?} | WOULD + YOU + PREFER TO + verbo.
+Q: ~8:21.1 > 8:30.2 | "I'd prefer to walk rather than ___ a taxi." {to get/getting/get*} | RATHER THAN + verbo na base: rather than GET.
+Q: ~13:58.1 > 14:01.2 | "I'd prefer to walk than get a taxi." Que palavra falta? {better/rather*/more} | Com WOULD PREFER, é RATHER THAN.
 
 # 165
 C: Na janela do quarto de hotel, um interfone repete recados do gerente: He told me TO CLEAN the room. She asked me NOT TO make noise. Ordem e pedido reportados viram TOLD ou ASKED + pessoa + TO + verbo.
@@ -299,6 +366,9 @@ M: She asked me ___ the door. {close/to close*/closing} | Asked + pessoa + TO + 
 E: He told me that I wait here. => He told me to wait here. | Ordem reportada: told me to + verbo.
 T: Ela me pediu para ligar mais tarde. => She asked me to call later. / She asked me to call back later. | Pedir para = ask someone to.
 F: Reporte duas ordens e dois pedidos que você recebeu esta semana.
+Q: ~0:47.0 > 0:57.4 | "Be quiet!", she said. Como você conta isso? {She told me to be quiet*/She said me be quiet/She told to me quiet} | Ordem: TOLD + pessoa + TO + verbo.
+Q: ~1:36.2 > 1:50.9 | "Don't look!" E a ordem negativa? {She told me don't look/She told me to not looked/She told me not to look*} | NOT vem antes do TO: told me NOT TO look.
+Q: ~3:43.5 > 3:54.2 | "Pass the salt, please." Pedir algo: "She ___ salt." {asked for*/asked/told for} | ASK FOR + coisa = pedir algo.
 
 # 166
 C: No portão de embarque, um jogo de adivinhação enquanto o voo atrasa: I'd say she's about 30. I reckon it's from Spain. At a guess, around 200 people. Ninguém tem certeza, então todos chutam com cuidado.
@@ -311,6 +381,9 @@ M: It's ___ five o'clock. Not exactly, but close. {exactly/roughly*/sharp} | Apr
 E: I guess that she has about 30 years. => I guess she's about 30. / I guess she's about thirty years old. | Idade com BE.
 T: É difícil dizer. => It's hard to say. / It's difficult to say. | Difícil dizer = hard to say.
 F: Olhe uma foto e faça três chutes sobre ela (idade, lugar, época).
+Q: ~4:28.3 > 4:38.3 | Que expressão quer dizer "de brincadeira, com ironia"? {tongue in cheek*/hand to mouth/head to head} | TONGUE IN CHEEK = sem falar sério. HAND TO MOUTH = viver com o dinheiro contado.
+Q: ~10:26.6 > 10:37.6 | "They were NECK AND NECK on the score." Como estava o jogo? {Quase empatado*/Cancelado/Já decidido} | NECK AND NECK = lado a lado, muito disputado.
+Q: ~14:30.8 > 14:36.6 | "I put my NECK ON THE LINE for you." O que a pessoa fez? {Se arriscou por você*/Esperou na fila/Ligou para você} | Neck on the line = se der errado, quem paga é ela.
 
 # 167
 C: No painel de voos, uma barra de certeza vai de 0 a 100%: It's CERTAIN the flight will leave. It's PROBABLY delayed. It MIGHT be cancelled. There's NO WAY we'll make it. Cada palavra é um degrau da barra.
@@ -323,6 +396,9 @@ M: I'm 75% sure. It will ___ rain. {definitely/probably*/possibly not} | 75% = p
 E: Probably it will rain tomorrow. => It will probably rain tomorrow. | Probably vem depois de will.
 T: Ele certamente vai gostar. => He will definitely like it. / He'll certainly like it. | Certamente = definitely ou certainly.
 F: Diga o quanto você tem certeza de três coisas sobre o próximo ano.
+Q: ~2:24.7 > 2:39.1 | MIGHT e MAY: qual é um pouco mais formal? {might/may*} | A ideia é a mesma, possibilidade. MAY soa mais formal.
+Q: ~5:28.5 > 5:38.1 | "He may have CALLED IN SICK." O que ele pode ter feito? {Ligado para o médico/Ligado para dizer que está doente*/Ficado doente de ligar} | CALL IN SICK = avisar o trabalho que está doente.
+Q: ~6:36.7 > 6:48.8 | Dedução sobre o PASSADO: o que não pode faltar? {does/will/have*} | Might HAVE + particípio: He might HAVE forgotten.
 
 # 168
 C: No balcão do check-in, uma mala chega quebrada: the zipper is BROKEN, the wheel is MISSING, there's a SCRATCH on it. O passageiro reclama: It doesn't work properly. I'd like a refund or a replacement.
@@ -335,6 +411,9 @@ M: My new shirt has a hole. It's ___. {stained/torn*/scratched} | Rasgado = torn
 E: The phone is not working well, it keeps to stop. => The phone is not working well, it keeps stopping. / The phone isn't working properly, it keeps stopping. | Keep + ING.
 T: Eu gostaria de fazer uma reclamação. => I'd like to make a complaint. / I would like to make a complaint. | Reclamação = complaint.
 F: Escreva uma reclamação sobre um produto com defeito que você comprou.
+Q: ~0:44.7 > 0:48.3 | O produto veio com defeito e você quer OUTRO IGUAL. O que pede? {a receipt/a replacement*/a refund} | REPLACEMENT = troca por outro. REFUND = o dinheiro de volta.
+Q: ~1:39.6 > 1:53.3 | "It's really FAULTY." O que o produto tem? {Um desconto/Uma garantia/Um defeito*} | FAULTY = com defeito.
+Q: ~2:24.8 > 2:31.8 | O que você precisa guardar para provar que comprou lá? {the receipt*/the bag/the recipe} | RECEIPT = nota, recibo. RECIPE é receita de cozinha!
 
 # 169
 C: Na janela do quarto de hotel, dois cartões-postais: um real (IF it's sunny tomorrow, WE'LL go to the beach) e um imaginário (IF I WON the lottery, I'D buy this hotel). Real = 1º condicional. Imaginário = 2º condicional.
@@ -347,6 +426,9 @@ M: If she studies hard, she ___ the test. {would pass/will pass*/passed} | Poss�
 E: If I would have money, I would travel more. => If I had money, I would travel more. / If I had money, I'd travel more. | No IF do 2º condicional, passado simples (sem would).
 T: Se eu fosse rico, moraria na praia. => If I were rich, I'd live by the beach. / If I were rich, I would live near the beach. | 2º condicional: If I were.
 F: Escreva uma frase com o 1º e uma com o 2º condicional sobre viagens.
+Q: ~4:40.7 > 4:53.4 | Primeiro condicional: "If I see her, I ___ her." {tell/told/will tell*} | IF + presente simples, WILL + verbo.
+Q: ~7:54.4 > 8:13.1 | Segundo condicional: "If I won the lottery, I ___ a big house." {bought/would buy*/will buy} | IF + past simple, WOULD + verbo na base.
+Q: ~17:40.2 > 17:56.2 | "If it's sunny tomorrow, we ___ go to the beach." {would/did/will*} | É possível amanhã: primeiro condicional, WILL.
 
 # 170
 C: No portão de embarque, o locutor anuncia com advérbios: The flight is SLIGHTLY delayed. Please board QUICKLY and QUIETLY. The plane is ALMOST full. Os advérbios ajustam o volume e o jeito da mensagem.
@@ -359,6 +441,9 @@ M: She answered the question very ___. {polite/politely*/politeness} | Como resp
 E: The room was complete dark. => The room was completely dark. | Para modificar o adjetivo, use o advérbio: completely.
 T: Eu quase perdi o voo. => I almost missed the flight. / I nearly missed my flight. | Quase = almost.
 F: Descreva sua última viagem usando três advérbios.
+Q: ~0:57.3 > 1:04.5 | Como se forma a maioria dos advérbios de modo? {adjetivo + ER/adjetivo + LY*/verbo + ING} | Quick, quickLY. Careful, carefulLY.
+Q: ~1:12.1 > 1:30.5 | "Noisy" vira advérbio. Como se escreve? {noisely/noisily*/noisyly} | Y vira I antes do LY: noisILY.
+Q: ~1:48.9 > 2:01.6 | FAST é adjetivo. E o advérbio? {fastly/faster/fast*} | FAST, HARD e LATE não mudam: He runs FAST.
 
 # 171
 C: Na poltrona do avião, três passageiros descrevem a mesma pessoa magra com palavras de sabores diferentes: SLIM (elogio), THIN (neutro), SKINNY (crítica). Cada palavra carrega uma cor: positiva, neutra ou negativa.
@@ -371,6 +456,9 @@ M: Which word is a compliment? {skinny/slim*/bony} | Elogio: slim.
 E: Your daughter is very skinny and beautiful. => Your daughter is very slim and beautiful. | Para elogiar, slim soa melhor.
 T: Ela é muito confiante. => She's very confident. / She is very self-confident. | Confiante = confident (positivo).
 F: Descreva a mesma pessoa de forma positiva e de forma negativa.
+Q: ~0:54.7 > 1:09.8 | Adjetivos com ED, como BORED, descrevem o quê? {Um sentimento de pessoas ou animais*/Um lugar/Uma característica de coisas} | Cadeira não sente tédio: BORED é só para quem sente.
+Q: ~2:14.0 > 2:23.8 | ING e ED: qual dos dois CAUSA o sentimento? {ED/ING*} | O filme é borING (causa). Eu fico borED (sinto).
+Q: ~3:55.2 > 4:01.3 | "He is LOVED." O que isso quer dizer? {Ele ama alguém/Alguém o ama*/Ele é amável} | IS LOVED = é amado: vem do verbo, na passiva.
 
 # 172
 C: No balcão do check-in, um passageiro está na fila HÁ DUAS HORAS e continua lá: I'VE BEEN WAITING for two hours! O relógio mostra a duração de algo que começou no passado e ainda está rolando: have been + ING.
@@ -383,6 +471,9 @@ M: How long ___ she been living in London? {have/has*/is} | She: has been.
 E: I am waiting here since 10 o'clock. => I have been waiting here since 10 o'clock. / I've been waiting here since 10 o'clock. | Começou no passado e continua: have been + ING.
 T: Faz uma hora que está chovendo. => It's been raining for an hour. / It has been raining for an hour. | Duração até agora: has been + ING.
 F: Diga há quanto tempo você vem fazendo três coisas da sua vida.
+Q: ~3:42.0 > 3:59.3 | Como se forma esse tempo? "I have ___ learning." {been*/being/be} | HAVE + BEEN + ING: I have BEEN learnING.
+Q: ~11:15.0 > 11:36.4 | "I have been knowing John for two years" está errado. Qual é o certo? {I have known John*/I know John since/I am knowing John} | KNOW não vai para o ING: I HAVE KNOWN.
+Q: ~33:53.7 > 34:11.9 | "I am working here since 2018." O que está errado? {O tempo: é I have been working*/O since: é for/Nada} | Começou antes e continua: HAVE BEEN WORKING since 2018.
 
 # 173
 C: No painel de voos, as fotos dos destinos têm legendas de dois tipos: LOOKS + adjetivo (Rome looks beautiful) e LOOKS LIKE + substantivo (That cloud looks like a dragon). Adjetivo sem like; substantivo com like.
@@ -395,6 +486,8 @@ M: This hotel looks ___. {like expensive/expensive*/as expensive} | Look + adjet
 E: You look like tired. => You look tired. | Adjetivo sem like.
 T: Parece que vai nevar. => It looks like it's going to snow. | Parece que = It looks like + frase.
 F: Descreva três fotos de viagem usando looks e looks like.
+Q: ~1:20.9 > 1:37.2 | "Parece que vem chuva." Qual é a forma mais correta, segundo o Adam? {It is look like rain/It looks rain/It looks like rain*} | LOOK LIKE + substantivo: It looks like RAIN.
+Q: ~4:10.8 > 4:32.0 | "It looks AS IF it might rain." O que o professor vê em AS IF? {Uma possibilidade*/Uma certeza/Uma ordem} | AS IF = pode ser, mais hipotético.
 
 # 174
 C: Na janela do quarto de hotel, três chaves abrem a porta de formas diferentes: CAN (habilidade geral), BE ABLE TO (todos os tempos) e MANAGE TO (conseguiu com esforço). A porta emperrada só abriu com MANAGE TO.
@@ -419,3 +512,6 @@ M: I ___ never seen snow before I went to Canada. {have/had*/was} | Antes de out
 E: When I got home, my wife already cooked dinner. => When I got home, my wife had already cooked dinner. | Ação anterior: had + particípio.
 T: Eu nunca tinha viajado de avião antes. => I had never traveled by plane before. / I'd never flown before. | Nunca tinha = had never.
 F: Conte algo que já tinha acontecido quando você chegou a algum lugar.
+Q: ~4:42.8 > 4:53.2 | "Before the guests arrived, we ___ the house." {have cleaned/had cleaned*/clean} | A ação que veio antes: HAD + particípio.
+Q: ~38:29.3 > 38:48.7 | "By the time we got home, the ice cream ___." {melts/has melt/had melted*} | O sorvete derreteu ANTES de chegarmos: HAD MELTED.
+Q: ~43:45.2 > 43:59.9 | "Had you seen that movie before?" Qual é a resposta curta? {Yes, I seen/Yes, I did/Yes, I had*} | Pergunta com HAD, resposta com HAD.

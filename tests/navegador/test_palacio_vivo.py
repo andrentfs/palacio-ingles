@@ -72,6 +72,19 @@ def test_pausa_com_pergunta_nunca_prende_o_video_e_pode_ser_desligada(pagina):
     assert p.evaluate('yt.st') == 1, 'com a opção desligada, o vídeo segue'
 
 
+@pytest.mark.parametrize('aula', [46, 132, 218])
+def test_aula_nova_pausa_pergunta_e_confere_a_aposta(pagina, aula):
+    p = pagina(init=PLAYER).abrir(f'aula-{aula}')
+    p.wait_for_function('window.yt')
+    for q in next(a for a in CURSO.values() if a['id'] == aula)['paradas']:
+        p.evaluate(f"yt.t = {q['t'] + .1}; yt.st = 1")
+        p.wait_for_function('t => document.querySelector("#parada:not([hidden]) h3")?.textContent === t', arg=q['frase'])
+        p.evaluate("v => [...document.querySelectorAll('#parada .opts button')].find(b => b.dataset.v === v).click()", q['resposta'])
+        p.click('[data-act=pz-go]')
+        p.evaluate(f"yt.t = {q['fim'] + .2}; yt.st = 1")
+        p.wait_for_selector('#parada .fb.ok')
+
+
 def test_tocar_na_palavra_traduz_guarda_com_a_frase_e_volta_no_dia_seguinte(pagina):
     pg = pagina(init=PLAYER, relogio=MANHA)
     p = pg.abrir('aula-3')
