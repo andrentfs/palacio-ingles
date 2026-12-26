@@ -51,6 +51,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0043](0043-o-comodo-como-pagina.md) | O cômodo como página: cor por ambiente e móvel a lápis | Implementado localmente |
 | [0044](0044-plano-no-estudar-agora.md) | O plano dentro do Estudar agora | Implementado localmente |
 | [0045](0045-conversa-com-ia-no-plano.md) | A conversa com IA dentro do plano | Implementado localmente |
+| [0046](0046-fala-conectada.md) | Fala conectada no meio do curso | Implementado localmente |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);

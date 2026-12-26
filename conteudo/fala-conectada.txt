@@ -1,0 +1,363 @@
+# Fala conectada (ADR 0046). Fonte: aba "Connected Speech" da planilha. Compilado por scripts/build_curso.py.
+# == código | depois da aula (- = opcional) | vídeo | segundos | título | canal
+# ? como funciona     R escreve => soa     F inglês | como soa | português
+== VOZ-01 | 5 | UTJpki5gM4g | 790 | Sons com voz e sem voz | Billie English
+? Ponha a mão na garganta. Em Z, V, D, G e B ela vibra; em S, F, T, K e P, não. Esse par decide o som do S e do -ED no fim das palavras.
+R zoo / sue => zzz vibra, sss não vibra
+R very / ferry => vvv vibra, fff não vibra
+R bag / back => G vibra e a vogal fica mais longa
+F The bus is very busy. | the bus iz very bizzy | O ônibus está muito cheio.
+F I have a big bag. | I ha-va big bag | Eu tenho uma bolsa grande.
+F She came back late. | she kei-mback late | Ela voltou tarde.
+F His eyes are blue. | hi-zai-zar blue | Os olhos dele são azuis.
+F Leave the safe here. | leave the safe here | Deixe o cofre aqui.
+F The price is right. | the prai-siz right | O preço está certo.
+== VOZ-04 | 10 | N0eDCl0utu0 | 269 | Os três sons do S final | Voiced-Unvoiced
+? Depois de som sem voz, o S soa S: works. Depois de som com voz, soa Z: plays. Depois de S, Z, SH, CH ou J, ganha uma sílaba, IZ: watches.
+R works / books => S
+R plays / dogs / Bob's => Z
+R watches / buses / George's => IZ
+F She works at night. | she wərk-sat night | Ela trabalha à noite.
+F He plays with his dogs. | he pleiz with hiz dogz | Ele brinca com os cachorros dele.
+F My sister watches TV. | my sister wat-chiz TV | Minha irmã assiste TV.
+F The buses stop here. | the bus-siz stop here | Os ônibus param aqui.
+F Bob's car is old. | bobz ca-riz old | O carro do Bob é velho.
+F He uses two phones. | he yu-ziz two phonez | Ele usa dois telefones.
+== CS-01 | 15 | ZZTV0Gwyo_Q | 516 | Os 4 segredos da fala rápida | English with Lucy
+? Na fala, as palavras não ficam separadas. Elas se ligam, ganham um som no meio, mudam de som ou perdem um. São quatro processos, e você vai treinar cada um ao longo do curso.
+R turn off => tur-noff (liga)
+R go away => go-waway (ganha um W)
+R did you => di-dju (muda)
+R next door => nex-door (perde o T)
+F Turn off the light. | tur-noff the light | Apague a luz.
+F Please don't go away. | please don't go-waway | Por favor, não vá embora.
+F Did you see it? | di-dju see-yit | Você viu isso?
+F She lives next door. | she livz nex-door | Ela mora ao lado.
+F Wake up, it's late. | way-kup, it's late | Acorde, está tarde.
+F Nice to meet you. | nice tə mee-tchu | Prazer em conhecer você.
+== CS-03 | 25 | 7tsljuK4f2E | 215 | Ligar consoante com vogal | Rachel's English
+? Se a palavra termina em consoante e a próxima começa com vogal, a consoante muda de casa: vai para o começo da próxima palavra. Não pare entre as duas.
+R an apple => a-napple
+R hold on => hol-don
+R pick it up => pi-ki-tup
+F Can I have an apple? | ca-nai ha-va-napple | Posso pegar uma maçã?
+F Hold on a minute. | hol-do-na minute | Espere um minuto.
+F Pick it up, please. | pi-ki-tup, please | Pegue isso, por favor.
+F I live in an old house. | I li-vi-na-nold house | Eu moro em uma casa velha.
+F Come in and sit down. | cu-mi-nən sit down | Entre e sente-se.
+F It's an easy exam. | it-sa-neasy exam | É uma prova fácil.
+== CS-06 | 35 | EaXYas58_kc | 488 | Palavras fracas e o som ə | Dr Geoff Lindsey
+? As palavras de gramática quase somem: ficam curtas, com um "â" bem fraquinho (ə). A força vai só para as palavras que carregam o sentido.
+R to / for / of => tə / fər / əv
+R and / at / have => ən / ət / əv
+R a cup of tea => a cu-pə tea
+F I'd like a cup of tea. | I'd lai-ka cu-pə tea | Eu queria uma xícara de chá.
+F This is for you. | this iz fər you | Isto é para você.
+F I want to go to bed. | I want tə go tə bed | Eu quero ir para a cama.
+F Bread and butter. | bre-dən butter | Pão com manteiga.
+F Look at the time! | loo-kət the time | Olha a hora!
+F What are you doing? | whə-dər you doing | O que você está fazendo?
+== VOZ-03 | 45 | ELoHqiOxnH8 | 730 | Os três sons do -ED | Pronunciation with Emma
+? O -ED quase nunca vira sílaba. Depois de som sem voz, soa T: liked. Depois de som com voz, soa D: played. Só depois de T ou D ele vira ID: wanted.
+R liked / watched => laikt / watcht
+R played / lived => pleid / livd
+R wanted / needed => wan-tid / nee-did
+F I liked the movie. | I laikt the movie | Eu gostei do filme.
+F We played all day. | we plei-dall day | Nós jogamos o dia todo.
+F She wanted a new job. | she wan-ti-da new job | Ela queria um emprego novo.
+F They watched a game. | they watch-ta game | Eles assistiram a um jogo.
+F He needed help. | he nee-did help | Ele precisava de ajuda.
+F I lived in Brazil. | I liv-din Brazil | Eu morei no Brasil.
+== CS-07 | 60 | JqxEjQ5xfpw | 892 | Reduções da conversa americana | Rachel's English
+? Quem fala rápido não corre: encurta o que não importa. Can vira kən, going to vira gonna, because vira cuz. O ritmo vem do contraste entre forte e fraco.
+R going to => gonna
+R can (no meio da frase) => kən
+R because => cuz
+F I'm going to call her. | I'm gonna call-ər | Eu vou ligar para ela.
+F I can do it tomorrow. | I kən do-wit tomorrow | Eu consigo fazer isso amanhã.
+F What do you want to eat? | wha-də-yə wanna eat | O que você quer comer?
+F I left because I was tired. | I left cuz I wəz tired | Eu saí porque estava cansado.
+F Tell him I'm here. | tel-lim I'm here | Diga a ele que estou aqui.
+F We have to go now. | we hafta go now | Nós temos que ir agora.
+== CS-08 | 75 | 1FDjhKY8HwM | 261 | O T americano de water | Rachel's English
+? No inglês americano, o T entre vogais vira um toque rápido da língua, como o R de "caro". Vale dentro da palavra e entre duas palavras.
+R water / better => wader / bedder
+R get a / a lot of => geda / a lodda
+R city => cidy
+F I need some water. | I need some wader | Preciso de água.
+F It's better at home. | it's bedder at home | É melhor em casa.
+F I got a letter today. | I godda ledder today | Recebi uma carta hoje.
+F What a beautiful city! | whadda beaudiful cidy | Que cidade linda!
+F Put it on the table. | pu-di-don the table | Coloque na mesa.
+F There's a lot of traffic. | there's a lodda traffic | Tem muito trânsito.
+== CS-14 | 90 | DzCvN1dJP1Y | 239 | T + Y vira TCH | BBC Learning English
+? Quando uma palavra termina em T e a próxima é you ou your, os dois sons se fundem em TCH. Com D no fim, viram DJ.
+R don't you => don-tchu
+R meet you => mee-tchu
+R would you => wou-dju
+F Don't you like it? | don-tchu lai-kit | Você não gosta?
+F I'll meet you there. | I'll mee-tchu there | Encontro você lá.
+F Would you help me? | wou-dju help me | Você me ajudaria?
+F What did you say? | what di-dju say | O que você disse?
+F Is that your phone? | is tha-tchor phone | Esse é o seu telefone?
+F I'll let you know. | I'll le-tchu know | Eu te aviso.
+== CS-18 | 105 | c1l4HRaCMdw | 241 | O T que some | BBC Learning English
+? Com o T espremido entre duas consoantes, a língua pula o T: next week soa nex-week. É normal, não é desleixo. Can't sem o T continua diferente de can: ele é forte, e can é fraco.
+R next week => nex-week
+R must be => mus-be
+R I can do / I can't do => I kən do / I CAN do
+F See you next week. | see you nex-week | Até a semana que vem.
+F It must be true. | it mus-be true | Deve ser verdade.
+F I can't do that. | I can-do that | Eu não consigo fazer isso.
+F She left last month. | she lef-las-month | Ela saiu no mês passado.
+F Just wait a second. | jus-wai-da second | Só espere um segundo.
+F I don't know him. | I don-no him | Eu não o conheço.
+== CS-24 | 120 | SvEUTdKkdIw | 654 | Gonna, wanna, gotta, gimme, lemme | Learn English Let's Talk
+? São formas da fala, não da escrita formal. Primeiro aprenda a reconhecer; depois use com amigos. No e-mail de trabalho, escreva a forma completa.
+R want to / got to => wanna / gotta
+R let me / give me => lemme / gimme
+R kind of / out of => kinda / outta
+F I want to go home. | I wanna go home | Eu quero ir para casa.
+F Let me see it. | lemme see-yit | Deixa eu ver.
+F Give me a second. | gimme a second | Me dá um segundo.
+F I've got to leave. | I've gotta leave | Eu tenho que ir.
+F It's kind of cold. | it's kinda cold | Está meio frio.
+F Get out of here! | ge-doudda here | Sai daqui!
+== CS-28 | 140 | dW6QENQJk6w | 552 | Frases do dia a dia ligadas | Accent's Way English with Hadar
+? Aprenda a frase inteira como uma palavra só. O cérebro guarda o bloco pronto, e a ligação sai sem você pensar nela.
+R how's it going => how-zit going
+R what's up => wha-tsup
+R I'll be right back => I'll be rai-tback
+F How's it going? | how-zit going | Como vão as coisas?
+F I'll be right back. | I'll be rai-tback | Já volto.
+F Take it easy. | tay-ki-deasy | Vai com calma.
+F It's up to you. | it-sup tə you | Você decide.
+F I'm on my way. | I-mon my way | Estou a caminho.
+F What are you up to? | whə-dər yə up to | O que você anda fazendo?
+== CS-13 | 145 | Z5QZoua4DLw | 916 | Por que ligar deixa mais claro | Accent's Way English with Hadar
+? Falar palavra por palavra cansa quem ouve. Ligar junta o que pertence à mesma ideia, e quem escuta entende o grupo de uma vez.
+R an hour ago => a-nou-rago
+R first of all => firs-təv-all
+F I got here an hour ago. | I got here a-nou-rago | Cheguei aqui há uma hora.
+F First of all, thank you. | firs-təv-all, thank you | Antes de tudo, obrigado.
+F Think about it. | thin-ka-bou-dit | Pense nisso.
+F I'm interested in art. | I-minteres-ti-dinart | Eu me interesso por arte.
+F Let's eat out tonight. | let-seat out tonight | Vamos comer fora hoje à noite.
+== CS-02 | 150 | mV_CEIroJs8 | 162 | Consoante com vogal, à britânica | BBC Learning English
+? A ligação é a mesma do inglês americano: a consoante final gruda na vogal seguinte. Repare que o T britânico costuma continuar T, sem virar o toque de "caro".
+R an egg => a-negg
+R turn around => tur-naround
+F I had an egg for breakfast. | I ha-da-negg fər breakfast | Comi um ovo no café da manhã.
+F Turn around slowly. | tur-naround slowly | Vire-se devagar.
+F It's an old idea. | it-sa-nold idea | É uma ideia antiga.
+F Fill in this form. | fi-lin this form | Preencha este formulário.
+F Read it again. | rea-di-tagain | Leia de novo.
+== CS-04 | 155 | cu-VK3JlgAk | 173 | O W que aparece entre vogais | BBC Learning English
+? Quando a palavra termina em U ou OU e a próxima começa com vogal, os lábios já estão redondos e nasce um W leve no meio.
+R do it => do-wit
+R go out => go-wout
+R who is => who-wis
+F Just do it. | just do-wit | Só faça.
+F Let's go out. | let's go-wout | Vamos sair.
+F Who is it? | who-wi-zit | Quem é?
+F So am I. | so-wa-mai | Eu também.
+F Go on, I'm listening. | go-won, I'm listening | Continue, estou ouvindo.
+== CS-05 | 160 | vFU5kqxhD6s | 921 | Mudar, sumir e aparecer | Billie English
+? Três processos juntos: um som muda por causa do vizinho, some entre consoantes ou aparece entre vogais. Entre I e outra vogal, o que aparece é um Y leve.
+R see it => see-yit
+R he asked => he-yaskt
+R ten boys => tem boys
+F I am ready. | I-yam ready | Estou pronto.
+F She is my boss. | she-yiz my boss | Ela é minha chefe.
+F He asked a question. | he-yask-ta question | Ele fez uma pergunta.
+F Ten boys came. | tem boys came | Dez meninos vieram.
+F Say it again. | say-yi-dagain | Diga de novo.
+== CS-12 | 165 | AYLo2GJ3Mog | 552 | Ligar com R, L e T | ETJ English
+? No inglês britânico, o R do fim fica mudo, mas volta se a próxima palavra começa com vogal: far away. O L do fim, que é escuro, fica mais claro quando liga.
+R far away => fa-raway
+R feel it => fee-lit
+R there is => the-ris
+F It's far away. | it's fa-raway | É longe.
+F Can you feel it? | can you fee-lit | Você consegue sentir?
+F There is a problem. | the-ri-za problem | Há um problema.
+F Call us later. | ca-lus later | Ligue para nós depois.
+F For ever and ever. | fə-re-və-ran-dever | Para todo o sempre.
+== VOZ-02 | 170 | IG95Nc_KV5g | 421 | Consoante final sem vogal extra | Rachel's English
+? Termine na consoante e pare. Nada de "bigui" ou "goodi". Com voz (bad), a vogal antes é longa e o fim é suave; sem voz (bat), a vogal é curta.
+R big => big, nunca "bigui"
+R bad / bat => vogal longa / vogal curta
+F That's a good job. | that's a good job | É um bom emprego.
+F The dog is big. | the dog iz big | O cachorro é grande.
+F I had a bad day. | I ha-da bad day | Tive um dia ruim.
+F My bag is red. | my ba-giz red | Minha bolsa é vermelha.
+F Read the web page. | read the web page | Leia a página da web.
+== CS-19 | 175 | kQE3Rw1Qvzo | 411 | T e D que somem no americano | Taylor's American English
+? O D também some entre consoantes: old man soa ol-man. And quase sempre vira só ən.
+R old man => ol-man
+R friends => frenz
+R best friend => bes-friend
+F The old man smiled. | thi-yol-man smiled | O velho sorriu.
+F She's my best friend. | she's my bes-friend | Ela é minha melhor amiga.
+F Send me the file. | sen-me the file | Me mande o arquivo.
+F He told me the truth. | he tol-me the truth | Ele me disse a verdade.
+F I bought fish and chips. | I bought fi-shən chips | Comprei peixe com batata.
+== CS-20 | 180 | AWdFrnLPK-s | 443 | O T que some, em diálogo | English with Tom
+? Agora em sequência: diga as cinco frases como uma conversa, uma logo depois da outra, sem parar para pensar em cada T.
+R last month => las-month
+R next weekend => nex-weekend
+F What did you do last month? | what di-dju do las-month | O que você fez no mês passado?
+F I went to the west coast. | I went tə the wes-coast | Eu fui para a costa oeste.
+F Was it the first time? | wə-zit the firs-time | Foi a primeira vez?
+F No, but it was the best trip. | no, but it wəz the bes-trip | Não, mas foi a melhor viagem.
+F Let's go next weekend. | let's go nex-weekend | Vamos no próximo fim de semana.
+== CS-15 | 185 | i_ohrkQmzdQ | 199 | T antes de P | BBC Learning English
+? A boca se adianta: antes de P, B ou M, o T já sai com os lábios fechados. Você quase ouve um P no lugar.
+R that person => thap-person
+R hot potato => hop-potato
+F Who is that person? | who-wiz thap-person | Quem é aquela pessoa?
+F It's a great place. | it's a greip-place | É um ótimo lugar.
+F We had a short break. | we ha-da shorp-break | Fizemos uma pausa curta.
+F Don't put pepper in it. | don't pup-pepper i-nit | Não coloque pimenta.
+F I left my white bag. | I left my whaip-bag | Deixei minha bolsa branca.
+== CS-16 | 190 | t-8FkAqstTU | 214 | S que vira SH | BBC Learning English
+? S antes de SH ou de Y se junta e vira um SH só, longo e sem pausa.
+R this shirt => thi-shirt
+R bless you => ble-shu
+R miss you => mi-shu
+F I like this shirt. | I like thi-shirt | Gosto desta camisa.
+F Bless you! | ble-shu | Saúde!
+F I miss you. | I mi-shu | Sinto sua falta.
+F This shop is closed. | thi-sho-piz closed | Esta loja está fechada.
+F This year was good. | thi-shear wəz good | Este ano foi bom.
+== CS-17 | 195 | sDDV01W20bo | 187 | D antes de G e K | BBC Learning English
+? Antes de G ou K, a língua já vai para trás e o D soa quase como G.
+R good cook => goog-cook
+R bad girl => bag-girl
+F She's a good cook. | she's a goog-cook | Ela cozinha bem.
+F What a bad game! | whadda bag-game | Que jogo ruim!
+F I need a credit card. | I nee-da credik-card | Preciso de um cartão de crédito.
+F We had good company. | we had goog-company | Tivemos boa companhia.
+F The red car is mine. | the reg-ca-riz mine | O carro vermelho é meu.
+== CS-21 | 200 | 2Cj1Lo_3BR0 | 510 | T e D no inglês britânico | English with Liz
+? Tudo junto na mesma frase: um T some, outro muda, outro vira um corte na garganta. Você não precisa falar assim, mas precisa entender.
+R I don't mind => I dom-mind
+R quite good => quai'-good
+F I don't mind at all. | I dom-mai-nda-tall | Não me importo nem um pouco.
+F That's quite good. | that's quai'-good | Isso é muito bom.
+F I can't believe it. | I cahm-believe it | Não acredito.
+F What do you think of it? | wha-djə thin-ko-vit | O que você acha disso?
+F He's just gone out. | he's jus-go-nout | Ele acabou de sair.
+== CS-09 | 205 | chcjHwWwVxQ | 380 | O T na garganta | Pronunciation with Emma
+? Em muitos sotaques britânicos, o T vira um corte de ar na garganta, como a pausa no meio de "uh-oh". É para reconhecer: usar é opcional.
+R water => wa'er
+R a bit of => a bi'-of
+F Can I have some water? | ca-nai have some wa'er | Pode me dar água?
+F It's a bit of a mess. | it's a bi'-o-va mess | Está meio bagunçado.
+F What time is it? | wha' ti-mi-zi' | Que horas são?
+F I've got to go. | I've go'-tə go | Preciso ir.
+F Not now, thanks. | no'-now, thanks | Agora não, obrigado.
+== CS-10 | 210 | aLRs8sKjO9U | 338 | Os 5 tipos em filmes e séries | PopCorn English
+? Além dos quatro segredos, há as gêmeas: se uma palavra termina e a próxima começa com a mesma consoante, diga uma só, mais longa.
+R bad day => ba-dday
+R stop playing => sto-pplaying
+R black cat => bla-ccat
+F I had a bad day. | I ha-da ba-dday | Tive um dia ruim.
+F Stop playing with it. | sto-pplaying wi-thit | Pare de brincar com isso.
+F It's a big game tonight. | it's a bi-ggame tonight | O jogo de hoje é grande.
+F We need to talk. | we nee-tə talk | Precisamos conversar.
+F I want to do it again. | I wanna do-wi-dagain | Quero fazer de novo.
+== CS-22 | 215 | TFkt8aRVpfg | 1368 | A música da frase | Easy ENGLISH with James
+? Em inglês, o tempo vai de palavra forte a palavra forte, e as fracas se espremem no meio. Bata o dedo na mesa só nas palavras de conteúdo.
+R CATS eat FISH => dois tempos fortes
+R the CATS will eat the FISH => os mesmos dois tempos
+F The kids are playing in the park. | the KIDZ ər PLAY-ing in the PARK | As crianças estão brincando no parque.
+F I bought a book for my brother. | I BOUGH-da BOOK fər my BROTHER | Comprei um livro para o meu irmão.
+F She has been working all day. | she-həz bin WORK-ing all DAY | Ela trabalhou o dia todo.
+F We could have gone to the beach. | we coulda GONE tə the BEACH | Poderíamos ter ido à praia.
+F Tell me about your weekend. | TELL me abou-tchor WEEK-end | Me conte do seu fim de semana.
+== CS-23 | 220 | A0n65zB430k | 853 | Blocos de ideia | Interactive English
+? Pare entre as ideias, nunca no meio de uma. Cada bloco sai de um fôlego só, com uma palavra mais forte.
+R When I get home, / I'll call you. => dois blocos, uma pausa
+F When I get home, I'll call you. | when I ge-dhome / I'll call you | Quando eu chegar em casa, te ligo.
+F To be honest, I don't like it. | tə be-yonest / I don't lai-kit | Para ser sincero, não gosto.
+F If you need help, just ask me. | if you need help / jus-task me | Se precisar de ajuda, é só me pedir.
+F After lunch, we went for a walk. | after lunch / we went fə-ra walk | Depois do almoço, fomos dar uma volta.
+F By the way, are you free tonight? | by the way / ər you free tonight | A propósito, você está livre hoje à noite?
+== VOZ-05 | 225 | A6aE4nceJt8 | 945 | Entonação | Oxford Online English
+? A voz desce no fim de afirmações e de perguntas com what, where e why. Ela costuma subir nas perguntas de sim ou não.
+R Where do you live? ↘ => desce
+R Do you live here? ↗ => sobe
+F Where do you work? | where də you WORK ↘ | Onde você trabalha?
+F Do you work here? | də you work HERE ↗ | Você trabalha aqui?
+F I'd like some coffee, please. | I'd like some COFfee, please ↘ | Eu queria um café, por favor.
+F Are you coming with us? | ər you COMing with us ↗ | Você vem com a gente?
+F I bought apples, bananas and milk. | apples ↗ bananas ↗ and milk ↘ | Comprei maçãs, bananas e leite.
+== VOZ-06 | 230 | 4ES4EYZL4GY | 1223 | Respirar e achar o tom | English with Kim
+? Inspire pela barriga e comece a frase com ar. Suba o tom na palavra mais importante e desça no fim, em vez de falar tudo na mesma altura.
+R That was GREAT. => tom alto em great, e desce
+F That was a great idea. | that wə-za GREAT idea | Foi uma ótima ideia.
+F I really need a vacation. | I REAlly nee-da vaCAtion | Eu preciso muito de férias.
+F Good morning, everyone. | good MORNing, EVeryone | Bom dia a todos.
+F My name is on the list. | my NAY-mi-zon the LIST | Meu nome está na lista.
+F Thank you all for coming. | THANK you all fər COMing | Obrigado a todos por virem.
+== VOZ-07 | 235 | Cnx6x6l7C-o | 1135 | Onde a voz ressoa | English Hacks: Sound Native with Katlynn
+? Solte o queixo e deixe a voz ressoar mais no peito do que no nariz. Procure conforto e clareza: você não precisa perder o seu sotaque.
+R Hmm… I see. => comece com o peito vibrando
+F Hmm, let me think. | hmm, lemme think | Hum, deixa eu pensar.
+F I don't really know. | I don't really know | Não sei bem.
+F Oh, I see what you mean. | oh, I see wha-tchu mean | Ah, entendi o que você quer dizer.
+F Well, that makes sense. | well, tha-tmake-sense | Bem, faz sentido.
+F Sorry, could you say that again? | sorry, cou-dju say tha-dagain | Desculpe, pode repetir?
+== CS-25 | 240 | NO33uFQ8sTM | 1657 | Shoulda, woulda, coulda | English Speaking 360
+? Depois de should, would e could, o have perde o H e vira só ə. Na escrita, continue usando should have.
+R should have => shoulda
+R could you => cou-dju
+R what are you => whatcha
+F I should have called you. | I shoulda called you | Eu devia ter te ligado.
+F We could have won. | we coulda won | A gente podia ter ganhado.
+F I would have helped. | I woulda helped | Eu teria ajudado.
+F What are you doing? | whatcha doing | O que você está fazendo?
+F Could you open it? | cou-dju ope-nit | Você pode abrir?
+== CS-26 | 245 | ljEP_ywBm7I | 935 | Shadowing do jeito certo | Accent's Way English with Hadar
+? Trechos curtos, várias vezes: primeiro ouça, depois imite a melodia, só então as palavras. Repetir um vídeo longo sem prestar atenção rende pouco.
+R ouça => imite a melodia => diga junto
+F Say it like you mean it. | say-yit like you mea-nit | Diga com vontade.
+F Listen to the rhythm. | listen tə the rhythm | Ouça o ritmo.
+F Try it one more time. | try-yit one more time | Tente mais uma vez.
+F It gets easier every day. | it get-seasier every day | Fica mais fácil a cada dia.
+F Now do it without the text. | now do-wi-dwithout the text | Agora faça sem o texto.
+== CS-27 | 250 | 1HUaJFVm17E | 1004 | Shadowing guiado | English Teacher Claire
+? Diga junto com a professora, meio segundo atrás. Se perder uma palavra, siga em frente: o objetivo é não quebrar o ritmo.
+R a couple of hours => a couple-ə-vours
+R as soon as => ə-soo-nəz
+F I'll be there in a couple of hours. | I'll be the-ri-na couple-ə-vours | Chego aí em umas duas horas.
+F Call me as soon as you can. | call me ə-soo-nəz you can | Me ligue assim que puder.
+F I ran out of time. | I ra-nou-də time | Fiquei sem tempo.
+F Let's get it over with. | let's ge-di-dover with | Vamos acabar logo com isso.
+F It depends on the weather. | it depen-zon the weather | Depende do tempo.
+== CS-29 | 255 | D6_qpaSxAQc | 1485 | Entender quem fala rápido | English Speaking Success
+? Não tente pegar tudo. Agarre as palavras fortes, monte a ideia e deixe o cérebro completar as fracas.
+R what do you want to do => whadda-yə wanna do
+R I don't know => dunno
+F What do you want to do? | whadda-yə wanna do | O que você quer fazer?
+F I don't know what to say. | I dunno what tə say | Não sei o que dizer.
+F He must have forgotten. | he musta forgotten | Ele deve ter esquecido.
+F Is there anything else? | iz the-ranythin-gelse | Tem mais alguma coisa?
+F I was going to tell you. | I wəz gonna tell you | Eu ia te contar.
+== CS-30 | 260 | YMeHDHMiYGA | 1016 | Desafio: nativo em velocidade real | English with Lucy
+? É a prova final da trilha. Ouça cada frase uma vez só, escreva o que entendeu e só depois confira.
+R tudo o que você treinou => em uma frase só
+F I thought you were going to call me. | I though-tchu wər gonna call me | Achei que você ia me ligar.
+F You should have told me about it. | you shoulda tol-me abou-dit | Você devia ter me contado.
+F Did you get a chance to look at it? | di-dju ge-da chance tə loo-ka-dit | Você conseguiu dar uma olhada?
+F We've got a lot of work to do. | we've godda lodda work tə do | Temos muito trabalho a fazer.
+F What did you end up doing last night? | what di-dju en-dup doing las-night | O que você acabou fazendo ontem à noite?
+== CS-11 | - | Nbp--6rPq0Q | 6583 | Masterclass completa | Pronunciation with Emma
+? É uma aula longa, com todos os tipos e a análise de um texto. Assista aos poucos, como revisão, quando já tiver feito a maior parte da trilha.
+R for example => fə-rexample
+R law and order => law-rən order
+F Here is an example. | he-ri-za-nexample | Aqui está um exemplo.
+F I saw it in a film. | I saw-ri-di-na film | Vi isso em um filme.
+F She asked us to wait. | she-yask-tus tə wait | Ela pediu para a gente esperar.
+F It's all about practice. | it-sa-la-bout practice | É tudo questão de prática.
+F I'm proud of you. | I'm prou-də-vyou | Tenho orgulho de você.

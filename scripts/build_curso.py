@@ -21,6 +21,7 @@ L, M, E, T e Q podem se repetir: as repetições viram exercícios extras.
 """
 import csv, json, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import build_conectada
 import build_legendas
 import ids_questoes
 
@@ -246,7 +247,8 @@ def main(argv=None):
     # identidade permanente das questões (conteudo/ids-questoes.tsv): veja scripts/ids_questoes.py
     registro_tsv = ROOT / "conteudo" / "ids-questoes.tsv"
     legado, registro = ids_questoes.aplicar(aulas, registro_tsv, gravar_registro=False)
-    out = {"ambientes": AMBIENTES, "checkins": CHECKINS, "total": len(rows), "aulas": aulas, "legado": legado}
+    out = {"ambientes": AMBIENTES, "checkins": CHECKINS, "total": len(rows), "aulas": aulas, "legado": legado,
+           "conectada": build_conectada.compilar((ROOT / "conteudo" / "fala-conectada.txt").read_text(encoding="utf-8"), len(rows))}
     arquivos.append((ROOT / "data" / "curso.json", json.dumps(out, ensure_ascii=False, separators=(",", ":"))))
     arquivos.append((registro_tsv, ids_questoes.texto(registro)))
     gravar_arquivos(arquivos)

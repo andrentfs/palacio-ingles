@@ -131,7 +131,7 @@
   /** A tarefa da aula vira tema: falar da própria vida com a regra que acabou de aprender (ADR 0041). */
   const temaDaAula = id => { const l = ctx.aulas().find(x => x.id === id); return l && { id: DA_AULA + id, aula: id, en: l.titulo, pt: l.tarefa.replace(/^Escreva\b/, 'Diga').replace(/^Reescreva\b/, 'Diga de novo'), comecos: l.exemplos.slice(0, 3) }; };
   const tema = () => D.temas[((ST().fala || {}).minutos || []).filter(m => m.tema <= DA_AULA).length % D.temas.length];      // um tema novo a cada minuto falado
-  const todasFrases = () => F.frases(ST(), ctx.aulas(), D.conversas);
+  const todasFrases = () => [...F.frases(ST(), ctx.aulas(), D.conversas), ...ctx.conectadas()];
   /** O que falta falar hoje, em ordem. Usado aqui e na página do palácio. */
   function missao() {
     const f = ST().fala || F.vazia(), hoje = ctx.hoje(), noDia = t => t && ctx.diaLocal(t) === hoje;
@@ -161,6 +161,8 @@
         <div class="cols2 fl-duo">
           <div class="panel"><h2>Sombra</h2><p>Repita logo depois do professor, com a voz dele no vídeo da aula. É o treino que mais melhora ritmo e entonação.</p>
             <div class="row">${nav('sombra', 'Repetir com o professor', 'btn')}</div></div>
+          <div class="panel"><h2>Fala conectada</h2><p>Por que <span lang="en">did you</span> vira “di-dju”. São ${ctx.totalConectadas()} lições curtas para entender quem fala rápido.</p>
+            <div class="row">${nav('conectada', 'Abrir a trilha', 'btn')}</div></div>
           <div class="panel"><h2>Sons do inglês</h2><p>Os ${D.sons.length} sons que entregam o sotaque brasileiro: ouvir a diferença, depois dizer.</p>
             <div class="chips">${D.sons.map(s => { const x = f.sons[s.id]; return `<a class="chip${x && x.ouvir + x.dizer >= 8 ? ' ok' : ''}" href="#falar-som-${s.id}">${esc(s.titulo)}</a>`; }).join('')}</div></div>
         </div>

@@ -9,7 +9,7 @@
   else (raiz.Palacio = raiz.Palacio || {})[nome] = m;
 })(typeof globalThis !== 'undefined' ? globalThis : this, 'estudo', function (raiz) {
   const dep = n => (typeof module === 'object' && module.exports) ? require(`./${n}.js`) : raiz.Palacio[n];
-  const TEMPOS = [10, 20, 40], PADRAO = 20, TIPOS = ['revisar', 'palavras', 'treino', 'aula', 'conversa', 'frases', 'vida', 'passeio', 'ia'];
+  const TEMPOS = [10, 20, 40], PADRAO = 20, TIPOS = ['revisar', 'palavras', 'treino', 'aula', 'conversa', 'frases', 'vida', 'passeio', 'ia', 'conectada'];
   const MIN = { revisar: 3, palavra: 0.5, erro: 0.5 };       // minutos por aula revista, por palavra e por questão
   const AULA_MINIMA = 6, META_FRASES = 6, DIAS_COPIA = 7;
   const tempoValido = n => Number.isInteger(n) && n >= 10 && n <= 90;
@@ -17,7 +17,7 @@
 
   /**
    * As etapas de uma sessão.
-   * d: { minutos, revisar, palavras, erros, aulas: [{ id, min }], frases, conversa: id | null, passeio: nº de passos, vida: bool, ia: minutos }
+   * d: { minutos, revisar, palavras, erros, aulas: [{ id, min }], frases, conversa: id | null, passeio: nº de passos, vida: bool, ia: minutos, conectada: { id, min } | null }
    *   `aulas` são as próximas, em ordem, e `min` é o que falta de cada uma; `vida` diz se já existe uma aula estudada para falar dela;
    *   `ia` é a estimativa da conversa com IA de hoje (0 sem a opção no plano, ou já feita). Ela fecha a sessão e, nas curtas, toma o lugar das outras falas.
    */
@@ -33,9 +33,15 @@
     // 2 a 4: o fim é reservado antes, para a aula ocupar o que sobra
     const ia = T >= 20 ? Math.min(d.ia || 0, 5 * Math.floor(T / 15)) : 0, curta = ia && T < 40;
     const falar = curta ? null : d.frases >= META_FRASES && (T < 20 || T >= 40) ? 'frases' : d.conversa ? 'conversa' : null;
-    const duas = T >= 45 && falar === 'frases' && d.conversa;      // sessão longa: frases e conversa
-    const fala = duas ? 8 : falar ? 4 : 0, vida = T >= 20 && !curta && d.vida ? 2 : 0, passeio = T >= 40 && d.passeio ? 3 : 0;
+    const cheia = !!d.conectada && ia > 0;                          // lição do dia e conversa com IA: o resto encolhe para caber aula
+    const duas = !cheia && T >= 45 && falar === 'frases' && d.conversa;      // sessão longa: frases e conversa
+    const fala = duas ? 8 : falar ? 4 : 0, vida = T >= 20 && !curta && d.vida ? 2 : 0, passeio = !cheia && T >= 40 && d.passeio ? 3 : 0;
     let resto = T - usado() - fala - vida - passeio - ia;
+    // fala conectada: a lição do dia vem antes da aula. Em sessão curta ela ocupa o lugar da aula; na longa, até metade do tempo
+    if (T >= 20 && d.conectada && resto >= AULA_MINIMA) {
+      const min = Math.min(d.conectada.min, T < 40 ? resto : Math.min(Math.floor(T / 2), resto - AULA_MINIMA >= AULA_MINIMA ? resto - AULA_MINIMA : resto));
+      por('conectada', min, { lic: d.conectada.id, continua: d.conectada.min > min }); resto -= min;
+    }
     const so = T < 20 && !out.length;                              // 10 minutos sem nada a lembrar: vale começar a aula
     for (const a of aulas) {
       if (resto < (so ? 1 : AULA_MINIMA)) break;
@@ -87,6 +93,7 @@
       : e.tipo === 'vida' ? desde((estado.fala && estado.fala.minutos) || [], s.inicio, m => m.tema > 1000)
       : e.tipo === 'treino' ? desde(estado.eventos, s.inicio, x => x.k === 'tentativa' && x.ctx === 'treino')
       : e.tipo === 'passeio' ? desde(estado.eventos, s.inicio, x => x.k === 'passeio')
+      : e.tipo === 'conectada' ? +!!(estado.conectada && estado.conectada.feitas[e.lic] && estado.conectada.feitas[e.lic].t >= s.inicio)
       : contar(estado, e.tipo) - base;
     return { feito: Math.max(0, Math.min(feito, meta)), meta, ok: feito >= meta };
   }
@@ -135,7 +142,7 @@
   /* ---------- validação ---------- */
   const OBJ = x => !!x && typeof x === 'object' && !Array.isArray(x), INT = (n, max = 1e6) => Number.isInteger(n) && n >= 0 && n <= max;
   const DIA = k => typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k) && !isNaN(Date.parse(k)), ISO = t => typeof t === 'string' && !isNaN(Date.parse(t));
-  const etapaValida = e => OBJ(e) && TIPOS.includes(e.tipo) && INT(e.min, 720) && INT(e.seg, 86400) && (e.n === undefined || INT(e.n)) && (e.aula === undefined || INT(e.aula)) && (e.conversa === undefined || INT(e.conversa));
+  const etapaValida = e => OBJ(e) && TIPOS.includes(e.tipo) && INT(e.min, 720) && INT(e.seg, 86400) && (e.n === undefined || INT(e.n)) && (e.aula === undefined || INT(e.aula)) && (e.conversa === undefined || INT(e.conversa)) && (e.lic === undefined || INT(e.lic));
   function valido(s) {
     if (!OBJ(s) || s.v !== 1 || !tempoValido(s.minutos) || !OBJ(s.dias)) return false;
     if (!Object.entries(s.dias).every(([k, d]) => DIA(k) && OBJ(d) && INT(d.n) && INT(d.min))) return false;

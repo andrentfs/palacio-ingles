@@ -22,7 +22,8 @@
   }
   const ABERTAS = [[/\bwon't\b/g, 'will not'], [/\bcan't\b/g, 'can not'], [/\bcannot\b/g, 'can not'], [/\bshan't\b/g, 'shall not'], [/n't\b/g, ' not'], [/\bi'm\b/g, 'i am'], [/'re\b/g, ' are'], [/'ll\b/g, ' will'], [/'ve\b/g, ' have'], [/'d\b/g, ' would'],
     [/\blet's\b/g, 'let us'], [/\b(it|that|what|he|she|there|here|who|where|how|when|everyone|everything|someone|something|this)'s\b/g, '$1 is'],
-    [/\bgonna\b/g, 'going to'], [/\bwanna\b/g, 'want to'], [/\bgotta\b/g, 'got to'], [/\bok\b/g, 'okay']];
+    [/\bgonna\b/g, 'going to'], [/\bwanna\b/g, 'want to'], [/\bgotta\b/g, 'got to'], [/\blemme\b/g, 'let me'], [/\bgimme\b/g, 'give me'], [/\bkinda\b/g, 'kind of'], [/\bsorta\b/g, 'sort of'], [/\boutta\b/g, 'out of'], [/\bhafta\b/g, 'have to'], [/\bdunno\b/g, 'do not know'],
+    [/\b(should|could|would|must)a\b/g, '$1 have'], [/\bwhatcha\b/g, 'what are you'], [/\bok\b/g, 'okay']];
   /** Minúsculas, sem pontuação, contrações abertas e números por extenso (o reconhecedor escreve "6:30", "10" e "do not"). */
   function norm(s) {
     let t = String(s == null ? '' : s).toLowerCase().replace(/[’‘ʼ`]/g, "'");
