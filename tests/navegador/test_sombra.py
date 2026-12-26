@@ -18,7 +18,7 @@ def abrir(pagina, rota='sombra-1', init=PLAYER + FALA, **k):
 
 def test_ouvir_repetir_e_ver_palavra_por_palavra(pagina):
     pg, p = abrir(pagina)
-    frase = p.inner_text('.sb-frase')
+    frase = p.text_content('.sb-frase').strip()
     p.evaluate('t => { window.__diz = t }', frase)
     p.click('#sb-mic')
     p.wait_for_selector('#sb-res.ok')
@@ -34,7 +34,7 @@ def test_ouvir_repetir_e_ver_palavra_por_palavra(pagina):
 
 def test_tocar_na_palavra_errada_fala_so_ela_e_depois_devagar(pagina):
     _, p = abrir(pagina, init=PLAYER + FALA + VOZ)
-    assert p.inner_text('.sb-frase') == 'I walk every single day of the week.'
+    assert p.text_content('.sb-frase').strip() == 'I walk every single day of the week.'
     p.evaluate("window.__diz = 'I every single day of the week'")
     p.click('#sb-mic')
     p.wait_for_selector('.sb-pal.falta')
@@ -75,14 +75,14 @@ def test_seis_frases_e_a_segunda_volta_sem_texto(pagina):
         p.click('[data-act=sb-segue]')
     p.wait_for_selector('#sb-fim')
     p.click('[data-act=sb-denovo]')
-    assert 'escondido' in p.inner_text('.sb-frase')
+    assert 'escondido' in p.text_content('.sb-frase').strip()
     p.click('[data-act=sb-oculto]')
-    assert 'escondido' not in p.inner_text('.sb-frase')
+    assert 'escondido' not in p.text_content('.sb-frase').strip()
 
 
 def test_sem_microfone_o_aluno_escreve(pagina):
     _, p = abrir(pagina, init=PLAYER + SEM_FALA)
-    frase = p.inner_text('.sb-frase')
+    frase = p.text_content('.sb-frase').strip()
     p.fill('#sb-texto', frase.lower().rstrip('.'))
     p.press('#sb-texto', 'Enter')
     p.wait_for_selector('#sb-res.ok')
