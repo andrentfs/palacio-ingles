@@ -41,6 +41,9 @@ M: She ___ have left already. Her bag is still here. {must/can't*/should} | Impo
 E: He must went home early. => He must have gone home early. | Dedução no passado: must have + particípio.
 T: Eles devem ter perdido o voo. => They must have missed the flight. | Devem ter = must have + particípio.
 F: Veja uma situação estranha e faça deduções sobre o que deve ter acontecido.
+Q: ~2:49.4 > 3:03.8 | Depois de can, must, should, o próximo verbo fica em qual forma? {com TO/na forma base*/com ING} | You should go. Must be. Sem TO.
+Q: ~7:44.2 > 8:04.6 | "O gato pode ter comido." Qual é a estrutura para o passado? {modal + have + particípio*/modal + did + verbo/modal + verbo com ED} | The cat might have eaten it.
+Q: ~9:28.4 > 9:34.1 | Usamos must na dedução quando temos…? {dúvida/permissão/certeza*} | The boss must be annoyed: é o que tudo indica.
 
 # 144
 C: No painel de voos, as letras giram e mostram previsões: Flights WILL PROBABLY be delayed. It's BOUND TO be busy. There's a GOOD CHANCE of rain. Cada previsão tem um grau de certeza.
@@ -156,9 +159,6 @@ M: She ___ never flown business class. {did/has*/was} | Experiência até agora:
 E: I have arrived yesterday. => I arrived yesterday. | Com yesterday, Past Simple.
 T: Até agora, visitamos três cidades. => So far, we've visited three cities. / So far we have visited three cities. | Até agora: Present Perfect.
 F: Diga três lugares onde você já esteve e quando foi a cada um.
-Q: ~1:24.0 > 1:45.2 | "I spoke with my friend yesterday." Por que não "I have spoken"? {Porque spoke é futuro/Porque terminou e tem data: yesterday*/Porque friend é singular} | Tempo definido no passado = PAST SIMPLE.
-Q: ~2:47.8 > 3:04.2 | O que o present perfect liga? {O passado ao presente*/O presente ao futuro/Duas pessoas} | I HAVE BEEN to India: a experiência ainda importa hoje.
-Q: ~6:08.4 > 6:22.2 | "You went to Bangladesh?" ou "Have you ever been to Bangladesh?": qual pergunta sobre experiência de vida? {You went...?/Have you ever been...?*} | Experiência de vida = PRESENT PERFECT.
 
 # 152
 C: Na poltrona do avião, dois passageiros concordam como espelhos: I'm tired. SO AM I. I don't like turbulence. NEITHER DO I. O espelho repete o auxiliar da frase original, invertido.
@@ -396,9 +396,6 @@ M: I'm 75% sure. It will ___ rain. {definitely/probably*/possibly not} | 75% = p
 E: Probably it will rain tomorrow. => It will probably rain tomorrow. | Probably vem depois de will.
 T: Ele certamente vai gostar. => He will definitely like it. / He'll certainly like it. | Certamente = definitely ou certainly.
 F: Diga o quanto você tem certeza de três coisas sobre o próximo ano.
-Q: ~2:24.7 > 2:39.1 | MIGHT e MAY: qual é um pouco mais formal? {might/may*} | A ideia é a mesma, possibilidade. MAY soa mais formal.
-Q: ~5:28.5 > 5:38.1 | "He may have CALLED IN SICK." O que ele pode ter feito? {Ligado para o médico/Ligado para dizer que está doente*/Ficado doente de ligar} | CALL IN SICK = avisar o trabalho que está doente.
-Q: ~6:36.7 > 6:48.8 | Dedução sobre o PASSADO: o que não pode faltar? {does/will/have*} | Might HAVE + particípio: He might HAVE forgotten.
 
 # 168
 C: No balcão do check-in, uma mala chega quebrada: the zipper is BROKEN, the wheel is MISSING, there's a SCRATCH on it. O passageiro reclama: It doesn't work properly. I'd like a refund or a replacement.
@@ -426,9 +423,9 @@ M: If she studies hard, she ___ the test. {would pass/will pass*/passed} | Poss�
 E: If I would have money, I would travel more. => If I had money, I would travel more. / If I had money, I'd travel more. | No IF do 2º condicional, passado simples (sem would).
 T: Se eu fosse rico, moraria na praia. => If I were rich, I'd live by the beach. / If I were rich, I would live near the beach. | 2º condicional: If I were.
 F: Escreva uma frase com o 1º e uma com o 2º condicional sobre viagens.
-Q: ~4:40.7 > 4:53.4 | Primeiro condicional: "If I see her, I ___ her." {tell/told/will tell*} | IF + presente simples, WILL + verbo.
-Q: ~7:54.4 > 8:13.1 | Segundo condicional: "If I won the lottery, I ___ a big house." {bought/would buy*/will buy} | IF + past simple, WOULD + verbo na base.
-Q: ~17:40.2 > 17:56.2 | "If it's sunny tomorrow, we ___ go to the beach." {would/did/will*} | É possível amanhã: primeiro condicional, WILL.
+Q: ~4:13.9 > 4:24.7 | No first conditional, o que vem depois do IF? {will + verbo/o presente simples*/o passado} | If it rains, we'll stay in. O will fica na outra parte.
+Q: ~6:49.5 > 6:58.8 | No second conditional, para algo impossível, é comum dizer If I ___. {were*/am/will be} | If I were you: were com I é o jeito tradicional.
+Q: ~8:37.7 > 8:49.9 | E no terceiro, depois de IF + had + particípio, a outra parte usa…? {will + verbo/would + verbo/would have + particípio*} | If I had studied harder, I would have passed.
 
 # 170
 C: No portão de embarque, o locutor anuncia com advérbios: The flight is SLIGHTLY delayed. Please board QUICKLY and QUIETLY. The plane is ALMOST full. Os advérbios ajustam o volume e o jeito da mensagem.
@@ -471,9 +468,9 @@ M: How long ___ she been living in London? {have/has*/is} | She: has been.
 E: I am waiting here since 10 o'clock. => I have been waiting here since 10 o'clock. / I've been waiting here since 10 o'clock. | Começou no passado e continua: have been + ING.
 T: Faz uma hora que está chovendo. => It's been raining for an hour. / It has been raining for an hour. | Duração até agora: has been + ING.
 F: Diga há quanto tempo você vem fazendo três coisas da sua vida.
-Q: ~3:42.0 > 3:59.3 | Como se forma esse tempo? "I have ___ learning." {been*/being/be} | HAVE + BEEN + ING: I have BEEN learnING.
-Q: ~11:15.0 > 11:36.4 | "I have been knowing John for two years" está errado. Qual é o certo? {I have known John*/I know John since/I am knowing John} | KNOW não vai para o ING: I HAVE KNOWN.
-Q: ~33:53.7 > 34:11.9 | "I am working here since 2018." O que está errado? {O tempo: é I have been working*/O since: é for/Nada} | Começou antes e continua: HAVE BEEN WORKING since 2018.
+Q: ~2:15.7 > 2:22.2 | Falando rápido, como soa "been" nesse sotaque? {bean/bin*/ben} | I've been soa como "aiv bin".
+Q: ~3:32.7 > 3:41.4 | "I've been waiting for the bus for two hours." O ônibus já chegou? {Não, ainda estou esperando*/Sim, chegou há duas horas/A frase não permite saber} | Começou no passado e continua agora.
+Q: ~6:23.7 > 6:32.8 | Na pergunta, qual palavra vem primeiro? {been/you/have*} | Have you been exercising lately?
 
 # 173
 C: No painel de voos, as fotos dos destinos têm legendas de dois tipos: LOOKS + adjetivo (Rome looks beautiful) e LOOKS LIKE + substantivo (That cloud looks like a dragon). Adjetivo sem like; substantivo com like.

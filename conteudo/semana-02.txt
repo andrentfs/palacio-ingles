@@ -26,9 +26,9 @@ M: Did you ___ the game yesterday? {watched/watch*/watching} | Depois de DID, ve
 E: I didn't went to work yesterday. => I didn't go to work yesterday. | Depois de didn't, verbo na forma base.
 T: Eu morei em São Paulo por dois anos. => I lived in São Paulo for two years. | Live é regular: lived.
 F: Conte uma experiência marcante que você teve no passado.
-Q: ~12:50.7 > 13:02.9 | Para dizer como algo foi, "It ___ great", que verbo entra antes do adjetivo? {was ou were*/had/did} | Sentimento ou opinião no passado: sujeito + WAS ou WERE + adjetivo.
-Q: ~22:44.4 > 23:04.4 | "That movie makes me ___." Quem sente a emoção leva qual final? {exciting/excited*} | A pessoa sente: excitED. A situação causa: excitING.
-Q: ~29:43.3 > 29:55.0 | "How'd it go?" Qual é a resposta certa? {It did go good/It went well*/It goed well} | How'd it go = como foi? Resposta com o passado de GO: It WENT well.
+Q: ~4:44.6 > 4:59.5 | How many hours of sleep did you ___ last night? {got/get*/getting} | Depois de did, o verbo volta para a base: did you get.
+Q: ~7:26.5 > 7:39.2 | O que quer dizer "grow up"? {crescer, passar a infância*/engordar/mudar de cidade} | I grew up in Goiânia: passei a infância lá.
+Q: ~11:13.6 > 11:21.0 | "O que você queria ser quando crescesse?" What did you want to be when you ___ up? {grow/growed/grew*} | Grow é irregular: grow, grew, grown.
 
 # 38
 C: No balcão do mercadinho há uma pilha de convites coloridos. Quem pega um convite ouve: Would you like to come? Há três carimbos para responder: I'd love to! (aceitar), I'm sorry, I can't (recusar) e Thank you so much (agradecer).
@@ -131,9 +131,9 @@ M: ___ quiet, please. The baby is sleeping. {Are/Be*/You be} | Imperativo do ver
 E: No smoke here. => Don't smoke here. | Proibição com verbo: Don't smoke.
 T: Por favor, feche a porta. => Please close the door. / Close the door, please. | Imperativo + please para ser educado.
 F: Escreva três instruções que você daria a um visitante na sua casa.
-Q: ~1:48.8 > 2:05.5 | Em "Sit down", quem é o sujeito que ninguém fala? {we/you*/I} | O imperativo é sempre para YOU: (You) sit down.
-Q: ~6:35.8 > 6:48.1 | "Let's" é a forma curta de quê? {let it/let us*/let is} | LET'S = LET US: inclui você e eu.
-Q: ~8:05.0 > 8:14.1 | Às vezes quem diz "let's" não vai fazer nada. De quem é a ação? {Só de quem fala/De ninguém/Só sua, de quem ouve*} | "Let's be quiet" pode querer dizer: fique você quieto. É uma ordem suave.
+Q: ~0:48.6 > 1:02.5 | O imperativo usa qual forma do verbo? {a forma com ING/a forma base*/a forma com S} | Sem sujeito e sem mudar nada: Play. Stop. Go.
+Q: ~5:33.3 > 5:40.5 | "Vire à esquerda no próximo cruzamento": ___ at the next intersection. {Turn left*/Turning left/You turn to left} | Direções são ordens curtas: turn left, turn right, go straight.
+Q: ~5:57.1 > 5:59.7 | Um conselho: "não dê ouvidos a ela". {Not listen her./Doesn't listen to her./Don't listen to her.*} | Negativa do imperativo: DON'T + verbo base.
 
 # 45
 C: No ponto de ônibus, um ônibus de 2019 passa de ré pela rua: é o PASSADO. Cada passageiro desce segurando uma placa com ED ou com um verbo irregular, e um cobrador DID confere: Did you buy your ticket?
@@ -236,9 +236,8 @@ M: My kids go to school ___. {by foot/on foot*/in foot} | A pé = on foot.
 E: I go to work with car. => I go to work by car. | Meio de transporte usa BY.
 T: Como você vai para o trabalho? => How do you get to work? / How do you go to work? | Get to = chegar a.
 F: Explique como você vai para o trabalho ou para a escola.
-Q: ~3:25.1 > 3:41.9 | "Use the metro" e "take the metro": qual é a diferença? {Use é passado/Take é só para táxi/Nenhuma, querem dizer o mesmo*} | Com transporte público, USE e TAKE têm o mesmo sentido.
-Q: ~10:31.0 > 10:35.7 | "I got stuck in traffic." O que aconteceu? {Fiquei preso no engarrafamento*/Perdi o ônibus/Bati o carro} | STUCK = preso. Get stuck in traffic = ficar preso no trânsito.
-Q: ~15:03.8 > 15:08.9 | O que é A DIRECT FLIGHT? {Um voo que atrasou/Um voo sem conexão*/Um voo barato} | DIRECT FLIGHT = um voo só, do começo ao fim.
+Q: ~0:14.9 > 0:20.3 | No avião você entra andando, em pé. Então é get ___ a plane. {in/on*/at} | Entra em pé, é ON: on a plane, on a train, on a bus.
+Q: ~0:29.3 > 0:38.5 | E se você precisa se abaixar para entrar, como em um carro ou táxi? {on/at/in*} | In a car, in a taxi, in a helicopter.
 
 # 52
 C: No banco da praça, um médico de jaleco atende os vizinhos. Cada um aponta para onde dói: I have a headache, I have a sore throat, My back hurts. O médico prescreve: You should rest.
@@ -341,9 +340,9 @@ M: I go jogging ___ Sundays. {in/on*/at} | Dias da semana usam ON: on Sundays.
 E: I am going to the gym every day. => I go to the gym every day. | Hábito usa Present Simple, não continuous.
 T: Nós normalmente jantamos às oito. => We normally have dinner at eight. / We usually have dinner at eight. | Normalmente = normally ou usually.
 F: Descreva três hábitos seus durante a semana.
-Q: ~1:02.8 > 1:08.3 | Como se diz "escovo os dentes" em inglês? {I clean the teeth of me/I brush my teeth*/I wash my tooth} | Escovar os dentes = BRUSH MY TEETH, com MY. Teeth é o plural de tooth.
-Q: ~1:51.1 > 1:57.8 | "Termino o trabalho às cinco." I finish work ___ five. {on/in/at*} | Horário leva AT: at five.
-Q: ~2:53.6 > 2:58.8 | Último hábito do dia: como se diz "vou dormir, vou para a cama"? {I go to the bed/I go to bed*/I go bed} | GO TO BED não leva THE.
+Q: ~3:38.2 > 3:54.2 | O que significa "more often than not"? {na maioria das vezes*/quase nunca/de vez em quando} | Acontece mais vezes do que deixa de acontecer.
+Q: ~6:14.3 > 6:28.5 | "Make the bed" é…? {montar uma cama/ir dormir/arrumar a cama*} | Puxar as cobertas e deixar tudo arrumado.
+Q: ~7:36.0 > 7:54.8 | O marido dela "whips up something for breakfast". O que ele faz? {compra pronto/prepara algo rápido*/queima o café} | Whip up é preparar comida depressa.
 
 # 59
 C: Na vitrine da loja, um cartaz de liquidação com uma mala aberta: I'M GOING TO buy a new suit. Ao lado, um calendário com um círculo: I'M PLANNING TO travel. Intenção é o desejo com plano.

@@ -15,7 +15,7 @@ test('catálogo cobre cada aula e explicita as estimativas',()=>{
     const n=C.segundos[a.video.id];
     assert.ok(Number.isInteger(n) && n>0);
   }
-  assert.equal(C.segundos[aulas[0].video.id],326);
+  assert.equal(C.segundos[aulas[0].video.id],508);
   assert.equal(C.segundos[aulas[259].video.id],434);
 });
 
@@ -35,7 +35,7 @@ test('retomada, velocidade, fila parcial e etapas liberadas',()=>{
   assert.equal(A.retomar(s,326),161);
   p.config.velocidade=1.5;
   const itens=montar(p,{1:s}).semana[0].itens;
-  assert.equal(itens[0].min,2);
+  assert.equal(itens[0].min,3);
   assert.equal(itens[1].min,5);
   s.viu=true;
   assert.equal(A.retomar(s,326),0);

@@ -26,9 +26,9 @@ M: I ___ my bank manager for ten years. {have been knowing/have known*/know sinc
 E: I have been read five books this year. => I have read five books this year. / I've read five books this year. | Quantidade: Present Perfect Simple.
 T: Faz duas horas que estou esperando. => I've been waiting for two hours. / I have been waiting for two hours. | Duração: have been + ING.
 F: Diga o que você já fez hoje (resultado) e há quanto tempo vem fazendo algo (duração).
-Q: ~1:55.8 > 2:02.0 | O present perfect continuous tem três partes: HAVE ou HAS, BEEN e...? {particípio/verbo com ING*/verbo na base} | HAVE + BEEN + ING: I've been working.
-Q: ~7:35.3 > 7:52.4 | "She's been working on her bike", e as mãos estão sujas. Ela ainda está consertando agora? {Sim/Não, acabou, mas vemos o resultado*} | O contínuo também serve para algo que acabou há pouco e deixou sinal.
-Q: ~11:01.1 > 11:12.4 | BE, KNOW e LIKE são verbos de estado. Qual forma eles usam? {simple*/continuous} | I've BEEN here, I've KNOWN her: sem ING.
+Q: ~0:42.7 > 0:47.0 | Todos os chocolates sumiram. Qual frase combina? {Someone has eaten my chocolates.*/Someone has been eating my chocolates./Someone eats my chocolates.} | A ação terminou e deixou um resultado: present perfect simple.
+Q: ~1:59.0 > 2:00.5 | Quantos cafés hoje: I've ___ four coffees today. {been having/had*/having} | Quantidade pede o simple: I've had four coffees.
+Q: ~2:28.7 > 2:31.4 | Beth é amiga dela há três anos. Qual é a certa? {I've been knowing Beth/I'm knowing Beth/I've known Beth*} | Know é verbo de estado: não vai para o continuous.
 
 # 213
 C: No guichê do caixa, três câmeras de segurança contam um assalto em camadas: o fundo (Past Continuous: people WERE WAITING), o fato (Past Simple: a man WALKED in) e o que tinha acontecido antes (Past Perfect: he HAD PARKED outside).
@@ -56,9 +56,9 @@ M: A: The phone is ringing. B: I ___ get it! {'m going to/'ll*/am} | Decisão na
 E: I will to pay the bill tomorrow. => I will pay the bill tomorrow. / I'll pay the bill tomorrow. | Will + verbo base.
 T: Prometo que vou te pagar amanhã. => I promise I'll pay you back tomorrow. / I promise I will pay you tomorrow. | Promessa: will.
 F: Escreva uma promessa, um plano e uma previsão com evidência.
-Q: ~3:45.7 > 4:00.1 | A senhora carrega uma sacola pesada. O que você diz na hora? {I help you yesterday/I'll help you*/I'm going to help you, I planned it} | Decisão espontânea = WILL.
-Q: ~6:35.7 > 6:46.3 | Nuvens pretas no céu: "It's GOING TO rain." Em que se baseia essa previsão? {No que você vê*/Em uma promessa/Em um palpite sem motivo} | GOING TO = previsão com evidência.
-Q: ~7:28.7 > 7:46.2 | Horário de trem: "The train ___ at 2pm." {leaves*/is leave/will to leave} | Horário fixo: PRESENT SIMPLE.
+Q: ~6:26.0 > 6:35.5 | Qual é a forma curta de WILL NOT? {wan't/won't*/willn't} | WILL NOT = WON'T: He won't work.
+Q: ~12:48.8 > 12:53.5 | A visita à Espanha ainda não é certa. Como você diz? {We'll probably visit Spain*/We visited Spain/We're going to visit Spain, it's booked} | Sem certeza: WILL + PROBABLY.
+Q: ~20:54.9 > 21:15.8 | "They ___ probably get married." Não está planejado. {went/'ll*/are going} | Sem plano: THEY'LL probably get married.
 
 # 215
 C: Na saída para a praça, um relógio olha para o futuro e marca o que vai estar CONCLUÍDO até lá: By 2030, I WILL HAVE PAID OFF my mortgage. By Friday, they'll have finished the work. Will have + particípio.
@@ -101,8 +101,9 @@ M: If I ___ you, I'd talk to the manager. {am/was being/were*} | 2º condicional
 E: If I would have studied, I would have passed. => If I had studied, I would have passed. | No IF do 3º, had + particípio.
 T: Se eu tivesse acordado cedo, não teria perdido o ônibus. => If I had woken up early, I wouldn't have missed the bus. / If I had got up early, I wouldn't have missed the bus. | 3º condicional.
 F: Escreva uma frase para cada um dos quatro condicionais.
-Q: ~3:03.5 > 3:23.9 | Condicional zero: "If you heat ice, it ___." {would melt/will melted/melts*} | Verdade geral: presente nas duas partes.
-Q: ~11:15.0 > 11:34.9 | Terceiro condicional, passado que não aconteceu: "If I ___ so much..." {did not ate/had not eaten*/would not eat} | IF + HAD + particípio: o PAST PERFECT.
+Q: ~6:58.0 > 7:04.8 | If we don't leave soon, we ___ our train. {miss/'ll miss*/'d miss} | Primeira condicional: if + presente, will + verbo.
+Q: ~11:47.4 > 12:02.7 | Na segunda condicional, com I, he e she, o mais comum é usar…? {were*/was/am} | If I were shorter… Were vale para todas as pessoas.
+Q: ~14:58.0 > 15:13.6 | Eat, ate… Qual forma do verbo entra na terceira condicional? {eat/ate/eaten*} | If I had eaten: had + particípio.
 
 # 218
 C: No guichê do caixa, o caixa responde tudo com um ISH no final, para ser aproximado: Come at sixish. It's greenish. She's fortyish. Is it expensive? Ish. O ISH é o mais ou menos do inglês.
@@ -185,9 +186,9 @@ M: If something is very expensive, it ___. {costs an eye/costs an arm and a leg*
 E: Don't tell the secret, don't spill the beanies. => Don't tell the secret, don't spill the beans. | Expressão fixa: spill the beans.
 T: Vamos encerrar por hoje. => Let's call it a day. | Encerrar o dia = call it a day.
 F: Use três expressões idiomáticas numa conversa sobre o seu dia.
-Q: ~0:41.8 > 0:57.7 | "I think the world of my parents." O que quer dizer? {Eles viajam muito/Eles pensam no mundo/Eu admiro muito os meus pais*} | THINK THE WORLD OF = respeitar e admirar.
-Q: ~1:17.0 > 1:31.0 | "Just sitting here watching the world go by." O que a pessoa faz? {Viaja/Vê o noticiário/Nada de especial*} | WATCH THE WORLD GO BY = ver a vida passar.
-Q: ~3:20.1 > 3:24.9 | "I'm ON TOP OF THE WORLD!" Como a pessoa está? {Com medo de altura/Muito feliz*/Cansada} | ON TOP OF THE WORLD = nas nuvens.
+Q: ~2:50.0 > 3:03.8 | De um carro ou táxi, você…? {gets off/gets out*/gets up} | Get out of a car. De ônibus, trem e avião: get off.
+Q: ~10:43.5 > 10:48.0 | O que é "to let someone down"? {decepcionar*/deixar descer/derrubar} | Don't let me down: não me decepcione.
+Q: ~18:50.3 > 18:55.3 | "To tag along" é…? {ficar para trás/pagar a conta/ir junto, muitas vezes sem convite*} | Can I tag along? Posso ir junto?
 
 # 224
 C: No mural da prefeitura, cartazes de esportes e lazer na cidade: a marathon, a football match, a yoga class in the park. Cada cartaz tem um verbo: WIN, LOSE, DRAW, BEAT, SCORE. Quem vence BEATS o adversário.
@@ -320,9 +321,9 @@ M: If only I ___ that email! It was a big mistake. {didn't send/hadn't sent*/don
 E: I wish I have a car. => I wish I had a car. | Desejo presente: wish + passado.
 T: Quem me dera ter mais tempo. => I wish I had more time. / If only I had more time. | Quem me dera = I wish ou if only.
 F: Escreva um desejo para o presente, um lamento do passado e uma irritação com would.
-Q: ~0:50.2 > 1:04.5 | "I wish the weather ___ so hot." Está quente AGORA. {is not/will not be/were not*} | WISH + passado simples para mudar o presente.
-Q: ~2:01.6 > 2:29.0 | E para lamentar o PASSADO? "If only I ___ all that pizza!" {had not eaten*/don't eat/did not ate} | WISH e IF ONLY + HAD + particípio.
-Q: ~3:30.8 > 3:43.6 | "I wish you ___ shout all the time!" Isso irrita. {didn't have/wouldn't*/don't} | WISH + WOULD = queria que você parasse.
+Q: ~0:35.0 > 0:55.2 | "I wish I ___ a car." É um desejo sobre agora. Qual forma? {have/had*/will have} | I wish + passado, para falar do presente.
+Q: ~3:58.8 > 4:23.5 | "If only I ___ the answer, but I don't know it." {knew*/know/had known} | O "don't know" mostra que é presente: if only + passado.
+Q: ~5:51.4 > 6:07.1 | "I wish you ___ me it was your birthday." A festa já passou. {told/would tell/had told*} | Arrependimento sobre o passado: wish + had + particípio.
 
 # 233
 C: No guichê do caixa, quatro gavetas guardam pessoas, coisas e lugares: SOME (somebody, something, somewhere), ANY (anybody, anything), NO (nobody, nothing, nowhere) e EVERY (everybody, everything, everywhere).
@@ -350,9 +351,9 @@ M: ___ having little money, they were happy. {Although/Despite*/Though} | Com IN
 E: In spite of it was raining, we played. => In spite of the rain, we played. / Although it was raining, we played. | In spite of + substantivo; although + frase.
 T: Mesmo sendo caro, eu comprei. => Even though it was expensive, I bought it. / Although it was expensive, I bought it. | Mesmo sendo = even though.
 F: Escreva uma frase com cada: though, although e despite.
-Q: ~2:31.0 > 2:35.0 | "It's expensive. I'll buy it, THOUGH." Esse THOUGH no fim é formal ou informal? {Formal/Informal*} | Na conversa, sim. Na redação, prefira ALTHOUGH.
-Q: ~5:55.3 > 6:00.9 | "___ the exam was easy, I failed." O resultado foi o contrário do esperado. {Despite/Because/Even though*} | EVEN THOUGH + frase completa, contraste forte.
-Q: ~8:31.7 > 8:47.5 | DESPITE e ALTHOUGH: qual deles vai com uma frase completa, com verbo? {although*/despite} | DESPITE + substantivo ou ING.
+Q: ~3:05.0 > 3:21.5 | Que expressão tem o mesmo sentido de ALTHOUGH? {even so that/as though/even though*} | EVEN THOUGH = ALTHOUGH = embora.
+Q: ~7:00.2 > 7:17.2 | DESPITE é diferente de ALTHOUGH. O que vem depois dele? {Sujeito e verbo/Só um substantivo*} | DESPITE the money. ALTHOUGH I have money.
+Q: ~7:45.9 > 8:02.6 | "Some people like the city; ___, I prefer the country." {nevertheless*/because/despite} | NEVERTHELESS = mesmo assim. Começa a segunda ideia.
 
 # 235
 C: Na saída para a praça, um portão só abre com uma condição: UNLESS you show your ID, you can't enter. UNLESS = IF NOT. O guarda repete: You won't get in unless you pay.
@@ -483,9 +484,9 @@ M: I'm ___ in learning about investments. {interesting/interested*/interest} | Q
 E: I'm very boring today, nothing to do. => I'm very bored today, nothing to do. | Quem sente o tédio: bored.
 T: Foi um dia exaustivo. => It was an exhausting day. | Exaustivo (causa cansaço) = exhausting.
 F: Descreva sua semana usando três pares de ING e ED.
-Q: ~0:41.5 > 0:49.3 | EAT, ATE... Qual é o particípio? {eaten*/ate/eated} | EAT, ATE, EATEN: a terceira forma.
-Q: ~3:40.7 > 3:53.2 | "Standing near the window, the village looked beautiful." O que está errado? {Falta o THE/Quem está perto da janela é a pessoa, não a vila*/Falta o verbo TO BE} | O particípio se liga ao sujeito da frase. Vila não fica em pé na janela!
-Q: ~8:44.4 > 8:50.8 | ADJECTIVE CLAUSE modifica o quê? {Um verbo/Um substantivo*/Uma preposição} | Ela dá mais informação sobre o NOUN.
+Q: ~1:31.7 > 1:46.6 | Em "I love talking", talking é o quê? {particípio presente/gerúndio, como um substantivo*/adjetivo} | É aquilo que eu amo: o objeto do verbo love.
+Q: ~3:04.7 > 3:10.6 | As participle clauses são curtas e também…? {muito formais*/gírias/infantis} | Por isso aparecem em redações, relatórios e propostas.
+Q: ~7:18.8 > 7:32.4 | Para que mais servem as past participle clauses? {para fazer perguntas/para dar ordens/para dar uma informação extra*} | Elas dão o motivo ou acrescentam uma informação.
 
 # 244
 C: No mural da prefeitura, um calendário de festas mostra crenças e signos: horoscope, zodiac sign, religion, faith, belief. Uma placa respeitosa: People have different beliefs. Respect them all.

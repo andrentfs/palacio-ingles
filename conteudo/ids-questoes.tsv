@@ -1,7 +1,10 @@
 id	aula	tipo	legado	versao	hash	chave	estado
-a001-p1	1	pausa	P:1:0	1	h2:d1e02c207341	com he she e it o que o professor vai dizer que acontece com o verbo	ativo
-a001-p2	1	pausa	P:1:1	1	h2:b33444af4219	em he doesn't sing por que sing ficou sem s	ativo
-a001-p3	1	pausa	P:1:2	1	h2:5953587553a8	com i you we they é have e com he she it o verbo vira	ativo
+a001-p1	1	pausa	P:1:0	1	h2:d1e02c207341	com he she e it o que o professor vai dizer que acontece com o verbo	removida
+a001-p2	1	pausa	P:1:1	1	h2:b33444af4219	em he doesn't sing por que sing ficou sem s	removida
+a001-p3	1	pausa	P:1:2	1	h2:5953587553a8	com i you we they é have e com he she it o verbo vira	removida
+a001-p4	1	pausa		1	h2:f252bcc846ea	com i you we they o verbo não muda e com he ou she o que a maioria dos verbos ganha	ativo
+a001-p5	1	pausa		1	h2:595f7c0d181d	try e cry terminam em consoante y com he como fica try	ativo
+a001-p6	1	pausa		1	h2:a73f8aeeaddf	para dizer que ele não lê qual verbo ajuda o not	ativo
 a001-x1	1	lacuna	1:0	1	h2:e2aed223bb0d	she always ___ the bus	ativo
 a001-x2	1	escolha	1:1	1	h2:183fa3c34ab9	she ___ a cat	ativo
 a001-x3	1	ordem	1:2	1	h2:8e3e3682597a	he works at a bank	ativo
@@ -12,9 +15,11 @@ a001-x7	1	lacuna	1:6	1	h2:1d7ec9921ffc	my brother ___ english at school	ativo
 a001-x8	1	escolha	1:7	1	h2:08a113711caa	___ she want a new phone	ativo
 a001-x9	1	erro	1:8	1	h2:b5b92dd38330	do he live here	ativo
 a001-x10	1	traduzir	1:9	1	h2:8b3e610d16c8	eles vendem livros online	ativo
-a002-p1	2	pausa	P:2:0	1	h2:82fb5f777bef	my mom went to the store he bought o que está errado	ativo
-a002-p2	2	pausa	P:2:1	1	h2:d40df6231bb5	o truque da ronnie depois de she ou he vem sempre	ativo
-a002-p3	2	pausa	P:2:2	1	h2:833fd4650a72	e depois de her ou his o que vem	ativo
+a002-p1	2	pausa	P:2:0	1	h2:82fb5f777bef	my mom went to the store he bought o que está errado	removida
+a002-p2	2	pausa	P:2:1	1	h2:d40df6231bb5	o truque da ronnie depois de she ou he vem sempre	removida
+a002-p3	2	pausa	P:2:2	1	h2:833fd4650a72	e depois de her ou his o que vem	removida
+a002-p4	2	pausa		1	h2:b3139fd91d10	my mother is 55 years old he is a piano teacher qual é o certo no lugar de he	ativo
+a002-p5	2	pausa		1	h2:6f64a832bf2d	my uncle is a famous trumpet player troque my uncle por um pronome	ativo
 a002-x1	2	lacuna	2:0	1	h2:28cd21fd137f	my mom went to the store and ___ bought bread	ativo
 a002-x2	2	escolha	2:1	1	h2:3ec18d1537b7	___ dog is very cute	ativo
 a002-x3	2	ordem	2:2	1	h2:051faa31ba62	he hates apricots	ativo
@@ -30,27 +35,36 @@ a003-x3	3	ordem	3:2	1	h2:25f0fe4a3baa	i'd like a cookie please	ativo
 a003-x4	3	erro	3:3	1	h2:c99d0bc3c979	i want an cookie	ativo
 a003-x5	3	traduzir	3:4	1	h2:19d890c93473	eu moro no canadá	ativo
 a003-x6	3	ditado	3:5	1	h2:a0632b206219	the fruit was bad	ativo
-a004-p1	4	pausa	P:4:0	1	h2:3e76c2a14f0b	i live ___ hill road qual a rebecca vai escolher	ativo
-a004-p2	4	pausa	P:4:1	1	h2:7df653a07501	they live ___ 40 park avenue e agora com o número	ativo
-a004-p3	4	pausa	P:4:2	1	h2:811da2310f0a	she lives ___ 265 queen street ___ london	ativo
+a004-p1	4	pausa	P:4:0	1	h2:3e76c2a14f0b	i live ___ hill road qual a rebecca vai escolher	removida
+a004-p2	4	pausa	P:4:1	1	h2:7df653a07501	they live ___ 40 park avenue e agora com o número	removida
+a004-p3	4	pausa	P:4:2	1	h2:811da2310f0a	she lives ___ 265 queen street ___ london	removida
+a004-p4	4	pausa		1	h2:a59b6fbe4c80	moramos no quarto andar we live ___ the fourth floor	ativo
+a004-p5	4	pausa		1	h2:0013375b8495	agora um endereço completo they live ___ 14 eagle road	ativo
+a004-p6	4	pausa		1	h2:619e39c90a07	sarah is in school ou at school qual das duas pode ser só uma mãe visitando a escola	ativo
 a004-x1	4	lacuna	4:0	1	h2:a58995ea2b55	she lives ___ london	ativo
 a004-x2	4	escolha	4:1	1	h2:22ecd4668bb9	meet me ___ starbucks	ativo
 a004-x3	4	ordem	4:2	1	h2:65031fc67c79	she lives at 265 queen street	ativo
 a004-x4	4	erro	4:3	1	h2:e48666ad5f11	he works in 25 main street	ativo
 a004-x5	4	traduzir	4:4	1	h2:0ceab4fb6528	o escritório fica na main street	ativo
 a004-x6	4	ditado	4:5	1	h2:cd3e2aa65f43	the office is on the sixth floor	ativo
-a005-p1	5	pausa	P:5:0	1	h2:7352692c789a	a próxima preposição do vídeo serve para dias da semana e datas qual é	ativo
-a005-p2	5	pausa	P:5:1	1	h2:56aea79257da	para horas exatas como 7 a m qual preposição vem agora	ativo
-a005-p3	5	pausa	P:5:2	1	h2:412b63eb011a	com day é on christmas day e sem a palavra day	ativo
+a005-p1	5	pausa	P:5:0	1	h2:7352692c789a	a próxima preposição do vídeo serve para dias da semana e datas qual é	removida
+a005-p2	5	pausa	P:5:1	1	h2:56aea79257da	para horas exatas como 7 a m qual preposição vem agora	removida
+a005-p3	5	pausa	P:5:2	1	h2:412b63eb011a	com day é on christmas day e sem a palavra day	removida
+a005-p4	5	pausa		1	h2:b0c3b090c2c8	qual preposição vai com a hora do relógio	ativo
+a005-p5	5	pausa		1	h2:72b7c061ba6b	e com os dias da semana	ativo
+a005-p6	5	pausa		1	h2:5d38c0070927	e com as partes do dia como manhã e tarde	ativo
 a005-x1	5	lacuna	5:0	1	h2:cbc4c2d966c5	my birthday is ___ may	ativo
 a005-x2	5	escolha	5:1	1	h2:e58a7a48fca5	i'll see you ___ christmas day	ativo
 a005-x3	5	ordem	5:2	1	h2:08465855efe7	we have class on monday	ativo
 a005-x4	5	erro	5:3	1	h2:cc50e9255a57	the class starts on 9 a m	ativo
 a005-x5	5	traduzir	5:4	1	h2:586a2fc9f2d3	eu trabalho à noite	ativo
 a005-x6	5	ditado	5:5	1	h2:6bc0cb18673b	she goes to bed at night	ativo
-a006-p1	6	pausa	P:6:0	1	h2:975b6909def7	ufo começa com a letra u que é vogal o adam vai dizer	ativo
-a006-p2	6	pausa	P:6:1	1	h2:8c38bb05ab08	e mri scan que começa com a consoante m	ativo
-a006-p3	6	pausa	P:6:2	1	h2:2be766f3c333	para juntar uma oração independente a uma dependente que tipo de conjunção ele vai indicar	ativo
+a006-p1	6	pausa	P:6:0	1	h2:975b6909def7	ufo começa com a letra u que é vogal o adam vai dizer	removida
+a006-p2	6	pausa	P:6:1	1	h2:8c38bb05ab08	e mri scan que começa com a consoante m	removida
+a006-p3	6	pausa	P:6:2	1	h2:2be766f3c333	para juntar uma oração independente a uma dependente que tipo de conjunção ele vai indicar	removida
+a006-p4	6	pausa		1	h2:626dd68e60fd	qual das duas a lucy vai dizer que soa mais natural	ativo
+a006-p5	6	pausa		1	h2:7ad337adfcd7	as iniciais das conjunções coordenadas mais comuns formam qual palavra	ativo
+a006-p6	6	pausa		1	h2:dfc0e3b9c753	antes de uma palavra que começa com som de vogal qual é o artigo	ativo
 a006-x1	6	lacuna	6:0	1	h2:2c5a7b59a2c8	i wanted to go ___ it was raining	ativo
 a006-x2	6	escolha	6:1	1	h2:d50219a2dc8e	i was hungry ___ i made a sandwich	ativo
 a006-x3	6	ordem	6:2	1	h2:cf2dc461c875	i like coffee but she likes tea	ativo
@@ -129,18 +143,24 @@ a014-x3	14	ordem	14:2	1	h2:15c2a22bbf36	is there a pharmacy near here	ativo
 a014-x4	14	erro	14:3	1	h2:b10c7be0e348	i buy bread in the pharmacy	ativo
 a014-x5	14	traduzir	14:4	1	h2:6bd07314f8ff	tem um banco perto daqui	ativo
 a014-x6	14	ditado	14:5	1	h2:213eb6d499ce	we need to go to the supermarket	ativo
-a015-p1	15	pausa	P:15:0	1	h2:5d3f7fa29fbf	bill diz it's a pleasure to meet you o que susan responde	ativo
-a015-p2	15	pausa	P:15:1	1	h2:5b6e3e953c1a	na situação informal em vez de hello o que eles vão dizer	ativo
-a015-p3	15	pausa	P:15:2	1	h2:f087311493c0	informalmente como apresentar scott a steven	ativo
+a015-p1	15	pausa	P:15:0	1	h2:5d3f7fa29fbf	bill diz it's a pleasure to meet you o que susan responde	removida
+a015-p2	15	pausa	P:15:1	1	h2:5b6e3e953c1a	na situação informal em vez de hello o que eles vão dizer	removida
+a015-p3	15	pausa	P:15:2	1	h2:f087311493c0	informalmente como apresentar scott a steven	removida
+a015-p4	15	pausa		1	h2:90d41e7d98a3	eu trabalho no google qual preposição não serve antes do nome da empresa	ativo
+a015-p5	15	pausa		1	h2:40685aa2ee44	somos quatro na família como se diz em inglês	ativo
+a015-p6	15	pausa		1	h2:78e70d0a294a	outro jeito de dizer que gosta muito de correr i'm a ___ runner	ativo
 a015-x1	15	lacuna	15:0	1	h2:7d61098a1054	hi my ___ is carla	ativo
 a015-x2	15	escolha	15:1	1	h2:79916c4b77b9	a nice to meet you b ___	ativo
 a015-x3	15	ordem	15:2	1	h2:d1fab3c5144e	nice to meet you too	ativo
 a015-x4	15	erro	15:3	1	h2:3e1ad0aae4af	nice to know you	ativo
 a015-x5	15	traduzir	15:4	1	h2:91023999e1fb	esta é minha irmã júlia	ativo
 a015-x6	15	ditado	15:5	1	h2:103d6178194d	how are you doing today	ativo
-a016-p1	16	pausa	P:16:0	1	h2:3d7544f37cf1	algo custa 10 75 como o vendedor vai dizer o preço	ativo
-a016-p2	16	pausa	P:16:1	1	h2:0dc335bc1ddb	depois da compra o amigo pergunta how much was it o que você responde	ativo
-a016-p3	16	pausa	P:16:2	1	h2:040cd2b9ffcc	the price is the cost is i paid the money o que a ronnie acha disso	ativo
+a016-p1	16	pausa	P:16:0	1	h2:3d7544f37cf1	algo custa 10 75 como o vendedor vai dizer o preço	removida
+a016-p2	16	pausa	P:16:1	1	h2:0dc335bc1ddb	depois da compra o amigo pergunta how much was it o que você responde	removida
+a016-p3	16	pausa	P:16:2	1	h2:040cd2b9ffcc	the price is the cost is i paid the money o que a ronnie acha disso	removida
+a016-p4	16	pausa		1	h2:45960565d90f	um casaco só como perguntar se tem em vermelho	ativo
+a016-p5	16	pausa		1	h2:be6b6cd6145c	ficou grande o que ela vai pedir	ativo
+a016-p6	16	pausa		1	h2:bdaa41d860c2	agora são vários itens e ficaram pequenos do you have ___ in a larger size	ativo
 a016-x1	16	lacuna	16:0	1	h2:e2207509bca8	how much ___ these apples	ativo
 a016-x2	16	escolha	16:1	1	h2:128b11977d18	how much ___ this bag	ativo
 a016-x3	16	ordem	16:2	1	h2:32f7f1f90ad4	how much are these shoes	ativo
@@ -165,9 +185,12 @@ a018-x3	18	ordem	18:2	1	h2:849c04032fa4	he has short curly hair	ativo
 a018-x4	18	erro	18:3	1	h2:88d0e0676d32	they are talls	ativo
 a018-x5	18	traduzir	18:4	1	h2:2c38f281e90a	ele é alto e magro	ativo
 a018-x6	18	ditado	18:5	1	h2:0a04097bc363	my bag is small and black	ativo
-a019-p1	19	pausa	P:19:0	1	h2:5d60541da6e3	o despertador tocou para desligá lo ele diz i ___ my alarm	ativo
-a019-p2	19	pausa	P:19:1	1	h2:2d418f8d89c3	i take a shower qual é o outro jeito de dizer isso	ativo
-a019-p3	19	pausa	P:19:2	1	h2:082845c1e97c	depois de i go to bed qual é o próximo passo da rotina	ativo
+a019-p1	19	pausa	P:19:0	1	h2:5d60541da6e3	o despertador tocou para desligá lo ele diz i ___ my alarm	removida
+a019-p2	19	pausa	P:19:1	1	h2:2d418f8d89c3	i take a shower qual é o outro jeito de dizer isso	removida
+a019-p3	19	pausa	P:19:2	1	h2:082845c1e97c	depois de i go to bed qual é o próximo passo da rotina	removida
+a019-p4	19	pausa		1	h2:db0916d5024d	como se chama o arame que fecha o saco de pão	ativo
+a019-p5	19	pausa		1	h2:789dcf4d4ed7	no inglês americano o t de grating vai soar como qual letra	ativo
+a019-p6	19	pausa		1	h2:ac83c0750609	o que é uma butter knife	ativo
 a019-x1	19	lacuna	19:0	1	h2:8d0ca4dc57fc	then i ___ breakfast with my family	ativo
 a019-x2	19	escolha	19:1	1	h2:824550d2772f	at six o'clock i go ___	ativo
 a019-x3	19	ordem	19:2	1	h2:06d8707830a9	i take a shower and have breakfast	ativo
@@ -327,9 +350,12 @@ a036-x3	36	ordem	36:2	1	h2:64ee846642a2	in my opinion the prices are too high	at
 a036-x4	36	erro	36:3	1	h2:52c88a50f558	i think it's not a good idea	ativo
 a036-x5	36	traduzir	36:4	1	h2:8c4f667b660d	o que você acha do novo restaurante	ativo
 a036-x6	36	ditado	36:5	1	h2:105c90b1ce06	what do you think about the new shop	ativo
-a037-p1	37	pausa	P:37:0	1	h2:07a6f684e480	para dizer como algo foi it ___ great que verbo entra antes do adjetivo	ativo
-a037-p2	37	pausa	P:37:1	1	h2:c765d96c506a	that movie makes me ___ quem sente a emoção leva qual final	ativo
-a037-p3	37	pausa	P:37:2	1	h2:45da16d7dc0d	how'd it go qual é a resposta certa	ativo
+a037-p1	37	pausa	P:37:0	1	h2:07a6f684e480	para dizer como algo foi it ___ great que verbo entra antes do adjetivo	removida
+a037-p2	37	pausa	P:37:1	1	h2:c765d96c506a	that movie makes me ___ quem sente a emoção leva qual final	removida
+a037-p3	37	pausa	P:37:2	1	h2:45da16d7dc0d	how'd it go qual é a resposta certa	removida
+a037-p4	37	pausa		1	h2:5f45e96ee8c0	how many hours of sleep did you ___ last night	ativo
+a037-p5	37	pausa		1	h2:ee4f17419aa1	o que quer dizer grow up	ativo
+a037-p6	37	pausa		1	h2:c54989f0d281	o que você queria ser quando crescesse what did you want to be when you ___ up	ativo
 a037-x1	37	lacuna	37:0	1	h2:6ca26c6fc56b	last year we ___ to argentina	ativo
 a037-x2	37	escolha	37:1	1	h2:80dc99504f84	did you ___ the game yesterday	ativo
 a037-x3	37	ordem	37:2	1	h2:654a4902ca8e	we went to the beach last summer	ativo
@@ -390,9 +416,12 @@ a043-x3	43	ordem	43:2	1	h2:4d38203ff5d9	she is never late for work	ativo
 a043-x4	43	erro	43:3	1	h2:73dfebaf742a	i go often to the gym	ativo
 a043-x5	43	traduzir	43:4	1	h2:d3110024cb49	eu raramente assisto tv	ativo
 a043-x6	43	ditado	43:5	1	h2:13ad733b503b	sometimes i walk to the market	ativo
-a044-p1	44	pausa	P:44:0	1	h2:f513eb7e3c83	em sit down quem é o sujeito que ninguém fala	ativo
-a044-p2	44	pausa	P:44:1	1	h2:97777cde2b38	let's é a forma curta de quê	ativo
-a044-p3	44	pausa	P:44:2	1	h2:3359ce0737e9	às vezes quem diz let's não vai fazer nada de quem é a ação	ativo
+a044-p1	44	pausa	P:44:0	1	h2:f513eb7e3c83	em sit down quem é o sujeito que ninguém fala	removida
+a044-p2	44	pausa	P:44:1	1	h2:97777cde2b38	let's é a forma curta de quê	removida
+a044-p3	44	pausa	P:44:2	1	h2:3359ce0737e9	às vezes quem diz let's não vai fazer nada de quem é a ação	removida
+a044-p4	44	pausa		1	h2:8990f7cfa625	o imperativo usa qual forma do verbo	ativo
+a044-p5	44	pausa		1	h2:0947dc0ed7ad	vire à esquerda no próximo cruzamento ___ at the next intersection	ativo
+a044-p6	44	pausa		1	h2:b20ddcbf224e	um conselho não dê ouvidos a ela	ativo
 a044-x1	44	lacuna	44:0	1	h2:af91f1a578b1	___ worry everything is fine	ativo
 a044-x2	44	escolha	44:1	1	h2:8bb690029799	___ quiet please the baby is sleeping	ativo
 a044-x3	44	ordem	44:2	1	h2:14a3371dc40d	don't touch the glass	ativo
@@ -453,9 +482,11 @@ a050-x3	50	ordem	50:2	1	h2:d622c0b54297	it's sunny and hot	ativo
 a050-x4	50	erro	50:3	1	h2:3d57a566e223	is very cold today	ativo
 a050-x5	50	traduzir	50:4	1	h2:be06b1064ad1	está ventando muito hoje	ativo
 a050-x6	50	ditado	50:5	1	h2:d3f2831510b3	it's twenty degrees outside	ativo
-a051-p1	51	pausa	P:51:0	1	h2:4ccedebcc1f5	use the metro e take the metro qual é a diferença	ativo
-a051-p2	51	pausa	P:51:1	1	h2:ea20a83d48f4	i got stuck in traffic o que aconteceu	ativo
-a051-p3	51	pausa	P:51:2	1	h2:991c1d87ed3e	o que é a direct flight	ativo
+a051-p1	51	pausa	P:51:0	1	h2:4ccedebcc1f5	use the metro e take the metro qual é a diferença	removida
+a051-p2	51	pausa	P:51:1	1	h2:ea20a83d48f4	i got stuck in traffic o que aconteceu	removida
+a051-p3	51	pausa	P:51:2	1	h2:991c1d87ed3e	o que é a direct flight	removida
+a051-p4	51	pausa		2	h2:d37779159af5	e se você precisa se abaixar para entrar como em um carro ou táxi	ativo
+a051-p5	51	pausa		1	h2:23e183ebda35	no avião você entra andando em pé então é get ___ a plane	ativo
 a051-x1	51	lacuna	51:0	1	h2:f4c4d714e040	i usually ___ the subway to work	ativo
 a051-x2	51	escolha	51:1	1	h2:a0a5347621c5	my kids go to school ___	ativo
 a051-x3	51	ordem	51:2	1	h2:a2ef697260b9	she walks to school she goes on foot	ativo
@@ -516,9 +547,12 @@ a057-x3	57	ordem	57:2	1	h2:7be6c39f5552	the main reason is the price	ativo
 a057-x4	57	erro	57:3	1	h2:eba475a39053	i like this park because of it's quiet	ativo
 a057-x5	57	traduzir	57:4	1	h2:1c7372cc1e1c	por isso eu moro aqui	ativo
 a057-x6	57	ditado	57:5	1	h2:64d3cc02267c	that's why i come here every day	ativo
-a058-p1	58	pausa	P:58:0	1	h2:e2d09437117b	como se diz escovo os dentes em inglês	ativo
-a058-p2	58	pausa	P:58:1	1	h2:e63e9abf3840	termino o trabalho às cinco i finish work ___ five	ativo
-a058-p3	58	pausa	P:58:2	1	h2:0ca908016056	último hábito do dia como se diz vou dormir vou para a cama	ativo
+a058-p1	58	pausa	P:58:0	1	h2:e2d09437117b	como se diz escovo os dentes em inglês	removida
+a058-p2	58	pausa	P:58:1	1	h2:e63e9abf3840	termino o trabalho às cinco i finish work ___ five	removida
+a058-p3	58	pausa	P:58:2	1	h2:0ca908016056	último hábito do dia como se diz vou dormir vou para a cama	removida
+a058-p4	58	pausa		1	h2:3d25b2900f28	o que significa more often than not	ativo
+a058-p5	58	pausa		1	h2:68b0c137d20b	make the bed é	ativo
+a058-p6	58	pausa		1	h2:281044971b74	o marido dela whips up something for breakfast o que ele faz	ativo
 a058-x1	58	lacuna	58:0	1	h2:a9ae7b5db324	he ___ his dog every morning	ativo
 a058-x2	58	escolha	58:1	1	h2:ab46e0789d1b	i go jogging ___ sundays	ativo
 a058-x3	58	ordem	58:2	1	h2:52cb4e3f8ae8	she goes to the market every saturday	ativo
@@ -633,9 +667,12 @@ a070-x3	70	ordem	70:2	1	h2:4ad1b478155a	she's working from home these days	ativo
 a070-x4	70	erro	70:3	1	h2:dfe054b5f2cf	i am living in goiânia all my life	ativo
 a070-x5	70	traduzir	70:4	1	h2:dbf78e2e0ee5	estou trabalhando em casa esta semana	ativo
 a070-x6	70	ditado	70:5	1	h2:40cce4ca5631	i'm currently looking for a job	ativo
-a071-p1	71	pausa	P:71:0	1	h2:1da45b5b7b03	i'm not keen on tuna a pessoa gosta de atum	ativo
-a071-p2	71	pausa	P:71:1	1	h2:d86ab65337a1	sour é o gosto de quê	ativo
-a071-p3	71	pausa	P:71:2	1	h2:e0fd3f494005	this fish is raw como está o peixe	ativo
+a071-p1	71	pausa	P:71:0	1	h2:1da45b5b7b03	i'm not keen on tuna a pessoa gosta de atum	removida
+a071-p2	71	pausa	P:71:1	1	h2:d86ab65337a1	sour é o gosto de quê	removida
+a071-p3	71	pausa	P:71:2	1	h2:e0fd3f494005	this fish is raw como está o peixe	removida
+a071-p4	71	pausa		1	h2:1a708985174d	como ele pede com educação i would ___ to order a small pepperoni pizza	ativo
+a071-p5	71	pausa		1	h2:dce2d7b73e15	a atendente quer saber se é para comer ali ou levar o que ela pergunta	ativo
+a071-p6	71	pausa		1	h2:16e774c0e5dd	___ a large peppermint tea	ativo
 a071-x1	71	lacuna	71:0	1	h2:d5790d29f562	can i ___ a coffee please	ativo
 a071-x2	71	escolha	71:1	1	h2:a3711a41868a	would you like ___ cake	ativo
 a071-x3	71	ordem	71:2	1	h2:28a7a6788eaf	would you like some dessert	ativo
@@ -651,9 +688,9 @@ a072-x3	72	ordem	72:2	1	h2:6023e0cec186	what size are you	ativo
 a072-x4	72	erro	72:3	1	h2:189b9132450c	can i prove this shirt	ativo
 a072-x5	72	traduzir	72:4	1	h2:d820ab6ee145	você tem isso em tamanho grande	ativo
 a072-x6	72	ditado	72:5	1	h2:02394924bf7a	that color really suits you	ativo
-a073-p1	73	pausa	P:73:0	1	h2:0f4485f7edc8	10 75 como as pessoas dizem o preço no dia a dia	ativo
-a073-p2	73	pausa	P:73:1	1	h2:ab1525ee2540	depois da compra um amigo pergunta o preço como começa a resposta	ativo
-a073-p3	73	pausa	P:73:2	1	h2:0700d858abb5	the price is e the cost is servem para responder quanto custou	ativo
+a073-p1	73	pausa	P:73:0	1	h2:0f4485f7edc8	10 75 como as pessoas dizem o preço no dia a dia	removida
+a073-p2	73	pausa	P:73:1	1	h2:ab1525ee2540	depois da compra um amigo pergunta o preço como começa a resposta	removida
+a073-p3	73	pausa	P:73:2	1	h2:0700d858abb5	the price is e the cost is servem para responder quanto custou	removida
 a073-x1	73	lacuna	73:0	1	h2:e7c56a93c59e	that price is a really good ___	ativo
 a073-x2	73	escolha	73:1	1	h2:fcb83731d5dc	how much ___ this laptop cost	ativo
 a073-x3	73	ordem	73:2	1	h2:3bd37246a076	it costs two hundred and fifty dollars	ativo
@@ -678,9 +715,12 @@ a075-x3	75	ordem	75:2	1	h2:b016ae698d52	she's very friendly and hard working	ati
 a075-x4	75	erro	75:3	1	h2:d0e77ddc1dac	how is your sister like	ativo
 a075-x5	75	traduzir	75:4	1	h2:2536891c2334	ela é muito extrovertida	ativo
 a075-x6	75	ditado	75:5	1	h2:1e25656e85ae	my colleague is really reliable	ativo
-a076-p1	76	pausa	P:76:0	1	h2:02709af7ea27	nem alto nem baixo a pessoa é ___ height	ativo
-a076-p2	76	pausa	P:76:1	1	h2:3310cab2e3d0	thin pode soar negativo que palavra é um elogio	ativo
-a076-p3	76	pausa	P:76:2	1	h2:803c1761ceaa	straight é cabelo liso e o ondulado	ativo
+a076-p1	76	pausa	P:76:0	1	h2:02709af7ea27	nem alto nem baixo a pessoa é ___ height	removida
+a076-p2	76	pausa	P:76:1	1	h2:3310cab2e3d0	thin pode soar negativo que palavra é um elogio	removida
+a076-p3	76	pausa	P:76:2	1	h2:803c1761ceaa	straight é cabelo liso e o ondulado	removida
+a076-p4	76	pausa		1	h2:af87823d86d6	what colour hair did he ___	ativo
+a076-p5	76	pausa		1	h2:3828caeb6b6c	como perguntar como era a aparência dele	ativo
+a076-p6	76	pausa		1	h2:bd7ddc96b289	e no presente	ativo
 a076-x1	76	lacuna	76:0	1	h2:53805f3be8cd	he doesn't have any hair he's ___	ativo
 a076-x2	76	escolha	76:1	1	h2:b40a32d0f988	she's about 35 she's in her ___	ativo
 a076-x3	76	ordem	76:2	1	h2:cf5ebab00b94	she's in her thirties	ativo
@@ -705,9 +745,12 @@ a078-x3	78	ordem	78:2	1	h2:f93aab64a973	the new office isn't as big as the old o
 a078-x4	78	erro	78:3	1	h2:2fde4777bb48	he is so tall as his father	ativo
 a078-x5	78	traduzir	78:4	1	h2:180400d68e5a	este escritório não é tão grande quanto o outro	ativo
 a078-x6	78	ditado	78:5	1	h2:a86b5272307a	my job is different from yours	ativo
-a079-p1	79	pausa	P:79:0	1	h2:d57966713e5c	convidaram você can you come como dizer estarei lá	ativo
-a079-p2	79	pausa	P:79:1	1	h2:370db53113af	i'm sorry i can't make it o que a pessoa disse	ativo
-a079-p3	79	pausa	P:79:2	1	h2:836b110ccdd5	para recusar basta dizer no	ativo
+a079-p1	79	pausa	P:79:0	1	h2:d57966713e5c	convidaram você can you come como dizer estarei lá	removida
+a079-p2	79	pausa	P:79:1	1	h2:370db53113af	i'm sorry i can't make it o que a pessoa disse	removida
+a079-p3	79	pausa	P:79:2	1	h2:836b110ccdd5	para recusar basta dizer no	removida
+a079-p4	79	pausa		1	h2:7e5936c4df5d	você convida o seu chefe para jantar como começa o convite	ativo
+a079-p5	79	pausa		1	h2:3d51e15a1b4b	i'm afraid i'm busy tonight o que é i'm afraid aqui	ativo
+a079-p6	79	pausa		1	h2:3f0dc257685b	convidaram você e a resposta foi oh certainly você vai	ativo
 a079-x1	79	lacuna	79:0	1	h2:eccf9e349652	that sounds great count me ___	ativo
 a079-x2	79	escolha	79:1	1	h2:cc6f75e09b59	do you fancy ___ a drink after work	ativo
 a079-x3	79	ordem	79:2	1	h2:999ee3e71de9	would you like to join us for lunch	ativo
@@ -777,9 +820,12 @@ a086-x3	86	ordem	86:2	1	h2:52538b4e5dd2	she is the most efficient person on the 
 a086-x4	86	erro	86:3	1	h2:5ef49a981995	this is the more important meeting of the year	ativo
 a086-x5	86	traduzir	86:4	1	h2:9b4c7c82b7f6	ela é a funcionária mais rápida do time	ativo
 a086-x6	86	ditado	86:5	1	h2:4c6f40e43ce5	monday is the worst day of the week	ativo
-a087-p1	87	pausa	P:87:0	1	h2:f18951332f13	i have called como as pessoas falam no dia a dia	ativo
-a087-p2	87	pausa	P:87:1	1	h2:373ba9f60295	que palavra mostra que você acabou de fazer algo	ativo
-a087-p3	87	pausa	P:87:2	1	h2:c9f8a880a002	you have called your mum como vira pergunta	ativo
+a087-p1	87	pausa	P:87:0	1	h2:f18951332f13	i have called como as pessoas falam no dia a dia	removida
+a087-p2	87	pausa	P:87:1	1	h2:373ba9f60295	que palavra mostra que você acabou de fazer algo	removida
+a087-p3	87	pausa	P:87:2	1	h2:c9f8a880a002	you have called your mum como vira pergunta	removida
+a087-p4	87	pausa		1	h2:183e868526cf	falando de experiências o present perfect trata de algo que aconteceu	ativo
+a087-p5	87	pausa		1	h2:91725cdd9baa	depois de have ou has qual é a terceira parte da frase	ativo
+a087-p6	87	pausa		1	h2:22dd4cf11f3a	eat ate e qual é o particípio	ativo
 a087-x1	87	lacuna	87:0	1	h2:51787b2622b4	i haven't read the report ___	ativo
 a087-x2	87	escolha	87:1	1	h2:bdd0919678b2	he ___ just arrived	ativo
 a087-x3	87	ordem	87:2	1	h2:c69211a5536b	she has already left the office	ativo
@@ -834,9 +880,12 @@ a093-x3	93	ordem	93:2	1	h2:24d94e3348a8	i'm in charge of the sales team	ativo
 a093-x4	93	erro	93:3	1	h2:290650ec379f	i work in a bank as manager	ativo
 a093-x5	93	traduzir	93:4	1	h2:84dcf4308b9d	meu trabalho envolve muitas reuniões	ativo
 a093-x6	93	ditado	93:5	1	h2:a1bf5637d9ff	what does your job involve	ativo
-a094-p1	94	pausa	P:94:0	1	h2:dc2a8cb0609a	what time do the buses run until o que a pessoa quer saber	ativo
-a094-p2	94	pausa	P:94:1	1	h2:f6dfc516770d	a second hand car que carro é esse	ativo
-a094-p3	94	pausa	P:94:2	1	h2:7d2d0f7c1757	there's a seven hour layover o que é layover	ativo
+a094-p1	94	pausa	P:94:0	1	h2:dc2a8cb0609a	what time do the buses run until o que a pessoa quer saber	removida
+a094-p2	94	pausa	P:94:1	1	h2:f6dfc516770d	a second hand car que carro é esse	removida
+a094-p3	94	pausa	P:94:2	1	h2:7d2d0f7c1757	there's a seven hour layover o que é layover	removida
+a094-p4	94	pausa		1	h2:6793d6b5184d	por que ele não gosta de usar o metrô	ativo
+a094-p5	94	pausa		1	h2:ff49c3260689	como perguntar quanto tempo leva ___ does your journey take	ativo
+a094-p6	94	pausa		1	h2:2d6c0671b607	o que é a rush hour	ativo
 a094-x1	94	lacuna	94:0	1	h2:1b622d4c8afe	it ___ forty minutes to get to work	ativo
 a094-x2	94	escolha	94:1	1	h2:c75016f18e86	i was late because i ___ the train	ativo
 a094-x3	94	ordem	94:2	1	h2:cc37f82090d2	it takes about twenty minutes by subway	ativo
@@ -879,9 +928,12 @@ a098-x3	98	ordem	98:2	1	h2:b0e13e1ade94	i'd like to check in please	ativo
 a098-x4	98	erro	98:3	1	h2:e8bbd79e0ae2	i have a reserve for two nights	ativo
 a098-x5	98	traduzir	98:4	1	h2:677f817e3f0a	pode me acordar às seis	ativo
 a098-x6	98	ditado	98:5	1	h2:1952bf3588f3	can i leave my bags here after check out	ativo
-a099-p1	99	pausa	P:99:0	1	h2:d0df9272664f	it's obligatory to bring her home safe o que é obligatory	ativo
-a099-p2	99	pausa	P:99:1	1	h2:5745e564f146	com have to de obrigação dá para abreviar i've to teach you	ativo
-a099-p3	99	pausa	P:99:2	1	h2:1bdc59fa4d95	must não tem futuro o que você usa no lugar	ativo
+a099-p1	99	pausa	P:99:0	1	h2:d0df9272664f	it's obligatory to bring her home safe o que é obligatory	removida
+a099-p2	99	pausa	P:99:1	1	h2:5745e564f146	com have to de obrigação dá para abreviar i've to teach you	removida
+a099-p3	99	pausa	P:99:2	1	h2:1bdc59fa4d95	must não tem futuro o que você usa no lugar	removida
+a099-p4	99	pausa		1	h2:a4dd9791b216	no zoológico de tocar os bichos você escolhe se toca ou não então you ___ pet the animals	ativo
+a099-p5	99	pausa		1	h2:1314cef19f68	você tem certeza de que é impossível como dizer leanne ___ be in her 20s	ativo
+a099-p6	99	pausa		1	h2:5d087b22c898	com she have to vira	ativo
 a099-x1	99	lacuna	99:0	1	h2:2625d37dba0f	employees are not ___ to smoke inside	ativo
 a099-x2	99	escolha	99:1	1	h2:95563bb2cc68	we ___ wear a uniform it's a rule	ativo
 a099-x3	99	ordem	99:2	1	h2:95d0ae334881	we're allowed to work from home on fridays	ativo
@@ -950,9 +1002,9 @@ a106-x3	106	ordem	106:2	1	h2:93043443face	the café will open at nine tomorrow	a
 a106-x4	106	erro	106:3	1	h2:4506641f9334	tomorrow will to be sunny	ativo
 a106-x5	106	traduzir	106:4	1	h2:fc67e7a9939b	o show vai começar às oito	ativo
 a106-x6	106	ditado	106:5	1	h2:7c4799e23f26	will the food be ready soon	ativo
-a107-p1	107	pausa	P:107:0	1	h2:65574a05c006	they were owning a big house o que está errado	ativo
-a107-p2	107	pausa	P:107:1	1	h2:3fba570199e6	he was working como vira pergunta	ativo
-a107-p3	107	pausa	P:107:2	1	h2:f03da1f190c9	when you were going to call como corrigir	ativo
+a107-p1	107	pausa	P:107:0	1	h2:65574a05c006	they were owning a big house o que está errado	removida
+a107-p2	107	pausa	P:107:1	1	h2:3fba570199e6	he was working como vira pergunta	removida
+a107-p3	107	pausa	P:107:2	1	h2:f03da1f190c9	when you were going to call como corrigir	removida
 a107-x1	107	lacuna	107:0	1	h2:91437fec5a0c	she ___ reading when the lights went out	ativo
 a107-x2	107	escolha	107:1	1	h2:9203cdd82e6d	while we ___ dinner the band started to play	ativo
 a107-x3	107	ordem	107:2	1	h2:e80100bb9e80	at eight o'clock we were having dinner	ativo
@@ -1019,9 +1071,12 @@ a114-x3	114	ordem	114:2	1	h2:169940422467	he's got a gray mustache	ativo
 a114-x4	114	erro	114:3	1	h2:5d91f157d287	she is having blue eyes	ativo
 a114-x5	114	traduzir	114:4	1	h2:b49867f24fde	ele usa óculos e tem barba	ativo
 a114-x6	114	ditado	114:5	1	h2:492eb4776f48	he's a middle aged man of medium height	ativo
-a115-p1	115	pausa	P:115:0	1	h2:5e65a805e6e9	ill e sick qual combina mais com uma doença séria	ativo
-a115-p2	115	pausa	P:115:1	1	h2:04cd6ee55d51	pegar gripe i ___ the flu	ativo
-a115-p3	115	pausa	P:115:2	1	h2:89f46368ed02	my arm hurts qual é o passado de hurt	ativo
+a115-p1	115	pausa	P:115:0	1	h2:5e65a805e6e9	ill e sick qual combina mais com uma doença séria	removida
+a115-p2	115	pausa	P:115:1	1	h2:04cd6ee55d51	pegar gripe i ___ the flu	removida
+a115-p3	115	pausa	P:115:2	1	h2:89f46368ed02	my arm hurts qual é o passado de hurt	removida
+a115-p4	115	pausa		1	h2:0c09f77253b3	i have a runny nose o que ele tem	ativo
+a115-p5	115	pausa		1	h2:228382e09d32	exacerbate é uma palavra formal o que ela quer dizer	ativo
+a115-p6	115	pausa		1	h2:4fa35dfdf8d8	to be under the weather é estar	ativo
 a115-x1	115	lacuna	115:0	1	h2:d030ba781276	i think i've got the ___ my whole body hurts	ativo
 a115-x2	115	escolha	115:1	1	h2:6f3ba55d1514	i ___ sick i think i ate something bad	ativo
 a115-x3	115	ordem	115:2	1	h2:bda5dd2c1809	i feel a bit dizzy	ativo
@@ -1090,9 +1145,9 @@ a122-x3	122	ordem	122:2	1	h2:eb9b32cee35d	once i missed my flight	ativo
 a122-x4	122	erro	122:3	1	h2:4874c137fb62	i have visited rome in 2015	ativo
 a122-x5	122	traduzir	122:4	1	h2:5bc28c5b0adf	no começo eu estava nervoso	ativo
 a122-x6	122	ditado	122:5	1	h2:3ba5eae17f06	what happened next	ativo
-a123-p1	123	pausa	P:123:0	1	h2:436afde8bb44	can you tell me where como termina essa pergunta indireta	ativo
-a123-p2	123	pausa	P:123:1	1	h2:f75dab9f9037	go past the bank o que você faz com o banco	ativo
-a123-p3	123	pausa	P:123:2	1	h2:0d3d328896cf	you can't miss it o que quer dizer	ativo
+a123-p1	123	pausa	P:123:0	1	h2:436afde8bb44	can you tell me where como termina essa pergunta indireta	removida
+a123-p2	123	pausa	P:123:1	1	h2:f75dab9f9037	go past the bank o que você faz com o banco	removida
+a123-p3	123	pausa	P:123:2	1	h2:0d3d328896cf	you can't miss it o que quer dizer	removida
 a123-x1	123	lacuna	123:0	1	h2:97fa8378755f	go ___ the bank and turn left	ativo
 a123-x2	123	escolha	123:1	1	h2:d2e6e8169a0f	could you tell me where the station ___	ativo
 a123-x3	123	ordem	123:2	1	h2:e7aafbbe2a5f	go down this street and take the second left	ativo
@@ -1108,9 +1163,12 @@ a124-x3	124	ordem	124:2	1	h2:891f1bfe74b5	she's ambitious and hard working	ativo
 a124-x4	124	erro	124:3	1	h2:1fea99e3d5aa	she is a very sensible person she cries easily	ativo
 a124-x5	124	traduzir	124:4	1	h2:94d7eec8c495	ela é muito educada	ativo
 a124-x6	124	ditado	124:5	1	h2:b9acb3812861	my grandmother is generous and kind	ativo
-a125-p1	125	pausa	P:125:0	1	h2:37cc7aa002f2	book a flight e reserve a flight qual é a diferença	ativo
-a125-p2	125	pausa	P:125:1	1	h2:5a10ea197037	alugar um carro americanos dizem rent e os britânicos	ativo
-a125-p3	125	pausa	P:125:2	1	h2:c267b3e63f7d	do you have anything to declare o que é declare na alfândega	ativo
+a125-p1	125	pausa	P:125:0	1	h2:37cc7aa002f2	book a flight e reserve a flight qual é a diferença	removida
+a125-p2	125	pausa	P:125:1	1	h2:5a10ea197037	alugar um carro americanos dizem rent e os britânicos	removida
+a125-p3	125	pausa	P:125:2	1	h2:c267b3e63f7d	do you have anything to declare o que é declare na alfândega	removida
+a125-p4	125	pausa		1	h2:6aee7ff1fbcb	o hotel não usa mais chaves antigas o que ele vai receber	ativo
+a125-p5	125	pausa		1	h2:b78bab7c3d04	o que tem em uma fitness room	ativo
+a125-p6	125	pausa		1	h2:40af362b1458	atm quer dizer automatic ___ machine	ativo
 a125-x1	125	lacuna	125:0	1	h2:0c4a391eed79	i'd like a ___ ticket i'm not coming back	ativo
 a125-x2	125	escolha	125:1	1	h2:b3b5f119c3b7	i prefer an ___ seat to walk easily	ativo
 a125-x3	125	ordem	125:2	1	h2:f319004e4c3f	is breakfast included	ativo
@@ -1176,9 +1234,12 @@ a132-x3	132	ordem	132:2	1	h2:1e1d27cf555a	if you don't hurry you'll miss the bus
 a132-x4	132	erro	132:3	1	h2:941fcf593295	if it will rain we will stay home	ativo
 a132-x5	132	traduzir	132:4	1	h2:044a06cb9290	se você vier eu cozinho	ativo
 a132-x6	132	ditado	132:5	1	h2:47325ba1b223	if she studies she'll pass the exam	ativo
-a133-p1	133	pausa	P:133:0	1	h2:86bb59cc5f82	i'm used to getting up early o que quer dizer	ativo
-a133-p2	133	pausa	P:133:1	1	h2:7b2c739cf3fe	em used to como fica o som do d	ativo
-a133-p3	133	pausa	P:133:2	1	h2:313957fba7fa	i used to live in london e hoje	ativo
+a133-p1	133	pausa	P:133:0	1	h2:86bb59cc5f82	i'm used to getting up early o que quer dizer	removida
+a133-p2	133	pausa	P:133:1	1	h2:7b2c739cf3fe	em used to como fica o som do d	removida
+a133-p3	133	pausa	P:133:2	1	h2:313957fba7fa	i used to live in london e hoje	removida
+a133-p4	133	pausa		1	h2:a64fea6e3771	em perguntas e negativas used to perde o d	ativo
+a133-p5	133	pausa		1	h2:4bdde3aa4388	would pode trocar used to em qual caso	ativo
+a133-p6	133	pausa		1	h2:136eafc1248c	get used to acostumar se vem seguido de	ativo
 a133-x1	133	lacuna	133:0	1	h2:997d78806593	when i was a kid i ___ to watch cartoons every morning	ativo
 a133-x2	133	escolha	133:1	1	h2:d23c5d930a5c	did you ___ to have long hair	ativo
 a133-x3	133	ordem	133:2	1	h2:b2caf7c79dd5	she didn't use to like coffee	ativo
@@ -1203,9 +1264,12 @@ a135-x3	135	ordem	135:2	1	h2:6bfa10140fda	the city has over two million people	a
 a135-x4	135	erro	135:3	1	h2:e68312f7f91e	two millions people live here	ativo
 a135-x5	135	traduzir	135:4	1	h2:bdc39db095e7	mais de mil pessoas vieram ao show	ativo
 a135-x6	135	ditado	135:5	1	h2:5049aeb9ff8d	the ticket costs one hundred and fifty dollars	ativo
-a136-p1	136	pausa	P:136:0	1	h2:05d5ccc8764f	o que são travel documents	ativo
-a136-p2	136	pausa	P:136:1	1	h2:ab027210e5e0	que moeda usam lá qual é a pergunta certa	ativo
-a136-p3	136	pausa	P:136:2	1	h2:d9ff9e983124	it's just a tourist trap o que é isso	ativo
+a136-p1	136	pausa	P:136:0	1	h2:05d5ccc8764f	o que são travel documents	removida
+a136-p2	136	pausa	P:136:1	1	h2:ab027210e5e0	que moeda usam lá qual é a pergunta certa	removida
+a136-p3	136	pausa	P:136:2	1	h2:d9ff9e983124	it's just a tourist trap o que é isso	removida
+a136-p4	136	pausa		1	h2:0890ca4f5bc8	você troca de avião no caminho como se chama o segundo voo	ativo
+a136-p5	136	pausa		1	h2:bd229e987643	aisle seat o que é aisle	ativo
+a136-p6	136	pausa		1	h2:d618050e9e62	o que o avião faz quando lands	ativo
 a136-x1	136	lacuna	136:0	1	h2:a58a6116db23	the castle is worth ___	ativo
 a136-x2	136	escolha	136:1	1	h2:d53c99e5dadb	let's ask a ___ for a good restaurant	ativo
 a136-x3	136	ordem	136:2	1	h2:5cc01f402a72	the museum is definitely worth visiting	ativo
@@ -1221,9 +1285,12 @@ a137-x3	137	ordem	137:2	1	h2:dfdcca03bbff	she got promoted last year	ativo
 a137-x4	137	erro	137:3	1	h2:ba8dbbaa5adf	she applied to the job last week	ativo
 a137-x5	137	traduzir	137:4	1	h2:6f3b1631baca	ele pediu demissão	ativo
 a137-x6	137	ditado	137:5	1	h2:7eabc2e51cdc	i'd like to ask for a raise	ativo
-a138-p1	138	pausa	P:138:0	1	h2:058f4d40920c	o hobby de collecting o que a pessoa faz	ativo
-a138-p2	138	pausa	P:138:1	1	h2:bd5d8ed3d12c	what do you do in your spare time o que é spare	ativo
-a138-p3	138	pausa	P:138:2	1	h2:75457d2be36d	when you have time off folga de quê	ativo
+a138-p1	138	pausa	P:138:0	1	h2:058f4d40920c	o hobby de collecting o que a pessoa faz	removida
+a138-p2	138	pausa	P:138:1	1	h2:bd5d8ed3d12c	what do you do in your spare time o que é spare	removida
+a138-p3	138	pausa	P:138:2	1	h2:75457d2be36d	when you have time off folga de quê	removida
+a138-p4	138	pausa		1	h2:a0b837edda82	depois de like que forma do verbo aparece em todas as frases	ativo
+a138-p5	138	pausa		1	h2:47eb6361062e	my friend got me into climbing o que o amigo fez	ativo
+a138-p6	138	pausa		1	h2:f45b6bb75c40	i love doing yoga because it's so ___	ativo
 a138-x1	138	lacuna	138:0	1	h2:66a1003560f1	i ___ up painting last month	ativo
 a138-x2	138	escolha	138:1	1	h2:c65688996a56	i'm really ___ video games	ativo
 a138-x3	138	ordem	138:2	1	h2:7b28efdcb125	i'm really into photography	ativo
@@ -1265,6 +1332,9 @@ a142-x3	142	ordem	142:2	1	h2:ebcdaa544c29	horror films aren't really my thing	at
 a142-x4	142	erro	142:3	1	h2:80cc4fbcfd59	i'm very fan of jazz	ativo
 a142-x5	142	traduzir	142:4	1	h2:03e31d0ae199	não é muito a minha praia	ativo
 a142-x6	142	ditado	142:5	1	h2:2915e4473982	i'd go for the pasta please	ativo
+a143-p1	143	pausa	P:143:0	1	h2:aa26be636d01	depois de can must should o próximo verbo fica em qual forma	ativo
+a143-p2	143	pausa	P:143:1	1	h2:ff8963acafa1	o gato pode ter comido qual é a estrutura para o passado	ativo
+a143-p3	143	pausa	P:143:2	1	h2:c97b069ecec6	usamos must na dedução quando temos	ativo
 a143-x1	143	lacuna	143:0	1	h2:cf6968b5804d	the plane is late there ___ have been a storm	ativo
 a143-x2	143	escolha	143:1	1	h2:0fcf3e8ac924	she ___ have left already her bag is still here	ativo
 a143-x3	143	ordem	143:2	1	h2:0590b05edbff	he can't have seen me i was hiding	ativo
@@ -1332,9 +1402,9 @@ a150-x3	150	ordem	150:2	1	h2:f8eb39ef7efe	i'm used to flying alone	ativo
 a150-x4	150	erro	150:3	1	h2:6f61c7250294	i am used to wake up early	ativo
 a150-x5	150	traduzir	150:4	1	h2:ed9b1cd9e1df	estou me acostumando com a comida daqui	ativo
 a150-x6	150	ditado	150:5	1	h2:5233b400fdc4	she isn't used to the cold weather	ativo
-a151-p1	151	pausa	P:151:0	1	h2:559f209298e3	i spoke with my friend yesterday por que não i have spoken	ativo
-a151-p2	151	pausa	P:151:1	1	h2:5e6a0442cafc	o que o present perfect liga	ativo
-a151-p3	151	pausa	P:151:2	1	h2:32e8bc95496d	you went to bangladesh ou have you ever been to bangladesh qual pergunta sobre experiência de vida	ativo
+a151-p1	151	pausa	P:151:0	1	h2:559f209298e3	i spoke with my friend yesterday por que não i have spoken	removida
+a151-p2	151	pausa	P:151:1	1	h2:5e6a0442cafc	o que o present perfect liga	removida
+a151-p3	151	pausa	P:151:2	1	h2:32e8bc95496d	you went to bangladesh ou have you ever been to bangladesh qual pergunta sobre experiência de vida	removida
 a151-x1	151	lacuna	151:0	1	h2:bb659b4444e5	i ___ to japan last year	ativo
 a151-x2	151	escolha	151:1	1	h2:d5cf940dea24	she ___ never flown business class	ativo
 a151-x3	151	ordem	151:2	1	h2:0ae664634b72	i've been to paris three times	ativo
@@ -1476,9 +1546,9 @@ a166-x3	166	ordem	166:2	1	h2:26335023b7f8	i reckon it's from spain	ativo
 a166-x4	166	erro	166:3	1	h2:5cd0ce0b5b2e	i guess that she has about 30 years	ativo
 a166-x5	166	traduzir	166:4	1	h2:f53e1c65e143	é difícil dizer	ativo
 a166-x6	166	ditado	166:5	1	h2:9e90ca712a1a	it's hard to say	ativo
-a167-p1	167	pausa	P:167:0	1	h2:26678175c1e1	might e may qual é um pouco mais formal	ativo
-a167-p2	167	pausa	P:167:1	1	h2:9f0db70c1f94	he may have called in sick o que ele pode ter feito	ativo
-a167-p3	167	pausa	P:167:2	1	h2:89f5a4ca3d34	dedução sobre o passado o que não pode faltar	ativo
+a167-p1	167	pausa	P:167:0	1	h2:26678175c1e1	might e may qual é um pouco mais formal	removida
+a167-p2	167	pausa	P:167:1	1	h2:9f0db70c1f94	he may have called in sick o que ele pode ter feito	removida
+a167-p3	167	pausa	P:167:2	1	h2:89f5a4ca3d34	dedução sobre o passado o que não pode faltar	removida
 a167-x1	167	lacuna	167:0	1	h2:a2691a510cb1	there's no ___ we'll arrive on time	ativo
 a167-x2	167	escolha	167:1	1	h2:3cde18e656f6	i'm 75 sure it will ___ rain	ativo
 a167-x3	167	ordem	167:2	1	h2:6b1213f8d5b7	it will probably be delayed	ativo
@@ -1494,9 +1564,12 @@ a168-x3	168	ordem	168:2	1	h2:bbd0f2646c9e	there's a scratch on the screen	ativo
 a168-x4	168	erro	168:3	1	h2:b18117102e8e	the phone is not working well it keeps to stop	ativo
 a168-x5	168	traduzir	168:4	1	h2:61aef8b08216	eu gostaria de fazer uma reclamação	ativo
 a168-x6	168	ditado	168:5	1	h2:b6ca4502d323	i'd like a refund or a replacement	ativo
-a169-p1	169	pausa	P:169:0	1	h2:07a8688957cd	primeiro condicional if i see her i ___ her	ativo
-a169-p2	169	pausa	P:169:1	1	h2:2abed3cb5896	segundo condicional if i won the lottery i ___ a big house	ativo
-a169-p3	169	pausa	P:169:2	1	h2:1e259a6ac3f4	if it's sunny tomorrow we ___ go to the beach	ativo
+a169-p1	169	pausa	P:169:0	1	h2:07a8688957cd	primeiro condicional if i see her i ___ her	removida
+a169-p2	169	pausa	P:169:1	1	h2:2abed3cb5896	segundo condicional if i won the lottery i ___ a big house	removida
+a169-p3	169	pausa	P:169:2	1	h2:1e259a6ac3f4	if it's sunny tomorrow we ___ go to the beach	removida
+a169-p4	169	pausa		1	h2:71be332a5b60	no first conditional o que vem depois do if	ativo
+a169-p5	169	pausa		1	h2:bc92a7e15938	no second conditional para algo impossível é comum dizer if i ___	ativo
+a169-p6	169	pausa		1	h2:1ad0cdb38692	e no terceiro depois de if had particípio a outra parte usa	ativo
 a169-x1	169	lacuna	169:0	1	h2:c33358a5134e	if i ___ more time i'd learn to surf	ativo
 a169-x2	169	escolha	169:1	1	h2:0ddb251590c1	if she studies hard she ___ the test	ativo
 a169-x3	169	ordem	169:2	1	h2:e65ceb2c7f5e	if i won the lottery i'd buy a house	ativo
@@ -1521,9 +1594,12 @@ a171-x3	171	ordem	171:2	1	h2:e12e359ba56f	he's careful with money not stingy	ati
 a171-x4	171	erro	171:3	1	h2:f01b388f1b1e	your daughter is very skinny and beautiful	ativo
 a171-x5	171	traduzir	171:4	1	h2:f921551e4056	ela é muito confiante	ativo
 a171-x6	171	ditado	171:5	1	h2:b69dc7ce22e7	she's confident not arrogant	ativo
-a172-p1	172	pausa	P:172:0	1	h2:7a5717197dc0	como se forma esse tempo i have ___ learning	ativo
-a172-p2	172	pausa	P:172:1	1	h2:963cba38035c	i have been knowing john for two years está errado qual é o certo	ativo
-a172-p3	172	pausa	P:172:2	1	h2:2c5135c7419c	i am working here since 2018 o que está errado	ativo
+a172-p1	172	pausa	P:172:0	1	h2:7a5717197dc0	como se forma esse tempo i have ___ learning	removida
+a172-p2	172	pausa	P:172:1	1	h2:963cba38035c	i have been knowing john for two years está errado qual é o certo	removida
+a172-p3	172	pausa	P:172:2	1	h2:2c5135c7419c	i am working here since 2018 o que está errado	removida
+a172-p4	172	pausa		1	h2:92db0c6170be	falando rápido como soa been nesse sotaque	ativo
+a172-p5	172	pausa		1	h2:b6fbb1996119	i've been waiting for the bus for two hours o ônibus já chegou	ativo
+a172-p6	172	pausa		1	h2:d09048647635	na pergunta qual palavra vem primeiro	ativo
 a172-x1	172	lacuna	172:0	1	h2:f5003bbc9a16	we ___ been traveling for three weeks	ativo
 a172-x2	172	escolha	172:1	1	h2:c6d4c98eaff1	how long ___ she been living in london	ativo
 a172-x3	172	ordem	172:2	1	h2:04b0f8336f1a	how long have you been learning english	ativo
@@ -1553,18 +1629,24 @@ a175-x3	175	ordem	175:2	1	h2:e40e29de605c	she had never flown before that trip	a
 a175-x4	175	erro	175:3	1	h2:adfcbcc1795f	when i got home my wife already cooked dinner	ativo
 a175-x5	175	traduzir	175:4	1	h2:df34a765031e	eu nunca tinha viajado de avião antes	ativo
 a175-x6	175	ditado	175:5	1	h2:6a646a6ad359	i realized i had forgotten my passport	ativo
-a176-p1	176	pausa	P:176:0	1	h2:2d95e4f6503b	o que é a boarding pass	ativo
-a176-p2	176	pausa	P:176:1	1	h2:c0ea5805d959	do you have anything for carry on o que é	ativo
-a176-p3	176	pausa	P:176:2	1	h2:0936c8f69c71	hotel e hostel quem costuma ficar em um hostel	ativo
+a176-p1	176	pausa	P:176:0	1	h2:2d95e4f6503b	o que é a boarding pass	removida
+a176-p2	176	pausa	P:176:1	1	h2:c0ea5805d959	do you have anything for carry on o que é	removida
+a176-p3	176	pausa	P:176:2	1	h2:0936c8f69c71	hotel e hostel quem costuma ficar em um hostel	removida
+a176-p4	176	pausa		1	h2:d07f6092ee56	luggage é incontável como dizer três malas	ativo
+a176-p5	176	pausa		1	h2:9530d88e6563	qual verbo é gastar muito com algo especial	ativo
+a176-p6	176	pausa		1	h2:90c523c115a5	o que é post holiday blues	ativo
 a176-x1	176	lacuna	176:0	1	h2:e04fcbb3cbef	the hotel is just a stone's ___ from the beach	ativo
 a176-x2	176	escolha	176:1	1	h2:d083eb7e4b65	meals and drinks are included it's ___	ativo
 a176-x3	176	ordem	176:2	1	h2:497108fd7b0d	the resort is all inclusive	ativo
 a176-x4	176	erro	176:3	1	h2:3b1127149ed9	the views are very breathtaking	ativo
 a176-x5	176	traduzir	176:4	1	h2:607323796bfa	o hotel fica a uma curta caminhada da praia	ativo
 a176-x6	176	ditado	176:5	1	h2:57ac74d584da	discover the picturesque old town	ativo
-a177-p1	177	pausa	P:177:0	1	h2:73f53ee3e413	cólica ou cãibra qual é a palavra	ativo
-a177-p2	177	pausa	P:177:1	1	h2:77fc272625c3	cough tosse como termina o som	ativo
-a177-p3	177	pausa	P:177:2	1	h2:fe3a22634447	o contrário de diarrhea é	ativo
+a177-p1	177	pausa	P:177:0	1	h2:73f53ee3e413	cólica ou cãibra qual é a palavra	removida
+a177-p2	177	pausa	P:177:1	1	h2:77fc272625c3	cough tosse como termina o som	removida
+a177-p3	177	pausa	P:177:2	1	h2:fe3a22634447	o contrário de diarrhea é	removida
+a177-p4	177	pausa		1	h2:92ef5328f3f0	o que é um inpatient	ativo
+a177-p5	177	pausa		1	h2:c3854bab06a1	o que o médico pergunta primeiro what are your ___	ativo
+a177-p6	177	pausa		1	h2:97e9fb8db3e0	como se chama a quantidade do remédio em cada comprimido	ativo
 a177-x1	177	lacuna	177:0	1	h2:16e5814b2285	it took her two weeks to ___ from the surgery	ativo
 a177-x2	177	escolha	177:1	1	h2:418bcfa39ca0	the doctor ___ me some medicine	ativo
 a177-x3	177	ordem	177:2	1	h2:dee5bf3a2646	it's just a virus it's nothing serious	ativo
@@ -1580,6 +1662,9 @@ a178-x3	178	ordem	178:2	1	h2:3d633f1a8ec0	steam the broccoli for five minutes	at
 a178-x4	178	erro	178:3	1	h2:4d74b805deaf	fry the onion until it's gold	ativo
 a178-x5	178	traduzir	178:4	1	h2:e680a1c9e23c	rale o queijo e coloque por cima	ativo
 a178-x6	178	ditado	178:5	1	h2:20ac1e2a1e73	this recipe serves four people	ativo
+a179-p1	179	pausa	P:179:0	1	h2:7a47599aff50	em cima do tapete na sala vai uma mesa baixa como ela se chama	ativo
+a179-p2	179	pausa	P:179:1	1	h2:bdb015a2db75	ela está embaixo das cobertas então ela está	ativo
+a179-p3	179	pausa	P:179:2	1	h2:dbf670560e2e	qual móvel fica ao lado da cama com o abajur	ativo
 a179-x1	179	lacuna	179:0	1	h2:e12b01dc6d09	the flat comes ___ with a bed and a sofa	ativo
 a179-x2	179	escolha	179:1	1	h2:6fad78ad5de4	where do you keep your books	ativo
 a179-x3	179	ordem	179:2	1	h2:4304a129b840	i keep my clothes in a chest of drawers	ativo
@@ -1646,9 +1731,9 @@ a186-x3	186	ordem	186:2	1	h2:3bc293360c62	therefore we should start the treatmen
 a186-x4	186	erro	186:3	1	h2:661dea47b04a	therefore that we decided to stop	ativo
 a186-x5	186	traduzir	186:4	1	h2:19837763129d	isso significa que precisamos de mais tempo	ativo
 a186-x6	186	ditado	186:5	1	h2:221f582efe80	it's too early to say	ativo
-a187-p1	187	pausa	P:187:0	1	h2:d8d2d88a92f0	cause é o motivo e effect	ativo
-a187-p2	187	pausa	P:187:1	1	h2:f79313717ed7	because pode começar a frase	ativo
-a187-p3	187	pausa	P:187:2	1	h2:701d93e647b5	em um texto formal o que usar no lugar de so	ativo
+a187-p1	187	pausa	P:187:0	1	h2:d8d2d88a92f0	cause é o motivo e effect	removida
+a187-p2	187	pausa	P:187:1	1	h2:f79313717ed7	because pode começar a frase	removida
+a187-p3	187	pausa	P:187:2	1	h2:701d93e647b5	em um texto formal o que usar no lugar de so	removida
 a187-x1	187	lacuna	187:0	1	h2:c2325d2ac67a	too much sugar can ___ to health problems	ativo
 a187-x2	187	escolha	187:1	1	h2:c6478af1b494	the accident was caused ___ the rain	ativo
 a187-x3	187	ordem	187:2	1	h2:f6f5909857b5	stress often causes headaches	ativo
@@ -1786,17 +1871,23 @@ a202-x3	202	ordem	202:2	1	h2:c2fbe7a62181	i need a strong coffee	ativo
 a202-x4	202	erro	202:3	1	h2:36414cc7ba2f	i need to do a decision	ativo
 a202-x5	202	traduzir	202:4	1	h2:bfacc282f381	vamos fazer uma pausa	ativo
 a202-x6	202	ditado	202:5	1	h2:e733b9cc3c9b	this restaurant is highly recommended	ativo
-a203-p1	203	pausa	P:203:0	1	h2:076312f7553c	trabalhar muitas horas they work ___ hours	ativo
-a203-p2	203	pausa	P:203:1	1	h2:03dc8e211a7d	job security is number one o que ele quer para os funcionários	ativo
+a203-p1	203	pausa	P:203:0	1	h2:076312f7553c	trabalhar muitas horas they work ___ hours	removida
+a203-p2	203	pausa	P:203:1	1	h2:03dc8e211a7d	job security is number one o que ele quer para os funcionários	removida
+a203-p3	203	pausa		1	h2:807b27277eae	keep me in the loop o que a pessoa está pedindo	ativo
+a203-p4	203	pausa		1	h2:6341eb4dbf7a	em align qual letra não se pronuncia	ativo
+a203-p5	203	pausa		1	h2:dcf8360f71e6	to circle back to my question serve para	ativo
 a203-x1	203	lacuna	203:0	1	h2:476210b3aa35	i've been working too much i think i'm close to ___	ativo
 a203-x2	203	escolha	203:1	1	h2:40e745a06896	extra hours you work after your normal schedule are ___	ativo
 a203-x3	203	ordem	203:2	1	h2:833b40917da9	we often work overtime	ativo
 a203-x4	203	erro	203:3	1	h2:fbc8321c0bd3	my job gives me a good balance of work and life	ativo
 a203-x5	203	traduzir	203:4	1	h2:ccd044affba3	trabalho de casa duas vezes por semana	ativo
 a203-x6	203	ditado	203:5	1	h2:bd8ee68020d8	work life balance is very important	ativo
-a204-p1	204	pausa	P:204:0	1	h2:503c86bc2456	though e although qual é a diferença	ativo
-a204-p2	204	pausa	P:204:1	1	h2:f5d62062fbd6	o resultado foi o contrário do esperado um contraste forte qual você usa	ativo
-a204-p3	204	pausa	P:204:2	1	h2:f1a678541040	despite being on time we weren't admitted o que é isso	ativo
+a204-p1	204	pausa	P:204:0	1	h2:503c86bc2456	though e although qual é a diferença	removida
+a204-p2	204	pausa	P:204:1	1	h2:f5d62062fbd6	o resultado foi o contrário do esperado um contraste forte qual você usa	removida
+a204-p3	204	pausa	P:204:2	1	h2:f1a678541040	despite being on time we weren't admitted o que é isso	removida
+a204-p4	204	pausa		1	h2:d25b2254051a	depois de in spite of vem	ativo
+a204-p5	204	pausa		1	h2:3a60d1d7bd82	qual destas está errada	ativo
+a204-p6	204	pausa		1	h2:4e43a6226a03	entre although even though e though qual é a mais informal	ativo
 a204-x1	204	lacuna	204:0	1	h2:b7cd10f3dfa3	i love summer ___ my sister prefers winter	ativo
 a204-x2	204	escolha	204:1	1	h2:435c5da017b3	it's expensive on the ___ hand it's very good	ativo
 a204-x3	204	ordem	204:2	1	h2:0e9d71ed888d	on the other hand the classes are excellent	ativo
@@ -1865,9 +1956,12 @@ a211-x3	211	ordem	211:2	1	h2:b4eec5a8f300	she always checks her balance online	a
 a211-x4	211	erro	211:3	1	h2:62f76d4b1f3a	i would have long hair when i was a teenager	ativo
 a211-x5	211	traduzir	211:4	1	h2:1b5f8d609774	eu costumava ir ao banco toda semana	ativo
 a211-x6	211	ditado	211:5	1	h2:3833f3f49710	every friday my dad would take us to the square	ativo
-a212-p1	212	pausa	P:212:0	1	h2:44516788f6c0	o present perfect continuous tem três partes have ou has been e	ativo
-a212-p2	212	pausa	P:212:1	1	h2:1570d99be071	she's been working on her bike e as mãos estão sujas ela ainda está consertando agora	ativo
-a212-p3	212	pausa	P:212:2	1	h2:7f3a25352e59	be know e like são verbos de estado qual forma eles usam	ativo
+a212-p1	212	pausa	P:212:0	1	h2:44516788f6c0	o present perfect continuous tem três partes have ou has been e	removida
+a212-p2	212	pausa	P:212:1	1	h2:1570d99be071	she's been working on her bike e as mãos estão sujas ela ainda está consertando agora	removida
+a212-p3	212	pausa	P:212:2	1	h2:7f3a25352e59	be know e like são verbos de estado qual forma eles usam	removida
+a212-p4	212	pausa		1	h2:4215e015cc61	todos os chocolates sumiram qual frase combina	ativo
+a212-p5	212	pausa		1	h2:d3d774fae31e	quantos cafés hoje i've ___ four coffees today	ativo
+a212-p6	212	pausa		1	h2:347464e3730e	beth é amiga dela há três anos qual é a certa	ativo
 a212-x1	212	lacuna	212:0	1	h2:c6ef9b08add3	she's ___ working here since 2015	ativo
 a212-x2	212	escolha	212:1	1	h2:812c2a2ff062	i ___ my bank manager for ten years	ativo
 a212-x3	212	ordem	212:2	1	h2:45358f62d3ed	i've been waiting for an hour	ativo
@@ -1883,9 +1977,12 @@ a213-x3	213	ordem	213:2	1	h2:27733be2aea5	suddenly a man walked in	ativo
 a213-x4	213	erro	213:3	1	h2:0d4b901e4174	i was realizing that i lost my card	ativo
 a213-x5	213	traduzir	213:4	1	h2:698afdab6ec4	estava chovendo quando eu saí do banco	ativo
 a213-x6	213	ditado	213:5	1	h2:2f6fa068fcf2	the police arrived after he had left	ativo
-a214-p1	214	pausa	P:214:0	1	h2:799c937bd1bd	a senhora carrega uma sacola pesada o que você diz na hora	ativo
-a214-p2	214	pausa	P:214:1	1	h2:784a90b3ffa4	nuvens pretas no céu it's going to rain em que se baseia essa previsão	ativo
-a214-p3	214	pausa	P:214:2	1	h2:a57b22602c09	horário de trem the train ___ at 2pm	ativo
+a214-p1	214	pausa	P:214:0	1	h2:799c937bd1bd	a senhora carrega uma sacola pesada o que você diz na hora	removida
+a214-p2	214	pausa	P:214:1	1	h2:784a90b3ffa4	nuvens pretas no céu it's going to rain em que se baseia essa previsão	removida
+a214-p3	214	pausa	P:214:2	1	h2:a57b22602c09	horário de trem the train ___ at 2pm	removida
+a214-p4	214	pausa		1	h2:8be7a1e0b2e0	qual é a forma curta de will not	ativo
+a214-p5	214	pausa		1	h2:b1ae31947b7a	a visita à espanha ainda não é certa como você diz	ativo
+a214-p6	214	pausa		1	h2:478c999948a1	they ___ probably get married não está planejado	ativo
 a214-x1	214	lacuna	214:0	1	h2:d7a9b22d07f7	i ___ open a savings account next month i've decided	ativo
 a214-x2	214	escolha	214:1	1	h2:5cab75e4d151	a the phone is ringing b i ___ get it	ativo
 a214-x3	214	ordem	214:2	1	h2:c4d29cfe92aa	the city is going to build a new bridge	ativo
@@ -1910,8 +2007,11 @@ a216-x3	216	ordem	216:2	1	h2:fb304e72d2c6	please fill in this form	ativo
 a216-x4	216	erro	216:3	1	h2:4d5d880626d9	we ran out the coffee	ativo
 a216-x5	216	traduzir	216:4	1	h2:e61e2fdfff61	o gerente vai investigar o problema	ativo
 a216-x6	216	ditado	216:5	1	h2:f2172241a2ef	we've run out of money	ativo
-a217-p1	217	pausa	P:217:0	1	h2:01fc508e94fe	condicional zero if you heat ice it ___	ativo
-a217-p2	217	pausa	P:217:1	1	h2:70e53c7d0cea	terceiro condicional passado que não aconteceu if i ___ so much	ativo
+a217-p1	217	pausa	P:217:0	1	h2:01fc508e94fe	condicional zero if you heat ice it ___	removida
+a217-p2	217	pausa	P:217:1	1	h2:70e53c7d0cea	terceiro condicional passado que não aconteceu if i ___ so much	removida
+a217-p3	217	pausa		1	h2:5f4225784ad3	if we don't leave soon we ___ our train	ativo
+a217-p4	217	pausa		1	h2:2d83e7083270	na segunda condicional com i he e she o mais comum é usar	ativo
+a217-p5	217	pausa		1	h2:7791b716d66c	eat ate qual forma do verbo entra na terceira condicional	ativo
 a217-x1	217	lacuna	217:0	1	h2:8f23ae4c536c	if i had known i would ___ helped you	ativo
 a217-x2	217	escolha	217:1	1	h2:008046754f58	if i ___ you i'd talk to the manager	ativo
 a217-x3	217	ordem	217:2	1	h2:38c08adfb24f	if i get paid today i'll buy it	ativo
@@ -1958,9 +2058,12 @@ a222-x3	222	ordem	222:2	1	h2:57f6a7b06a4c	i need to go to the bank	ativo
 a222-x4	222	erro	222:3	1	h2:b9b9b7b040e1	there car is parked outside	ativo
 a222-x5	222	traduzir	222:4	1	h2:336efc2ee53a	você está certo vire à direita	ativo
 a222-x6	222	ditado	222:5	1	h2:e856b52391dc	they're waiting for their tickets over there	ativo
-a223-p1	223	pausa	P:223:0	1	h2:7ab925ce39ff	i think the world of my parents o que quer dizer	ativo
-a223-p2	223	pausa	P:223:1	1	h2:aae986e39b29	just sitting here watching the world go by o que a pessoa faz	ativo
-a223-p3	223	pausa	P:223:2	1	h2:d6b45e174ba5	i'm on top of the world como a pessoa está	ativo
+a223-p1	223	pausa	P:223:0	1	h2:7ab925ce39ff	i think the world of my parents o que quer dizer	removida
+a223-p2	223	pausa	P:223:1	1	h2:aae986e39b29	just sitting here watching the world go by o que a pessoa faz	removida
+a223-p3	223	pausa	P:223:2	1	h2:d6b45e174ba5	i'm on top of the world como a pessoa está	removida
+a223-p4	223	pausa		1	h2:67ca50630a96	de um carro ou táxi você	ativo
+a223-p5	223	pausa		1	h2:305fec8feaed	o que é to let someone down	ativo
+a223-p6	223	pausa		1	h2:0e95d7a0f50d	to tag along é	ativo
 a223-x1	223	lacuna	223:0	1	h2:1a598035b9ac	the exam was a piece of ___	ativo
 a223-x2	223	escolha	223:1	1	h2:018c0eed0e46	if something is very expensive it ___	ativo
 a223-x3	223	ordem	223:2	1	h2:da0846a9d6b3	money doesn't grow on trees	ativo
@@ -2039,9 +2142,12 @@ a231-x3	231	ordem	231:2	1	h2:e975b22b1133	i wonder if the manager is sick	ativo
 a231-x4	231	erro	231:3	1	h2:5cc229a946e5	i wonder what is the problem	ativo
 a231-x5	231	traduzir	231:4	1	h2:b3910d0aebb2	aposto que ele esqueceu	ativo
 a231-x6	231	ditado	231:5	1	h2:a5165dae6418	chances are it'll open late	ativo
-a232-p1	232	pausa	P:232:0	1	h2:61cea59dc469	i wish the weather ___ so hot está quente agora	ativo
-a232-p2	232	pausa	P:232:1	1	h2:f312c7b5a3e1	e para lamentar o passado if only i ___ all that pizza	ativo
-a232-p3	232	pausa	P:232:2	1	h2:b644c7679e09	i wish you ___ shout all the time isso irrita	ativo
+a232-p1	232	pausa	P:232:0	1	h2:61cea59dc469	i wish the weather ___ so hot está quente agora	removida
+a232-p2	232	pausa	P:232:1	1	h2:f312c7b5a3e1	e para lamentar o passado if only i ___ all that pizza	removida
+a232-p3	232	pausa	P:232:2	1	h2:b644c7679e09	i wish you ___ shout all the time isso irrita	removida
+a232-p4	232	pausa		1	h2:e7a726a69eb4	i wish i ___ a car é um desejo sobre agora qual forma	ativo
+a232-p5	232	pausa		1	h2:e962b78fc07f	if only i ___ the answer but i don't know it	ativo
+a232-p6	232	pausa		1	h2:973f6dc617f2	i wish you ___ me it was your birthday a festa já passou	ativo
 a232-x1	232	lacuna	232:0	1	h2:4db23ba72884	i wish i ___ speak french	ativo
 a232-x2	232	escolha	232:1	1	h2:5baefaf15743	if only i ___ that email it was a big mistake	ativo
 a232-x3	232	ordem	232:2	1	h2:1be30e640590	i wish i lived closer to work	ativo
@@ -2057,9 +2163,12 @@ a233-x3	233	ordem	233:2	1	h2:eaa97b4c278d	is anybody here	ativo
 a233-x4	233	erro	233:3	1	h2:197da41ead2b	i don't know nothing about it	ativo
 a233-x5	233	traduzir	233:4	1	h2:6d9670a28ac5	tem alguém em casa	ativo
 a233-x6	233	ditado	233:5	1	h2:65cc0de92577	everybody is waiting outside	ativo
-a234-p1	234	pausa	P:234:0	1	h2:dc79a45ba07e	it's expensive i'll buy it though esse though no fim é formal ou informal	ativo
-a234-p2	234	pausa	P:234:1	1	h2:347aff3a2c8e	___ the exam was easy i failed o resultado foi o contrário do esperado	ativo
-a234-p3	234	pausa	P:234:2	1	h2:4b73a28eebf3	despite e although qual deles vai com uma frase completa com verbo	ativo
+a234-p1	234	pausa	P:234:0	1	h2:dc79a45ba07e	it's expensive i'll buy it though esse though no fim é formal ou informal	removida
+a234-p2	234	pausa	P:234:1	1	h2:347aff3a2c8e	___ the exam was easy i failed o resultado foi o contrário do esperado	removida
+a234-p3	234	pausa	P:234:2	1	h2:4b73a28eebf3	despite e although qual deles vai com uma frase completa com verbo	removida
+a234-p4	234	pausa		1	h2:4c9da321fdc5	que expressão tem o mesmo sentido de although	ativo
+a234-p5	234	pausa		1	h2:7d16e6ad9dd3	despite é diferente de although o que vem depois dele	ativo
+a234-p6	234	pausa		1	h2:024020f51e91	some people like the city ___ i prefer the country	ativo
 a234-x1	234	lacuna	234:0	1	h2:09a4a36e813d	i liked the movie it was too long ___	ativo
 a234-x2	234	escolha	234:1	1	h2:4fb2aa0d263e	___ having little money they were happy	ativo
 a234-x3	234	ordem	234:2	1	h2:a93eedd87e46	although it was cold we went out	ativo
@@ -2136,9 +2245,12 @@ a242-x3	242	ordem	242:2	1	h2:06d644f16880	wanna come with me	ativo
 a242-x4	242	erro	242:3	1	h2:c8ec06b88721	dear sir i wanna request a meeting	ativo
 a242-x5	242	traduzir	242:4	1	h2:6181745ba546	vou tomar um café quer vir	ativo
 a242-x6	242	ditado	242:5	1	h2:a5077ce01a67	this line is so lame	ativo
-a243-p1	243	pausa	P:243:0	1	h2:18a282cc67cf	eat ate qual é o particípio	ativo
-a243-p2	243	pausa	P:243:1	1	h2:346a6a4ddfed	standing near the window the village looked beautiful o que está errado	ativo
-a243-p3	243	pausa	P:243:2	1	h2:e2b2c52b62eb	adjective clause modifica o quê	ativo
+a243-p1	243	pausa	P:243:0	1	h2:18a282cc67cf	eat ate qual é o particípio	removida
+a243-p2	243	pausa	P:243:1	1	h2:346a6a4ddfed	standing near the window the village looked beautiful o que está errado	removida
+a243-p3	243	pausa	P:243:2	1	h2:e2b2c52b62eb	adjective clause modifica o quê	removida
+a243-p4	243	pausa		1	h2:93eb7eab5837	em i love talking talking é o quê	ativo
+a243-p5	243	pausa		1	h2:e35396a2bd01	as participle clauses são curtas e também	ativo
+a243-p6	243	pausa		1	h2:207033fc74ee	para que mais servem as past participle clauses	ativo
 a243-x1	243	lacuna	243:0	1	h2:e2fe64f8e6c4	the bank's new rules are very ___ nobody understands them	ativo
 a243-x2	243	escolha	243:1	1	h2:fe87236e41c0	i'm ___ in learning about investments	ativo
 a243-x3	243	ordem	243:2	1	h2:a8e3e365a4fc	i was bored the whole time	ativo
@@ -2235,9 +2347,12 @@ a253-x3	253	ordem	253:2	1	h2:979e827ca3ab	i used to be very shy	ativo
 a253-x4	253	erro	253:3	1	h2:e9bf53d737c6	i am used to wake up at 6	ativo
 a253-x5	253	traduzir	253:4	1	h2:d5d71b0eaae7	eu costumava ter medo de falar em público	ativo
 a253-x6	253	ditado	253:5	1	h2:893522c624fd	spoken english is different from written english	ativo
-a254-p1	254	pausa	P:254:0	1	h2:fd7644a665d2	how long ___ this a ação ainda continua	ativo
-a254-p2	254	pausa	P:254:1	1	h2:2c149b24768a	want é verbo de estado mas é uma exceção por quê	ativo
-a254-p3	254	pausa	P:254:2	1	h2:91a796796fa8	you've called five times por que só o simple serve	ativo
+a254-p1	254	pausa	P:254:0	1	h2:fd7644a665d2	how long ___ this a ação ainda continua	removida
+a254-p2	254	pausa	P:254:1	1	h2:2c149b24768a	want é verbo de estado mas é uma exceção por quê	removida
+a254-p3	254	pausa	P:254:2	1	h2:91a796796fa8	you've called five times por que só o simple serve	removida
+a254-p4	254	pausa		1	h2:7bda38f912cd	qual destas não existe em inglês	ativo
+a254-p5	254	pausa		1	h2:949645b98989	qual tempo destaca a duração da atividade	ativo
+a254-p6	254	pausa		1	h2:588a8152c322	she's been seeing a therapist o tratamento	ativo
 a254-x1	254	lacuna	254:0	1	h2:194458c0fe41	how many reports ___ you written today	ativo
 a254-x2	254	escolha	254:1	1	h2:6aeb35d15f27	i'm tired i ___ all day	ativo
 a254-x3	254	ordem	254:2	1	h2:20273ab26b7e	they've been working on it for months	ativo

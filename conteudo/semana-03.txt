@@ -11,9 +11,9 @@ M: Would you like ___ cake? {any/some*/a some} | Oferta usa SOME mesmo sendo per
 E: I want a chicken with rice. => I'd like chicken with rice. / I'll have the chicken with rice. | Pedido educado: I'd like ou I'll have.
 T: Eu sou vegetariano. => I'm vegetarian. / I am a vegetarian. | Vegetariano = vegetarian.
 F: Peça seu almoço ideal no restaurante da empresa.
-Q: ~3:37.0 > 3:56.6 | "I'm not KEEN ON tuna." A pessoa gosta de atum? {Adora/Nunca provou/Não gosta muito*} | NOT KEEN ON = não sou muito fã de.
-Q: ~6:39.4 > 6:54.1 | SOUR é o gosto de quê? {De chocolate/De mel/De limão*} | SOUR = azedo, como um limão.
-Q: ~10:44.9 > 11:00.1 | "This fish is RAW." Como está o peixe? {Queimado/Congelado/Cru*} | RAW = cru, não cozido.
+Q: ~1:06.3 > 1:08.7 | Como ele pede com educação? I would ___ to order a small pepperoni pizza. {like*/want/please} | I would like to order… é o pedido educado.
+Q: ~2:22.6 > 2:26.5 | A atendente quer saber se é para comer ali ou levar. O que ela pergunta? {Here or out?/Eat or take?/For here or to go?*} | To go é para viagem. A resposta: To go, please.
+Q: ~6:29.4 > 6:34.2 | ___ a large peppermint tea? {Do I get/Could I get*/Am I getting} | Could I get…? é o jeito mais comum de pedir no balcão.
 
 # 72
 C: Na cadeira giratória, um provador portátil gira com roupas de trabalho. Cada vez que para, uma vendedora pergunta: What size are you? Do you want to try it on? E você responde: It fits well. It doesn't suit me.
@@ -41,9 +41,6 @@ M: How much ___ this laptop cost? {is/does*/do} | Com o verbo cost: How much doe
 E: How much costs this chair? => How much does this chair cost? / How much is this chair? | Pergunta precisa de DOES: How much does it cost?
 T: Vale a pena. => It's worth it. / It is worth it. | Valer a pena = be worth it.
 F: Escreva como você negociaria o preço de um equipamento para o escritório.
-Q: ~1:08.2 > 1:26.9 | $10.75: como as pessoas dizem o preço no dia a dia? {ten comma seventy-five/ten dollars and seventy-five cents/ten seventy-five*} | Basta dizer os dois números: TEN SEVENTY-FIVE.
-Q: ~3:35.8 > 3:56.9 | Depois da compra, um amigo pergunta o preço. Como começa a resposta? {It was...*/I paid the money.../The cost is...} | No passado: IT WAS ten seventy-five.
-Q: ~4:06.9 > 4:20.8 | "The price is..." e "The cost is..." servem para responder quanto custou? {Sim, são os mais usados/Não, soam artificiais*} | O vídeo pede para não usar: diga só IT IS ou IT WAS.
 
 # 74
 C: No quadro branco, o dia de trabalho está desenhado como uma linha do tempo: clock in at 9, check emails, have meetings, take a break, clock out at 6. Cada marcador tem a cor de uma rotina.
@@ -86,9 +83,9 @@ M: She's about 35. She's in her ___. {thirty/thirties*/thirtieth} | Faixa de ida
 E: She has 1.70 meters. => She is 1.70 meters tall. / She's 1.70 m tall. | Altura usa BE.
 T: Ele tem cabelo cacheado e olhos verdes. => He has curly hair and green eyes. / He's got curly hair and green eyes. | Cabelo e olhos com HAVE.
 F: Descreva a aparência de alguém do seu trabalho para que outra pessoa o reconheça.
-Q: ~2:28.0 > 2:35.8 | Nem alto, nem baixo: a pessoa é ___ height. {normal of/half/average ou medium*} | OF AVERAGE HEIGHT ou OF MEDIUM HEIGHT = estatura média.
-Q: ~3:53.0 > 4:05.7 | THIN pode soar negativo. Que palavra é um elogio? {skinny/slim*/bony} | SLIM e SLENDER = magro de um jeito positivo.
-Q: ~9:23.5 > 9:34.6 | STRAIGHT é cabelo liso. E o ondulado? {afro/wavy*/curly} | WAVY = ondulado. CURLY = cacheado.
+Q: ~0:48.8 > 0:54.2 | What colour hair did he ___? {have*/had/has} | Did já carrega o passado: did he have.
+Q: ~4:11.0 > 4:14.2 | Como perguntar como era a aparência dele? {How did he look like?/What did he like?/What did he look like?*} | What + look like pergunta a aparência. "What did he like?" seria do que ele gostava.
+Q: ~6:27.0 > 6:29.8 | E no presente? {What is he look like?/What does he look like?*/What he looks like?} | Does carrega o S e look fica na base.
 
 # 77
 C: Na cadeira giratória, a cadeira gira para trás no tempo: quando criança você COULD climb trees; hoje você CAN drive. Um patinete velho representa o COULD e uma chave de carro o CAN.
@@ -131,9 +128,9 @@ M: Do you fancy ___ a drink after work? {have/having*/to have} | Do you fancy + 
 E: Are you free in Friday? => Are you free on Friday? | Dias da semana usam ON.
 T: Que tal na semana que vem? => How about next week? / What about next week? | Propor outra data: How about...?
 F: Convide um colega para algo depois do trabalho e proponha uma data.
-Q: ~0:58.9 > 1:05.2 | Convidaram você: "Can you come?" Como dizer "estarei lá"? {I'll be there*/I am there/I'll go there be} | I'LL BE THERE = pode contar comigo.
-Q: ~4:40.8 > 4:50.4 | "I'm sorry, I CAN'T MAKE IT." O que a pessoa disse? {Que não sabe fazer/Que não vai poder ir*/Que já chegou} | Make it = conseguir ir.
-Q: ~8:44.2 > 9:05.1 | Para recusar, basta dizer "no"? {Sim, é direto e educado/Não: suavize com "I'd love to, but..."*} | I'D LOVE TO COME, BUT UNFORTUNATELY... é mais gentil.
+Q: ~1:00.3 > 1:09.2 | Você convida o seu chefe para jantar. Como começa o convite? {Would you like to come*/You must come/Come now} | WOULD YOU LIKE TO + verbo é o convite educado.
+Q: ~2:22.3 > 2:37.1 | "I'm afraid I'm busy tonight." O que é I'M AFRAID aqui? {Um jeito educado de recusar*/Estou com medo/Estou atrasado} | I'm afraid = infelizmente. Recusa sem ofender ninguém.
+Q: ~6:05.4 > 6:14.2 | Convidaram você, e a resposta foi "Oh, certainly!". Você vai? {Com certeza, sim*/Não/Talvez} | CERTAINLY = SURE: confirma que você vai.
 
 # 80
 C: Na janela com relógio de ponto, uma moeda gira no ar enquanto o relógio corre. Quem decide na hora diz I'LL...; quem já tinha decidido diz I'M GOING TO... Quem ainda pensa diz I'M NOT SURE. I NEED TO THINK ABOUT IT.
@@ -251,9 +248,9 @@ M: He ___ just arrived. {have/has*/is} | He + HAS + particípio.
 E: I have finished the report yesterday. => I finished the report yesterday. | Com yesterday (tempo terminado), use Past Simple.
 T: Eu acabei de chegar. => I've just arrived. / I have just arrived. | Acabar de = have just + particípio.
 F: Diga o que você já fez hoje e o que ainda não fez.
-Q: ~1:40.1 > 1:45.9 | "I have called." Como as pessoas falam no dia a dia? {I've called*/I'ave call/I'm called} | Contração: I'VE, you'VE, he'S, she'S called.
-Q: ~3:59.4 > 4:09.0 | Que palavra mostra que você ACABOU de fazer algo? {just*/yet/ever} | JUST = acabei de: I have JUST finished the book.
-Q: ~5:29.5 > 5:38.4 | "You have called your mum." Como vira pergunta? {Have you called your mum?*/Did you have called your mum?/You called have your mum?} | Troque o lugar: HAVE + YOU + particípio.
+Q: ~2:26.9 > 2:37.1 | Falando de experiências, o present perfect trata de algo que aconteceu…? {no passado*/agora/no futuro} | O nome engana: I have walked across Spain é sobre o passado.
+Q: ~6:20.7 > 6:31.3 | Depois de have ou has, qual é a terceira parte da frase? {o verbo com ING/o verbo na forma base/o particípio*} | I have + walked, eaten, seen.
+Q: ~8:08.7 > 8:25.9 | Eat, ate e…? Qual é o particípio? {ated/eaten*/eat} | I have eaten. É irregular: eat, ate, eaten.
 
 # 88
 C: Na mesa de reunião, um conselheiro de óculos ouve os problemas e responde com SHOULD: You should take a break. You shouldn't work so late. Quando a situação é séria: You'd better see a doctor.
@@ -350,9 +347,9 @@ M: I was late because I ___ the train. {lost/missed*/left} | Perder o transporte
 E: How much time it takes? => How long does it take? | Duração: How long does it take?
 T: Quanto é a passagem? => How much is the fare? / How much is the ticket? | Passagem de transporte = fare.
 F: Explique quanto tempo você leva para chegar ao trabalho e como vai.
-Q: ~7:15.7 > 7:27.9 | "What time do the buses run UNTIL?" O que a pessoa quer saber? {Até que horas tem ônibus*/Quando passa o primeiro/Quanto custa} | RUN UNTIL = funcionam até. É o horário do último.
-Q: ~10:35.7 > 10:39.7 | "A SECOND-HAND car." Que carro é esse? {De duas portas/Alugado/Usado*} | SECOND-HAND = USED = de segunda mão.
-Q: ~13:54.7 > 14:01.5 | "There's a seven-hour LAYOVER." O que é layover? {Um voo direto/Um atraso no pouso/Uma espera entre dois voos*} | LAYOVER = escala, a espera entre voos.
+Q: ~1:19.8 > 1:22.8 | Por que ele não gosta de usar o metrô? {É muito caro/Tem gente demais*/É muito lento} | There's so many people on it.
+Q: ~2:11.5 > 2:14.6 | Como perguntar quanto tempo leva? ___ does your journey take? {How long*/How much time of/How far} | How long…? It takes one hour.
+Q: ~4:13.8 > 4:21.2 | O que é a "rush hour"? {a hora do almoço/a última viagem do dia/a hora em que todos vão ou voltam do trabalho*} | É o horário de pico.
 
 # 95
 C: Na janela com relógio de ponto, uma mala de viagem de negócios gira na esteira. Etiquetas presas nela: book a flight, business trip, abroad, jet lag. Quem pega a mala diz: I'm going on a business trip next week.
@@ -425,9 +422,9 @@ M: We ___ wear a uniform. It's a rule. {can/have to*/are allowed} | Regra obriga
 E: We are not allow to use our phones. => We are not allowed to use our phones. / We aren't allowed to use our phones. | Allowed é particípio: be allowed to.
 T: Eu deveria chegar às oito. => I'm supposed to arrive at eight. / I am supposed to arrive at eight. | Deveria (esperado) = be supposed to.
 F: Escreva quatro regras do seu trabalho ou da sua casa.
-Q: ~0:42.1 > 1:00.2 | "It's OBLIGATORY to bring her home safe." O que é obligatory? {Opcional/Obrigatório, um dever*/Proibido} | OBLIGATORY = é o seu dever.
-Q: ~2:15.2 > 2:36.7 | Com HAVE TO de obrigação, dá para abreviar: "I've to teach you"? {Sim/Não, perde a força da obrigação*} | Diga inteiro: I HAVE TO teach you.
-Q: ~8:15.0 > 8:18.9 | MUST não tem futuro. O que você usa no lugar? {I'm must/I'll must/I'll have to*} | Passado: HAD TO. Futuro: WILL HAVE TO.
+Q: ~11:05.1 > 11:37.0 | No zoológico de tocar os bichos, você escolhe se toca ou não. Então: You ___ pet the animals. {must not/don't have to*/can't} | Don't have to = não é obrigado. Must not = é proibido.
+Q: ~18:00.6 > 18:10.2 | Você tem certeza de que é impossível. Como dizer? Leanne ___ be in her 20s. {can't*/mustn't/doesn't have to} | O contrário de must, na dedução, é can't.
+Q: ~24:05.7 > 24:24.0 | Com SHE, have to vira…? {have to/having to/has to*} | She has to. Nas perguntas: does she have to?
 
 # 100
 C: Na janela com relógio de ponto, um manual de instruções se abre em passos numerados com FIRST, THEN, NEXT, FINALLY. Cada passo começa com um verbo no imperativo: Click, Press, Turn on, Make sure.
