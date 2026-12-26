@@ -598,26 +598,26 @@ function renderPrompts() {
 const CXIA = { alvo: null };
 function conectadaIaBotoes(alvo) {
   const ligada = P.conversaIa.ligada(ST), feita = P.conversaIa.feitaEm(ST, today());
-  return `<div class="row">${P.promptsTela.destinos('cx-abrir', 'Treinar no', `data-alvo="${alvo}"`)}<button type="button" class="btn ghost" data-act="cx-copiar" data-alvo="${alvo}">Copiar o prompt</button></div>
-    ${ligada && !feita ? `<p class="small">Quando voltar: <button type="button" class="fl-link" data-act="cx-feito">Terminei o treino</button> soma ${P.conversaIa.minutos(ST)} minutos no plano de hoje.</p>` : ligada ? '<p class="small muted">A conversa com IA de hoje já entrou no seu plano.</p>' : ''}`;
+  return `<div class="row">${P.promptsTela.destinos('fc-abrir', 'Treinar no', `data-alvo="${alvo}"`)}<button type="button" class="btn ghost" data-act="fc-copiar" data-alvo="${alvo}">Copiar o prompt</button></div>
+    ${ligada && !feita ? `<p class="small">Quando voltar: <button type="button" class="fl-link" data-act="fc-feito">Terminei o treino</button> soma ${P.conversaIa.minutos(ST)} minutos no plano de hoje.</p>` : ligada ? '<p class="small muted">A conversa com IA de hoje já entrou no seu plano.</p>' : ''}`;
 }
 function conectadaPromptHTML() {
   const ls = P.conectada.licoes(DATA), fs = ST.conectada?.feitas || {}, feitas = ls.filter(l => fs[l.id]);
   if (CXIA.alvo === null || (CXIA.alvo === 'feitas' && !feitas.length)) CXIA.alvo = feitas.length ? feitas.slice().sort((a, b) => fs[b.id].t.localeCompare(fs[a.id].t))[0].id : ls[0].id;
   const op = (v, t) => `<option value="${v}"${String(v) === String(CXIA.alvo) ? ' selected' : ''}>${esc(t)}</option>`, grupo = (t, g) => g.length ? `<optgroup label="${t}">${g.map(l => op(l.id, l.titulo)).join('')}</optgroup>` : '';
   return `<div class="panel" id="cx"><h2>Fala conectada</h2><p>Escolha uma lição e treine só ela: a IA mostra como soa, você reconhece, diz em voz alta e termina conversando.</p>
-    <div class="pfield"><label for="cx-alvo">Lição</label><select id="cx-alvo">${feitas.length > 1 ? op('feitas', `Misturar as que já fiz (${Math.min(6, feitas.length)})`) : ''}${grupo('Já feitas', feitas)}${grupo('Ainda não feitas', ls.filter(l => !fs[l.id]))}</select></div>
+    <div class="pfield"><label for="fc-alvo">Lição</label><select id="fc-alvo">${feitas.length > 1 ? op('feitas', `Misturar as que já fiz (${Math.min(6, feitas.length)})`) : ''}${grupo('Já feitas', feitas)}${grupo('Ainda não feitas', ls.filter(l => !fs[l.id]))}</select></div>
     ${conectadaIaBotoes(CXIA.alvo)}
-    <details><summary>Ver o prompt</summary><textarea class="wide" id="cx-texto" readonly rows="12" aria-label="Prompt de fala conectada">${esc(P.conectada.promptTreino(ST, DATA, CXIA.alvo))}</textarea></details></div>`;
+    <details><summary>Ver o prompt</summary><textarea class="wide" id="fc-texto" readonly rows="12" aria-label="Prompt de fala conectada">${esc(P.conectada.promptTreino(ST, DATA, CXIA.alvo))}</textarea></details></div>`;
 }
-document.addEventListener('change', ev => { if (ev.target.id !== 'cx-alvo') return; CXIA.alvo = ev.target.value; const aberto = $('#cx details').open; $('#cx').outerHTML = conectadaPromptHTML(); $('#cx details').open = aberto; $('#cx-alvo').focus(); });
+document.addEventListener('change', ev => { if (ev.target.id !== 'fc-alvo') return; CXIA.alvo = ev.target.value; const aberto = $('#cx details').open; $('#cx').outerHTML = conectadaPromptHTML(); $('#cx details').open = aberto; $('#fc-alvo').focus(); });
 function conectadaIaAcao(act, b) {
-  if (act === 'cx-feito') {
+  if (act === 'fc-feito') {
     const min = conversaIaFeita(), p = b.closest('p'); if (!min) return;
     p.textContent = `${min} minutos somados no plano de hoje.`; anunciar(p.textContent); return;
   }
   const texto = P.conectada.promptTreino(ST, DATA, b.dataset.alvo); if (!texto) return;
-  if (act === 'cx-abrir') abrirPrompt(b, texto, true); else copy(texto, b);
+  if (act === 'fc-abrir') abrirPrompt(b, texto, true); else copy(texto, b);
 }
 function promptsLerTema() { const t = $('#pr-tema'); if (t) PR.config.tema = t.value; }
 function promptsMudou(el) {
@@ -2726,7 +2726,7 @@ document.addEventListener('click', async ev => {
   if (act.startsWith('dv-')) { ditadoAcao(act, b); return; }
   if (act.startsWith('sb-')) { SOMBRA.acao(act, b); return; }
   if (act.startsWith('fl-')) { FALAR.acao(act, b); return; }
-  if (act.startsWith('cx-')) { conectadaIaAcao(act, b); return; }
+  if (act.startsWith('fc-')) { conectadaIaAcao(act, b); return; }
   if (act.startsWith('cn-')) { CONECTADA.acao(act); return; }
   if (act.startsWith('es-')) { ESTUDAR.acao(act, b); return; }
   if (act.startsWith('tr0-')) { trocaAcao(act); return; }
