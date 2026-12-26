@@ -53,6 +53,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0045](0045-conversa-com-ia-no-plano.md) | A conversa com IA dentro do plano | Implementado localmente |
 | [0046](0046-fala-conectada.md) | Fala conectada no meio do curso | Implementado localmente |
 | [0047](0047-videos-trocados-na-planilha.md) | Vídeos trocados na planilha | Implementado localmente |
+| [0048](0048-prompt-de-fala-conectada.md) | Prompt de fala conectada, uma lição por vez | Implementado localmente |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);

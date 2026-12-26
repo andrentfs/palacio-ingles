@@ -15,7 +15,7 @@
     app.innerHTML = `<section class="band hero"><div class="wrap"><a class="fl-voltar" href="#falar">← Falar</a><h1>Fala conectada</h1>
         <p class="lead">Por que você lê e entende, mas o nativo parece engolir as palavras? Porque ele liga, encurta e troca sons. Aqui você aprende a ouvir isso e a fazer igual.</p>
         <p><b>${n} de ${ls.length}</b> lições feitas. Elas aparecem no meio do curso, no máximo uma por dia. Você também pode abrir qualquer uma agora.</p>
-        ${vez ? `<a class="btn" href="#${rota(vez)}">Lição de hoje: ${esc(vez.titulo)}</a>` : ''}</div></section>
+        <div class="row">${vez ? `<a class="btn" href="#${rota(vez)}">Lição de hoje: ${esc(vez.titulo)}</a>` : ''}<a class="btn ghost" href="#prompts">Treinar com a IA</a></div></div></section>
       <section class="band"><div class="wrap cn-lista">${grupos.map(([t, d, g]) => `<h2>${t}</h2><p class="muted">${d}</p><ul>${g.map(item).join('')}</ul>`).join('')}</div></section>`;
   }
 
@@ -31,7 +31,8 @@
           <p class="small muted">${fora()}</p>
           <div class="panel cn-regra"><p>${esc(l.como)}</p><table><thead><tr><th scope="col">Escreve</th><th scope="col">Soa</th></tr></thead><tbody>${l.regras.map(([a, b]) => `<tr><td lang="en">${esc(a)}</td><td><b>${esc(b)}</b></td></tr>`).join('')}</tbody></table>
             <p class="small muted">O ə é um “â” bem fraquinho. A escrita do som é aproximada: quem manda é o ouvido.</p></div></div>
-        <div class="panel" id="cn-treino"></div></div></div></section>`;
+        <div class="cn-lado"><div class="panel" id="cn-treino"></div>
+          <div class="panel"><h2>Treinar esta lição com a IA</h2><p>O prompt já leva a regra e as frases daqui. A IA pergunta, você responde, e no fim vocês conversam usando essas ligações.</p>${ctx.botoesIA(l.id)}</div></div></div></div></section>`;
     treino(); player();
   }
   function pintarCapa() { const c = $('#cn-capa'); if (!c || !L) return; $('#cn-palco').classList.toggle('tocando', L.tocando); c.innerHTML = L.tocando ? '' : capa(); }

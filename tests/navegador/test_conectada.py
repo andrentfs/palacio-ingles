@@ -84,3 +84,35 @@ def test_celular_nao_estoura(estudar):
         p.evaluate(f"location.hash = '#{h}'")
         p.wait_for_timeout(400)
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), h
+
+
+FEITAS = {'conectada': {'v': 1, 'feitas': {str(i): {'n': 1, 'certas': 5, 'total': 6, 'dia': '2026-12-01', 't': f'2026-12-01T1{i % 10}:00:00Z'} for i in (1, 24)}, 'pos': {}}}
+
+
+def test_prompts_tem_a_fala_conectada_e_troca_de_licao(estudar):
+    p = estudar('prompts', estado=estado(5, **FEITAS))
+    p.wait_for_selector('#cx-alvo')
+    assert 'T + Y vira TCH' in p.input_value('#cx-texto'), 'começa na feita mais recente'
+    p.select_option('#cx-alvo', '13')
+    assert 'Ligar consoante com vogal' in p.input_value('#cx-texto') and p.evaluate('document.activeElement.id') == 'cx-alvo'
+    p.select_option('#cx-alvo', 'feitas')
+    assert p.input_value('#cx-texto').count('Frases:') == 2
+    assert p.locator('#pr-form').count() == 1
+
+
+def test_na_licao_abre_a_ia_com_o_prompt_dela_e_soma_no_plano(estudar):
+    p = estudar('conectada-24', estado=estado(5, **com_plano(conversa=True)), relogio=SEGUNDA)
+    p.wait_for_selector('[data-act=cx-abrir]')
+    p.evaluate("window.confirm = () => true; window.open = u => { window.__aberto = u; }")
+    p.click('[data-act=cx-abrir][data-servico=claude]')
+    p.wait_for_function('window.__aberto')
+    assert p.evaluate('window.__aberto').startswith('https://claude.ai/new')
+    p.click('[data-act=cx-feito]')
+    p.wait_for_function("/minutos somados/.test(document.querySelector('.cn-lado').innerText)")
+    assert salvo(p)['plano']['hoje']['conversa'] == 300
+
+
+def test_sem_a_opcao_no_plano_o_treino_com_ia_nao_conta(estudar):
+    p = estudar('conectada-24', estado=estado(5, **com_plano()), relogio=SEGUNDA)
+    p.wait_for_selector('[data-act=cx-copiar]')
+    assert p.locator('[data-act=cx-feito]').count() == 0

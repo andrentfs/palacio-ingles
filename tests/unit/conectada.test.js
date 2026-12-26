@@ -60,3 +60,10 @@ test('as frases feitas entram no baralho de memória', () => {
 test('dado inválido é recusado na carga', () => {
   for (const c of [null, {}, { v: 1, feitas: { x: {} }, pos: {} }, { v: 1, feitas: {}, pos: { 3: -1 } }, { v: 1, feitas: { 3: { n: 1, certas: 1, total: 6, dia: 'x', t } }, pos: {} }]) { const s = EST.vazio(); s.conectada = c; assert.ok(EST.validarCompleto(s).some(x => /conectada/.test(x))); }
 });
+test('prompt de treino: uma lição por vez, ou as feitas misturadas, sempre com os limites de honestidade', () => {
+  const s = com(20);
+  for (const l of C.licoes(curso)) { const p = C.promptTreino(s, curso, l.id); assert.ok(p.includes(l.titulo) && p.includes(l.frases[0].en) && p.includes('não avalie a minha pronúncia')); assert.ok(p.length < 4500, `${l.cod} ${p.length}`); assert.doesNotMatch(p, /undefined|null/); }
+  assert.equal(C.promptTreino(s, curso, 'feitas'), ''); assert.equal(C.promptTreino(s, curso, 999), '');
+  for (const l of C.licoes(curso)) C.registrar(s, l.id, { certas: 5, total: 6 }, dia, t);
+  const m = C.promptTreino(s, curso, 'feitas'); assert.equal((m.match(/Frases:/g) || []).length, 6); assert.ok(m.length < 5000, m.length);
+});
