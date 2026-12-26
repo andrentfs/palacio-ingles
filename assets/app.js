@@ -734,7 +734,7 @@ function promptsAcao(act, b) {
    O prompt sai do mesmo motor da seção Prompts. O tempo é uma estimativa do site: soma quando a pessoa diz que terminou ou importa a avaliação. */
 const CI = { texto: null, chave: '' };
 function conversaIaTexto() {
-  const n = P.conversaIa.degrau(ST), min = P.conversaIa.minutos(ST), chave = `${today()}|${EPOCA}|${min}|${n}|${doneCount()}`;
+  const n = P.conversaIa.degrau(ST), min = P.conversaIa.minutos(ST), chave = `${today()}|${EPOCA}|${min}|${n}|${doneCount()}|${Object.keys(ST.conectada?.feitas || {}).length}`;
   if (CI.chave !== chave) {
     const config = { ...P.sessao.PADRAO, modalidade: 'conversacao', foco: 'auto', duracao: min, contexto: PR.config.contexto || P.sessao.PADRAO.contexto, idioma: 'misto', nivel: n ? 'adequado' : 'mais_facil', retorno: true };
     CI.texto = P.prompts.gerar(ST, DATA, config, new Date(), { sessaoId: novoIdSessao() }).texto; CI.chave = chave;
@@ -962,7 +962,7 @@ function renderMeta() {
   const seq = streak(), dias = seq === 1 ? 'dia' : 'dias';
   $('#meta').innerHTML = `<span class="geral" title="${esc(env.nome)}">Dia <b>${d}</b>/${DAYS}</span><span title="Aulas concluídas hoje">Hoje <b>${feitas}/${dayLessons(d).length}</b></span><span class="geral" title="Aulas concluídas no curso">Total <b>${doneCount()}/${DATA.total}</b></span><span class="seq" title="Sequência: ${seq} ${dias}">${FLAME}<span class="sr-only">Sequência: </span><b>${seq}</b><span class="sr-only"> ${dias}</span></span>`;
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
-  const secao = /^((dia|aula)-|estudo-fim)/.test(h) ? 'palacio' : /^(revisar|ditado|treino|passeio|palavras)/.test(h) ? 'revisao' : /^(falar|sombra|conversar)/.test(h) ? 'falar' : h;
+  const secao = /^((dia|aula)-|estudo-fim)/.test(h) ? 'palacio' : /^(revisar|ditado|treino|passeio|palavras)/.test(h) ? 'revisao' : /^(falar|sombra|conversar|conectada)/.test(h) ? 'falar' : h;
   // celular: Palavras tem aba própria e o que não cabe na barra fica em Mais
   const aba = /^palavras/.test(h) ? 'palavras' : /^(plano|prompts|avaliacoes|nivelamento)$/.test(h) ? 'mais' : secao;
   const devidas = RV().resumo(ST, new Date(), aulaExiste).disponiveis + P.vocabulario.resumo(ST, new Date()).disponiveis;
@@ -981,6 +981,7 @@ function contextoPlano(p, agora) {
   const aberto = m.habilidades.find(h=>h.abertas)?.retomar;
   const alvo = aberto || m.aulas.find(a=>a.ia.erros)?.id;
   const sinais = { revisoes:m.resumo.disponiveis, parcial:ST.revisaoAtual ? A.dia(p,chave).revisao : 0, alvo, externo:!aberto, concluidas:m.concluidas,
+    conectada:P.conectada.paraPlano(ST,DATA,p.config.velocidade,chave),
     conversa:{ min:P.conversaIa.minutos(ST), feita:P.conversaIa.feitaEm(ST,chave) } };
   const calcular = (plano,sim) => A.montar(plano,percurso(),ST.aulas,P.duracoes.segundos,agora,sinais,sim);
   return { sinais, calcular };
@@ -1047,7 +1048,7 @@ function renderPalace(dia) {
         <h3>${esc(l.titulo)}</h3>
         <span class="lsimb${d ? '' : ' fraco'}" aria-hidden="true">${simbolosDe(l).map(esc).join(' ')}</span>
         <span class="status">Aula ${l.id} · ${d ? P.forca.NOME[forcaDe(l.id).nivel === 'vazia' ? 'firme' : forcaDe(l.id).nivel] : s.viu ? 'em andamento' : 'pendente'}</span>
-      </a>`; }).join('')}</div>
+      </a>`; }).join('')}</div>${conectadaDoDia(ls)}
     <h2 style="margin-top:28px">Semana ${sem}</h2>
     <div class="days">${semDays.map(d => { const dl = dayLessons(d), f = dl.filter(l => done(l.id)).length; return `<a href="#dia-${d}" class="dchip${d === dia ? ' on' : ''}${f === dl.length ? ' full' : ''}"><b>Dia ${d}</b><span>${f}/${dl.length}</span></a>`; }).join('')}</div>
     <h2 style="margin-top:28px">Os 8 ambientes do palácio</h2>
@@ -2347,9 +2348,18 @@ const SOMBRA = P.telaSombra({ $, esc, ICON, toast, app, anunciar: t => anunciar(
 
 /* ---------- falar: conversas, frases de memória, sons e um minuto (ADR 0039); as telas ficam em assets/falar.js ---------- */
 const FALAR = P.telaFalar({ $, esc, ICON, toast, anunciar: t => anunciar(t), app, cap, estado: () => ST, noArtefato: () => inArtifact,
-  hoje: () => today(), diaLocal: t => P.tempo.diaLocal(t), aulas: () => LESSONS, menosMovimento: () => reduceMotion(), gravar: () => { save(); renderMeta(); },
+  hoje: () => today(), diaLocal: t => P.tempo.diaLocal(t), aulas: () => LESSONS, conectadas: () => P.conectada.frases(ST, DATA), totalConectadas: () => P.conectada.licoes(DATA).length, menosMovimento: () => reduceMotion(), gravar: () => { save(); renderMeta(); },
   destinos: act => P.promptsTela.destinos(act), abrirPrompt: (b, t, privado) => abrirPrompt(b, t, privado), copiar: (t, b) => copy(t, b),
   redesenhar: () => { if (/^#falar/.test(location.hash)) render(); } });
+
+/* ---------- fala conectada: a trilha no meio do curso (ADR 0046); a tela fica em assets/conectada.js ---------- */
+const CONECTADA = P.telaConectada({ $, esc, ICON, toast, app, anunciar: t => anunciar(t), estado: () => ST, curso: () => DATA, hoje: () => today(), falar: () => FALAR, ytPronto, noArtefato: () => inArtifact,
+  velocidade: () => ST.plano?.config.velocidade || 1, ouviu: s => P.escuta.somar(ST, today(), s), gravar: () => { save(); renderMeta(); }, gravarSilencioso: () => save() });
+/** O cartão da trilha no dia em que ela entra: depois da última aula do dia. */
+function conectadaDoDia(ls) {
+  return P.conectada.licoes(DATA).filter(l => ls.some(a => a.id === l.depois)).map(l => { const f = P.conectada.feita(ST, l.id);
+    return `<a class="cn-dia${f ? ' ok' : ''}" href="#conectada-${l.id}"><span class="badge">${f ? '✓' : ICON.mic}</span><span><span class="small muted">Fala conectada, depois da aula ${l.depois}</span><b>${esc(l.titulo)}</b><span class="small">${esc(l.regras[0].join(' → '))}</span></span></a>`; }).join('');
+}
 
 /* ---------- estudar agora: a sessão guiada (ADR 0041); a tela e a barra ficam em assets/estudar.js ---------- */
 const fimDeAmanha = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(23, 59, 59, 0); return d; };
@@ -2360,6 +2370,7 @@ const ESTUDAR = P.telaEstudar({ $, esc, toast, app, anunciar: t => anunciar(t), 
     const p = ST.plano || { config: P.plano.padrao(), tempos: {} }, { lista } = P.plano.tarefas(p, LESSONS, ST.aulas, P.duracoes.segundos);
     return [n, ...ls.filter(l => l.id !== n.id)].map(l => ({ id: l.id, min: lista.filter(x => x.id === l.id).reduce((t, x) => t + x.min, 0) })); },
   conversaIa: () => P.conversaIa.ligada(ST) && !P.conversaIa.feitaEm(ST, today()) ? P.conversaIa.minutos(ST) : 0,
+  conectada: () => { const l = P.conectada.daVez(ST, DATA, today()); return l && { id: l.id, min: P.conectada.minutos(l, ST.plano?.config.velocidade) }; }, licao: id => P.conectada.licoes(DATA).find(l => l.id === id),
   plano: () => resumoPlano(), dur: n => P.planoTela.dur(n), data: d => P.planoTela.data(d),
   /** A pausa entre blocos conta como intervalo do plano, até o tamanho combinado. */
   pausar: seg => { if (!ST.plano) return; const p = ST.plano, ch = today(); if (p.hoje.data !== ch) p.hoje = P.plano.novoDia(ch);
@@ -2368,7 +2379,7 @@ const ESTUDAR = P.telaEstudar({ $, esc, toast, app, anunciar: t => anunciar(t), 
   volta: id => { const e = ST.fsrs.cartoes[id]; return e && e.cartao ? `volta ${quando(e.cartao.dueAt)}` : ''; },
   amanha: () => { const d = fimDeAmanha(); return { revisar: RV().resumo(ST, d, aulaExiste).disponiveis, palavras: P.vocabulario.resumo(ST, d).disponiveis }; },
   horaPadrao: () => { const m = ST.plano ? ST.plano.config.inicio : 19 * 60 + 30; return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; },
-  presente: () => player?.getPlayerState?.() === 1 || performance.now() - ultimaAcao < 90000,
+  presente: () => player?.getPlayerState?.() === 1 || CONECTADA.tocando() || performance.now() - ultimaAcao < 90000,
   gravar: () => { save(); renderMeta(); }, gravarSilencioso: () => save(), baixar: (n, t, tipo) => baixar(n, t, tipo), baixarCopia: () => baixarProgresso(),
   redesenhar: () => render() });
 
@@ -2616,7 +2627,7 @@ function mapaMemoriaHTML() {
   const soma = k => amb.reduce((n, a) => n + (a.contagem[k] || 0), 0), ap = soma('apagando');
   return P.treinosTela.mapaHTML(amb, ap ? `${ap === 1 ? '1 está desbotando' : `${ap} estão desbotando`}: revise para a cor voltar.` : 'Nada desbotando agora.');
 }
-const MAIS = [['palavras', 'Palavras', 'As que você guardou nos vídeos'], ['sombra', 'Sombra', 'Fale junto: repita as frases do professor'], ['plano', 'Meu plano', 'Rotina, agenda e previsão de término'], ['nivelamento', 'Por onde começar', 'Poucas perguntas para achar o seu cômodo'], ['prompts', 'Prompts', 'Leve sua aula para o ChatGPT ou o Claude'], ['avaliacoes', 'Avaliações de IA', 'Guarde o resultado das conversas com a IA']];
+const MAIS = [['conectada', 'Fala conectada', 'Entender e imitar quem fala rápido'], ['palavras', 'Palavras', 'As que você guardou nos vídeos'], ['sombra', 'Sombra', 'Fale junto: repita as frases do professor'], ['plano', 'Meu plano', 'Rotina, agenda e previsão de término'], ['nivelamento', 'Por onde começar', 'Poucas perguntas para achar o seu cômodo'], ['prompts', 'Prompts', 'Leve sua aula para o ChatGPT ou o Claude'], ['avaliacoes', 'Avaliações de IA', 'Guarde o resultado das conversas com a IA']];
 function renderMais() {
   app.innerHTML = `<section class="band"><div class="wrap"><h1>Mais</h1><div class="mais">${MAIS.map(([h, t, d]) => `<a href="#${h}"><b>${t}</b><span class="muted">${d}</span></a>`).join('')}</div></div></section>`;
 }
@@ -2689,6 +2700,7 @@ document.addEventListener('click', async ev => {
   if (act.startsWith('dv-')) { ditadoAcao(act, b); return; }
   if (act.startsWith('sb-')) { SOMBRA.acao(act, b); return; }
   if (act.startsWith('fl-')) { FALAR.acao(act, b); return; }
+  if (act.startsWith('cn-')) { CONECTADA.acao(act); return; }
   if (act.startsWith('es-')) { ESTUDAR.acao(act, b); return; }
   if (act.startsWith('tr0-')) { trocaAcao(act); return; }
   if (act.startsWith('tr-')) { treinoAcao(act, b); return; }
@@ -3100,10 +3112,10 @@ setInterval(()=>{
   if (!segundos) return;
   ultimaMedicao+=segundos*1000;
   if (!ST.plano || GRAVAR_BLOQUEADO || document.hidden || segundos>5) return;
-  const l=currentLesson(), outro=/^#(falar-|sombra|palavras-(treino|livre)|treino|passeio|ditado)/.test(location.hash);
+  const l=currentLesson(), outro=/^#(falar-|sombra|conectada-|palavras-(treino|livre)|treino|passeio|ditado)/.test(location.hash);
   const etapa=l ? curStep[l.id] : outro ? 'outro' : null;
   if (!etapa && (location.hash!=='#revisar' || !ST.revisaoAtual)) return;
-  if (etapa===1 ? (!$('#yt') || player?.getPlayerState?.()!==1) : agora-ultimaAcao>90000) return;
+  if (etapa===1 ? (!$('#yt') || player?.getPlayerState?.()!==1) : !CONECTADA.tocando() && agora-ultimaAcao>90000) return;
   const chave=today(), d=ST.plano.hoje;
   if (d.data!==chave) ST.plano.hoje=P.plano.novoDia(chave);
   const antes=ST.plano.hoje.ativo;
@@ -3124,7 +3136,7 @@ function render() {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
   if (!/^passeio/.test(h)) PS.hash = null;       // sair e voltar começa um passeio novo
   if (h !== 'ditado') dvEncerrar();
-  SOMBRA.sair(); FALAR.sair();
+  SOMBRA.sair(); FALAR.sair(); CONECTADA.sair();
   if (h !== 'treino') TR.hash = null;
   if (!/^palavras-/.test(h)) PV.hash = null;
   if (h !== 'nivelamento') NV.hash = null;
@@ -3139,6 +3151,7 @@ function render() {
   else if ((m = h.match(/^sombra(?:-(\d+))?$/))) SOMBRA.render(+m[1] || null);
   else if (/^falar/.test(h)) FALAR.render(h);
   else if (h === 'estudo-fim') ESTUDAR.renderFim();
+  else if (/^conectada(-\d+)?$/.test(h)) CONECTADA.render(h);
   else if (h === 'conversar-ia') renderConversaIa();
   else if (h === 'treino') renderTreino();
   else if (h === 'palavras') renderPalavras();
@@ -3153,7 +3166,7 @@ function render() {
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'conversar-ia' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || /^palavras/.test(h) ? h : 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^conectada/.test(h) ? 'conectada' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'conversar-ia' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || /^palavras/.test(h) ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');

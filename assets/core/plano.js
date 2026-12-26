@@ -45,7 +45,7 @@
     const primeiro = s.seen.padEnd(100,'0').indexOf('0');
     return Math.max(0,Math.floor(duracao*primeiro/100)-2);
   }
-  function tarefas(p, aulas, estados, catalogo) {
+  function tarefas(p, aulas, estados, catalogo, conectada = []) {
     const c = p.config, lista = [], amostras = [[],[],[],[]];
     for (const a of aulas) {
       const t = p.tempos[a.id];
@@ -59,21 +59,28 @@
     // Três amostras iniciais suavizam o impacto de uma aula atípica.
     const medias = [1,10,c.objetivo==='escrita'?6:4,c.objetivo==='fala'?6:3].map((base,i) => (3*base+amostras[i].reduce((s,v)=>s+v,0))/(3+amostras[i].length));
     const adicionar = (a,etapa,min) => lista.push({ id:a.id, titulo:a.titulo, etapa, min:Math.max(1,Math.ceil(min)) });
+    // Fala conectada (ADR 0046): cada lição entra depois da aula que a libera. As que já estavam liberadas entram espaçadas, uma a cada 5 aulas.
+    const licao = x => lista.push({ lic:x.lic, titulo:x.titulo, min:x.min }), espera = conectada.filter(x=>x.agora), porAula = new Map();
+    for (const x of conectada) if (!x.agora) porAula.set(x.depois,[...(porAula.get(x.depois)||[]),x]);
+    let abertas = conectada[0]?.adiar ? 1 : 0;                // a de hoje já foi feita
     for (const a of aulas) {
       const s = estados[a.id] || {};
       if (s.status === 'concluido') continue;
+      if (espera.length && abertas++ % 5 === 0) licao(espera.shift());
       const dur = catalogo[a.video.id] || 600;
       if (!s.viu) adicionar(a,1,dur*(1-(s.pct||0)/100)*medias[0]/60/c.velocidade);
       if (!s.pratica) adicionar(a,2,medias[1]*(s.fila?.length ? 1-(s.pos||0)/s.fila.length : 1));
       if (!['correta','pouco_natural','nao_avaliada'].includes(s.veredito)) adicionar(a,3,medias[2]);
       adicionar(a,4,medias[3]);
+      (porAula.get(a.id)||[]).forEach(licao);
     }
+    espera.forEach(licao);
     return { lista, medias };
   }
 
   // Uma tarefa longa atravessa intervalos e dias sem perder minutos.
   function montar(p, aulas, estados, catalogo, agora, sinais, simular) {
-    const c = p.config, { lista, medias } = tarefas(p,aulas,estados,catalogo);
+    const c = p.config, { lista, medias } = tarefas(p,aulas,estados,catalogo,sinais.conectada);
     const carga = lista.reduce((s,x)=>s+x.min,0);
     const semana = [], cursor = new Date(agora);
     cursor.setHours(12,0,0,0);
@@ -121,7 +128,7 @@
         if (reserva>=5) encaixar({tipo:'conversa'},5*Math.floor(reserva/5));
         while (tempo && indice<lista.length) {
           const x = lista[indice];
-          parcial+=encaixar({...x,tipo:'aula'},x.min-parcial);
+          parcial+=encaixar({...x,tipo:x.lic?'conectada':'aula'},x.min-parcial);
           if (parcial===x.min) { indice++; parcial=0; }
         }
         if (indice===lista.length) fim=data(cursor);

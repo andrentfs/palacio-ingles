@@ -190,10 +190,10 @@ SEGUNDA = '2026-12-07T13:00:00Z'
 
 
 def test_com_plano_mostra_quanto_falta_a_previsao_e_oferece_o_bloco(estudar):
-    p = estudar(estado=estado(**com_plano(ativo=50 * 60)), relogio=SEGUNDA)
+    p = estudar(estado=estado(**com_plano(ativo=30 * 60)), relogio=SEGUNDA)
     p.wait_for_selector('.est-dia')
     t = p.inner_text('.est-dia')
-    assert 'Faltam 2h 10 min do seu plano hoje' in t
+    assert 'Faltam 2h 30 min do seu plano hoje' in t
     fim, sem = p.evaluate("[...document.querySelector('.est-dia p').textContent.matchAll(/(\\d\\d)\\/(\\d\\d)\\/(\\d{4})/g)].map(m => m[3] + m[2] + m[1])")
     assert sem > fim and 'o plano se refaz' in t
     assert p.locator('[data-act=es-min]').all_inner_texts() == ['10 min', '20 min', '50 min\ndo plano']
