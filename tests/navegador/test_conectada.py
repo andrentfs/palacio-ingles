@@ -2,6 +2,8 @@
 import json
 import pathlib
 
+from test_falar import MIC
+from test_palacio_vivo import PLAYER
 from test_estudar import SEGUNDA, com_plano, estado, estudar, salvo  # noqa: F401
 
 LICOES = json.loads((pathlib.Path(__file__).resolve().parents[2] / 'data/curso.json').read_text(encoding='utf-8'))['conectada']
@@ -116,3 +118,54 @@ def test_sem_a_opcao_no_plano_o_treino_com_ia_nao_conta(estudar):
     p = estudar('conectada-24', estado=estado(5, **com_plano()), relogio=SEGUNDA)
     p.wait_for_selector('[data-act=fc-copiar]')
     assert p.locator('[data-act=fc-feito]').count() == 0
+
+
+# ---- legenda na lição (ADR 0049) ----
+YT = PLAYER.replace('playVideo() { this.st = 1; }', 'playVideo() { this.st = 1; this.op.events.onStateChange({data: 1, target: this}); }') \
+           .replace('pauseVideo() { this.st = 2; }', 'pauseVideo() { this.st = 2; this.op.events.onStateChange({data: 2, target: this}); }')
+CS1 = next(x for x in LICOES if x['cod'] == 'CS-01')
+CAP = json.loads((pathlib.Path(__file__).resolve().parents[2] / f'data/legendas/{CS1["video"]}.json').read_text(encoding='utf-8'))
+
+
+def test_legenda_acompanha_traduz_guarda_e_repete_a_frase(estudar):
+    k = next(i for i, x in enumerate(CAP) if 'apple' in x[3] and i > 5)
+    p = estudar(f'conectada-{CS1["id"]}', init=MIC + YT, estado=estado(15))
+    p.wait_for_selector('[data-act=cn-tocar]:not([disabled])')
+    p.click('[data-act=cn-tocar]')
+    p.evaluate('t => { yt.t = t; }', CAP[k][1] + .05)
+    p.wait_for_function("t => document.querySelector('#cn-cap').textContent.trim() === t", arg=CAP[k][3])
+    p.locator('#cn-cap .pal', has_text='apple').first.click()                     # tocar numa palavra pausa e traduz
+    p.wait_for_selector('#consulta')
+    assert 'maçã' in p.inner_text('#consulta') and p.evaluate('yt.st') == 2
+    p.click('[data-act=cx-guardar]')
+    p.wait_for_selector('.consulta-ok')
+    i = salvo(p)['vocab']['itens']['apple']
+    assert i['en'] == CAP[k][3] and i['vid'] == CS1['video'] and i['aula'] is None
+    p.click('#cn-rep')
+    assert p.get_attribute('#cn-rep', 'aria-pressed') == 'true' and p.evaluate('yt.st') == 1
+    ini = p.evaluate('yt.t')
+    assert abs(ini - CAP[k][1]) < 8
+    n = p.evaluate('yt.idas.length')
+    p.evaluate('yt.t += 30')
+    p.wait_for_function('n => yt.idas.length > n && yt.idas.at(-1) === yt.idas[n - 1]', arg=n)
+    p.click('#cn-rep')
+    p.click('[data-act=cn-lin-prox]')
+    p.wait_for_function("t => document.querySelector('#cn-cap').textContent.trim() === t", arg=CAP[k + 1][3])
+    p.evaluate("location.hash = '#palavras'")
+    p.wait_for_selector('.palavra[data-base=apple]')
+
+
+def test_licao_sem_legenda_continua_com_a_do_youtube(estudar):
+    sem = next(x for x in LICOES if not x.get('legenda'))
+    p = estudar(f'conectada-{sem["id"]}', init=MIC + YT, estado=estado(15))
+    p.wait_for_selector('[data-act=cn-tocar]:not([disabled])')
+    assert p.locator('#cn-cap').count() == 0 and p.evaluate('yt.op.playerVars.cc_load_policy') == 1
+
+
+def test_legenda_no_celular_nao_estoura(estudar):
+    p = estudar(f'conectada-{CS1["id"]}', init=MIC + YT, estado=estado(15))
+    p.set_viewport_size({'width': 360, 'height': 740})
+    p.wait_for_selector('#cn-cap')
+    p.click('[data-act=cn-lin-prox]')
+    p.wait_for_selector('#cn-cap .pal')
+    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')

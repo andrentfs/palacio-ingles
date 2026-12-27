@@ -1,8 +1,8 @@
 /* Palácio do Inglês — tela da fala conectada (ADR 0046): a lista da trilha e a lição (vídeo, regra e treino).
    Voz, microfone e meta de falas são os da área Falar. O player some quando pausa, como nas aulas: em pausa, o YouTube mostra outros vídeos.
-   Se o vídeo não abrir, o treino continua funcionando. */
+   Se o vídeo não abrir, o treino continua funcionando. A legenda é a mesma das aulas: palavra tocável, frase anterior, próxima e repetir (ADR 0049). */
 (window.Palacio = window.Palacio || {}).telaConectada = function criar(ctx) {
-  const { $, esc, ICON, toast, anunciar, app } = ctx, C = window.Palacio.conectada, F = window.Palacio.fala;
+  const { $, esc, ICON, toast, anunciar, app } = ctx, C = window.Palacio.conectada, F = window.Palacio.fala, G = window.Palacio.legenda;
   const ST = () => ctx.estado(), curso = () => ctx.curso(), agora = () => new Date().toISOString();
   const rota = l => `conectada-${l.id}`;
   let L = null;                                       // a lição aberta
@@ -28,12 +28,13 @@
     app.innerHTML = `<section class="band cn"><div class="wrap">
       <a class="fl-voltar" href="#conectada">← Fala conectada</a><h1 id="cn-t" tabindex="-1">${esc(l.titulo)}</h1>
       <div class="cn-duas"><div><div class="sb-palco" id="cn-palco"><div class="sb-video"><div id="cn-yt"></div></div><div class="sb-capa cn-capa" id="cn-capa">${capa()}</div></div>
+          ${l.legenda ? legendaHTML(l) : ''}
           <p class="small muted">${fora()}</p>
           <div class="panel cn-regra"><p>${esc(l.como)}</p><table><thead><tr><th scope="col">Escreve</th><th scope="col">Soa</th></tr></thead><tbody>${l.regras.map(([a, b]) => `<tr><td lang="en">${esc(a)}</td><td><b>${esc(b)}</b></td></tr>`).join('')}</tbody></table>
             <p class="small muted">O ə é um “â” bem fraquinho. A escrita do som é aproximada: quem manda é o ouvido.</p></div></div>
         <div class="cn-lado"><div class="panel" id="cn-treino"></div>
           <div class="panel"><h2>Treinar esta lição com a IA</h2><p>O prompt já leva a regra e as frases daqui. A IA pergunta, você responde, e no fim vocês conversam usando essas ligações.</p>${ctx.botoesIA(l.id)}</div></div></div></div></section>`;
-    treino(); player();
+    treino(); player(); if (l.legenda) carregarLegenda();
   }
   function pintarCapa() { const c = $('#cn-capa'); if (!c || !L) return; $('#cn-palco').classList.toggle('tocando', L.tocando); c.innerHTML = L.tocando ? '' : capa(); }
   async function player() {
@@ -42,13 +43,49 @@
     try { await ctx.ytPronto(); } catch (e) { return cair(); }
     if (L !== eu || !$('#cn-yt')) return;
     let espera = 0;
-    eu.player = new window.YT.Player('cn-yt', { videoId: eu.l.video, width: '100%', height: '100%', playerVars: { rel: 0, controls: 1, fs: 0, playsinline: 1, cc_load_policy: 1, cc_lang_pref: 'en', hl: 'pt-BR', start: eu.de, origin: location.origin },
+    eu.player = new window.YT.Player('cn-yt', { videoId: eu.l.video, width: '100%', height: '100%', playerVars: { rel: 0, controls: 1, fs: 0, playsinline: 1, cc_load_policy: eu.l.legenda ? 0 : 1, cc_lang_pref: 'en', hl: 'pt-BR', start: eu.de, origin: location.origin },
       events: { onReady: e => { if (L !== eu) return; eu.pronto = true; const v = ctx.velocidade(); if (v !== 1) try { e.target.setPlaybackRate(v); } catch (x) { /* sem suporte */ } pintarCapa(); }, onError: cair,
         onStateChange: e => { if (L !== eu) return; clearTimeout(espera);
-          if (e.data === 1) { eu.tocando = eu.tocou = true; calar(); return pintarCapa(); }
+          if (e.data === 1) { eu.tocando = eu.tocou = true; if (eu.l.legenda) try { e.target.unloadModule('captions'); e.target.unloadModule('cc'); } catch (x) { /* já fora */ } calar(); ctx.fecharConsulta(); return pintarCapa(); }
           if (e.data === 2 || e.data === 0) espera = setTimeout(() => { if (L !== eu) return; eu.tocando = false; guardar(); pintarCapa(); }, 350); } } });     // arrastar a barra também pausa por um instante
     eu.rel = setInterval(() => { if (eu.tocando && !document.hidden) { ctx.ouviu(1); if (++eu.seg % 15 === 0) guardar(); } }, 1000);
   }
+  /* ---------- legenda embaixo do vídeo ---------- */
+  function legendaHTML(l) {
+    return `<div class="vleg cn-leg"><div class="vcap" id="cn-cap" lang="en"><span class="vcap-vazia">A legenda aparece aqui. Toque em uma palavra para ver a tradução.</span></div>
+        ${l.traducao ? `<div class="vpt" id="cn-pt" lang="pt-BR" ${ctx.ptOn() ? '' : 'hidden'}><span class="vpt-tag">${ctx.FLAG_BR} Tradução</span><span id="cn-pt-t"></span></div>` : ''}</div>
+      <div class="vctl"><div class="vlinha" role="group" aria-label="Frase da legenda">
+        <button class="icon" data-act="cn-lin-ant" aria-label="Frase anterior" title="Frase anterior">${ICON.ant}</button>
+        <button class="btn ghost small" data-act="cn-lin-rep" id="cn-rep" aria-pressed="false">${ICON.rep} Repetir a frase</button>
+        <button class="icon" data-act="cn-lin-prox" aria-label="Próxima frase" title="Próxima frase">${ICON.prox}</button></div>
+        <button class="icon cc ${ctx.ccOn() ? 'on' : ''}" data-act="cn-cc" aria-pressed="${ctx.ccOn()}" aria-label="Legenda em inglês" title="Legenda em inglês">CC</button>
+        ${l.traducao ? `<button class="icon cc pt ${ctx.ptOn() ? 'on' : ''}" data-act="cn-ptb" aria-pressed="${ctx.ptOn()}" aria-label="Tradução em português" title="Tradução em português">${ctx.FLAG_BR}PT</button>` : ''}</div>`;
+  }
+  async function carregarLegenda() {
+    const eu = L;
+    try { eu.cap = await ctx.legenda(eu.l.video); } catch (e) { return; }
+    if (L !== eu) return;
+    eu.relLeg = setInterval(() => { if (L !== eu || !eu.tocando || !eu.player) return; let t; try { t = eu.player.getCurrentTime(); } catch (e) { return; }
+      if (eu.laco && (t >= eu.laco.fim || t < eu.laco.ini - 1.5)) { eu.player.seekTo(eu.laco.ini, true); return; }
+      const k = G.indice(eu.cap, t); if (k !== eu.lin) { eu.lin = k; pintarLegenda(); } }, 120);
+  }
+  function pintarLegenda() {
+    const b = $('#cn-cap'), x = L.cap && L.cap[L.lin]; if (!b || !x) return;
+    b.innerHTML = ctx.ccOn() ? `<span class="vcap-t">${ctx.palavrasHTML(x[3])}</span>` : '<span class="vcap-vazia">Legenda desligada. Tente entender só de ouvido.</span>';
+    const p = $('#cn-pt-t'); if (p) p.textContent = x[4] || '';
+  }
+  function pintarLaco() { const b = $('#cn-rep'); if (b) { b.classList.toggle('sel', !!L.laco); b.setAttribute('aria-pressed', !!L.laco); b.innerHTML = `${ICON.rep} ${L.laco ? 'Parar de repetir' : 'Repetir a frase'}`; } }
+  function irLinha(i, laco) {
+    const tr = L.cap && G.trecho(L.cap, i); if (!tr || !L.pronto) return toast(L.erro ? 'O vídeo não abriu aqui.' : 'O vídeo ainda está carregando.');
+    L.laco = laco ? { i, ...tr } : null; L.lin = i; pintarLegenda(); pintarLaco(); L.player.seekTo(tr.ini, true); acao('cn-tocar');
+  }
+  function linha(a) {
+    if (!L.cap) return toast('A legenda ainda está carregando.');
+    if (a === 'rep') { if (L.laco) { L.laco = null; return pintarLaco(); } return irLinha(Math.max(0, L.lin), true); }
+    const base = L.laco ? L.laco.i : L.lin; irLinha(Math.max(0, Math.min(L.cap.length - 1, base + (a === 'ant' ? -1 : 1))), !!L.laco);
+  }
+  /** Para a consulta de palavra: a frase à vista e o trecho dela. Tocar numa palavra pausa o vídeo. */
+  const origem = () => { if (!L || !L.cap || !L.cap[L.lin]) return null; parar(); return { linha: L.cap[L.lin], vid: L.l.video, trecho: G.trecho(L.cap, L.lin) }; };
   function guardar() { if (!L || !L.player || !L.tocou) return; try { const t = L.player.getCurrentTime(), d = L.player.getDuration(); C.guardarPos(ST(), L.l.id, d && t > d - 5 ? 0 : t); ctx.gravarSilencioso(); } catch (e) { /* saiu */ } }
   const parar = () => { if (L && L.tocando) try { L.player.pauseVideo(); } catch (e) { /* saiu */ } };
   const calar = () => { try { speechSynthesis.cancel(); } catch (e) { /* sem voz */ } };
@@ -108,18 +145,23 @@
 
   /* ---------- rota e cliques ---------- */
   function sair() {
-    if (!L) return; guardar(); clearInterval(L.rel); if (L.mic) L.mic.cancelar(); calar();
+    if (!L) return; guardar(); clearInterval(L.rel); clearInterval(L.relLeg); ctx.fecharConsulta(); if (L.mic) L.mic.cancelar(); calar();
     if (L.player) try { L.player.destroy(); } catch (e) { /* já saiu */ } L = null;
   }
   function render(h) {
     sair(); const m = /^conectada-(\d+)$/.exec(h), l = m && C.licoes(curso()).find(x => x.id === +m[1]);
     if (!l) return lista();
-    L = { l, ...zerar(l), pronto: false, tocando: false, tocou: false, erro: false, seg: 0, de: ((ST().conectada || {}).pos || {})[l.id] || 0 };
+    L = { l, ...zerar(l), pronto: false, tocando: false, tocou: false, erro: false, seg: 0, cap: null, lin: -1, laco: null, de: ((ST().conectada || {}).pos || {})[l.id] || 0 };
     licao();
   }
   function acao(act) {
     if (!L) return; const a = act.slice(3);
     if (a === 'tocar') { if (L.mic) { L.mic.cancelar(); L.mic = null; } calar(); L.tocando = true; pintarCapa(); try { L.player.playVideo(); } catch (e) { L.erro = true; L.tocando = false; pintarCapa(); } return; }
+    if (a.startsWith('lin-')) return linha(a.slice(4));
+    if (a === 'cc' || a === 'ptb') {
+      const k = a === 'cc' ? 'cc' : 'pt', on = !(k === 'cc' ? ctx.ccOn() : ctx.ptOn()), b = $(`[data-act=cn-${a}]`); ctx.ligar(k, on); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      if (k === 'pt') $('#cn-pt').hidden = !on; return pintarLegenda();
+    }
     if (a === 'ouvir') return dizer(.95);
     if (a === 'lento') return dizer(.6);
     if (a === 'ver') return responder('');
@@ -127,5 +169,5 @@
     if (a === 'segue') return segue();
     if (a === 'denovo') { Object.assign(L, zerar(L.l)); treino('#cn-texto'); return dizer(.95); }
   }
-  return { render, acao, sair, tocando: () => !!L && L.tocando };
+  return { render, acao, sair, origem, tocando: () => !!L && L.tocando };
 };

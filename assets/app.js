@@ -2379,7 +2379,9 @@ const FALAR = P.telaFalar({ $, esc, ICON, toast, anunciar: t => anunciar(t), app
   redesenhar: () => { if (/^#falar/.test(location.hash)) render(); } });
 
 /* ---------- fala conectada: a trilha no meio do curso (ADR 0046); a tela fica em assets/conectada.js ---------- */
-const CONECTADA = P.telaConectada({ botoesIA: alvo => conectadaIaBotoes(alvo), $, esc, ICON, toast, app, anunciar: t => anunciar(t), estado: () => ST, curso: () => DATA, hoje: () => today(), falar: () => FALAR, ytPronto, noArtefato: () => inArtifact,
+const CONECTADA = P.telaConectada({ palavrasHTML: t => palavrasHTML(t), fecharConsulta: () => { CX = null; pintarConsulta(); }, FLAG_BR, ccOn, ptOn, ligar: (k, v) => { try { localStorage.setItem(k === 'cc' ? CC_KEY : PT_KEY, v ? '1' : '0'); } catch (e) { /* sem armazenamento */ } },
+  legenda: async v => { if (!(caps[v] || []).length) { const r = await fetch(P.versao.dado(`data/legendas/${v}.json`)); if (!r.ok) throw new Error(r.status); caps[v] = await r.json(); } return caps[v]; },
+  botoesIA: alvo => conectadaIaBotoes(alvo), $, esc, ICON, toast, app, anunciar: t => anunciar(t), estado: () => ST, curso: () => DATA, hoje: () => today(), falar: () => FALAR, ytPronto, noArtefato: () => inArtifact,
   velocidade: () => ST.plano?.config.velocidade || 1, ouviu: s => P.escuta.somar(ST, today(), s), gravar: () => { save(); renderMeta(); }, gravarSilencioso: () => save() });
 /** O cartão da trilha no dia em que ela entra: depois da última aula do dia. */
 function conectadaDoDia(ls) {
@@ -2413,19 +2415,20 @@ const ESTUDAR = P.telaEstudar({ $, esc, toast, app, anunciar: t => anunciar(t), 
 let DIC = null, DIC_P = null;
 const carregarDicionario = () => (DIC_P ||= fetch(P.versao.dado('data/dicionario.json')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (DIC = d)).catch(e => { DIC_P = null; throw e; }));
 let CX = null;                // consulta aberta: { palavra, achado, linha, aula, botao }
-async function abrirConsulta(b, l) {
+/** `fora`: origem vinda de outra tela com legenda ({ linha, vid, trecho }), sem aula do curso. */
+async function abrirConsulta(b, l, fora = null) {
   const palavra = b.dataset.p;
   if (player && player.getPlayerState && player.getPlayerState() === 1 && player.pauseVideo) player.pauseVideo();
   document.querySelectorAll('.pal.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
-  const naLegenda = !!b.closest('#vcap'), k = naLegenda ? linhaAtual : -1;
+  const naLegenda = !fora && !!b.closest('#vcap'), k = naLegenda ? linhaAtual : -1;
   const linha = naLegenda ? (caps[l.video.id] || [])[k] : null, ex = b.closest('[data-ex]');
-  const origem = linha ? { en: linha[3], enPt: linha[4] || '', vid: l.video.id, ...P.legenda.trecho(caps[l.video.id], k) }
+  const origem = fora ? { en: fora.linha[3], enPt: fora.linha[4] || '', vid: fora.vid, ...fora.trecho } : linha ? { en: linha[3], enPt: linha[4] || '', vid: l.video.id, ...P.legenda.trecho(caps[l.video.id], k) }
     : ex ? { en: l.exemplos[+ex.dataset.ex] || '', enPt: (l.exemplos_pt || [])[+ex.dataset.ex] || '', vid: null, ini: null, fim: null } : { en: '', enPt: '', vid: null, ini: null, fim: null };
   try { if (!DIC) await carregarDicionario(); } catch (e) { return toast('Não consegui carregar o dicionário agora. Tente de novo.'); }
-  CX = { palavra, achado: P.vocabulario.procurar(DIC, palavra), aula: l.id, ...origem };
+  CX = { palavra, achado: P.vocabulario.procurar(DIC, palavra), aula: fora ? null : l.id, ...origem };
   // o cartão abre logo abaixo da frase tocada (na legenda ou no exemplo)
   const velho = $('#consulta'); if (velho) velho.remove();
-  const perto = naLegenda ? $('#vcap') : b.closest('.exrow'); if (!perto) return;
+  const perto = fora ? $('#cn-cap') : naLegenda ? $('#vcap') : b.closest('.exrow'); if (!perto) return;
   const cx = document.createElement('div'); cx.id = 'consulta'; cx.className = 'consulta'; cx.setAttribute('role', 'region'); cx.setAttribute('aria-label', 'Tradução da palavra');
   perto.insertAdjacentElement('afterend', cx);
   pintarConsulta();
@@ -2735,6 +2738,7 @@ document.addEventListener('click', async ev => {
   if (act.startsWith('nv-')) { nivelamentoAcao(act, b); return; }
   if (act.startsWith('mc-')) { cenaAcao(act, l); return; }
   if (act.startsWith('cx-')) { consultaAcao(act); return; }
+  if (act === 'palavra' && !l) { const o = CONECTADA.origem(); if (o) abrirConsulta(b, null, o); return; }
   if (act === 'palavra' && l) { abrirConsulta(b, l); return; }
   if (act === 'clipe') { clipeAbrir(b); return; }
   if (act === 'clipe-repetir') { clipeTocar(+b.dataset.taxa); return; }

@@ -276,9 +276,9 @@ M: She never shows off. She's very ___. {arrogant/modest*/proud of} | Modesta = 
 E: He is a very trustable person. => He is a very trustworthy person. | Confiável (de confiança) = trustworthy.
 T: Foi muito atencioso da sua parte. => It was very considerate of you. / That was very thoughtful of you. | Atencioso = considerate.
 F: Descreva o caráter de alguém que você admira.
-Q: ~1:11.0 > 1:13.6 | A Ronnie vai explicar a personalidade pela BIRTH ORDER. O que é isso? {O signo/O mês do nascimento/A ordem em que os filhos nasceram*} | BIRTH ORDER = o primeiro, o do meio, o caçula.
-Q: ~10:36.6 > 10:41.6 | "They try to IMITATE the older brother." O que eles fazem? {Protegem/Irritam/Copiam*} | IMITATE = copiar o que o outro faz.
-Q: ~14:49.7 > 14:58.0 | O que é A DAREDEVIL? {Alguém muito malvado/Alguém que faz coisas perigosas*/Alguém tímido} | DAREDEVIL = quem gosta de risco. DARE = ousar.
+Q: ~0:39.6 > 0:43.3 | Eric conta histórias engraçadas e inteligentes. Como ela o descreve? He is so ___. {shy/witty*/grumpy} | Witty é espirituoso: engraçado e rápido de raciocínio.
+Q: ~1:02.5 > 1:09.0 | Greg só pensa nele e vive de mau humor: he is ___ and grumpy. {selfish*/honest/sociable} | Selfish é egoísta. Grumpy é rabugento.
+Q: ~1:17.7 > 1:21.3 | Amy conversa muito. Qual é a palavra? {talkative*/quiet/polite} | Talkative vem de talk: quem fala bastante.
 
 # 160
 C: Na janela do quarto de hotel, duas camareiras dividem o trabalho. MAKE cria coisas novas: make the bed, make coffee, make a mistake. DO faz tarefas e atividades: do the laundry, do homework, do business.

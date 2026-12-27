@@ -1474,9 +1474,12 @@ a158-x3	158	ordem	158:2	1	h2:3eaa75118040	he seems a bit nervous	ativo
 a158-x4	158	erro	158:3	1	h2:10f621c9ada6	she looks like tired	ativo
 a158-x5	158	traduzir	158:4	1	h2:c90f91c21964	ele parece mais velho do que é	ativo
 a158-x6	158	ditado	158:5	1	h2:0e329d2ad74a	don't judge a book by its cover	ativo
-a159-p1	159	pausa	P:159:0	1	h2:5ec02137d622	a ronnie vai explicar a personalidade pela birth order o que é isso	ativo
-a159-p2	159	pausa	P:159:1	1	h2:aa07ab1f679a	they try to imitate the older brother o que eles fazem	ativo
-a159-p3	159	pausa	P:159:2	1	h2:f4a16f360df4	o que é a daredevil	ativo
+a159-p1	159	pausa	P:159:0	1	h2:5ec02137d622	a ronnie vai explicar a personalidade pela birth order o que é isso	removida
+a159-p2	159	pausa	P:159:1	1	h2:aa07ab1f679a	they try to imitate the older brother o que eles fazem	removida
+a159-p3	159	pausa	P:159:2	1	h2:f4a16f360df4	o que é a daredevil	removida
+a159-p4	159	pausa		1	h2:022882c18f7c	eric conta histórias engraçadas e inteligentes como ela o descreve he is so ___	ativo
+a159-p5	159	pausa		1	h2:ee06a9955653	greg só pensa nele e vive de mau humor he is ___ and grumpy	ativo
+a159-p6	159	pausa		1	h2:4fc9600b7c9b	amy conversa muito qual é a palavra	ativo
 a159-x1	159	lacuna	159:0	1	h2:7bb4a2cf78ab	you can always count on him he's very ___	ativo
 a159-x2	159	escolha	159:1	1	h2:7d20e256b45e	she never shows off she's very ___	ativo
 a159-x3	159	ordem	159:2	1	h2:63fc6bd0b17b	he tends to be a bit arrogant	ativo
