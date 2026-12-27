@@ -169,3 +169,20 @@ def test_legenda_no_celular_nao_estoura(estudar):
     p.click('[data-act=cn-lin-prox]')
     p.wait_for_selector('#cn-cap .pal')
     assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
+def test_treino_com_ia_por_voz_ou_digitando_e_lembra_a_escolha(estudar):
+    p = estudar('prompts', estado=estado(5))
+    p.wait_for_selector('#fc-alvo')
+    assert 'diga start' in p.input_value('#fc-texto'), 'por voz é o padrão'
+    p.click('[data-modo=texto]')
+    assert 'POR VOZ' not in p.input_value('#fc-texto') and p.evaluate('document.activeElement.dataset.modo') == 'texto'
+    p.select_option('#fc-alvo', '24')
+    assert 'POR VOZ' not in p.input_value('#fc-texto')
+    p.evaluate("location.hash = '#conectada-24'")
+    p.wait_for_selector('.fc-ia')
+    assert p.get_attribute('.fc-ia [data-modo=texto]', 'aria-pressed') == 'true'
+    p.evaluate("window.confirm = () => true; window.open = u => { window.__aberto = u; }")
+    p.click('.fc-ia [data-modo=voz]')
+    p.click('[data-act=fc-abrir][data-servico=chatgpt]')
+    p.wait_for_function('window.__aberto')

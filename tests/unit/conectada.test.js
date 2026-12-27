@@ -67,3 +67,8 @@ test('prompt de treino: uma lição por vez, ou as feitas misturadas, sempre com
   for (const l of C.licoes(curso)) C.registrar(s, l.id, { certas: 5, total: 6 }, dia, t);
   const m = C.promptTreino(s, curso, 'feitas'); assert.equal((m.match(/Frases:/g) || []).length, 6); assert.ok(m.length < 5000, m.length);
 });
+test('prompt por voz: espera o start, sem mandar escrever, e continua honesto sobre a pronúncia', () => {
+  const s = com(20);
+  for (const l of C.licoes(curso)) { const v = C.promptTreino(s, curso, l.id, 'voz'); assert.ok(v.includes('diga start') && v.includes(l.frases[0].en) && v.includes('Só comente a minha pronúncia se você ouvir mesmo o áudio')); assert.doesNotMatch(v, /peça que eu escreva|Marque em/); assert.ok(v.length < 4500, v.length); }
+  assert.match(C.promptTreino(s, curso, 1), /estou por voz/); assert.notEqual(C.promptTreino(s, curso, 1), C.promptTreino(s, curso, 1, 'voz'));
+});

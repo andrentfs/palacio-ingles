@@ -596,10 +596,14 @@ function renderPrompts() {
 }
 /* ---------- prompt de fala conectada (ADR 0048): uma lição por vez, ou as já feitas misturadas ---------- */
 const CXIA = { alvo: null };
+const iaModo = () => { try { return localStorage.getItem('palacio-ia-modo') === 'texto' ? 'texto' : 'voz'; } catch (e) { return CXIA.modo || 'voz'; } };
 function conectadaIaBotoes(alvo) {
   const ligada = P.conversaIa.ligada(ST), feita = P.conversaIa.feitaEm(ST, today());
-  return `<div class="row">${P.promptsTela.destinos('fc-abrir', 'Treinar no', `data-alvo="${alvo}"`)}<button type="button" class="btn ghost" data-act="fc-copiar" data-alvo="${alvo}">Copiar o prompt</button></div>
-    ${ligada && !feita ? `<p class="small">Quando voltar: <button type="button" class="fl-link" data-act="fc-feito">Terminei o treino</button> soma ${P.conversaIa.minutos(ST)} minutos no plano de hoje.</p>` : ligada ? '<p class="small muted">A conversa com IA de hoje já entrou no seu plano.</p>' : ''}`;
+  const m = iaModo(), op = (v, t) => `<button type="button" class="chip${m === v ? ' on' : ''}" data-act="fc-modo" data-modo="${v}" data-alvo="${alvo}" aria-pressed="${m === v}">${t}</button>`;
+  return `<div class="fc-ia"><div class="fc-modo" role="group" aria-label="Como você vai treinar">${op('voz', `${ICON.mic} Por voz`)}${op('texto', 'Digitando')}</div>
+    <p class="small muted">${m === 'voz' ? 'Envie o prompt, espere a IA responder “Pronto”, toque no modo de voz do aplicativo e diga “start”. No Claude, deixe o idioma da voz em inglês.' : 'A IA escreve como a frase soa e você responde digitando. Se mudar para a voz no meio, diga “estou por voz”.'}</p>
+    <div class="row">${P.promptsTela.destinos('fc-abrir', 'Treinar no', `data-alvo="${alvo}"`)}<button type="button" class="btn ghost" data-act="fc-copiar" data-alvo="${alvo}">Copiar o prompt</button></div>
+    ${ligada && !feita ? `<p class="small">Quando voltar: <button type="button" class="fl-link" data-act="fc-feito">Terminei o treino</button> soma ${P.conversaIa.minutos(ST)} minutos no plano de hoje.</p>` : ligada ? '<p class="small muted">A conversa com IA de hoje já entrou no seu plano.</p>' : ''}</div>`;
 }
 function conectadaPromptHTML() {
   const ls = P.conectada.licoes(DATA), fs = ST.conectada?.feitas || {}, feitas = ls.filter(l => fs[l.id]);
@@ -608,15 +612,21 @@ function conectadaPromptHTML() {
   return `<div class="panel" id="cx"><h2>Fala conectada</h2><p>Escolha uma lição e treine só ela: a IA mostra como soa, você reconhece, diz em voz alta e termina conversando.</p>
     <div class="pfield"><label for="fc-alvo">Lição</label><select id="fc-alvo">${feitas.length > 1 ? op('feitas', `Misturar as que já fiz (${Math.min(6, feitas.length)})`) : ''}${grupo('Já feitas', feitas)}${grupo('Ainda não feitas', ls.filter(l => !fs[l.id]))}</select></div>
     ${conectadaIaBotoes(CXIA.alvo)}
-    <details><summary>Ver o prompt</summary><textarea class="wide" id="fc-texto" readonly rows="12" aria-label="Prompt de fala conectada">${esc(P.conectada.promptTreino(ST, DATA, CXIA.alvo))}</textarea></details></div>`;
+    <details><summary>Ver o prompt</summary><textarea class="wide" id="fc-texto" readonly rows="12" aria-label="Prompt de fala conectada">${esc(P.conectada.promptTreino(ST, DATA, CXIA.alvo, iaModo()))}</textarea></details></div>`;
 }
 document.addEventListener('change', ev => { if (ev.target.id !== 'fc-alvo') return; CXIA.alvo = ev.target.value; const aberto = $('#cx details').open; $('#cx').outerHTML = conectadaPromptHTML(); $('#cx details').open = aberto; $('#fc-alvo').focus(); });
 function conectadaIaAcao(act, b) {
+  if (act === 'fc-modo') {
+    const { modo, alvo } = b.dataset; CXIA.modo = modo; try { localStorage.setItem('palacio-ia-modo', modo); } catch (e) { /* sem armazenamento: vale nesta visita */ }
+    const cx = b.closest('.fc-ia'), t = $('#fc-texto'), pai = cx.parentElement; cx.outerHTML = conectadaIaBotoes(alvo);
+    if (t) t.value = P.conectada.promptTreino(ST, DATA, alvo, modo);
+    pai.querySelector(`[data-modo=${modo}]`).focus(); return;
+  }
   if (act === 'fc-feito') {
     const min = conversaIaFeita(), p = b.closest('p'); if (!min) return;
     p.textContent = `${min} minutos somados no plano de hoje.`; anunciar(p.textContent); return;
   }
-  const texto = P.conectada.promptTreino(ST, DATA, b.dataset.alvo); if (!texto) return;
+  const texto = P.conectada.promptTreino(ST, DATA, b.dataset.alvo, iaModo()); if (!texto) return;
   if (act === 'fc-abrir') abrirPrompt(b, texto, true); else copy(texto, b);
 }
 function promptsLerTema() { const t = $('#pr-tema'); if (t) PR.config.tema = t.value; }

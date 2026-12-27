@@ -1196,3 +1196,6 @@ html:has(.com-guia){scroll-padding-top:136px}
 #cx h2{margin-top:0}#cx details{margin-top:12px}#cx summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}#cx textarea,#cx select{font-size:16px}#cx select{max-width:100%}
 .cn-leg{margin-top:10px}
 .cn .vctl{margin-top:8px}
+.fc-modo{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.fc-modo .chip{min-height:44px;display:inline-flex;align-items:center;gap:6px}.fc-modo svg{width:16px;height:16px}
+.fc-modo .chip{cursor:pointer;color:var(--ink)}.fc-modo .chip.on{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#10201d)}
