@@ -1,5 +1,5 @@
 """ADRs 0032 a 0037 no navegador: cômodo pintado pela memória, passeio no palco, palavras, treino dos erros,
-nivelamento, escuta e player sem nada por cima. O player do YouTube é falso (o conftest bloqueia a rede externa)."""
+nivelamento, escuta e player com a legenda pela metade. O player do YouTube é falso (o conftest bloqueia a rede externa)."""
 import json
 
 import pytest
@@ -40,7 +40,7 @@ def sem_sobra(p):
     return p.evaluate('document.documentElement.scrollWidth - innerWidth') <= 0
 
 
-def test_nada_fica_por_cima_do_player_e_a_legenda_fica_embaixo(pagina):
+def test_so_a_legenda_entra_no_player_ate_a_metade_e_sai_com_o_mouse(pagina):
     pg = pagina(init=PLAYER)
     p = pg.abrir('aula-3')
     p.wait_for_function('window.yt')
@@ -48,9 +48,17 @@ def test_nada_fica_por_cima_do_player_e_a_legenda_fica_embaixo(pagina):
         p.evaluate(f'yt.t = {t}; yt.st = 1')
         p.wait_for_timeout(400)
         fora = p.evaluate("""() => { const v = document.querySelector('.video'), r = v.getBoundingClientRect(); v.scrollIntoView({block: 'center'}); const q = v.getBoundingClientRect(), ruins = [];
-          for (const x of [.05, .5, .95]) for (const y of [.05, .5, .95]) { const e = document.elementFromPoint(q.left + q.width * x, q.top + q.height * y); if (!e.closest('.video') || !e.classList.contains('player-falso')) ruins.push(e.className || e.tagName); }
-          return { ruins, embaixo: document.querySelector('#vcap').getBoundingClientRect().top >= q.bottom }; }""")
-        assert fora == {'ruins': [], 'embaixo': True}
+          for (const x of [.05, .5, .95]) for (const y of [.05, .5, .8]) { const e = document.elementFromPoint(q.left + q.width * x, q.top + q.height * y); if (!e.closest('.video') || !e.classList.contains('player-falso')) ruins.push(e.className || e.tagName); }
+          return { ruins, dentro: (c => Math.round((q.bottom - c.top) / c.height * 100))(document.querySelector('#vcap').getBoundingClientRect()) }; }""")
+        assert fora['ruins'] == [] and 45 <= fora['dentro'] <= 55, fora
+    dentro = """() => { const v = document.querySelector('.video').getBoundingClientRect(), c = document.querySelector('#vcap').getBoundingClientRect(); return v.bottom - c.top; }"""
+    p.hover('.video', position={'x': 60, 'y': 60})                       # controles do YouTube livres
+    p.wait_for_function(f'({dentro})() < 0')
+    p.hover('#vcap')                                                     # indo até a palavra, ela não foge
+    p.wait_for_timeout(300)
+    assert p.evaluate(dentro) < 0
+    p.hover('h1')
+    p.wait_for_function(f'({dentro})() > 20')
     assert p.evaluate('yt.op.playerVars.controls') == 1
     assert p.inner_text('#vcap').strip()
 

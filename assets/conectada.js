@@ -27,7 +27,7 @@
     const l = L.l;
     app.innerHTML = `<section class="band cn"><div class="wrap">
       <a class="fl-voltar" href="#conectada">← Fala conectada</a><h1 id="cn-t" tabindex="-1">${esc(l.titulo)}</h1>
-      <div class="cn-duas"><div><div class="sb-palco" id="cn-palco"><div class="sb-video"><div id="cn-yt"></div></div><div class="sb-capa cn-capa" id="cn-capa">${capa()}</div></div>
+      <div class="cn-duas"><div class="cn-tela"><div class="sb-palco" id="cn-palco"><div class="sb-video"><div id="cn-yt"></div></div><div class="sb-capa cn-capa" id="cn-capa">${capa()}</div></div>
           ${l.legenda ? legendaHTML(l) : ''}
           <p class="small muted">${fora()}</p>
           <div class="panel cn-regra"><p>${esc(l.como)}</p><table><thead><tr><th scope="col">Escreve</th><th scope="col">Soa</th></tr></thead><tbody>${l.regras.map(([a, b]) => `<tr><td lang="en">${esc(a)}</td><td><b>${esc(b)}</b></td></tr>`).join('')}</tbody></table>

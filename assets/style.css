@@ -319,9 +319,15 @@ input.wide,textarea.wide{width:100%;min-height:48px;padding:10px 12px;border-rad
 @media (prefers-reduced-motion:reduce){.yaycheck{animation:none}.burst{display:none}}
 
 /* ---------- legenda própria ---------- */
-.vwrap{--tamanho-legenda:clamp(12px,1.7vw,18px)}
+.vwrap,.cn-tela{--tamanho-legenda:clamp(12px,1.7vw,18px)}
 /* Fica embaixo do player, nunca por cima (regras do YouTube). Altura fixa de duas linhas para nada pular. */
-.vleg{position:relative;margin-top:8px;display:grid;gap:6px}
+.vleg{position:relative;z-index:2;margin-top:8px;display:grid;gap:6px}
+/* a legenda sobe metade da altura dela para dentro do vídeo (ADR 0050); com o mouse no vídeo ela desce, para os controles do YouTube ficarem livres */
+.vwrap,.cn-tela{--meia:calc(1.7 * max(15px,var(--tamanho-legenda)) + 9px)}
+:is(.vwrap,.cn-tela) .vleg{margin-top:calc(-1 * var(--meia))}
+:is(.vwrap,.cn-tela).baixa .vleg,.vwrap.parado:has(.troca[hidden]) .vleg{margin-top:8px}
+.vwrap:has(.vleg) .troca,.cn-tela:has(.vleg) .cn-capa{padding-bottom:calc(var(--meia) + 10px)}
+@media (prefers-reduced-motion:no-preference){.vleg{transition:margin-top 160ms ease}}
 .vcap{display:grid;place-items:center;min-height:calc(2 * 1.7em + 18px);padding:8px 14px;border-radius:12px;background:var(--ink);color:var(--bg);text-align:center;font-size:max(15px,var(--tamanho-legenda));font-weight:600;line-height:1.7;white-space:pre-wrap;transition:opacity 200ms ease}
 .vcap.passou{opacity:.72}
 .vcap-vazia{font-weight:400;opacity:.85}
@@ -1194,7 +1200,6 @@ html:has(.com-guia){scroll-padding-top:136px}
 .cn-lado{display:grid;gap:18px;min-width:0}
 .cn-lado h2{font-size:20px;margin:0 0 6px}
 #cx h2{margin-top:0}#cx details{margin-top:12px}#cx summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}#cx textarea,#cx select{font-size:16px}#cx select{max-width:100%}
-.cn-leg{margin-top:10px}
 .cn .vctl{margin-top:8px}
 .fc-modo{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
 .fc-modo .chip{min-height:44px;display:inline-flex;align-items:center;gap:6px}.fc-modo svg{width:16px;height:16px}
