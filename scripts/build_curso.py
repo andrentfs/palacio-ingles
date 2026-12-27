@@ -203,6 +203,9 @@ def main(argv=None):
     por_video = {}
     for a in aulas: por_video.setdefault(a["video"]["id"], []).append(a)
     (ROOT / "data" / "legendas").mkdir(parents=True, exist_ok=True)
+    conectada = build_conectada.compilar((ROOT / "conteudo" / "fala-conectada.txt").read_text(encoding="utf-8"), len(rows))
+    for l in conectada: por_video.setdefault(l["video"], []).append({"id": l["cod"], "trilha": l})
+    livres.update({l["cod"]: [] for l in conectada})
     for vid_id, grupo in por_video.items():
         src = [f for f in (ROOT / "legendas").glob(f"{vid_id}.*") if f.suffix in (".srt", ".vtt")]
         if not src: continue
@@ -220,8 +223,9 @@ def main(argv=None):
                 if len(x) > 4: x.insert(4, "")
         arquivos.append((ROOT / "data" / "legendas" / f"{vid_id}.json", json.dumps(leg, ensure_ascii=False, separators=(",", ":"))))
         for a in grupo:
-            a["video"]["legenda"] = True
-            if trad: a["video"]["traducao"] = True
+            alvo = a.get("trilha") or a["video"]
+            alvo["legenda"] = True
+            if trad: alvo["traducao"] = True
     # tradução dos exemplos-chave (conteudo/traducoes-pt.tsv: inglês<TAB>português — exemplos e frases dos exercícios)
     tsv_ex = ROOT / "conteudo" / "traducoes-pt.tsv"
     if tsv_ex.exists():
@@ -250,7 +254,7 @@ def main(argv=None):
     registro_tsv = ROOT / "conteudo" / "ids-questoes.tsv"
     legado, registro = ids_questoes.aplicar(aulas, registro_tsv, gravar_registro=False)
     out = {"ambientes": AMBIENTES, "checkins": CHECKINS, "total": len(rows), "aulas": aulas, "legado": legado,
-           "conectada": build_conectada.compilar((ROOT / "conteudo" / "fala-conectada.txt").read_text(encoding="utf-8"), len(rows))}
+           "conectada": conectada}
     arquivos.append((ROOT / "data" / "curso.json", json.dumps(out, ensure_ascii=False, separators=(",", ":"))))
     arquivos.append((registro_tsv, ids_questoes.texto(registro)))
     gravar_arquivos(arquivos)

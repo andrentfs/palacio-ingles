@@ -44,16 +44,36 @@
       'A cada duas ou três trocas, escreva uma frase curta com uma dessas ligações, mostre como ela soa e peça que eu diga em voz alta. Por texto você não ouve a minha pronúncia, então não a avalie. Comente esse treino só no resumo, sem criar itens em "exercicios" por causa dele.'].join('\n');
   }
 
-  /** Prompt de treino com ChatGPT ou Claude (ADR 0048). `alvo`: id de uma lição, ou 'feitas' para misturar as 6 mais recentes. Devolve '' se não há o que treinar. */
-  function promptTreino(estado, curso, alvo) {
+  /** Prompt de treino com ChatGPT ou Claude (ADR 0048). `alvo`: id de uma lição, ou 'feitas' para misturar as 6 mais recentes. `modo`: 'voz' ou 'texto'. Devolve '' se não há o que treinar. */
+  function promptTreino(estado, curso, alvo, modo = 'texto') {
     const todas = licoes(curso), fs = ((estado || {}).conectada || {}).feitas || {}, mistura = alvo === 'feitas';
     const ls = mistura ? todas.filter(l => fs[l.id]).sort((a, b) => fs[b.id].t.localeCompare(fs[a.id].t)).slice(0, 6) : todas.filter(l => l.id === +alvo);
     if (!ls.length) return '';
     const bloco = l => [`${mistura ? '- ' : ''}${l.titulo}. ${l.como}`, `  Escreve → soa (escrita aproximada para brasileiros, não é IPA): ${l.regras.map(r => r.join(' → ')).join('; ')}`,
       `  Frases: ${l.frases.slice(0, mistura ? 2 : 6).map(f => `${f.en} (${f.som})`).join(' / ')}`].join('\n');
+    const titulo = `${mistura ? 'LIÇÕES DE HOJE, misturadas' : 'LIÇÃO DE HOJE'}:\n${ls.map(bloco).join('\n')}`;
+    // A IA não recebe um aviso confiável de que a pessoa entrou no áudio: por isso a primeira resposta é escrita e a palavra "start" marca o começo por voz.
+    if (modo === 'voz') return [
+      'Você é meu treinador de fala conectada (connected speech) em inglês. Sou brasileiro. Vamos treinar POR VOZ, nesta mesma conversa.',
+      'PRIMEIRA RESPOSTA, por escrito: responda só "Pronto. Toque no modo de voz e diga start." Não comece o treino ainda. Quando eu disser "start", já estou no áudio.',
+      titulo,
+      `COMO CONDUZIR POR VOZ (uns 10 minutos, uma coisa por vez, sempre esperando eu falar):
+1. Diga a regra em uma frase, em português, e um exemplo em inglês: primeiro devagar, depois no ritmo natural.
+2. Ouvir, 3 vezes: diga uma frase uma vez, no ritmo natural, e pergunte que frase eu ouvi. Se eu errar, repita mais devagar antes de contar a resposta.
+3. Repetir, 4 vezes: diga uma frase devagar, depois ligada, e espere eu repetir.
+4. Conversar, 5 trocas: puxe um assunto do dia a dia em inglês simples, usando essas ligações. Reaja ao que eu disser e faça a próxima pergunta.
+5. Feche em voz alta com o que eu já percebo, o que ainda me escapa e 3 frases para amanhã.`,
+      `REGRAS DA VOZ:
+- Falas curtas, de uma ou duas frases. Nada de listas, símbolos, negrito, tabelas ou "escreva".
+- A coluna "soa" é só para você saber qual ligação treinar. Não leia essa escrita em voz alta: diga a frase em inglês, com a ligação natural.
+- Fale quase tudo em inglês. Use português só para explicar a regra ou corrigir, em uma frase. Eu respondo em inglês.
+- Se eu ficar em silêncio ou disser "again", repita mais devagar. Se eu disser "next", passe para a próxima.
+- Se eu errar, dê uma pista e deixe eu tentar de novo.
+- Só comente a minha pronúncia se você ouvir mesmo o áudio. Se recebe apenas a transcrição, diga isso uma vez, não dê nota e corrija só as palavras.`,
+    ].join('\n\n');
     return [
       'Você é meu treinador de fala conectada (connected speech) em inglês. Sou brasileiro. Explique em português, com frases curtas, e treine em inglês.',
-      `${mistura ? 'LIÇÕES DE HOJE, misturadas' : 'LIÇÃO DE HOJE'}:\n${ls.map(bloco).join('\n')}`,
+      titulo,
       `COMO CONDUZIR (uns 10 minutos, uma pergunta por vez, sempre esperando a minha resposta):
 1. Comece já: em duas linhas, lembre a regra e dê um exemplo novo, com a frase escrita e como ela soa.
 2. Reconhecer, 3 vezes: escreva só como soa (por exemplo "di-dju si it") e peça que eu escreva a frase normal. Corrija e siga.
@@ -65,7 +85,7 @@
 - Se eu errar, dê uma pista e deixe eu tentar de novo antes de mostrar a resposta.
 - Escrever "gonna" ou "going to" vale o mesmo.
 - Por texto você não ouve a minha voz: não avalie a minha pronúncia nem dê nota para ela. Pergunte como saiu e sugira que eu me grave.
-- Por voz, fale primeiro devagar e depois no ritmo natural. Só comente a minha pronúncia se você ouvir mesmo o áudio; se recebe apenas o texto transcrito, diga isso.`,
+- Se eu avisar "estou por voz", mude o jeito: falas de uma ou duas frases, sem símbolos nem "escreva"; diga cada frase devagar, depois ligada, e espere eu repetir. Só comente a minha pronúncia se você ouvir mesmo o áudio; se recebe apenas o texto transcrito, diga isso.`,
     ].join('\n\n');
   }
 
