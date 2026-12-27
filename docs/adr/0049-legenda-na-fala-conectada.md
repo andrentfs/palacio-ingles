@@ -12,5 +12,8 @@
 
 ## Limites
 
-18 das 37 lições têm legenda, incluindo as 12 essenciais. Faltam 19, e também as aulas 164, 241 e 255, que esperam o download. As legendas da trilha
-ainda não têm tradução em português. Várias são automáticas do YouTube, sem pontuação e com erros de reconhecimento.
+As 37 lições têm legenda. As 12 essenciais (aulas 5 a 140) têm também a faixa de tradução em português, igual à das aulas; as outras 25 ainda não.
+Várias legendas são automáticas do YouTube, sem pontuação e com erros de reconhecimento: a tradução segue o que é dito, não o erro da legenda.
+A marca ">>" de troca de pessoa é retirada das legendas.
+
+A frase escolhida em "Próxima frase" fica à vista até o vídeo chegar nela, também nas aulas: num bloco com um tempo só, o trecho começa em frases anteriores.

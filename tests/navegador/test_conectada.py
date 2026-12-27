@@ -162,8 +162,12 @@ def test_legenda_acompanha_traduz_guarda_e_repete_a_frase(estudar):
 
 
 def test_licao_sem_legenda_continua_com_a_do_youtube(estudar):
-    sem = next(x for x in LICOES if not x.get('legenda'))
-    p = estudar(f'conectada-{sem["id"]}', init=MIC + YT, estado=estado(15))
+    curso = json.loads((pathlib.Path(__file__).resolve().parents[2] / 'data/curso.json').read_text(encoding='utf-8'))
+    del curso['conectada'][0]['legenda']                                 # hoje todas têm: simula uma lição nova, ainda sem
+    p = estudar('inicio', init=MIC + YT, estado=estado(15))
+    p.route('**/data/curso.json*', lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps(curso)))
+    p.evaluate(f"location.hash = '#conectada-{VOZ1['id']}'")
+    p.reload()
     p.wait_for_selector('[data-act=cn-tocar]:not([disabled])')
     assert p.locator('#cn-cap').count() == 0 and p.evaluate('yt.op.playerVars.cc_load_policy') == 1
 
@@ -192,3 +196,17 @@ def test_treino_com_ia_por_voz_ou_digitando_e_lembra_a_escolha(estudar):
     p.click('.fc-ia [data-modo=voz]')
     p.click('[data-act=fc-abrir][data-servico=chatgpt]')
     p.wait_for_function('window.__aberto')
+
+
+def test_traducao_da_legenda_acompanha_a_frase_e_liga_e_desliga(estudar):
+    cap = json.loads((pathlib.Path(__file__).resolve().parents[2] / f'data/legendas/{VOZ1["video"]}.json').read_text(encoding='utf-8'))
+    p = estudar(f'conectada-{VOZ1["id"]}', init=MIC + YT, estado=estado(15))
+    p.wait_for_selector('[data-act=cn-tocar]:not([disabled])')
+    if p.get_attribute('[data-act=cn-ptb]', 'aria-pressed') != 'true':
+        p.click('[data-act=cn-ptb]')
+    p.click('[data-act=cn-lin-prox]')
+    p.click('[data-act=cn-lin-prox]')
+    pt = p.text_content('#cn-pt-t')
+    assert pt and pt == next(x[4] for x in cap if x[3] == p.text_content('#cn-cap').strip())
+    p.click('[data-act=cn-ptb]')
+    assert not p.is_visible('#cn-pt')
