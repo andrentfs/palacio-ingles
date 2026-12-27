@@ -2095,6 +2095,21 @@ function loadCaps(l) {
   caps[l.video.id] = [];
   fetch(P.versao.dado(`data/legendas/${l.video.id}.json`)).then(r => r.ok ? r.json() : []).then(d => { caps[l.video.id] = d; }).catch(() => {});
 }
+/* A legenda fica com metade dentro do vídeo (ADR 0050). Com o mouse no vídeo, ou logo depois de um toque nele, ela desce: ali ficam os controles do YouTube.
+   Só volta a subir quando o mouse sai do bloco inteiro, para a palavra não fugir de quem vai tocar nela. */
+const TELA = '.vwrap,.cn-tela';
+const descerLegenda = tela => { for (const t of document.querySelectorAll(TELA)) t.classList.toggle('baixa', t === tela); };
+document.addEventListener('pointerover', e => {
+  if (e.pointerType === 'touch' || !e.target.closest) return;
+  const tela = e.target.closest(TELA); if (!tela) return descerLegenda(null);
+  if (e.target.closest('.video,.sb-palco.tocando')) descerLegenda(tela);
+});
+document.documentElement.addEventListener('pointerleave', () => descerLegenda(null));
+window.addEventListener('blur', () => setTimeout(() => {                 // tocar no player leva o foco para dentro dele: é o único sinal no celular
+  const f = document.activeElement, tela = f && f.tagName === 'IFRAME' && f.closest(TELA);
+  if (!tela || !matchMedia('(hover: none)').matches) return;
+  descerLegenda(tela); setTimeout(() => { descerLegenda(null); if (document.activeElement === f) f.blur(); }, 4000);
+}, 0));
 let capTxt = null, ptTxt = null, espiando = null, LOOP = null;
 // cada linha: [aparece, começa, termina, frase, tradução]. Parado numa pausa, nada do que vem depois dela aparece.
 let linhaAlvo = null;         // frase escolhida nos botões: fica até o vídeo chegar nela (num bloco com um tempo só, o trecho começa em frases anteriores)
