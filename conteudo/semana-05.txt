@@ -351,9 +351,9 @@ M: From my point ___ view, it's the best city. {in/of*/at} | Point OF view.
 E: In my point of view, it's too far. => From my point of view, it's too far. / In my view, it's too far. | From my point of view ou In my view.
 T: Se dependesse de mim, a gente viajaria amanhã. => If it were up to me, we'd travel tomorrow. / If it were up to me, we would travel tomorrow. | Se dependesse de mim = If it were up to me.
 F: Defenda sua opinião sobre o melhor destino de férias, com dois argumentos.
-Q: ~6:12.8 > 6:20.6 | "I'd prefer to walk." Como fica a pergunta? {Are you prefer to walk?/Would you prefer to walk?*/Do you would prefer walk?} | WOULD + YOU + PREFER TO + verbo.
-Q: ~8:21.1 > 8:30.2 | "I'd prefer to walk rather than ___ a taxi." {to get/getting/get*} | RATHER THAN + verbo na base: rather than GET.
-Q: ~13:58.1 > 14:01.2 | "I'd prefer to walk than get a taxi." Que palavra falta? {better/rather*/more} | Com WOULD PREFER, é RATHER THAN.
+Q: ~2:31.8 > 2:34.4 | É para uma festa específica: I think everyone ___ a Coke. {prefers/would prefer*/prefer} | Para uma decisão específica, would prefer. Para o gosto em geral, prefer.
+Q: ~5:34.1 > 5:39.1 | Depois de would rather, qual forma do verbo? I would rather ___. {eat*/to eat/eating} | Would rather + verbo na base, sem TO.
+Q: ~9:17.7 > 9:21.4 | "Prefiro roxo a verde": I prefer purple ___ green. {than/that/to*} | Prefer + coisa + TO + coisa. Than é com would rather.
 
 # 165
 C: Na janela do quarto de hotel, um interfone repete recados do gerente: He told me TO CLEAN the room. She asked me NOT TO make noise. Ordem e pedido reportados viram TOLD ou ASKED + pessoa + TO + verbo.

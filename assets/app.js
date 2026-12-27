@@ -2097,12 +2097,14 @@ function loadCaps(l) {
 }
 let capTxt = null, ptTxt = null, espiando = null, LOOP = null;
 // cada linha: [aparece, começa, termina, frase, tradução]. Parado numa pausa, nada do que vem depois dela aparece.
+let linhaAlvo = null;         // frase escolhida nos botões: fica até o vídeo chegar nela (num bloco com um tempo só, o trecho começa em frases anteriores)
 let linhaAtual = -1;          // última linha que passou: continua à vista no silêncio, para dar tempo de tocar numa palavra
 function vcaption(l, t) {
   const box = $('#vcap'), ptb = $('#vpt-t'), c = caps[l.video.id] || [];
   if (!box && !ptb) return;
   const lim = pz && pz.fase !== 'resultado' && player && player.getPlayerState() !== 1 ? (l.paradas || [])[pz.i].t : null;
-  const v = c.length ? P.legenda.visivel(c, t, lim) : null;
+  let v = c.length ? P.legenda.visivel(c, t, lim) : null;
+  if (linhaAlvo !== null) { if (lim === null && c[linhaAlvo] && P.legenda.indice(c, t) < linhaAlvo && t > c[linhaAlvo][1] - 20) v = { i: linhaAlvo, linha: c[linhaAlvo] }; else linhaAlvo = null; }
   if (v) { if (v.i !== linhaAtual) espiando = null; linhaAtual = v.i; }
   else if (c.length && (P.legenda.indice(c, t, lim) !== linhaAtual)) linhaAtual = P.legenda.indice(c, t, lim);
   const linha = c[linhaAtual] || null, mostrar = ccOn() || espiando === linhaAtual;
@@ -2123,7 +2125,7 @@ function lacoPintar() { const b = $('#lin-rep'); if (b) { b.classList.toggle('se
 function irLinha(l, i, laco) {
   const c = caps[l.video.id] || [], tr = P.legenda.trecho(c, i); if (!tr || !player || !player.seekTo) return false;
   if (laco) LOOP = { i, ...tr };
-  linhaAtual = i; player.seekTo(tr.ini, true); tocar(); lacoPintar(); return true;
+  linhaAtual = linhaAlvo = i; player.seekTo(tr.ini, true); tocar(); lacoPintar(); return true;
 }
 function linhaAcao(act, l) {
   const c = caps[l.video.id] || [];
@@ -2134,7 +2136,7 @@ function linhaAcao(act, l) {
 }
 function mountPlayer(l) {
   clearInterval(tick); clearInterval(pzTick); pz = null; player = null; capTxt = null; ptTxt = null;
-  LOOP = null; linhaAtual = -1; espiando = null; Object.assign(PAR, { tocou: false, livre: false, modo: null, desde: 0 });
+  LOOP = null; linhaAtual = -1; linhaAlvo = null; espiando = null; Object.assign(PAR, { tocou: false, livre: false, modo: null, desde: 0 });
   loadCaps(l);
   if (!$('#yt')) return;
   if (!window.YT || !window.YT.Player) {

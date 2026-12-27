@@ -1522,9 +1522,12 @@ a163-x3	163	ordem	163:2	1	h2:730ed99d1905	ask the man in the blue jacket	ativo
 a163-x4	163	erro	163:3	1	h2:50ad9c54aef8	the taxi is waiting in front the hotel	ativo
 a163-x5	163	traduzir	163:4	1	h2:813cb1963755	a farmácia fica atrás do hotel	ativo
 a163-x6	163	ditado	163:5	1	h2:351c36a8caa1	my car is behind the bus	ativo
-a164-p1	164	pausa	P:164:0	1	h2:2508ce3ba095	i'd prefer to walk como fica a pergunta	ativo
-a164-p2	164	pausa	P:164:1	1	h2:f2cd52753bd7	i'd prefer to walk rather than ___ a taxi	ativo
-a164-p3	164	pausa	P:164:2	1	h2:4686abc0cff0	i'd prefer to walk than get a taxi que palavra falta	ativo
+a164-p1	164	pausa	P:164:0	1	h2:2508ce3ba095	i'd prefer to walk como fica a pergunta	removida
+a164-p2	164	pausa	P:164:1	1	h2:f2cd52753bd7	i'd prefer to walk rather than ___ a taxi	removida
+a164-p3	164	pausa	P:164:2	1	h2:4686abc0cff0	i'd prefer to walk than get a taxi que palavra falta	removida
+a164-p4	164	pausa		1	h2:a56e07d998d2	é para uma festa específica i think everyone ___ a coke	ativo
+a164-p5	164	pausa		1	h2:33a065d4b711	depois de would rather qual forma do verbo i would rather ___	ativo
+a164-p6	164	pausa		1	h2:0b660765bffd	prefiro roxo a verde i prefer purple ___ green	ativo
 a164-x1	164	lacuna	164:0	1	h2:f342d2bb3d1a	if it ___ up to me we'd go by train	ativo
 a164-x2	164	escolha	164:1	1	h2:05af437b1198	from my point ___ view it's the best city	ativo
 a164-x3	164	ordem	164:2	1	h2:165642931e0d	from my point of view japan is more interesting	ativo
@@ -2230,9 +2233,12 @@ a240-x3	240	ordem	240:2	1	h2:0e7738ba0358	goiás is on a high plateau	ativo
 a240-x4	240	erro	240:3	1	h2:29843e5429e1	amazon river is very long	ativo
 a240-x5	240	traduzir	240:4	1	h2:36058c4cc0d3	o clima no nordeste é semiárido	ativo
 a240-x6	240	ditado	240:5	1	h2:7ca6ab09749b	the climate in the south is temperate	ativo
-a241-p1	241	pausa	P:241:0	1	h2:f5aca04f9e1e	no banco o que é o seu pin	ativo
-a241-p2	241	pausa	P:241:1	1	h2:2886605da9a0	checking account ou savings account qual é a do dia a dia	ativo
-a241-p3	241	pausa	P:241:2	1	h2:b0fdb5f13c66	sacar dinheiro ___ money	ativo
+a241-p1	241	pausa	P:241:0	1	h2:f5aca04f9e1e	no banco o que é o seu pin	removida
+a241-p2	241	pausa	P:241:1	1	h2:2886605da9a0	checking account ou savings account qual é a do dia a dia	removida
+a241-p3	241	pausa	P:241:2	1	h2:b0fdb5f13c66	sacar dinheiro ___ money	removida
+a241-p4	241	pausa		1	h2:7c5da6a146bd	depois de can i qual está certo	ativo
+a241-p5	241	pausa		1	h2:974beacbe0a7	o que quer dizer to deposit	ativo
+a241-p6	241	pausa		1	h2:e39994dc26f0	loan o que o banco te dá mas você precisa devolver	ativo
 a241-x1	241	lacuna	241:0	1	h2:4a3c68cfb769	i want to ___ two hundred reais from my account	ativo
 a241-x2	241	escolha	241:1	1	h2:b4851078a74e	money you borrow to buy a house is a ___	ativo
 a241-x3	241	ordem	241:2	1	h2:9fc0776b213c	i need to withdraw some cash	ativo
@@ -2362,9 +2368,12 @@ a254-x3	254	ordem	254:2	1	h2:20273ab26b7e	they've been working on it for months	
 a254-x4	254	erro	254:3	1	h2:52b11d777e76	i've been knowing her since school	ativo
 a254-x5	254	traduzir	254:4	1	h2:d0bb4a7241d6	tenho estudado muito ultimamente	ativo
 a254-x6	254	ditado	254:5	1	h2:c07820884482	she's been writing all morning	ativo
-a255-p1	255	pausa	P:255:0	1	h2:a5535da33d90	marie standing near the window smiled para que servem as vírgulas	ativo
-a255-p2	255	pausa	P:255:1	1	h2:7c60b40e3d15	walking home i saw an accident quem estava andando	ativo
-a255-p3	255	pausa	P:255:2	1	h2:30cc38e5c167	she refused to cooperate ___ targeted by the media que palavra deixa claro o enquanto	ativo
+a255-p1	255	pausa	P:255:0	1	h2:a5535da33d90	marie standing near the window smiled para que servem as vírgulas	removida
+a255-p2	255	pausa	P:255:1	1	h2:7c60b40e3d15	walking home i saw an accident quem estava andando	removida
+a255-p3	255	pausa	P:255:2	1	h2:30cc38e5c167	she refused to cooperate ___ targeted by the media que palavra deixa claro o enquanto	removida
+a255-p4	255	pausa		1	h2:48f63b541791	knowing she loved reading richard bought her a book o começo da frase dá	ativo
+a255-p5	255	pausa		1	h2:61841568def2	looked after carefully these boots will last as botas cuidam ou são cuidadas	ativo
+a255-p6	255	pausa		1	h2:b81932ca6a04	primeiro as compras depois o café como começa a frase ___ the shopping we went to a cafe	ativo
 a255-x1	255	lacuna	255:0	1	h2:4614d6b7e487	___ finished his speech he left the stage	ativo
 a255-x2	255	escolha	255:1	1	h2:9eea29aca253	___ in english the report was easy to read	ativo
 a255-x3	255	ordem	255:2	1	h2:2368e384268a	written in 1990 the book is still popular	ativo

@@ -360,3 +360,18 @@ def test_menu_de_baixo_nao_rouba_o_toque_ao_sair_de_um_campo(pagina):
     assert p.evaluate('window.toques') == 1, (alvo, p.evaluate('[window.trilha, innerHeight, scrollY]'))
     p.evaluate('document.activeElement.blur()')
     p.wait_for_function("getComputedStyle(document.querySelector('.abas')).visibility === 'visible'")
+
+
+def test_proxima_frase_avanca_num_bloco_com_um_tempo_so(pagina):
+    """Na aula 22, uma legenda traz várias frases com um tempo só: tocar em Próxima começa no bloco, sem prender o botão."""
+    cap = json.loads((RAIZ / f'data/legendas/{CURSO[22]["video"]["id"]}.json').read_text(encoding='utf-8'))
+    k = next(i for i, x in enumerate(cap) if i > 3 and len(x) > 5 and len(cap[i + 1]) > 5 and x[5] == cap[i + 1][5])
+    pg = pagina(init=PLAYER)
+    p = pg.abrir('aula-22')
+    p.wait_for_function('window.yt && window.yt.op')
+    p.evaluate('t => { yt.playVideo(); yt.t = t; }', cap[k - 1][1] + .1)
+    p.wait_for_function("t => document.querySelector('#vcap').textContent.trim() === t", arg=cap[k - 1][3])
+    for i in (k, k + 1, k + 2):
+        p.click('[data-act=lin-prox]')
+        p.wait_for_timeout(450)
+        assert p.text_content('#vcap').strip() == cap[i][3], i - k

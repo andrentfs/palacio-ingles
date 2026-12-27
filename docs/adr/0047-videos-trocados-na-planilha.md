@@ -8,9 +8,9 @@ A aba principal da planilha passou a ter outro vídeo em 54 aulas. Trocar um ví
 
 ## Decisão
 
-- **45 aulas trocadas.** 39 têm legenda e perguntas novas (2 ou 3 por aula). As da BBC sem legenda (73, 107, 123, 151 e 167) e a 187, cuja legenda só cobre
+- **49 aulas trocadas.** 43 têm legenda e perguntas novas (2 ou 3 por aula). As da BBC sem legenda (73, 107, 123, 151 e 167) e a 187, cuja legenda só cobre
   a abertura e o fim, ficam sem perguntas e sem legenda clicável.
-- **Ainda com o vídeo antigo:** 159, 164, 241 e 255, à espera da legenda (o YouTube bloqueou o download com erro 429).
+- As aulas 159, 164, 241 e 255 entraram depois das outras, quando a legenda pôde ser baixada (o YouTube bloqueava com erro 429).
 - **Mantidas, à espera de decisão do André:** 142, 145, 146 e 209. O vídeo novo trata de outro assunto (por exemplo, "How to be polite" em "Giving examples").
 - **260:** o vídeo da planilha foi removido do YouTube.
 - Regra, exercícios e palácio continuam os mesmos. O canal vem do prefixo "[Canal — título]" da coluna de transcrição.

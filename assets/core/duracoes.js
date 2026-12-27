@@ -16,6 +16,9 @@
     "x5M_2ckBwM8": "legenda"
   },
   "segundos": {
+    "uCQD9EWDMuU": 1022,
+    "pDiktgs5H7I": 1440,
+    "8G2kKRqsMuQ": 643,
     "yshwj5UZ5NY": 421,
     "dAz3UmAKvDU": 508,
     "R43MuLhW1MU": 489,

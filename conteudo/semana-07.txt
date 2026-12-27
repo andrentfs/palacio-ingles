@@ -454,9 +454,9 @@ M: Money you borrow to buy a house is a ___. {overdraft/mortgage*/deposit} | Fin
 E: I want to take a loan of the bank. => I want to take out a loan from the bank. / I'd like to get a loan from the bank. | Empréstimo do banco = loan FROM the bank.
 T: Qual é a taxa de juros? => What's the interest rate? / What is the interest rate? | Taxa de juros = interest rate.
 F: Escreva um diálogo abrindo uma conta e pedindo informações sobre cartão.
-Q: ~1:08.8 > 1:18.3 | No banco, o que é o seu PIN? {A sua senha*/O seu cartão/O seu gerente} | PIN = personal identification number.
-Q: ~1:44.7 > 1:59.5 | CHECKING ACCOUNT ou SAVINGS ACCOUNT: qual é a do dia a dia? {checking*/savings} | CHECKING = conta-corrente. SAVINGS = poupança.
-Q: ~4:04.5 > 4:14.9 | "Sacar dinheiro": ___ money. {deposit/withdrawal/withdraw*} | WITHDRAW é o verbo. WITHDRAWAL é o saque.
+Q: ~4:45.9 > 4:52.9 | Depois de can I, qual está certo? {Can I open an account?*/Can I opening an account?/Can I to open an account?} | Can I, could I e I'd like to pedem o verbo na base.
+Q: ~8:31.2 > 8:35.4 | O que quer dizer "to deposit"? {tirar dinheiro da conta/pedir um empréstimo/colocar dinheiro na conta*} | O contrário é withdraw: sacar.
+Q: ~14:54.1 > 15:00.8 | Loan: o que o banco te dá, mas você precisa devolver? {um cartão/um empréstimo*/um desconto} | A loan is money you have to pay back.
 
 # 242
 C: Na cadeira de espera, dois jovens conversam em gírias enquanto o banco atrasa: This line is SO LAME. No worries, it's CHILL. Gonna grab a coffee, WANNA come? Gírias e reduções do inglês falado.

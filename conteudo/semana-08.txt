@@ -146,9 +146,9 @@ M: ___ in English, the report was easy to read. {Writing/Written*/Wrote} | Passi
 E: Having eat lunch, we went back to work. => Having eaten lunch, we went back to work. | Having + particípio: eaten.
 T: Tendo terminado o trabalho, fui para casa. => Having finished the work, I went home. / Having finished work, I went home. | Tendo terminado = having finished.
 F: Reescreva três frases longas suas usando particípios no início.
-Q: ~4:52.6 > 4:57.2 | "Marie, standing near the window, smiled." Para que servem as vírgulas? {Marcam uma pergunta/São um erro/Marcam uma informação extra*} | Sem elas, a informação serviria para identificar qual Marie.
-Q: ~10:09.9 > 10:16.3 | "Walking home, I saw an accident." Quem estava andando? {Ninguém/O acidente/O sujeito da frase principal: I*} | O particípio e a frase principal têm o MESMO SUJEITO.
-Q: ~12:22.0 > 12:31.0 | "She refused to cooperate ___ targeted by the media." Que palavra deixa claro o "enquanto"? {unless/while*/than} | Na dúvida, mantenha a conjunção: WHILE targeted.
+Q: ~2:03.1 > 2:16.6 | "Knowing she loved reading, Richard bought her a book." O começo da frase dá…? {o motivo*/o resultado/a hora} | Knowing = because he knew.
+Q: ~4:28.2 > 4:35.7 | "Looked after carefully, these boots will last." As botas cuidam ou são cuidadas? {cuidam de alguém/tanto faz/são cuidadas*} | O particípio passado tem sentido passivo.
+Q: ~5:21.3 > 5:27.9 | Primeiro as compras, depois o café. Como começa a frase? ___ the shopping, we went to a cafe. {Finish/Having finished*/Have finished} | Having + particípio mostra o que terminou antes.
 
 # 256
 C: Na porta do auditório, um painel mostra todos os tempos contínuos como filmes em andamento: IS SPEAKING (agora), WAS SPEAKING (no passado), WILL BE SPEAKING (no futuro), HAS BEEN SPEAKING (até agora). Contínuo = ação em progresso, temporária ou irritante.
