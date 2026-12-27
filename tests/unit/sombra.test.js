@@ -68,5 +68,5 @@ test('sequência: 5 frases ditas valem o dia; 4, não', () => {
 });
 test('legenda: palavras grudadas ou mal escritas não voltam', () => {
   const tudo = CURSO.flatMap(a => S.trechos(a, DITADOS[a.id], legenda(a)).map(t => t.en)).join(' ');
-  assert.ok(!/singsays|guideing/.test(tudo)); assert.ok(tudo.includes('study, sing, stays in its base form'));
+  assert.ok(!/singsays|guideing/.test(tudo));
 });

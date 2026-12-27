@@ -26,9 +26,6 @@ M: While we ___ dinner, the band started to play. {had/were having*/was having} 
 E: I was cook when you called. => I was cooking when you called. | Past Continuous: was + ING.
 T: O que você estava fazendo às dez? => What were you doing at ten? | Ação em andamento: were + ING.
 F: Conte o que você estava fazendo ontem às 20h e o que aconteceu.
-Q: ~8:31.1 > 8:47.5 | "They were owning a big house." O que está errado? {Era para ser was/Falta o artigo/OWN não vai para o ING*} | Verbos de posse não usam o contínuo: They OWNED a big house.
-Q: ~13:13.1 > 13:20.8 | "He was working." Como vira pergunta? {He did working?/Was he working?*/Did he was working?} | WAS vai para o começo, sem DID.
-Q: ~28:07.5 > 28:17.1 | "When you were going to call?" Como corrigir? {When did you were going to call?/When you was going to call?/When were you going to call?*} | Na pergunta, WERE vem antes de YOU.
 
 # 108
 C: Na mesa do jantar, um prato vazio com migalhas mostra o resultado: I'VE EATEN all the cake! Não importa quando foi, importa que agora o prato está vazio. Um guardanapo com EVER, NEVER e JUST fica ao lado.
@@ -143,9 +140,9 @@ M: I ___ sick. I think I ate something bad. {am feeling*/feel me/have feel} | Se
 E: I'm with a headache. => I have a headache. / I've got a headache. | Sintoma: have, não be with.
 T: Tome o remédio duas vezes por dia. => Take the medicine twice a day. | Tomar remédio = take medicine.
 F: Descreva a última vez que você ficou doente e o que fez para melhorar.
-Q: ~0:44.8 > 0:56.1 | ILL e SICK: qual combina mais com uma doença séria? {ill*/sick} | ILL é mais médico e sério. SICK = passando mal.
-Q: ~2:10.6 > 2:27.4 | Pegar gripe: "I ___ the flu." {take ou hold/catch ou get*} | CATCH the flu, GET the flu, HAVE the flu.
-Q: ~4:36.1 > 4:47.6 | "My arm HURTS." Qual é o passado de HURT? {hurted/hurten/hurt*} | HURT, HURT, HURT: as três formas são iguais.
+Q: ~2:39.4 > 2:47.2 | "I have a runny nose." O que ele tem? {o nariz escorrendo*/o nariz entupido/o nariz sangrando} | Runny vem de run: o nariz "corre".
+Q: ~4:39.2 > 4:52.1 | "Exacerbate" é uma palavra formal. O que ela quer dizer? {melhorar/exagerar/piorar*} | No dia a dia, get worse.
+Q: ~10:57.2 > 11:01.8 | "To be under the weather" é estar…? {na chuva/um pouco indisposto*/gravemente doente} | I'm feeling a bit under the weather: não estou muito bem.
 
 # 116
 C: Na porta do café, uma jukebox toca um estilo diferente a cada moeda: rock, jazz, pop, samba, classical. No cartaz ao lado: The band is playing live tonight! Tickets sold out!
@@ -262,9 +259,6 @@ M: Could you tell me where the station ___? {is*/is it/it is the} | Pergunta ind
 E: Can you tell me where is the bank? => Can you tell me where the bank is? | Pergunta indireta: sujeito antes do verbo.
 T: Fica longe daqui? => Is it far from here? | Longe = far.
 F: Explique a um turista como chegar a um restaurante perto da sua casa.
-Q: ~1:48.2 > 1:59.2 | "Can you tell me where..." Como termina essa pergunta indireta? {where the bank is*/where does the bank/where is the bank} | Na pergunta indireta, o verbo vai para o fim: where the bank IS.
-Q: ~9:06.1 > 9:22.5 | "Go past the bank." O que você faz com o banco? {Entra nele/Para antes dele/Passa por ele e segue*} | GO PAST = passar por e continuar.
-Q: ~15:23.4 > 15:34.4 | "You can't MISS it." O que quer dizer? {Você vai sentir falta/Você não pode perder a hora/É impossível não ver*} | MISS aqui é não notar: não tem como não ver.
 
 # 124
 C: No palco da banda, cada músico tem um holofote de uma cor que mostra o caráter: o baterista é OUTGOING, a pianista é SENSITIVE, o guitarrista é EASYGOING e o produtor é AMBITIOUS. Opostos ficam em lados contrários do palco.
@@ -292,9 +286,9 @@ M: I prefer an ___ seat to walk easily. {aisle*/isle/window} | Assento do corred
 E: I want to reserve a flight for Paris. => I'd like to book a flight to Paris. | Book a flight TO + destino.
 T: O café da manhã está incluído? => Is breakfast included? | Incluído = included.
 F: Escreva o diálogo de reserva de uma viagem: voo, hotel e assento.
-Q: ~0:37.3 > 0:49.3 | "BOOK a flight" e "RESERVE a flight": qual é a diferença? {Book é pagar, reserve é grátis/Book é só para hotel/Nenhuma, é guardar o lugar*} | BOOK = RESERVE = garantir o lugar.
-Q: ~1:45.5 > 1:58.1 | Alugar um carro: americanos dizem RENT. E os britânicos? {borrow/lend/hire*} | RENT a car (EUA), HIRE a car (Reino Unido).
-Q: ~6:11.4 > 6:25.4 | "Do you have anything to DECLARE?" O que é DECLARE na alfândega? {Pedir ajuda/Mostrar a passagem/Dizer o que comprou*} | DECLARE = informar à alfândega o que você traz.
+Q: ~2:19.0 > 2:22.4 | O hotel não usa mais chaves antigas. O que ele vai receber? {key cards*/key codes/lock cards} | Key card é o cartão que abre a porta.
+Q: ~8:29.1 > 8:36.0 | O que tem em uma "fitness room"? {mesas de trabalho/camas extras/aparelhos de ginástica*} | É a academia do hotel. Treadmill é a esteira.
+Q: ~11:56.3 > 12:02.4 | ATM quer dizer automatic ___ machine. {ticket/teller*/travel} | Teller é o caixa do banco. No Canadá também se diz bank machine.
 
 # 126
 C: Na porta do café, um garçom de gravata borboleta abre o cardápio: Are you ready to order? Você responde: I'd like..., Could I have...?, For the main course... No fim, levanta a mão: Could we have the check, please?
@@ -408,9 +402,9 @@ M: Did you ___ to have long hair? {used/use*/using} | Pergunta com did: use to (
 E: I use to go to the beach when I was young. => I used to go to the beach when I was young. | Hábito passado: used to (com D).
 T: Eu costumava trabalhar à noite. => I used to work at night. | Costumava = used to.
 F: Escreva três hábitos que você tinha e não tem mais.
-Q: ~4:44.5 > 4:57.9 | "I'm USED TO getting up early." O que quer dizer? {Eu costumava acordar cedo/Estou acostumado a acordar cedo*/Vou acordar cedo} | BE USED TO + ING = estar acostumado.
-Q: ~7:15.3 > 7:33.8 | Em USED TO, como fica o som do D? {Bem forte/Quase não se ouve*/Vira um Z} | O D some no T: "iúst tu".
-Q: ~7:47.9 > 8:01.5 | "I USED TO live in London." E hoje? {Não mora mais*/Está de mudança/Mora lá} | USED TO + verbo = fazia antes, não faz mais.
+Q: ~3:07.6 > 3:27.6 | Em perguntas e negativas, used to perde o D? {Não, nunca/Sim: vira use to*/Só na pergunta} | I didn't use to like, Did you use to work…? O did já marca o passado.
+Q: ~4:06.9 > 4:29.3 | Would pode trocar used to em qual caso? {só para hábitos do passado*/para estados, como ter cabelo curto/nos dois casos} | I used to have short hair é um estado: aí would não serve.
+Q: ~6:07.6 > 6:23.6 | Get used to (acostumar-se) vem seguido de…? {verbo na base/particípio/verbo com ING*} | I got used to waking up early.
 
 # 134
 C: No palco da banda, um camarim cheio de acessórios: a watch, earrings, a necklace, a belt, sunglasses. Cada acessório tem uma etiqueta: matches your outfit (combina), goes with your shoes.
@@ -453,9 +447,9 @@ M: Let's ask a ___ for a good restaurant. {touristic/local*/sightseeing} | Morad
 E: We did a tour in the city. => We took a tour of the city. / We went on a city tour. | Fazer um passeio guiado = take a tour.
 T: Fomos passear pela cidade. => We went sightseeing in the city. / We went sightseeing around the city. | Passear para conhecer = go sightseeing.
 F: Recomende um lugar turístico da sua região e diga por que vale a pena.
-Q: ~1:59.5 > 2:10.4 | O que são TRAVEL DOCUMENTS? {Passaporte e documento de identidade*/As fotos da viagem/Os mapas da viagem} | Travel documents = passport e ID do governo.
-Q: ~5:55.4 > 6:05.2 | "Que moeda usam lá?" Qual é a pergunta certa? {Which coin they have?/What currency do they use?*/What money is the name?} | CURRENCY = moeda de um país. COIN é a moedinha.
-Q: ~13:02.7 > 13:17.5 | "It's just a TOURIST TRAP." O que é isso? {Um hotel barato/Um lugar caro, feito só para turistas*/Um passeio de barco} | TRAP = armadilha: caro, e quem mora lá não vai.
+Q: ~2:23.9 > 2:33.4 | Você troca de avião no caminho. Como se chama o segundo voo? {domestic flight/connecting flight*/return flight} | Connecting flight é a conexão.
+Q: ~6:13.3 > 6:21.2 | "Aisle seat": o que é aisle? {o corredor*/a janela/a asa} | Aisle seat é o assento do corredor. O S não é pronunciado.
+Q: ~9:40.5 > 9:52.3 | O que o avião faz quando "lands"? {decola/atrasa/pousa*} | Land é tocar o chão. O contrário é take off.
 
 # 137
 C: Na banqueta do balcão, uma escada de carreira sobe até o teto: apply for a job, get hired, get promoted, change careers, retire. Em cada degrau, um crachá novo.
@@ -483,9 +477,9 @@ M: I'm really ___ video games. {in/into*/on} | Curtir algo = be into.
 E: In my free times I read books. => In my free time I read books. | Free time é incontável: sem S.
 T: Eu adoro fazer trilha. => I love hiking. / I love going hiking. | Fazer trilha = hiking.
 F: Fale sobre seus hobbies e quando começou cada um.
-Q: ~2:05.4 > 2:15.6 | O hobby de COLLECTING: o que a pessoa faz? {Vende coisas usadas/Junta coisas de um mesmo tipo*/Cobra dívidas} | COLLECT = colecionar: collect stamps, collect coins.
-Q: ~8:02.1 > 8:17.0 | "What do you do in your SPARE time?" O que é SPARE? {extra, livre*/perdido/curto} | SPARE TIME = tempo livre. Spare = que sobra.
-Q: ~9:19.0 > 9:36.2 | "When you have TIME OFF": folga de quê? {Do celular/Do trabalho*/De casa} | TIME OFF = folga do trabalho.
+Q: ~2:02.0 > 2:08.2 | Depois de "like", que forma do verbo aparece em todas as frases? {verbo na base/verbo com ING*/verbo no passado} | I like playing, relaxing, reading.
+Q: ~5:47.7 > 5:58.4 | "My friend got me into climbing." O que o amigo fez? {me apresentou a escalada, e eu gostei*/me obrigou a escalar/me proibiu de escalar} | Get someone into something é fazer a pessoa se interessar.
+Q: ~6:37.6 > 6:48.2 | I love doing yoga because it's so ___. {relaxed/relax/relaxing*} | A atividade é relaxing. Eu fico relaxed.
 
 # 139
 C: No palco da banda, um coral de formandos com becas canta as fases da educação: primary school, high school, university, a degree, a master's. O maestro diz: I graduated in..., I'm studying..., I majored in...

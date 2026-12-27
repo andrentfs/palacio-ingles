@@ -84,22 +84,22 @@ def test_ditado_toca_so_o_trecho_limita_ouvidas_e_registra_com_origem_video(pagi
 
 
 def test_ditado_nao_corta_a_fala_e_diz_que_parte_escrever(pagina):
-    # aula 2: a legenda dá um tempo só para duas frases; o trecho tem de ir até o fim do bloco (1:53,6), depois de "apricots"
-    pg = pagina(estado={**ESTADO, 'aulas': {'2': ESTADO['aulas']['2']}}, relogio=MANHA, init=YT_FALSO)
+    # aula 22: a legenda dá um tempo só para duas frases; o trecho tem de ir até o fim do bloco (1:51,4)
+    pg = pagina(estado={**ESTADO, 'aulas': {'22': ESTADO['aulas']['2']}}, relogio=MANHA, init=YT_FALSO)
     p = pg.abrir('ditado')
     p.wait_for_selector('#dv-ouvir:not([disabled])')
-    assert '8 palavras' in p.inner_text('#dv-parte') and 'For' in p.inner_text('#dv-parte')
+    assert '9 palavras' in p.inner_text('#dv-parte') and 'Now' in p.inner_text('#dv-parte')
     assert not p.locator('.dv-video').is_visible() and p.locator('.dv-capa').is_visible()
     p.evaluate('__yt.p.passo = 0')
     p.click('#dv-ouvir')
     assert p.locator('.dv-video').is_visible()
     p.wait_for_timeout(200)
-    p.evaluate('__yt.p.t = 113.6'); p.wait_for_timeout(250)
+    p.evaluate('__yt.p.t = 111.2'); p.wait_for_timeout(250)
     assert p.evaluate('__yt.p.st') == 1, 'ainda está falando'
-    p.evaluate('__yt.p.t = 114.1')
+    p.evaluate('__yt.p.t = 112')
     p.wait_for_selector('#dv-ouvir:not([disabled])')
     assert p.evaluate('__yt.p.st') == 2 and not p.locator('.dv-video').is_visible()
-    p.fill('#dv-resp', 'for example she likes chickens he hates apricots')
+    p.fill('#dv-resp', "now it's difficult for an object to own something")
     p.click('[data-act=dv-conferir]')
     p.wait_for_selector('#dv-res.ok')
 

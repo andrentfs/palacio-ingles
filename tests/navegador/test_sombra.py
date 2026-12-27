@@ -18,7 +18,7 @@ def abrir(pagina, rota='sombra-1', init=PLAYER + FALA, **k):
 
 def test_ouvir_repetir_e_ver_palavra_por_palavra(pagina):
     pg, p = abrir(pagina)
-    frase = p.inner_text('.sb-frase')
+    frase = p.text_content('.sb-frase').strip()
     p.evaluate('t => { window.__diz = t }', frase)
     p.click('#sb-mic')
     p.wait_for_selector('#sb-res.ok')
@@ -34,17 +34,17 @@ def test_ouvir_repetir_e_ver_palavra_por_palavra(pagina):
 
 def test_tocar_na_palavra_errada_fala_so_ela_e_depois_devagar(pagina):
     _, p = abrir(pagina, init=PLAYER + FALA + VOZ)
-    assert p.inner_text('.sb-frase') == 'For example, I wake up at 6:00.'
-    p.evaluate("window.__diz = 'for example I up at six'")
+    assert p.text_content('.sb-frase').strip() == 'I walk every single day of the week.'
+    p.evaluate("window.__diz = 'I every single day of the week'")
     p.click('#sb-mic')
     p.wait_for_selector('.sb-pal.falta')
     p.click('.sb-pal.falta')
     p.wait_for_selector('#sb-palavra .muted')
-    assert 'acordar' in p.inner_text('#sb-palavra')
+    assert 'andar' in p.inner_text('#sb-palavra')
     p.click('.sb-pal.sel')
     p.click('[data-act=sb-pal-ouvir]')
     falas = p.evaluate('__falas')
-    assert [f[0] for f in falas] == ['wake'] * 3 and falas[1][1] < falas[0][1] == falas[2][1]
+    assert [f[0] for f in falas] == ['walk'] * 3 and falas[1][1] < falas[0][1] == falas[2][1]
     assert p.locator('#sb-res').count(), 'ouvir a palavra não apaga o resultado'
     p.click('[data-act=sb-segue]')
     assert not p.locator('#sb-palavra').count()
@@ -75,21 +75,21 @@ def test_seis_frases_e_a_segunda_volta_sem_texto(pagina):
         p.click('[data-act=sb-segue]')
     p.wait_for_selector('#sb-fim')
     p.click('[data-act=sb-denovo]')
-    assert 'escondido' in p.inner_text('.sb-frase')
+    assert 'escondido' in p.text_content('.sb-frase').strip()
     p.click('[data-act=sb-oculto]')
-    assert 'escondido' not in p.inner_text('.sb-frase')
+    assert 'escondido' not in p.text_content('.sb-frase').strip()
 
 
 def test_sem_microfone_o_aluno_escreve(pagina):
     _, p = abrir(pagina, init=PLAYER + SEM_FALA)
-    frase = p.inner_text('.sb-frase')
+    frase = p.text_content('.sb-frase').strip()
     p.fill('#sb-texto', frase.lower().rstrip('.'))
     p.press('#sb-texto', 'Enter')
     p.wait_for_selector('#sb-res.ok')
 
 
 def test_aula_sem_frases_na_legenda_usa_a_voz_do_navegador(pagina):
-    _, p = abrir(pagina, rota='sombra-5')
+    _, p = abrir(pagina, rota='sombra-90')
     assert 'voz do navegador' in p.inner_text('#sb-aviso') and not p.evaluate('!!window.yt')
     p.click('[data-act=sb-ouvir]')                        # não quebra mesmo sem vozes instaladas
     p.select_option('#sb-aula', '1')

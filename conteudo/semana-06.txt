@@ -11,9 +11,9 @@ M: Meals and drinks are included. It's ___. {half board/all-inclusive*/self-cate
 E: The views are very breathtaking. => The views are absolutely breathtaking. / The views are breathtaking. | Adjetivo forte não usa very.
 T: O hotel fica a uma curta caminhada da praia. => The hotel is within walking distance of the beach. / The hotel is a short walk from the beach. | Dá para ir a pé = within walking distance.
 F: Escreva o texto de um folheto de viagem para a sua cidade.
-Q: ~2:34.3 > 2:39.5 | O que é A BOARDING PASS? {A senha do Wi-Fi/O passaporte/O cartão de embarque*} | BOARDING PASS = cartão que deixa você entrar no avião.
-Q: ~9:16.0 > 9:25.1 | "Do you have anything for CARRY-ON?" O que é? {O lanche/A mala despachada/A bagagem de mão*} | CARRY-ON = o que vai com você na cabine.
-Q: ~11:19.8 > 11:25.2 | HOTEL e HOSTEL: quem costuma ficar em um HOSTEL? {Estudantes, por ser mais barato*/Reféns/Empresários} | HOSTEL = albergue. Refém é HOSTAGE!
+Q: ~1:59.6 > 2:08.5 | Luggage é incontável. Como dizer "três malas"? {three luggages/three pieces of luggage*/three luggage} | Luggage nunca ganha S.
+Q: ~5:34.3 > 5:47.0 | Qual verbo é gastar muito com algo especial? {to splurge*/to spare/to spill} | Let's splurge on a nice hotel.
+Q: ~9:39.5 > 9:54.1 | O que é "post-holiday blues"? {uma roupa de viagem/uma dívida da viagem/a tristeza depois das férias*} | Blues é tristeza: a saudade das férias.
 
 # 177
 C: Na maca do consultório, o médico examina com estetoscópio e vai nomeando: You've got an infection. It's nothing serious. You'll need antibiotics. Na parede, um cartaz: symptoms, diagnosis, treatment, recovery.
@@ -26,9 +26,9 @@ M: The doctor ___ me some medicine. {prescribed*/described/subscribed} | Receita
 E: I'm allergic of peanuts. => I'm allergic to peanuts. | Alérgico A = allergic to.
 T: Não é nada grave. => It's nothing serious. | Nada grave = nothing serious.
 F: Descreva uma doença que você teve: sintomas, diagnóstico e tratamento.
-Q: ~5:55.9 > 6:11.4 | Cólica ou cãibra: qual é a palavra? {clamps/crumbs/cramps*} | CRAMPS = cólicas. Cãibra na perna: a leg cramp.
-Q: ~6:44.5 > 7:09.0 | COUGH (tosse): como termina o som? {Com som de F*/Com som de G/Mudo} | COUGH soa "cóf". O GH vira F, como em LAUGH.
-Q: ~11:27.9 > 11:47.0 | O contrário de DIARRHEA é...? {congestion/a cold/constipation*} | Falso amigo: CONSTIPATION = prisão de ventre, não resfriado.
+Q: ~0:54.8 > 1:02.9 | O que é um "inpatient"? {um paciente sem paciência/um paciente internado*/um paciente de consulta rápida} | In: está dentro do hospital. Outpatient vai e volta no mesmo dia.
+Q: ~7:26.1 > 7:32.4 | O que o médico pergunta primeiro? What are your ___? {symptoms*/medicines/diseases} | Symptoms são os sinais do que você sente.
+Q: ~10:15.5 > 10:16.9 | Como se chama a quantidade do remédio em cada comprimido? {the recipe/the measure/the dosage*} | Dosage é a dosagem. Receita médica é prescription.
 
 # 178
 C: Na mesa do médico, um nutricionista cozinha ao vivo enquanto explica: chop the vegetables, steam the broccoli, grill the fish, season with salt. Cada técnica é mais saudável que fritar: deep-fry.
@@ -56,6 +56,9 @@ M: Where do you keep your books? {In a chest of drawers/On a bookcase*/In the fr
 E: We bought new furnitures for the living room. => We bought new furniture for the living room. | Furniture é incontável: sem S.
 T: Comprei uma poltrona usada. => I bought a second-hand armchair. / I bought a used armchair. | Usado = second-hand.
 F: Descreva os móveis e eletrodomésticos do seu quarto ou cozinha.
+Q: ~6:16.2 > 6:22.0 | Em cima do tapete, na sala, vai uma mesa baixa. Como ela se chama? {night table/coffee table*/tea desk} | Coffee table é a mesa de centro.
+Q: ~9:06.1 > 9:12.5 | Ela está embaixo das cobertas. Então ela está…? {in the bed*/on the bed/at the bed} | In é debaixo das cobertas. On é em cima delas.
+Q: ~10:34.6 > 10:42.7 | Qual móvel fica ao lado da cama, com o abajur? {bookcase/dresser/nightstand*} | Nightstand, ou bedside table no inglês britânico.
 
 # 180
 C: Na janela do spa, uma tela de relaxamento troca de gênero a cada respiração: a thriller, a romantic comedy, a documentary, a sitcom, a biography. O terapeuta pergunta: What kind of stories do you enjoy?
@@ -170,9 +173,6 @@ M: The accident was caused ___ the rain. {of/by*/from} | Causado por = caused by
 E: Because of I was sick, I stayed home. => Because I was sick, I stayed home. / Because of my illness, I stayed home. | Because + frase; because of + substantivo.
 T: O jogo foi cancelado por causa da chuva. => The game was cancelled because of the rain. / The match was cancelled due to the rain. | Por causa de = because of.
 F: Explique as causas e os efeitos de um hábito ruim.
-Q: ~0:39.4 > 0:52.2 | CAUSE é o motivo. E EFFECT? {O resultado*/O começo/A opinião} | EFFECT = o que acontece por causa daquilo.
-Q: ~4:25.2 > 4:44.7 | BECAUSE pode começar a frase? {Sim: Because I ate the cake, I have a stomach ache*/Não, nunca} | Pode! Só ponha a vírgula no fim da primeira parte.
-Q: ~7:14.3 > 7:36.0 | Em um texto formal, o que usar no lugar de SO? {As a result*/Like/Anyway} | AS A RESULT, AS A CONSEQUENCE e DUE TO são formais.
 
 # 188
 C: Na mesa do médico, cada remédio tem uma etiqueta de finalidade: TO reduce pain, IN ORDER TO sleep better, SO THAT you can breathe, FOR headaches. Finalidade responde: para quê?
@@ -406,8 +406,9 @@ M: Extra hours you work after your normal schedule are ___. {overwork/overtime*/
 E: My job gives me a good balance of work and life. => My job gives me a good work-life balance. | Expressão fixa: work-life balance.
 T: Trabalho de casa duas vezes por semana. => I work from home twice a week. / I work remotely twice a week. | De casa = from home.
 F: Descreva as condições do seu trabalho: horas, benefícios e ambiente.
-Q: ~0:48.6 > 0:51.3 | Trabalhar muitas horas: "They work ___ hours." {large/big/long*} | LONG HOURS = jornada longa.
-Q: ~4:42.9 > 4:50.5 | "JOB SECURITY is number one." O que ele quer para os funcionários? {Estabilidade no emprego*/Um segurança na porta/Uma senha} | JOB SECURITY = não ter medo de perder o emprego.
+Q: ~6:07.1 > 6:22.7 | "Keep me in the loop." O que a pessoa está pedindo? {para sair do grupo/para ser mantida informada*/para repetir a reunião} | Quem está in the loop recebe as novidades.
+Q: ~10:46.7 > 10:55.7 | Em "align", qual letra não se pronuncia? {G*/L/N} | Soa "a-láin", como em sign e design.
+Q: ~14:57.2 > 15:18.8 | "To circle back to my question…" serve para…? {encerrar a conversa/mudar de assunto/voltar a algo que ficou sem resposta*} | É um jeito educado de cobrar uma resposta.
 
 # 204
 C: No espelho da academia, o reflexo mostra o oposto: o lado esquerdo diz ON THE ONE HAND, the gym is expensive; o direito diz ON THE OTHER HAND, it's very good. No meio, WHEREAS e WHILE ligam os dois lados.
@@ -420,9 +421,9 @@ M: It's expensive. On the ___ hand, it's very good. {another/other*/second} | On
 E: In the other hand, it's cheaper. => On the other hand, it's cheaper. | A preposição é ON.
 T: Por um lado, é longe; por outro, é tranquilo. => On the one hand, it's far; on the other hand, it's quiet. / On the one hand it's far, but on the other hand it's quiet. | Por um lado... por outro.
 F: Compare dois tipos de exercício usando on the one hand e whereas.
-Q: ~2:06.8 > 2:17.2 | THOUGH e ALTHOUGH: qual é a diferença? {Although é errado/Têm sentidos opostos/Though é um pouco mais informal*} | O sentido é o mesmo.
-Q: ~6:19.3 > 6:35.0 | O resultado foi o contrário do esperado, um contraste forte. Qual você usa? {because/even though*/so} | EVEN THOUGH it was easy, I failed.
-Q: ~8:21.3 > 8:27.1 | "DESPITE being on time, we weren't admitted." O que é isso? {Porque chegamos na hora/Mesmo tendo chegado na hora*/Antes da hora} | DESPITE + ING = apesar de.
+Q: ~1:04.2 > 1:29.6 | Depois de "in spite of" vem…? {uma frase completa/substantivo ou verbo com ING*/verbo na base} | In spite of the rain. In spite of being underage.
+Q: ~3:02.8 > 3:25.5 | Qual destas está errada? {despite of the rain*/in spite of the rain/despite the rain} | Despite não leva OF. In spite leva.
+Q: ~6:05.8 > 6:20.2 | Entre although, even though e though, qual é a mais informal? {although/even though/though*} | Though é a mais comum na conversa.
 
 # 205
 C: Na janela do spa, uma esteira de toalhas vai somando benefícios: The spa is relaxing. IN ADDITION, it's affordable. MOREOVER, the staff is kind. ON TOP OF THAT, there's free tea. Cada toalha empilha mais uma informação.

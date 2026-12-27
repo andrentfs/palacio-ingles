@@ -174,10 +174,9 @@ def test_depois_da_resposta_so_oferece_o_professor_se_ele_diz_a_frase(pagina):
 
 
 def test_trecho_do_professor_toca_a_frase_e_sai_da_tela_no_fim(pagina):
-    lacuna = next(e for e in CURSO[1]['exercicios'] if 'the bus' in e.get('frase', ''))
-    pg = pagina(estado=estado((1,), erros={lacuna['id']: 1}), relogio=MANHA, init=PLAYER)
+    pg = pagina(estado=estado((33,), erros={'a033-x4': 1}), relogio=MANHA, init=PLAYER)
     p = pg.abrir('treino')
-    p.fill('#ans', 'takes'); p.press('#ans', 'Enter')
+    p.fill('#ans', 'How tall are you?'); p.press('#ans', 'Enter')
     p.click('[data-act=clipe]')
     p.wait_for_function('window.yt && yt.st === 1')
     assert p.locator('.clipe-player').is_visible() and not p.locator('.clipe-fim').is_visible()
@@ -187,7 +186,7 @@ def test_trecho_do_professor_toca_a_frase_e_sai_da_tela_no_fim(pagina):
         p.evaluate('yt.t += 20')
         p.wait_for_selector('.clipe-fim')
         assert not p.locator('.clipe-player').is_visible() and p.evaluate('yt.st') == 2, 'terminou: o painel fica no lugar do player'
-        assert 'she always takes the bus' in p.inner_text('.clipe-fim')
+        assert 'How tall are you' in p.inner_text('.clipe-fim')
         p.click(f'[data-act=clipe-repetir][data-taxa="{taxa}"]')
         assert p.locator('.clipe-player').is_visible() and p.evaluate('[yt.t, yt.st]') == [ini, 1], 'repete do mesmo ponto'
 

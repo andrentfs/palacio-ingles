@@ -186,6 +186,8 @@ def main(argv=None):
         transc = not k.startswith("Guia de Áudio")
         mc = re.match(r"^(?:Canal\s)?((?:Prof\.?ª?\s)?[^.(]*?(?:\s\([^)]*\))?)(?:\.\s|\s-\s)", k)
         canal = mc.group(1).strip() if (transc and mc) else ""
+        mb = re.match(r"^\[(.+?) — .+?\]", k)                 # vídeo trocado: "[Canal — título] …"
+        if mb: canal, transc = mb.group(1).strip(), False
         titulo = re.sub(r"^m\s+", "", r["Conteúdo / Tópico"].strip())
         aulas.append({
             "id": n, "dia": int(r["Dia"]), "semana": sem, "ponto": ponto, "movel": amb["locais"][ponto - 1],

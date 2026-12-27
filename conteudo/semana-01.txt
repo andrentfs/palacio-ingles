@@ -16,10 +16,10 @@ L: My brother ___ English at school. [teach] = teaches | Verbo terminado em -ch 
 M: ___ she want a new phone? {Do/Does*/Is} | Pergunta com he, she, it usa DOES. Resposta curta: Yes, she does.
 E: Do he live here? => Does he live here? | He pede DOES na pergunta, e o verbo continua na forma base.
 T: Eles vendem livros online? => Do they sell books online? | They usa DO na pergunta: Do they sell...?
-Q: 1:45.2 > 1:51.4 | Com he, she e it, o que o professor vai dizer que acontece com o verbo? {Nada muda/Ganha um S no final*/Ganha -ing} | He takes, she enjoys, it works: com he, she, it o verbo ganha S.
-Q: 2:13.0 > 2:19.0 | Em "he doesn't sing", por que sing ficou sem S? {Porque é um erro do vídeo/Porque depois de doesn't o verbo fica na forma base*/Porque sing é irregular} | O DOES já carrega o S. Depois de doesn't, o verbo principal volta para a forma base.
-Q: 3:32.0 > 3:35.6 | Com I, you, we, they é have. E com he, she, it, o verbo vira…? {haves/has*/had} | Have é irregular: he, she, it HAS (I have a dog, but she has a cat).
 F: Escreva uma frase sobre a rotina de alguém (he ou she) usando doesn't.
+Q: ~1:46.6 > 1:53.5 | Com I, you, we, they o verbo não muda. E com he ou she, o que a maioria dos verbos ganha? {um ED/um S*/um ING} | He reads, she writes, the dog barks: com he, she, it entra o S.
+Q: ~2:02.4 > 2:15.1 | Try e cry terminam em consoante + Y. Com he, como fica try? {trys/tryes/tries*} | O Y vira IES: he tries, she cries.
+Q: ~6:36.2 > 6:50.6 | Para dizer que ele não lê, qual verbo ajuda o NOT? {do*/be/have} | I do not like, he does not read: o DO carrega a pessoa e o verbo volta para a base.
 
 # 2
 C: No sofá, um galo de terno ri alto: é HE, sempre seguido de verbo (He laughs). Ao lado dele está a galinha DELE: HIS chicken, seguido de substantivo. Na outra ponta, uma mulher (SHE + verbo) segura no colo o cachorro DELA: HER dog.
@@ -31,10 +31,9 @@ L: My mom went to the store and ___ bought bread. [ela] = she | Mãe é mulher: 
 M: ___ dog is very cute. {She/Her*/He} | Antes de substantivo (dog) vem o possessivo: HER dog.
 E: My mom went to the store, he bought milk. => My mom went to the store, she bought milk. | Mãe é SHE. Esse é o erro que a professora mostra no vídeo.
 T: O cachorro dele é grande. => His dog is big. | Dele + substantivo = HIS dog.
-Q: 1:03.9 > 1:17.5 | "My mom went to the store. He bought…" O que está errado? {Nada/Mãe é she, não he*/Faltou um artigo} | Mãe é mulher: SHE bought. É o erro que a Ronnie diz ouvir todo dia.
-Q: 1:24.5 > 1:35.7 | O truque da Ronnie: depois de SHE ou HE vem sempre…? {um substantivo/um verbo*/um adjetivo} | Sujeito + verbo: she likes, he hates.
-Q: 2:02.4 > 2:13.4 | E depois de HER ou HIS, o que vem? {um verbo/um substantivo*/outro pronome} | Her e his são possessivos: her dog, his chicken.
 F: Descreva alguém da sua família usando HE ou SHE + verbo e HIS ou HER + substantivo.
+Q: ~2:54.5 > 3:12.8 | "My mother is 55 years old, he is a piano teacher." Qual é o certo no lugar de he? {she*/her/his} | Mother é mulher e faz a ação: she is a piano teacher.
+Q: ~6:58.2 > 7:10.3 | "My uncle is a famous trumpet player." Troque "my uncle" por um pronome. {him/he*/his} | My uncle é o sujeito: he. Him só entra quando ele recebe a ação.
 
 # 3
 C: Em cima da mesa de centro: A banana, que começa com som de consoante; AN apple mordida por um ANjo, porque começa com som de vogal; e THE crown, a única coroa da sala, iluminada por um holofote porque é específica.
@@ -61,10 +60,10 @@ L: She lives ___ London. [em] = in | Cidade é a base larga do triângulo: IN Lo
 M: Meet me ___ Starbucks. {in/on/at*} | Lugar exato, um ponto no mapa: AT Starbucks.
 E: He works in 25 Main Street. => He works at 25 Main Street. | Endereço com número é a ponta do triângulo: AT.
 T: O escritório fica na Main Street. => The office is on Main Street. | Rua sem número fica no meio do triângulo: ON.
-Q: 5:23.8 > 5:31.5 | I live ___ Hill Road. Qual a Rebecca vai escolher? {at/on*/in} | Rua sem número fica no meio do triângulo: ON Hill Road.
-Q: 6:45.2 > 7:06.3 | They live ___ 40 Park Avenue. E agora, com o número? {at*/on/in} | Endereço com número é bem específico, a ponta do triângulo: AT 40 Park Avenue.
-Q: 8:43.7 > 9:02.9 | She lives ___ 265 Queen Street ___ London. {at … in*/on … in/in … at} | AT para o endereço exato e IN para a cidade.
 F: Diga onde você mora usando at (número), on (rua) e in (cidade).
+Q: ~6:52.3 > 6:56.9 | "Moramos no quarto andar": We live ___ the fourth floor. {in/on*/at} | Andar é visto como uma superfície: on the fourth floor.
+Q: ~8:36.2 > 8:39.4 | Agora um endereço completo: They live ___ 14 Eagle Road. {at*/on/in} | Endereço com número é um ponto exato: at 14 Eagle Road.
+Q: ~13:09.2 > 13:39.8 | Sarah is in school ou at school? Qual das duas pode ser só uma mãe visitando a escola? {in school/as duas/at school*} | In sugere que ela está dentro, como aluna. At só diz que ela está no local.
 
 # 5
 C: No relógio da parede, ao lado da janela, há um baú enorme guardando anos, meses e estações: IN 2026, IN May. Embaixo, um prato serve os dias e as datas: ON Monday, ON my birthday. E no mostrador, uma flecha cravada na hora exata: AT 7 a.m., AT night.
@@ -76,10 +75,10 @@ L: My birthday is ___ May. [em] = in | Mês fica no baú: IN May.
 M: I'll see you ___ Christmas Day. {in/on*/at} | Feriado com a palavra Day vai no prato: ON Christmas Day. Sem Day: AT Christmas.
 E: The class starts on 9 a.m. => The class starts at 9 a.m. | Hora exata é a flecha no relógio: AT.
 T: Eu trabalho à noite. => I work at night. | At night é uma expressão fixa: a flecha AT.
-Q: 2:38.7 > 3:02.5 | A próxima preposição do vídeo serve para dias da semana e datas. Qual é? {in/on*/at} | ON Monday, ON Thursday, ON Sunday.
-Q: 4:29.4 > 4:52.3 | Para horas exatas, como 7 a.m., qual preposição vem agora? {in/on/at*} | AT 7 a.m., AT 5 p.m.: hora exata é AT.
-Q: 5:08.5 > 5:23.7 | Com Day é ON Christmas Day. E sem a palavra Day? {on Christmas/at Christmas*/in Christmas} | Feriado sem Day vai com AT: at Easter, at Christmas, at New Year.
 F: Conte sua rotina de amanhã usando in, on e at.
+Q: ~1:06.3 > 1:17.8 | Qual preposição vai com a hora do relógio? {on/at*/in} | At 6:30, at 8:45: hora exata pede AT.
+Q: ~1:48.1 > 2:00.2 | E com os dias da semana? {on*/at/in} | On Monday, on Fridays: dia pede ON.
+Q: ~2:29.8 > 2:41.4 | E com as partes do dia, como manhã e tarde? {at/on/in*} | In the morning, in the afternoon. A exceção é at night.
 
 # 6
 C: Na porta de entrada, sete fãs seguram cartazes com FANBOYS: For, And, Nor, But, Or, Yet, So. Eles seguram a porta aberta para duas frases completas passarem juntas. Atrás deles, um porteiro com crachá IF, WHEN, ALTHOUGH só deixa entrar uma frase que depende da outra.
@@ -91,10 +90,10 @@ L: I wanted to go, ___ it was raining. [mas] = but | BUT mostra contraste entre 
 M: I was hungry, ___ I made a sandwich. {but/so*/or} | SO mostra consequência: fiquei com fome, então fiz um sanduíche.
 E: I saw an UFO. => I saw a UFO. | UFO começa com som de consoante (iú): a UFO.
 T: Ligue para mim quando você chegar. => Call me when you arrive. | WHEN junta uma frase que depende da outra.
-Q: 5:17.7 > 5:33.5 | UFO começa com a letra U, que é vogal. O Adam vai dizer…? {an UFO/a UFO*} | O que vale é o SOM: UFO soa "iú", som de consoante, então A UFO.
-Q: 5:36.7 > 5:54.8 | E MRI scan, que começa com a consoante M? {a MRI scan/an MRI scan*} | M se lê "ém", som de vogal: AN MRI scan.
-Q: 9:38.2 > 9:44.1 | Para juntar uma oração independente a uma dependente, que tipo de conjunção ele vai indicar? {coordenativa (and, but, so)/subordinativa (when, if, although)*} | Subordinating conjunctions: when, which, that, although, if.
 F: Escreva uma frase com but e outra com so sobre o seu dia.
+Q: ~10:14.5 > 10:34.8 | Qual das duas a Lucy vai dizer que soa mais natural? {From where do you come?/Where do you come from?*/As duas são erradas} | Terminar a frase com preposição é normal na fala: Where do you come from?
+Q: ~11:13.2 > 11:28.7 | As iniciais das conjunções coordenadas mais comuns formam qual palavra? {FANBOYS*/BECAUSE/LINKERS} | For, And, Nor, But, Or, Yet, So.
+Q: ~12:45.6 > 13:04.6 | Antes de uma palavra que começa com som de vogal, qual é o artigo? {a/the/an*} | An apple, an orange. Vale o som, não a letra.
 
 # 7
 C: No sofá da sala estão sentados TWO MEN, TWO WOMEN e TWO CHILDREN, todos de pés descalços: FEET com dois E. Nos dentes de cada um brilham TEETH. No chão, um ratinho e seus amigos: MICE. E uma faca virou duas: KNIVES, o F virou V.
@@ -226,10 +225,10 @@ L: Hi, my ___ is Carla. [nome] = name | My name is... = meu nome é...
 M: A: Nice to meet you. B: ___ {Nice to meet you, too.*/Me too meet you./Fine, thanks.} | A resposta natural repete: Nice to meet you, too.
 E: Nice to know you. => Nice to meet you. | Ao conhecer alguém se diz nice to MEET you.
 T: Esta é minha irmã, Júlia. => This is my sister, Júlia. / This is my sister Júlia. | Para apresentar alguém: This is...
-Q: 0:56.4 > 0:59.9 | Bill diz: "It's a pleasure to meet you." O que Susan responde? {Thank you, pleasure./It's a pleasure to meet you, too.*/Me too, nice.} | É só repetir e acrescentar TOO: It's a pleasure to meet you, too.
-Q: 2:57.8 > 3:00.3 | Na situação informal, em vez de "Hello", o que eles vão dizer? {Good morning!/Hi!*/How do you do?} | No informal: HI! E depois "Nice to meet you."
-Q: 6:19.3 > 6:26.4 | Informalmente, como apresentar Scott a Steven? {Scott, he is Steven./Scott, this is Steven.*/Scott, here Steven.} | THIS IS: "Scott, this is Steven. Steven, this is Scott."
 F: Escreva como você se apresentaria numa reunião de trabalho em inglês.
+Q: ~6:46.3 > 6:57.1 | "Eu trabalho no Google." Qual preposição NÃO serve antes do nome da empresa? {at/in*/for} | I work at Google ou I work for Google. Nunca "in Google".
+Q: ~10:24.5 > 10:37.7 | "Somos quatro na família." Como se diz em inglês? {We are a family of four.*/We are four in our family./We have four family.} | I'm from a family of four, ou We are a family of four.
+Q: ~11:28.2 > 11:40.4 | Outro jeito de dizer que gosta muito de correr: I'm a ___ runner. {fan/like/keen*} | Keen + substantivo: a keen runner, a keen tennis player.
 
 # 16
 C: Na porta de entrada, um caixa registradora dá as boas-vindas. Ela pergunta HOW MUCH IS IT? para uma coisa e HOW MUCH ARE THEY? para várias. Na gaveta, notas e moedas pulam e dizem: That's twenty dollars.
@@ -241,10 +240,10 @@ L: How much ___ these apples? [be] = are | These apples é plural: How much ARE.
 M: How much ___ this bag? {is*/are/does} | Um item no singular: How much IS this bag?
 E: How many is this shirt? => How much is this shirt? | Preço é sempre HOW MUCH.
 T: Posso pagar com cartão? => Can I pay by card? / Can I pay with a card? | Pagar com cartão = pay by card.
-Q: 1:11.0 > 1:18.2 | Algo custa $10.75. Como o vendedor vai dizer o preço? {ten dollars and seventy-five cents/ten seventy-five*/ten point seventy-five} | Divide no ponto e diz os dois números: TEN SEVENTY-FIVE.
-Q: 3:38.7 > 3:47.1 | Depois da compra, o amigo pergunta "How much was it?". O que você responde? {It is ten seventy-five./It was ten seventy-five.*/The price was ten seventy-five.} | Depois de comprar, IT WAS + preço.
-Q: 3:55.1 > 4:16.4 | "The price is…", "the cost is…", "I paid the money…": o que a Ronnie acha disso? {É o jeito mais natural/Soa pouco natural: evite*/Só serve para preços altos} | São expressões pouco naturais. Use só IT IS (ou IT WAS) + preço.
 F: Escreva um diálogo curto perguntando o preço de algo e decidindo comprar.
+Q: ~2:11.9 > 2:13.8 | Um casaco só. Como perguntar se tem em vermelho? {Do you have these in red?/Do you have this in red?*/Are you have this in red?} | Um item é THIS. Do you have…? pergunta se a loja tem.
+Q: ~2:52.1 > 2:57.2 | Ficou grande. O que ela vai pedir? {a smaller size*/a larger size/a small price} | Smaller é menor. Do you have this in a smaller size?
+Q: ~5:25.9 > 5:33.2 | Agora são vários itens e ficaram pequenos: Do you have ___ in a larger size? {this/it/these*} | Mais de um item pede THESE.
 
 # 17
 C: No sofá da sala, um entrevistador com prancheta faz perguntas: What's your name? Where are you from? What do you do? Cada resposta vira um balão colorido amarrado no braço do sofá.
@@ -286,10 +285,10 @@ L: Then I ___ breakfast with my family. [ter] = have | Café da manhã: HAVE bre
 M: At six o'clock, I go ___. {to home/home*/at home} | Go home não leva TO.
 E: I take my breakfast at seven. => I have breakfast at seven. | Refeições usam HAVE.
 T: Depois disso, eu vou para o trabalho. => After that, I go to work. | After that = depois disso.
-Q: 0:09.4 > 0:13.6 | O despertador tocou. Para desligá-lo, ele diz: "I ___ my alarm." {turn on/turn off*/turn out} | TURN OFF = desligar (o contrário é TURN ON, ligar).
-Q: 0:26.2 > 0:29.6 | "I take a shower." Qual é o outro jeito de dizer isso? {I make a shower./I have a shower.*/I do a shower.} | TAKE ou HAVE a shower: os dois são certos. MAKE não serve aqui.
-Q: 3:01.1 > 3:04.4 | Depois de "I go to bed", qual é o próximo passo da rotina? {I fall asleep.*/I wake up./I get dressed.} | FALL ASLEEP = pegar no sono, adormecer.
 F: Descreva sua manhã usando first, then e after that.
+Q: ~3:00.1 > 3:05.1 | Como se chama o arame que fecha o saco de pão? {bread bag/bread tie*/bread line} | Tie é amarrar e também gravata: bread tie.
+Q: ~4:07.2 > 4:29.2 | No inglês americano, o T de "grating" vai soar como qual letra? {D*/S/CH} | Entre vogais, o T americano vira um toque rápido, parecido com D.
+Q: ~7:00.7 > 7:13.2 | O que é uma butter knife? {uma faca de pão, com serra/uma faca afiada para carne/uma faca sem corte, de passar manteiga*} | É a faca de mesa, sem fio, usada para espalhar.
 
 # 20
 C: Na janela com relógio, um termômetro de frequência vai de ALWAYS (100%) até NEVER (0%). No meio estão usually, often e sometimes. Ao lado, uma ampulheta mede a duração: FOR two hours, HOW LONG?

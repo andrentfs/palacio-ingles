@@ -44,9 +44,34 @@
       'A cada duas ou três trocas, escreva uma frase curta com uma dessas ligações, mostre como ela soa e peça que eu diga em voz alta. Por texto você não ouve a minha pronúncia, então não a avalie. Comente esse treino só no resumo, sem criar itens em "exercicios" por causa dele.'].join('\n');
   }
 
+  /** Prompt de treino com ChatGPT ou Claude (ADR 0048). `alvo`: id de uma lição, ou 'feitas' para misturar as 6 mais recentes. Devolve '' se não há o que treinar. */
+  function promptTreino(estado, curso, alvo) {
+    const todas = licoes(curso), fs = ((estado || {}).conectada || {}).feitas || {}, mistura = alvo === 'feitas';
+    const ls = mistura ? todas.filter(l => fs[l.id]).sort((a, b) => fs[b.id].t.localeCompare(fs[a.id].t)).slice(0, 6) : todas.filter(l => l.id === +alvo);
+    if (!ls.length) return '';
+    const bloco = l => [`${mistura ? '- ' : ''}${l.titulo}. ${l.como}`, `  Escreve → soa (escrita aproximada para brasileiros, não é IPA): ${l.regras.map(r => r.join(' → ')).join('; ')}`,
+      `  Frases: ${l.frases.slice(0, mistura ? 2 : 6).map(f => `${f.en} (${f.som})`).join(' / ')}`].join('\n');
+    return [
+      'Você é meu treinador de fala conectada (connected speech) em inglês. Sou brasileiro. Explique em português, com frases curtas, e treine em inglês.',
+      `${mistura ? 'LIÇÕES DE HOJE, misturadas' : 'LIÇÃO DE HOJE'}:\n${ls.map(bloco).join('\n')}`,
+      `COMO CONDUZIR (uns 10 minutos, uma pergunta por vez, sempre esperando a minha resposta):
+1. Comece já: em duas linhas, lembre a regra e dê um exemplo novo, com a frase escrita e como ela soa.
+2. Reconhecer, 3 vezes: escreva só como soa (por exemplo "di-dju si it") e peça que eu escreva a frase normal. Corrija e siga.
+3. Dizer, 4 vezes: dê uma frase, mostre as ligações com hífen e peça que eu diga em voz alta, primeiro devagar e depois no ritmo normal.
+4. Conversar, 5 trocas: puxe um assunto do dia a dia em que essas ligações apareçam muito. Fale em inglês simples, reaja ao que eu disser e faça a próxima pergunta. Marque em **negrito** as ligações que você usar.
+5. Feche com um resumo: o que eu já reconheço, o que ainda me escapa e 3 frases para eu repetir amanhã.`,
+      `REGRAS:
+- Use as frases da lição e crie outras parecidas, com palavras comuns. Não ensine outra regra no meio.
+- Se eu errar, dê uma pista e deixe eu tentar de novo antes de mostrar a resposta.
+- Escrever "gonna" ou "going to" vale o mesmo.
+- Por texto você não ouve a minha voz: não avalie a minha pronúncia nem dê nota para ela. Pergunte como saiu e sugira que eu me grave.
+- Por voz, fale primeiro devagar e depois no ritmo natural. Só comente a minha pronúncia se você ouvir mesmo o áudio; se recebe apenas o texto transcrito, diga isso.`,
+    ].join('\n\n');
+  }
+
   const OBJ = x => !!x && typeof x === 'object' && !Array.isArray(x), INT = (n, max = 1e6) => Number.isInteger(n) && n >= 0 && n <= max;
   const ID = k => /^[1-9]\d{0,3}$/.test(k), DIA = k => typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k) && !isNaN(Date.parse(k));
   const valido = s => OBJ(s) && s.v === 1 && OBJ(s.feitas) && OBJ(s.pos) && Object.entries(s.pos).every(([k, n]) => ID(k) && INT(n, 86400))
     && Object.entries(s.feitas).every(([k, x]) => ID(k) && OBJ(x) && INT(x.n) && x.n > 0 && INT(x.certas, 99) && INT(x.total, 99) && DIA(x.dia) && typeof x.t === 'string' && !isNaN(Date.parse(x.t)));
-  return { PRATICA, licoes, feita, minutos, alcance, pendentes, liberada, feitaEm, daVez, registrar, guardarPos, paraPlano, frases, conferir, paraPrompt, valido };
+  return { PRATICA, licoes, feita, minutos, alcance, pendentes, liberada, feitaEm, daVez, registrar, guardarPos, paraPlano, frases, conferir, paraPrompt, promptTreino, valido };
 });

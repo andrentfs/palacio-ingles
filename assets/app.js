@@ -588,10 +588,36 @@ function renderPrompts() {
   if (PR.texto !== null && !promptsFresco()) { PR.texto = null; PR.gerada = null; PR.aviso = PR.aviso || PR_MSG_DESATUALIZADO; }
   const r = P.prompts.gerar(ST, DATA, PR.config, new Date());
   app.innerHTML = P.promptsTela.html({
+    conectada: conectadaPromptHTML(),
     config: { ...r.config, ...(PR.config.foco === 'tema' ? { foco: 'tema', tema: PR.config.tema || '' } : {}) },
     aulas: LESSONS.map(l => ({ id: l.id, titulo: l.titulo })), recomendacao: r.recomendacao,
     texto: PR.texto, caracteres: PR.texto ? PR.texto.length : 0, max: P.prompts.MAX_CARACTERES, aviso: PR.texto ? '' : PR.aviso,
   });
+}
+/* ---------- prompt de fala conectada (ADR 0048): uma lição por vez, ou as já feitas misturadas ---------- */
+const CXIA = { alvo: null };
+function conectadaIaBotoes(alvo) {
+  const ligada = P.conversaIa.ligada(ST), feita = P.conversaIa.feitaEm(ST, today());
+  return `<div class="row">${P.promptsTela.destinos('fc-abrir', 'Treinar no', `data-alvo="${alvo}"`)}<button type="button" class="btn ghost" data-act="fc-copiar" data-alvo="${alvo}">Copiar o prompt</button></div>
+    ${ligada && !feita ? `<p class="small">Quando voltar: <button type="button" class="fl-link" data-act="fc-feito">Terminei o treino</button> soma ${P.conversaIa.minutos(ST)} minutos no plano de hoje.</p>` : ligada ? '<p class="small muted">A conversa com IA de hoje já entrou no seu plano.</p>' : ''}`;
+}
+function conectadaPromptHTML() {
+  const ls = P.conectada.licoes(DATA), fs = ST.conectada?.feitas || {}, feitas = ls.filter(l => fs[l.id]);
+  if (CXIA.alvo === null || (CXIA.alvo === 'feitas' && !feitas.length)) CXIA.alvo = feitas.length ? feitas.slice().sort((a, b) => fs[b.id].t.localeCompare(fs[a.id].t))[0].id : ls[0].id;
+  const op = (v, t) => `<option value="${v}"${String(v) === String(CXIA.alvo) ? ' selected' : ''}>${esc(t)}</option>`, grupo = (t, g) => g.length ? `<optgroup label="${t}">${g.map(l => op(l.id, l.titulo)).join('')}</optgroup>` : '';
+  return `<div class="panel" id="cx"><h2>Fala conectada</h2><p>Escolha uma lição e treine só ela: a IA mostra como soa, você reconhece, diz em voz alta e termina conversando.</p>
+    <div class="pfield"><label for="fc-alvo">Lição</label><select id="fc-alvo">${feitas.length > 1 ? op('feitas', `Misturar as que já fiz (${Math.min(6, feitas.length)})`) : ''}${grupo('Já feitas', feitas)}${grupo('Ainda não feitas', ls.filter(l => !fs[l.id]))}</select></div>
+    ${conectadaIaBotoes(CXIA.alvo)}
+    <details><summary>Ver o prompt</summary><textarea class="wide" id="fc-texto" readonly rows="12" aria-label="Prompt de fala conectada">${esc(P.conectada.promptTreino(ST, DATA, CXIA.alvo))}</textarea></details></div>`;
+}
+document.addEventListener('change', ev => { if (ev.target.id !== 'fc-alvo') return; CXIA.alvo = ev.target.value; const aberto = $('#cx details').open; $('#cx').outerHTML = conectadaPromptHTML(); $('#cx details').open = aberto; $('#fc-alvo').focus(); });
+function conectadaIaAcao(act, b) {
+  if (act === 'fc-feito') {
+    const min = conversaIaFeita(), p = b.closest('p'); if (!min) return;
+    p.textContent = `${min} minutos somados no plano de hoje.`; anunciar(p.textContent); return;
+  }
+  const texto = P.conectada.promptTreino(ST, DATA, b.dataset.alvo); if (!texto) return;
+  if (act === 'fc-abrir') abrirPrompt(b, texto, true); else copy(texto, b);
 }
 function promptsLerTema() { const t = $('#pr-tema'); if (t) PR.config.tema = t.value; }
 function promptsMudou(el) {
@@ -2353,7 +2379,7 @@ const FALAR = P.telaFalar({ $, esc, ICON, toast, anunciar: t => anunciar(t), app
   redesenhar: () => { if (/^#falar/.test(location.hash)) render(); } });
 
 /* ---------- fala conectada: a trilha no meio do curso (ADR 0046); a tela fica em assets/conectada.js ---------- */
-const CONECTADA = P.telaConectada({ $, esc, ICON, toast, app, anunciar: t => anunciar(t), estado: () => ST, curso: () => DATA, hoje: () => today(), falar: () => FALAR, ytPronto, noArtefato: () => inArtifact,
+const CONECTADA = P.telaConectada({ botoesIA: alvo => conectadaIaBotoes(alvo), $, esc, ICON, toast, app, anunciar: t => anunciar(t), estado: () => ST, curso: () => DATA, hoje: () => today(), falar: () => FALAR, ytPronto, noArtefato: () => inArtifact,
   velocidade: () => ST.plano?.config.velocidade || 1, ouviu: s => P.escuta.somar(ST, today(), s), gravar: () => { save(); renderMeta(); }, gravarSilencioso: () => save() });
 /** O cartão da trilha no dia em que ela entra: depois da última aula do dia. */
 function conectadaDoDia(ls) {
@@ -2700,6 +2726,7 @@ document.addEventListener('click', async ev => {
   if (act.startsWith('dv-')) { ditadoAcao(act, b); return; }
   if (act.startsWith('sb-')) { SOMBRA.acao(act, b); return; }
   if (act.startsWith('fl-')) { FALAR.acao(act, b); return; }
+  if (act.startsWith('fc-')) { conectadaIaAcao(act, b); return; }
   if (act.startsWith('cn-')) { CONECTADA.acao(act); return; }
   if (act.startsWith('es-')) { ESTUDAR.acao(act, b); return; }
   if (act.startsWith('tr0-')) { trocaAcao(act); return; }

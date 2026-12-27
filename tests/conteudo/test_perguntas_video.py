@@ -14,7 +14,7 @@ def legenda(a):
 
 def test_toda_aula_com_legenda_tem_de_duas_a_quatro_perguntas():
     fora = [a['id'] for a in AULAS if legenda(a) and not 2 <= len(a.get('paradas', [])) <= 4]
-    assert fora == [] and sum(not legenda(a) for a in AULAS) == 10
+    assert fora == [] and sum(not legenda(a) for a in AULAS) == 14
 
 
 def test_pausas_em_ordem_dentro_do_video_e_sem_atropelo():

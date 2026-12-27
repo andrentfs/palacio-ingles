@@ -131,9 +131,9 @@ M: I'm tired. I ___ all day. {have worked/have been working*/work} | Atividade c
 E: I've been knowing her since school. => I've known her since school. | Know é verbo de estado: have known.
 T: Tenho estudado muito ultimamente. => I've been studying a lot lately. / I have been studying hard recently. | Atividade recente: have been + ING.
 F: Fale de um projeto seu: o que já conseguiu e há quanto tempo está trabalhando nele.
-Q: ~4:06.2 > 4:09.2 | "How long ___ this?" A ação ainda continua. {did you do/are you doing/have you been doing*} | Duração até agora: HAVE YOU BEEN + ING.
-Q: ~11:21.0 > 11:34.0 | WANT é verbo de estado, mas é uma exceção. Por quê? {Não tem passado/Pode ir com o contínuo: I've been wanting*/Nunca vai com HAVE} | I've been wanting to see you: está certo.
-Q: ~14:27.6 > 14:35.2 | "You've called FIVE TIMES." Por que só o simple serve? {Porque é futuro/Porque é negativo/Porque há um número, um resultado*} | Quantidade pede o PRESENT PERFECT SIMPLE.
+Q: ~3:09.7 > 3:13.9 | Qual destas não existe em inglês? {I've known her for years/I've been knowing her for years*/I've been here for a while} | Know é verbo de estado: não vai para o continuous.
+Q: ~4:38.0 > 4:49.2 | Qual tempo destaca a duração da atividade? {present perfect continuous*/present perfect simple/past simple} | O continuous olha para o tempo que a ação ocupa.
+Q: ~6:54.2 > 7:01.1 | "She's been seeing a therapist." O tratamento…? {já terminou/ainda não começou/continua*} | She's seen a therapist diria só que ela já foi.
 
 # 255
 C: Na cabine de imprensa, o editor encurta frases longas com particípios: HAVING FINISHED the article, she sent it. WRITTEN in 1990, the book is still popular. Particípios economizam palavras e dão ritmo profissional.

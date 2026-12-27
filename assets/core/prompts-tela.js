@@ -29,7 +29,7 @@
         : c.foco === 'dificuldade' ? sel('dificuldade', sessao.DIFICULDADES, c.dificuldade, 'Tipo de dificuldade') : '';
     const correcao = c.modalidade === 'avaliacao' ? sel('correcao', sessao.CORRECOES, c.correcao, 'Correção') : '';
     const retorno = `<div class="pfield"><span class="plabel">Retorno da sessão</span><label class="pcheck"><input type="checkbox" id="pr-retorno" data-pr="retorno" aria-describedby="pr-retorno-d"${c.retorno !== false ? ' checked' : ''}><span>Pedir um resumo e um JSON no fim da sessão</span></label><span class="muted small" id="pr-retorno-d">Opcional. Com o JSON você pode importar a avaliação na seção Avaliações de IA. Desmarque se não for usar: o prompt fica mais curto e a sessão funciona igual.</span></div>`;
-    const r = modelo.recomendacao;
+    const r = modelo.recomendacao, topo = modelo.conectada || '';
     const rec = `<ul class="plist">${r.explicacao.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <p class="muted small">Critério: ${esc(r.criterio)}. A ordem usa só sinais registrados (erros, ajuda, revisões vencidas); não é nota nem nível.</p>
       ${r.avisos.length ? `<ul class="plist">${r.avisos.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
@@ -48,6 +48,7 @@
     </div></section>
     <section class="band"><div class="wrap">
       <div class="panel"><p class="small" role="note"><b>Privacidade:</b> gerar, copiar e baixar mantêm o prompt no seu dispositivo. Ao enviar para uma IA, o texto pode incluir frases suas e um resumo do seu estudo. Você confirma antes de compartilhar.</p></div>
+      ${topo}
       <form id="pr-form" class="pform" onsubmit="return false">
         <fieldset class="panel"><legend><h2>1. Escolha a modalidade</h2></legend><div class="pmods">${mods}</div></fieldset>
         <fieldset class="panel"><legend><h2>2. Configure a sessão</h2></legend><div class="pgrid">

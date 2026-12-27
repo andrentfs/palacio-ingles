@@ -266,19 +266,19 @@ def test_A5_referencias_desconhecidas_nao_quebram_revisao_nem_aula(pagina):
 
 
 def test_A5_apostas_seguem_a_pausa_mesmo_se_a_ordem_mudar(pagina):
-    """O curso servido troca a ordem das pausas da aula 1; a aposta certa continua ligada à mesma pausa."""
+    """O curso servido troca a ordem das pausas da aula 3; a aposta certa continua ligada à mesma pausa."""
     curso = json.loads((RAIZ / 'data' / 'curso.json').read_text(encoding='utf-8'))
-    aula1 = curso['aulas'][0]
+    aula1 = curso['aulas'][2]
     paradas = aula1['paradas']
     certas = {str(i): p['resposta'] for i, p in enumerate(paradas)}
     certas['1'] = next(o for o in paradas[1]['opcoes'] if o != paradas[1]['resposta'])   # errou a 2ª pausa
-    estado = {'aulas': {'1': {'viu': True, 'status': 'pendente', 'voz': {}, 'apostas': certas, 'reveladas': list(range(len(paradas)))}},
+    estado = {'aulas': {'3': {'viu': True, 'status': 'pendente', 'voz': {}, 'apostas': certas, 'reveladas': list(range(len(paradas)))}},
               'videos': {}, 'erros': {}}
     pg = pagina(estado=estado)
     aula1['paradas'] = list(reversed(paradas))
     corpo = json.dumps(curso)
     pg.page.route('**/data/curso.json*', lambda r: r.fulfill(status=200, content_type='application/json', body=corpo))
-    p = pg.abrir('aula-1')
+    p = pg.abrir('aula-3')
     p.click('[data-act=step][data-n="1"]')
     chips = p.eval_on_selector_all('.pzchip', 'cs => cs.map(c => c.className)')
     # depois da troca, a pausa errada (antes a 2ª) virou a penúltima
