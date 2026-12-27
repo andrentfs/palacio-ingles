@@ -150,7 +150,13 @@ def test_legenda_acompanha_traduz_guarda_e_repete_a_frase(estudar):
     p.wait_for_function('n => yt.idas.length > n && yt.idas.at(-1) === yt.idas[n - 1]', arg=n)
     p.click('#cn-rep')
     p.click('[data-act=cn-lin-prox]')
-    p.wait_for_function("t => document.querySelector('#cn-cap').textContent.trim() === t", arg=CAP[k + 1][3])
+    p.wait_for_timeout(400)                                                       # o relógio da legenda não volta para a frase anterior
+    assert p.text_content('#cn-cap').strip() == CAP[k + 1][3]
+    p.click('[data-act=cn-lin-prox]')
+    p.wait_for_timeout(400)
+    assert p.text_content('#cn-cap').strip() == CAP[k + 2][3], 'num bloco com um tempo só, avança mesmo assim'
+    p.evaluate('t => { yt.t = t; }', CAP[k + 5][1] + .05)
+    p.wait_for_function("t => document.querySelector('#cn-cap').textContent.trim() === t", arg=CAP[k + 5][3])
     p.evaluate("location.hash = '#palavras'")
     p.wait_for_selector('.palavra[data-base=apple]')
 

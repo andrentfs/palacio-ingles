@@ -67,7 +67,10 @@
     if (L !== eu) return;
     eu.relLeg = setInterval(() => { if (L !== eu || !eu.tocando || !eu.player) return; let t; try { t = eu.player.getCurrentTime(); } catch (e) { return; }
       if (eu.laco && (t >= eu.laco.fim || t < eu.laco.ini - 1.5)) { eu.player.seekTo(eu.laco.ini, true); return; }
-      const k = G.indice(eu.cap, t); if (k !== eu.lin) { eu.lin = k; pintarLegenda(); } }, 120);
+      let k = G.indice(eu.cap, t);
+      // a frase escolhida fica até o vídeo chegar nela: num bloco com um tempo só, o trecho começa em frases anteriores
+      if (eu.alvo !== null) { if (k < eu.alvo && t > eu.cap[eu.alvo][1] - 20) k = eu.alvo; else eu.alvo = null; }
+      if (k !== eu.lin) { eu.lin = k; pintarLegenda(); } }, 120);
   }
   function pintarLegenda() {
     const b = $('#cn-cap'), x = L.cap && L.cap[L.lin]; if (!b || !x) return;
@@ -77,7 +80,7 @@
   function pintarLaco() { const b = $('#cn-rep'); if (b) { b.classList.toggle('sel', !!L.laco); b.setAttribute('aria-pressed', !!L.laco); b.innerHTML = `${ICON.rep} ${L.laco ? 'Parar de repetir' : 'Repetir a frase'}`; } }
   function irLinha(i, laco) {
     const tr = L.cap && G.trecho(L.cap, i); if (!tr || !L.pronto) return toast(L.erro ? 'O vídeo não abriu aqui.' : 'O vídeo ainda está carregando.');
-    L.laco = laco ? { i, ...tr } : null; L.lin = i; pintarLegenda(); pintarLaco(); L.player.seekTo(tr.ini, true); acao('cn-tocar');
+    L.laco = laco ? { i, ...tr } : null; L.lin = L.alvo = i; pintarLegenda(); pintarLaco(); L.player.seekTo(tr.ini, true); acao('cn-tocar');
   }
   function linha(a) {
     if (!L.cap) return toast('A legenda ainda está carregando.');
@@ -151,7 +154,7 @@
   function render(h) {
     sair(); const m = /^conectada-(\d+)$/.exec(h), l = m && C.licoes(curso()).find(x => x.id === +m[1]);
     if (!l) return lista();
-    L = { l, ...zerar(l), pronto: false, tocando: false, tocou: false, erro: false, seg: 0, cap: null, lin: -1, laco: null, de: ((ST().conectada || {}).pos || {})[l.id] || 0 };
+    L = { l, ...zerar(l), pronto: false, tocando: false, tocou: false, erro: false, seg: 0, cap: null, lin: -1, alvo: null, laco: null, de: ((ST().conectada || {}).pos || {})[l.id] || 0 };
     licao();
   }
   function acao(act) {
