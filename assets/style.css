@@ -1236,3 +1236,9 @@ html:has(.com-guia){scroll-padding-top:136px}
 #es-motivos{margin-top:10px;font-size:15px}
 #es-motivos summary{cursor:pointer;padding:12px 0;font-weight:800}
 #es-motivos p{margin:0 0 10px;overflow-wrap:anywhere}
+
+#diario-tela{max-width:820px}
+#diario-tela .panel{margin-top:16px}
+#diario-tela textarea{margin-top:6px}
+#diario-tela .di-original{white-space:pre-wrap;overflow-wrap:anywhere}
+#di-arquivo[hidden]{display:none}

@@ -64,7 +64,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0056](0056-retomar-avaliacao.md) | Treinar erros de uma avaliação externa | Implementado localmente · CI pendente |
 | [0057](0057-estilos-ia.md) | Estilos de conversa e palavras salvas | Implementado localmente · CI pendente |
 | [0058](0058-diagnostico-plano.md) | Recomendações explicáveis no plano | Implementado localmente · CI pendente |
-| [0059](0059-diario.md) | Diário e reescrita | Proposto |
+| [0059](0059-diario.md) | Diário e reescrita | Implementado localmente · CI pendente |
 | [0060](0060-evolucao-mensal.md) | Evolução mensal por atividade | Proposto |
 | [0061](0061-desafio-mensal.md) | Desafio mensal personalizado | Proposto |
 

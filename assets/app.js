@@ -1806,7 +1806,7 @@ function renderReview() {
         ${atalhosPrompt('mentor',(nextLesson() || LESSONS[0]).id,'Mentor de Áudio')}</div>
       <div class="panel"><h3>Seu progresso</h3>
         <p class="muted small">Fica salvo neste navegador. Copie para levar a outro aparelho.</p>
-        <p class="small" id="exp-aviso" role="note">${esc(P.avaliacoesTela.avisoExportacao(Object.keys((ST.avaliacoes || {}).sessoes || {}).length))}</p>
+        <p class="small" id="exp-aviso" role="note">${esc(P.avaliacoesTela.avisoExportacao(Object.keys((ST.avaliacoes || {}).sessoes || {}).length))}${ST.diario ? ' O arquivo inclui os textos do diário.' : ''}</p>
         <div class="row"><button class="btn ghost" data-act="export" aria-describedby="exp-aviso">Copiar progresso</button><button class="btn ghost" data-act="download" aria-describedby="exp-aviso">Baixar arquivo</button><button class="btn ghost" data-act="reset">Apagar progresso</button></div>
         ${copiasGuardadasHTML()}
         <textarea id="importbox" placeholder="Cole aqui um progresso copiado e toque em Importar" style="margin-top:10px;min-height:70px"></textarea>
@@ -2529,7 +2529,7 @@ const ESTUDAR = P.telaEstudar({ $, esc, toast, app, anunciar: t => anunciar(t), 
   /** A pausa entre blocos conta como intervalo do plano, até o tamanho combinado. */
   pausar: seg => { if (!ST.plano) return; const p = ST.plano, ch = today(); if (p.hoje.data !== ch) p.hoje = P.plano.novoDia(ch);
     p.hoje.intervalos = Math.min(86400, p.hoje.intervalos + Math.max(0, Math.min(seg, p.config.pausa * 60))); },
-  ultimaAula: () => (LESSONS.filter(l => P.passeio.jaEstudada(ST, l.id)).sort((a, b) => (S(a.id).data || '').localeCompare(S(b.id).data || '') || a.id - b.id).at(-1) || {}).id || null,
+  ultimaAula: () => ultimaEstudada()?.id || null,
   volta: id => { const e = ST.fsrs.cartoes[id]; return e && e.cartao ? `volta ${quando(e.cartao.dueAt)}` : ''; },
   amanha: () => { const d = fimDeAmanha(); return { revisar: RV().resumo(ST, d, aulaExiste).disponiveis, palavras: P.vocabulario.resumo(ST, d).disponiveis }; },
   horaPadrao: () => { const m = ST.plano ? ST.plano.config.inicio : 19 * 60 + 30; return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; },
@@ -2868,7 +2868,85 @@ function renderAcervo() {
   }
 }
 
-const MAIS = [['acervo', 'Acervo', 'Buscar atividades e rever favoritos'], ['conectada', 'Fala conectada', 'Entender e imitar quem fala rápido'], ['palavras', 'Palavras', 'As que você guardou nos vídeos'], ['sombra', 'Sombra', 'Fale junto: repita as frases do professor'], ['plano', 'Meu plano', 'Rotina, agenda e previsão de término'], ['nivelamento', 'Por onde começar', 'Poucas perguntas para achar o seu cômodo'], ['prompts', 'Prompts', 'Leve sua aula para o ChatGPT ou o Claude'], ['avaliacoes', 'Avaliações de IA', 'Guarde o resultado das conversas com a IA']];
+function ultimaEstudada() {
+  return LESSONS.filter(l => P.passeio.jaEstudada(ST, l.id))
+    .sort((a,b) => (ST.aulas[a.id]?.data || '').localeCompare(ST.aulas[b.id]?.data || '') || a.id - b.id).at(-1);
+}
+function renderDiario(chave = today()) {
+  const D = P.diario, itens = ST.diario?.itens || {}, hoje = today(), antigo = chave !== hoje;
+  const item = itens[chave], aula = BYID.get(item?.aula) || ultimaEstudada() || LESSONS[0];
+  const dias = [...new Set([hoje, ...Object.keys(itens)])].sort().reverse();
+  app.innerHTML = `<section class="band"><div class="wrap" id="diario-tela">
+    <h1>Diário de inglês</h1><p>Seus textos ficam neste navegador e entram no backup de progresso.</p>
+    <label class="pfield">Entrada <select id="di-dia">${dias.map(d => `<option value="${d}" ${d === chave ? 'selected' : ''}>${d === hoje ? 'Hoje' : fmtDate(d)}${d < hoje && !itens[d].reescrita ? ' · para reescrever' : ''}</option>`).join('')}</select></label>
+    <div class="panel"><h2>Aula ${aula.id} · ${esc(aula.titulo)}</h2>
+    <p>${esc(aula.tarefa)} Acrescente dois detalhes sobre a sua vida.</p>
+    ${antigo ? `<h3>Original</h3><p class="di-original" lang="en">${esc(item.original)}</p>` : ''}
+    <label>${antigo ? 'Reescrita' : 'Seu texto'}<textarea id="di-texto" class="wide" rows="6" lang="en" maxlength="${D.MAX}">${esc(antigo ? item.reescrita || '' : item?.original || '')}</textarea></label>
+    <div class="row"><button class="btn honey" id="di-salvar">Salvar ${antigo ? 'reescrita' : 'texto'}</button>
+      <button class="btn ghost" id="di-ver">Verificar no aparelho</button>
+      <button class="btn ghost" id="di-ia">Preparar correção com IA</button></div>
+    <p role="status" id="di-msg"></p><div id="di-avisos"></div>
+    <div id="di-previa" hidden><label>Prévia editável com apenas o texto acima<textarea class="wide" rows="6"></textarea></label>
+      <div class="row">${P.promptsTela.destinos('di-enviar')}<button class="btn ghost" id="di-copiar">Copiar prompt</button></div></div>
+    <div class="row" id="di-arquivo" ${item ? '' : 'hidden'}><button class="btn ghost" id="di-baixar">Baixar entrada em .txt</button>
+      <button class="btn ghost" id="di-apagar">Apagar entrada</button></div>
+    </div></div></section>`;
+  const campo = $('#di-texto'), msg = $('#di-msg'), previa = $('#di-previa'), pedido = $('textarea', previa);
+  const ler = () => {
+    if (!campo.value.trim()) { msg.textContent = 'Escreva um texto primeiro.'; campo.focus(); }
+    return campo.value.trim();
+  };
+  $('#di-dia').onchange = e => {
+    if (campo.value !== campo.defaultValue && !confirm('Trocar de entrada e descartar as mudanças sem salvar?')) e.target.value = chave;
+    else renderDiario(e.target.value);
+  };
+  campo.oninput = () => {
+    previa.hidden = true;
+    pedido.value = $('#di-avisos').textContent = '';
+    msg.textContent = 'Alterações por salvar.';
+  };
+  $('#di-salvar').onclick = async () => {
+    if (!ler()) return;
+    if (today() !== hoje) return toast('O dia mudou. Copie seu texto antes de reabrir o diário.');
+    if (!D.guardar(ST, hoje, chave, aula.id, campo.value)) return toast('Limite de 365 entradas. Exporte e remova uma para liberar espaço.');
+    const texto = campo.value;
+    if (!(await save())) return toast('Não consegui salvar. Confira o aviso no topo.');
+    if (!campo.isConnected) return;
+    $('#di-arquivo').hidden = false;
+    if (campo.value === texto) {
+      campo.defaultValue = texto;
+      msg.textContent = antigo ? 'Reescrita salva.' : 'Texto salvo. Volte amanhã para reescrever.';
+    }
+  };
+  $('#di-ver').onclick = () => {
+    if (!ler()) return;
+    const avisos = P.portingles.verificar(campo.value);
+    $('#di-avisos').innerHTML = avisos.map(x => `<p><b>${esc(x.trecho)} → ${esc(x.sugestao)}</b> · ${esc(x.explica)}</p>`).join('') +
+      '<p>Esta verificação procura interferências comuns do português. Um texto sem avisos ainda pode ter erros.</p>';
+  };
+  $('#di-ia').onclick = () => {
+    if (!ler()) return;
+    pedido.value = D.pedido(campo.value, aula.titulo);
+    previa.hidden = false;
+    pedido.focus();
+  };
+  $('#di-copiar').onclick = e => pedido.value.trim() && copy(pedido.value, e.currentTarget);
+  previa.querySelectorAll('[data-servico]').forEach(b => { b.onclick = () => abrirPrompt(b, pedido.value, true); });
+  $('#di-baixar').onclick = () => {
+    if (campo.value !== campo.defaultValue) return toast('Salve as mudanças antes de baixar a entrada.');
+    const x = ST.diario.itens[chave];
+    baixar('diario-' + chave + '.txt', [chave, x.original, x.dia, x.reescrita].filter(Boolean).join('\n\n'), 'text/plain');
+  };
+  $('#di-apagar').onclick = async () => {
+    if (!confirm('Apagar o original e a reescrita desta entrada? Backups anteriores mantêm sua cópia.')) return;
+    delete ST.diario.itens[chave];
+    if (!(await save())) return toast('Não consegui confirmar a exclusão.');
+    if (campo.isConnected) renderDiario();
+  };
+}
+
+const MAIS = [['diario', 'Diário de inglês', 'Escrever hoje e reescrever outro dia'], ['acervo', 'Acervo', 'Buscar atividades e rever favoritos'], ['conectada', 'Fala conectada', 'Entender e imitar quem fala rápido'], ['palavras', 'Palavras', 'As que você guardou nos vídeos'], ['sombra', 'Sombra', 'Fale junto: repita as frases do professor'], ['plano', 'Meu plano', 'Rotina, agenda e previsão de término'], ['nivelamento', 'Por onde começar', 'Poucas perguntas para achar o seu cômodo'], ['prompts', 'Prompts', 'Leve sua aula para o ChatGPT ou o Claude'], ['avaliacoes', 'Avaliações de IA', 'Guarde o resultado das conversas com a IA']];
 function renderMais() {
   app.innerHTML = `<section class="band"><div class="wrap"><h1>Mais</h1><div class="mais">${MAIS.map(([h, t, d]) => `<a href="#${h}"><b>${t}</b><span class="muted">${d}</span></a>`).join('')}</div></div></section>`;
 }
@@ -3415,6 +3493,7 @@ function render() {
   else if (h === 'palavras') renderPalavras();
   else if (h === 'palavras-treino' || h === 'palavras-livre') renderPalavrasTreino();
   else if (h === 'nivelamento') renderNivelamento();
+  else if (h === 'diario') renderDiario();
   else if (h === 'acervo') renderAcervo();
   else if (h === 'mais') renderMais();
   else if (h === 'progresso') renderProgresso();
@@ -3425,7 +3504,7 @@ function render() {
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^conectada/.test(h) ? 'conectada' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'conversar-ia' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || h === 'acervo' || /^palavras/.test(h) ? h : 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^conectada/.test(h) ? 'conectada' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'conversar-ia' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || h === 'acervo' || h === 'diario' || /^palavras/.test(h) ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
