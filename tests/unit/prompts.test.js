@@ -262,3 +262,19 @@ test('pulo por falta de voz em inglês não é erro nem acerto', () => {
   const evi = evidencias.construir(e, CURSO, AGORA).questoes.get(q.id);
   assert.equal(evi.erros, 0); assert.equal(evi.eventos, 0);
 });
+
+test('retomar aceita erros antigos e novos, separa os dados e pede uma nova revisão v2', () => {
+  const id = 'ia-abcdefghij12';
+  const erros = [{ resultado: 'erro', aula: 1, resposta: 'Does your friends work?', evidencia: 'Auxiliar' },
+    { resultado: 'erro', aula: 1, habilidade: 'Negativas', esperada: "He doesn't work." },
+    { resultado: 'independente', aula: 5, resposta: 'NÃO INCLUIR' }];
+  const texto = prompts.retomar(erros, id, 10);
+  assert.ok(texto.includes('resposta="Does your friends work?"'));
+  assert.ok(texto.includes('habilidade="Negativas"'));
+  assert.ok(!texto.includes('NÃO INCLUIR'));
+  const modelo = JSON.parse(texto.split('\n').find(l => l.startsWith('{"schema"')));
+  assert.equal(modelo.versao, 2);
+  assert.deepEqual(modelo.sessao, { id, modalidade: 'revisao', estado: 'concluida', aulas: [1] });
+  assert.equal(prompts.retomar([], id, 10), '');
+  assert.equal(prompts.retomar(erros, 'inválido', 10), '');
+});

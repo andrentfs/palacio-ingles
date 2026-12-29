@@ -606,3 +606,23 @@ def test_v2_previa_e_detalhe_preservam_parciais_sem_alterar_fsrs(pagina):
     p.wait_for_function("document.querySelector('#toast').textContent.includes('importado')")
     assert set(sessoes(pg)) == {ID, ID2}
     assert sessoes(pg)[ID]['dados']['exercicios'][0]['esperada'] == 'She works at a bank.'
+
+
+def test_retomar_somente_os_erros_marcados(pagina):
+    pg, p = abrir_av(pagina)
+    itens = retorno()['exercicios']
+    itens.append({'ordem': 4, 'aula': 2, 'resultado': 'erro', 'resposta': 'SEGREDO-OUTRO'})
+    importar_ok(p, texto(exercicios=itens))
+    antes = pg.estado()
+    p.click('[data-act=ai-ver]')
+    p.click('#ai-retomar summary')
+    p.locator('#ai-retomar input').first.check()
+    p.click('#ai-preparar')
+    pedido = p.input_value('#ai-pedido textarea')
+    assert 'faltou o -s' in pedido and 'SEGREDO' not in pedido and ID not in pedido
+    assert p.locator('[data-act=ai-abrir-treino]').count() == 2
+    p.locator('#ai-retomar input').last.check()
+    assert not p.is_visible('#ai-pedido')
+    p.click('#ai-preparar')
+    assert 'SEGREDO-OUTRO' in p.input_value('#ai-pedido textarea')
+    assert nativo(pg.estado()) == nativo(antes)

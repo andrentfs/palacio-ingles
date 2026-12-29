@@ -877,6 +877,37 @@ function avConferir() {
   const v = P.avaliacoes.validar(ex.valor, { curso: DATA, agora: agoraIso() });
   AV.previa = v.ok ? { ok: true, dados: v.dados, totais: v.totais, totaisDeclarados: v.totaisDeclarados, avisos: v.avisos, origem: ex.origem } : { ok: false, erros: v.erros };
 }
+function montarRetomada(registro) {
+  const erros = registro.dados.exercicios.filter(e => e.resultado === 'erro');
+  if (!erros.length) return;
+  const box = document.createElement('details');
+  box.id = 'ai-retomar';
+  box.innerHTML = `<summary>Treinar estes erros</summary>
+    <p>Escolha o que quer praticar. Confira as respostas e remova dados pessoais na prévia antes de compartilhar.</p>
+    ${erros.map((e,i) => `<label class="av-alvo"><input type="checkbox" value="${i}"><span>Exercício ${esc(e.ordem)} · Aula ${esc(e.aula)}<br>${esc(e.habilidade || e.explicacao || e.evidencia || e.resposta || e.tipo || 'Revisar a aula')}</span></label>`).join('')}
+    <div class="row"><label class="pfield">Duração <select><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option></select></label>
+      <button class="btn honey" id="ai-preparar">Preparar treino</button></div>
+    <p role="status" id="ai-recado"></p>
+    <div id="ai-pedido" hidden><label>Prévia editável<textarea class="wide" rows="8"></textarea></label>
+      <div class="row">${P.promptsTela.destinos('ai-abrir-treino')}<button class="btn ghost" data-act="ai-copiar-treino">Copiar prompt</button></div>
+      <p class="small muted">Ao terminar, importe o novo relatório nesta tela. Você pode comparar as duas sessões em Progresso.</p>
+    </div>`;
+  $('#ai-detalhe h3').after(box);
+  const pedido = $('#ai-pedido'), recado = $('#ai-recado'), campo = $('textarea', pedido);
+  box.onchange = e => {
+    if (e.target === campo) return;
+    pedido.hidden = true;
+    campo.value = recado.textContent = '';
+  };
+  $('#ai-preparar').onclick = () => {
+    const alvos = [...box.querySelectorAll('input:checked')].map(el => erros[+el.value]);
+    campo.value = P.prompts.retomar(alvos, novoIdSessao(), +$('select', box).value);
+    pedido.hidden = !campo.value;
+    recado.textContent = !alvos.length ? 'Escolha ao menos um erro.' : !campo.value ? 'O pedido ficou longo demais. Selecione menos erros.' : '';
+    if (campo.value) campo.focus();
+  };
+}
+
 function renderAvaliacoes() {
   let previa = null;
   if (AV.previa) {
@@ -891,6 +922,7 @@ function renderAvaliacoes() {
     detalhe: historico.find(r => r.id === AV.detalhe) || null, excluindo: historico.find(r => r.id === AV.excluindo) || null,
     mensagem: AV.mensagem, titulos: new Map(LESSONS.map(l => [l.id, l.titulo])), ocupado: AV.ocupado,
   });
+  if (AV.detalhe) montarRetomada(historico.find(r => r.id === AV.detalhe));
   $('#av-progresso').onclick = () => { painel.fonte = 'ia'; painel.dias = 0; painel.escolha = [1, 0]; };
 }
 function avFocar(sel) { const el = $(sel); if (el) el.focus(); }
@@ -981,6 +1013,11 @@ async function avLerArquivo(arq) {
   avConferir(); avRedesenhar('#ai-previa');
 }
 function avaliacoesAcao(act, b) {
+  if (act === 'ai-abrir-treino' || act === 'ai-copiar-treino') {
+    const texto = $('#ai-pedido textarea')?.value.trim();
+    if (!texto) return toast('Prepare o pedido antes de compartilhar.');
+    return act === 'ai-abrir-treino' ? abrirPrompt(b, texto, true) : copy(texto, b);
+  }
   if (['ai-limpar', 'ai-cancelar', 'ai-conferir'].includes(act)) leituraAV++;
   if (act === 'ai-conferir') { avConferir(); avRedesenhar('#ai-previa'); }
   else if (act === 'ai-confirmar') avImportar();

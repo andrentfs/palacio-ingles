@@ -61,7 +61,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0053](0053-acervo.md) | Busca local, favoritos e recentes | Implementado localmente · CI pendente |
 | [0054](0054-voz-escuta.md) | Voz na aula e compreensão oral | Implementado localmente · CI pendente |
 | [0055](0055-recuperacao.md) | Recuperação em dias diferentes | Piloto local · CI pendente |
-| [0056](0056-retomar-avaliacao.md) | Treinar erros de uma avaliação externa | Proposto |
+| [0056](0056-retomar-avaliacao.md) | Treinar erros de uma avaliação externa | Implementado localmente · CI pendente |
 | [0057](0057-estilos-ia.md) | Estilos de conversa e palavras salvas | Proposto |
 | [0058](0058-diagnostico-plano.md) | Recomendações explicáveis no plano | Proposto |
 | [0059](0059-diario.md) | Diário e reescrita | Proposto |

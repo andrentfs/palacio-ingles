@@ -1220,3 +1220,8 @@ html:has(.com-guia){scroll-padding-top:136px}
 .ac-fav{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:50%;font-size:24px;background:transparent;color:var(--ink);cursor:pointer}
 .ac-fav[aria-pressed=true]{background:var(--honey);color:#17212e}
 #ac-mais[hidden]{display:none}
+
+#ai-retomar{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:var(--r)}
+#ai-retomar summary{font-weight:800;cursor:pointer}
+#ai-retomar .av-alvo{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;cursor:pointer}
+#ai-retomar input{flex:none;width:18px;height:18px}
