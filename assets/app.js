@@ -2568,6 +2568,12 @@ async function clipeOferecer(aula, e, dentro) {
 /* ---------- treino dos erros (ADR 0033) ---------- */
 const TR = { hash: null, s: null, fim: null, pick: [], dado: '' };
 const trPendentes = () => P.treino.pendentes(ST, DATA, new Date(), r => { const g = getEx(r); return !!g && (g.ex.tipo !== 'ditado' || temAudio()); });
+function questaoTreino(ref) {
+  const { ex, src } = getEx(ref);
+  if (!P.treino.temVariacao(ref)) return { ex, src };
+  const dias = P.treino.recuperacoes(ST).get(ref)?.dias || 0;
+  return { ex: P.treino.preparar(ex, dias), src, etapa: dias + 1 };
+}
 function renderTreino() {
   const T = P.treinosTela;
   if (TR.hash !== location.hash) { Object.assign(TR, { hash: location.hash, s: null, fim: null, pick: [], dado: '' }); const refs = trPendentes().map(x => x.ref); if (refs.length) TR.s = P.treino.iniciar(refs, RV().novoId('t')); }
@@ -2575,11 +2581,12 @@ function renderTreino() {
   const ref = P.treino.atual(s);
   if (!ref) {
     const rever = [...new Map(s.erradas.map(r => { const a = getEx(r).src; return [a.id, { id: a.id, titulo: a.titulo }]; })).values()];
-    app.innerHTML = T.treinoFimHTML({ primeira: s.primeira, base: s.base, resta: trPendentes().length, rever });
+    app.innerHTML = T.treinoFimHTML({ primeira: s.primeira, base: s.base, resta: trPendentes().length, rever, aguardando: [...P.treino.recuperacoes(ST).values()].some(r => r.ativa && r.dias < 3 && r.ultimo === today()) });
     focar('#tr-fim'); return;
   }
-  const { ex: e, src } = getEx(ref), f = TR.fim;
-  app.innerHTML = T.treinoHTML({ i: s.pos, n: s.fila.length, tipoNome: TIPO[e.tipo], aula: { id: src.id, titulo: src.titulo },
+  const f = TR.fim, { ex: e, src, etapa } = f?.questao || questaoTreino(ref);
+  const dias = etapa && (P.treino.recuperacoes(ST).get(ref)?.dias || 0);
+  app.innerHTML = T.treinoHTML({ i: s.pos, n: s.fila.length, recuperacao: etapa ? dias : null, tipoNome: etapa > 1 ? 'Escreva a frase completa' : TIPO[e.tipo], aula: { id: src.id, titulo: src.titulo },
     corpo: T.corpoHTML({ e, pre: 'tr', dado: f ? f.dado : TR.dado, fim: !!f, pick: TR.pick, ordem: e.tipo === 'ordem' ? perm(e.palavras.length, hash(ref)) : [] }),
     fim: !!f, ok: f && f.ok, certa: expected(e), explica: e.explica || '', contestavel: f && !f.ok && CONTESTAVEIS.includes(e.tipo), verificar: T.PRECISA_VERIFICAR.includes(e.tipo),
     diffHTML: f && !f.ok && f.dado && COMPARA_PALAVRAS.includes(e.tipo) ? compareWords(expected(e), f.dado).html : '', ultima: s.pos + 1 >= s.fila.length });
@@ -2589,12 +2596,12 @@ function focar(sel) { const x = $(sel); if (x) { x.focus({ preventScroll: true }
 function treinoAcao(act, b) {
   if (act === 'tr-de-novo') { TR.hash = null; render(); window.scrollTo(0, 0); return; }
   const s = TR.s, ref = s && P.treino.atual(s); if (!ref) return;
-  const { ex: e, src } = getEx(ref);
+  const questao = questaoTreino(ref), { ex: e, src, etapa } = questao;
   const responder = dado => {
     const ok = confere(e, dado), n = P.treino.responder(s, ok);
-    evidencia({ k: 'tentativa', q: ref, aula: src.id, ctx: 'treino', sessao: s.id, n, ok, assist: false, v: e.v || null });
+    evidencia({ k: 'tentativa', q: ref, aula: src.id, ctx: 'treino', ...(etapa ? { etapaRecuperacao: etapa } : {}), sessao: s.id, n, ok, assist: false, v: e.v || null });
     if (ok) { if (n === 1 && ST.erros[ref]) { ST.erros[ref]--; if (!ST.erros[ref]) delete ST.erros[ref]; } } else ST.erros[ref] = (ST.erros[ref] || 0) + 1;
-    TR.fim = { ok, dado }; save(); renderTreino();
+    TR.fim = { ok, dado, questao }; save(); renderTreino();
   };
   if (act === 'tr-next' && TR.fim) { P.treino.avancar(s); TR.fim = null; TR.pick = []; TR.dado = ''; clipeFechar(); renderTreino(); window.scrollTo(0, 0); return; }
   if (act === 'tr-contest' && TR.fim && !TR.fim.ok) {

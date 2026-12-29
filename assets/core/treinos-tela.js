@@ -53,7 +53,7 @@
         <div class="words">${m.ordem.filter(k => !m.pick.includes(k)).map(k => `<button data-act="${pre}-pick" data-k="${k}" ${dis}>${esc(e.palavras[k])}</button>`).join('')}</div>`;
     }
     if (e.tipo === 'erro') return `<div class="q">Corrija a frase:</div><p class="wrongs">${esc(e.frase)}</p><textarea id="ans" class="wide grow" rows="1" aria-label="Frase corrigida" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${esc(dado || e.frase)}</textarea>`;
-    if (e.tipo === 'traduzir') return `<div class="q">“${esc(e.pt)}”</div><textarea id="ans" class="wide grow" rows="1" aria-label="Tradução em inglês" placeholder="Escreva em inglês…" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${esc(dado)}</textarea>`;
+    if (e.tipo === 'traduzir') return `<div class="q">“${esc(e.pt)}”</div><textarea id="ans" class="wide grow" rows="1" aria-label="${e.reconstruir ? 'Frase completa' : 'Tradução em inglês'}" placeholder="${e.reconstruir ? 'Escreva a frase completa…' : 'Escreva em inglês…'}" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis}>${esc(dado)}</textarea>`;
     return `<div class="row" style="margin-top:0"><button class="btn ghost" data-act="say" data-text="${esc(e.en)}">${ICONE.som} Ouvir a frase</button><button class="btn ghost" data-act="say-slow" data-text="${esc(e.en)}">Ouvir devagar</button></div>
       <input type="text" id="ans" class="wide" aria-label="O que você ouviu" placeholder="Escreva o que ouviu…" autocomplete="off" spellcheck="false" ${dis} value="${esc(dado)}" style="margin-top:10px">`;
   }
@@ -72,14 +72,16 @@
   function treinoHTML(m) {
     return casca('treino', `${barra('Treino ·', m.i, m.n)}
       <div class="ex"><div class="exhead"><div class="extag rev">${esc(m.tipoNome)} · aula ${m.aula.id}: ${esc(m.aula.titulo)}</div></div>
+      ${m.recuperacao != null ? `<p class="small muted">Recuperação · ${m.recuperacao}/3 dias. ${m.recuperacao === 3 ? 'Você acertou a nova frase e concluiu este treino.' : 'Vale a primeira resposta do dia, sem ajuda. Um erro reinicia a sequência.'}</p>` : ''}
       ${m.corpo}
       ${m.fim ? `<div class="fb ${m.ok ? 'ok' : 'no'}" id="tr-fb" tabindex="-1">${m.ok ? '<b>Correto!</b>' : `<b>Ainda não.</b> Resposta: <b>${esc(m.certa)}</b>${/[.?!]$/.test(m.certa) ? '' : '.'}`} ${esc(m.explica)}${m.diffHTML ? `<div class="small" style="margin-top:4px">${m.diffHTML}</div>` : ''}${!m.ok ? '<div class="small" style="margin-top:6px">Ela volta no fim deste treino.</div>' : ''}</div>
         ${m.contestavel ? '<button class="btn ghost small" data-act="tr-contest" style="margin-top:8px">Minha resposta também estava certa</button>' : ''}${m.clipe || ''}` : ''}
       <div class="row">${m.fim ? `<button class="btn honey" data-act="tr-next" id="nextbtn">${m.ultima ? 'Ver resultado' : 'Próxima →'}</button>` : m.verificar ? '<button class="btn" data-act="tr-check">Verificar</button>' : ''}</div></div>`);
   }
   function treinoFimHTML(m) {
-    return casca('treino', `<h2 id="tr-fim" tabindex="-1">${m.primeira === m.base ? 'Todos corrigidos' : 'Treino concluído'}</h2>
-      <p>De primeira, você acertou <b>${m.primeira} de ${m.base}</b>. ${m.resta ? `Ainda ${m.resta === 1 ? 'há 1 erro' : `há ${m.resta} erros`} para treinar.` : 'Nenhum erro pendente.'}</p>
+    return casca('treino', `<h2 id="tr-fim" tabindex="-1">${m.primeira === m.base && !m.aguardando ? 'Todos corrigidos' : 'Treino concluído'}</h2>
+      <p>De primeira, você acertou <b>${m.primeira} de ${m.base}</b>. ${m.resta ? `Ainda ${m.resta === 1 ? 'há 1 erro' : `há ${m.resta} erros`} para treinar.` : m.aguardando ? 'Treino de hoje concluído.' : 'Nenhum erro pendente.'}</p>
+      ${m.aguardando ? '<p>Volte amanhã para continuar a recuperação em três dias diferentes.</p>' : ''}
       ${m.rever.length ? `<p>Para rever com calma:</p><ul class="regra">${m.rever.map(a => `<li><a href="#aula-${a.id}">Aula ${a.id}: ${esc(a.titulo)}</a></li>`).join('')}</ul>` : ''}
       <div class="row">${m.resta ? '<button class="btn honey" data-act="tr-de-novo">Treinar mais</button>' : ''}<a class="btn ${m.resta ? 'ghost' : 'honey'}" href="#revisao">Voltar à revisão</a></div>`);
   }

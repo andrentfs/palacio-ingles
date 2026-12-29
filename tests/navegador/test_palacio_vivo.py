@@ -383,3 +383,20 @@ def test_proxima_frase_avanca_num_bloco_com_um_tempo_so(pagina):
         p.click('[data-act=lin-prox]')
         p.wait_for_timeout(450)
         assert p.text_content('#vcap').strip() == cap[i][3], i - k
+
+
+def test_recuperacao_com_variacao_e_agenda_intacta(pagina):
+    e = estado((1,), erros={'a001-x1': 1})
+    agenda = e['fsrs']
+    for dia, resposta in enumerate(['takes', 'She always takes the bus.', 'My dad takes the train to work.'], 1):
+        pg = pagina(estado=e, relogio=f'2026-12-0{dia + 5}T13:00:00Z')
+        p = pg.abrir('treino')
+        p.fill('#ans', resposta)
+        p.click('[data-act=tr-check]')
+        p.wait_for_selector('#tr-fb.ok')
+        assert f'{dia}/3 dias' in p.inner_text('#treino')
+        p.click('#nextbtn')
+        p.wait_for_selector('#tr-fim')
+        assert ('Volte amanhã' in p.inner_text('#treino')) == (dia < 3)
+        e = pg.estado()
+        assert e['fsrs'] == agenda

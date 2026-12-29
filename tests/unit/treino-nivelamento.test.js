@@ -46,3 +46,44 @@ test('minha cena e símbolos do aluno são validados no progresso', () => {
   assert.deepEqual(estado.validarCompleto(e), []);
   e.aulas[1].simbolos = [1]; assert.ok(estado.validarCompleto(e).length);
 });
+
+test('recuperação exige três dias independentes e a variação final, sem mexer no FSRS', () => {
+  const e = estado.vazio(), q = 'a001-x1', fsrs = JSON.stringify(e.fsrs);
+  const tentativa = (dia, etapaRecuperacao, ok, extra) => e.eventos.push(ev(dia, q, ok,
+    { ctx: 'treino', n: 1, etapaRecuperacao, id: 'e' + (e.eventos.length + 1), ...extra }));
+  const dias = () => T.recuperacoes(e).get(q).dias;
+  const fila = dia => T.pendentes(e, CURSO, new Date('2026-12-2' + dia + 'T15:00:00Z')).map(x => x.ref);
+  tentativa(0, 1, false);
+  tentativa(0, 1, true, { n: 2 });
+  assert.equal(dias(), 0);
+  tentativa(1, 1, true, { assist: true });
+  tentativa(1, 1, true);
+  assert.equal(dias(), 0);
+  tentativa(2, 1, true);
+  assert.equal(dias(), 1);
+  assert.deepEqual(fila(2), []);
+  assert.deepEqual(fila(3), [q]);
+  tentativa(3, 2, false);
+  assert.equal(dias(), 0);
+  tentativa(4, 1, true);
+  tentativa(5, 2, true);
+  tentativa(6, 2, true);
+  assert.equal(dias(), 2);
+  tentativa(7, 3, true);
+  assert.equal(dias(), 3);
+  assert.deepEqual(fila(8), []);
+  assert.equal(JSON.stringify(e.fsrs), fsrs);
+});
+
+test('as sete lacunas do piloto passam da palavra à frase inteira e a um exemplo novo', () => {
+  const piloto = CURSO.aulas.flatMap(a => a.exercicios).filter(x => T.temVariacao(x.id));
+  assert.equal(piloto.length, 7);
+  for (const x of piloto) {
+    assert.equal(T.preparar(x, 0), x);
+    const segunda = T.preparar(x, 1), terceira = T.preparar(x, 2);
+    assert.equal(segunda.resposta[0], x.frase.replace('___', x.resposta[0]));
+    assert.ok(!segunda.pt.includes('('));
+    assert.notEqual(terceira.resposta[0], segunda.resposta[0]);
+    assert.ok(!terceira.resposta[0].includes('___'));
+  }
+});
