@@ -3289,10 +3289,54 @@ function telaDaPraticaAtual(s) {
 /* ---------- roteador ---------- */
 /* F4. Somente os filtros ficam em memória. Ao voltar, reler inclusive exclusões. */
 const painel = { dias: 30, fonte: null, escolha: [1, 0] };
+function renderDesafio() {
+  const D = P.desafio, mes = today().slice(0, 7), rodada = D.montar(ST, mes);
+  const tela = html => { app.innerHTML = `<section class="band"><div class="wrap"><div class="panel" id="desafio"><h1>Desafio mensal</h1>${html}
+    <div class="row"><a class="btn ghost" href="#progresso">Voltar ao progresso</a></div></div></div></section>`; };
+  if (!rodada) return tela('<p>Para montar seis perguntas, precisamos de três aulas concluídas com exemplos inéditos. O piloto cobre as aulas 1 a 6. Quando os exemplos se esgotam, o desafio aguarda novos conteúdos.</p>');
+  const n = rodada.acertos.length;
+  if (n === 6) {
+    const resultado = ok => ok ? 'Acertou' : 'Rever';
+    return tela(`<p>Prática do mês concluída. Veja o que vale retomar.</p>${rodada.ids.map((id, i) => {
+      const par = D.buscar(id);
+      return `<h2><a href="#aula-${par.aula}">${esc(BYID.get(par.aula).titulo)}</a></h2>
+        <p>Leitura · ${resultado(rodada.acertos[i * 2])} · Escrita · ${resultado(rodada.acertos[i * 2 + 1])}</p>
+        <p>${esc(par.explica)}</p><p lang="en">${esc(par.respostas[0])}</p>`;
+    }).join('')}`);
+  }
+  const par = D.buscar(rodada.ids[Math.floor(n / 2)]), escrita = n % 2 === 1;
+  tela(`<p class="muted">Questão ${n + 1} de 6 · ${escrita ? 'Escrita' : 'Leitura'}</p>
+    <form id="ds-form">${escrita ? `<label>${esc(par.tarefa)}<textarea lang="en" class="wide" rows="3" required maxlength="300"></textarea></label>
+      <p class="small muted">Siga a estrutura pedida. A conferência local reconhece apenas as formas previstas.</p>` :
+      `<fieldset lang="en"><legend>${esc(par.leitura)}</legend><div class="row">${par.opcoes.map((x,i) => `<label><input type="radio" name="opcao" value="${i}" required> ${esc(x)}</label>`).join('')}</div></fieldset>`}
+      <div class="row"><button class="btn honey">Conferir resposta</button></div></form>
+    <div id="ds-res" role="status"></div>`);
+  $('#ds-form').onsubmit = async ev => {
+    ev.preventDefault();
+    const form = ev.currentTarget;
+    if (rodada.acertos.length !== n) return;
+    if (today().slice(0, 7) !== mes) return renderDesafio();
+    const valor = escrita ? $('textarea', form).value.trim() : new FormData(form).get('opcao');
+    if (!valor) return toast('Responda primeiro.');
+    const ok = escrita ? par.respostas.some(r => sameText(r, valor)) : +valor === par.correta;
+    const d = ST.desafio ||= { v: 1, meses: [] };
+    if (!d.meses.includes(rodada)) d.meses.push(rodada);
+    rodada.acertos.push(ok);
+    form.querySelectorAll('button,textarea,input').forEach(el => { el.disabled = true; });
+    const salvo = await save();
+    if (!form.isConnected) return;
+    $('#ds-res').innerHTML = `<p><b>${ok ? 'Acertou!' : 'Confira o modelo.'}</b> <span lang="en">${esc(escrita ? par.respostas[0] : par.opcoes[par.correta])}</span></p>
+      ${salvo ? '' : '<p>Não consegui confirmar a gravação. Confira o aviso no topo.</p>'}
+      <button class="btn" id="ds-seguir">${n === 5 ? 'Ver resultado' : 'Continuar'}</button>`;
+    $('#ds-seguir').onclick = renderDesafio;
+    $('#ds-seguir').focus();
+  };
+}
 function painelMensal(raiz) {
   const m = P.aprendizagem.mensal(ST, new Date());
   const rotulo = mes => mes.split('-').reverse().join('/');
   raiz.insertAdjacentHTML('afterend', `<section class="band"><div class="wrap">
+    <div class="row"><a class="btn ghost" href="#desafio">Desafio mensal</a></div>
     <details id="ap-mensal" class="panel"><summary>Evolução mensal</summary>
       <p>Acertos sobre tentativas. O mês atual ainda está em andamento. Um traço indica que não há dados.</p>
       <div class="av-scroll" tabindex="0" role="region" aria-label="Evolução mensal"><table class="av-tab">
@@ -3513,6 +3557,7 @@ function render() {
   else if (h === 'palavras') renderPalavras();
   else if (h === 'palavras-treino' || h === 'palavras-livre') renderPalavrasTreino();
   else if (h === 'nivelamento') renderNivelamento();
+  else if (h === 'desafio') renderDesafio();
   else if (h === 'diario') renderDiario();
   else if (h === 'acervo') renderAcervo();
   else if (h === 'mais') renderMais();
@@ -3524,7 +3569,7 @@ function render() {
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^conectada/.test(h) ? 'conectada' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'conversar-ia' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || h === 'acervo' || h === 'diario' || /^palavras/.test(h) ? h : 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^conectada/.test(h) ? 'conectada' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'conversar-ia' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || h === 'acervo' || h === 'diario' || h === 'desafio' || /^palavras/.test(h) ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');

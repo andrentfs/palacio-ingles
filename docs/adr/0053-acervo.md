@@ -1,6 +1,6 @@
 # 0053 — Busca local, favoritos e recentes
 
-**Status** — Implementado localmente · CI pendente
+**Status** — Validado em [c9e733f no GitHub Actions](https://github.com/andrentfs/palacio-ingles/actions/runs/52576135877). Unitários e conteúdo, Chromium, Firefox e WebKit passaram.
 
 ## Contexto
 

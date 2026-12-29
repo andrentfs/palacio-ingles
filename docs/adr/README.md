@@ -58,7 +58,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0050](0050-legenda-pela-metade-no-video.md) | Legenda com metade dentro do vídeo | Proposto |
 | [0051](0051-custo-zero.md) | Operação gratuita no GitHub Pages | Aceito |
 | [0052](0052-evolucao-do-estudo.md) | Ordem das entregas de estudo | Aceito |
-| [0053](0053-acervo.md) | Busca local, favoritos e recentes | Implementado localmente · CI pendente |
+| [0053](0053-acervo.md) | Busca local, favoritos e recentes | Validado na CI em c9e733f |
 | [0054](0054-voz-escuta.md) | Voz na aula e compreensão oral | Implementado localmente · CI pendente |
 | [0055](0055-recuperacao.md) | Recuperação em dias diferentes | Piloto local · CI pendente |
 | [0056](0056-retomar-avaliacao.md) | Treinar erros de uma avaliação externa | Implementado localmente · CI pendente |
@@ -66,7 +66,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0058](0058-diagnostico-plano.md) | Recomendações explicáveis no plano | Implementado localmente · CI pendente |
 | [0059](0059-diario.md) | Diário e reescrita | Implementado localmente · CI pendente |
 | [0060](0060-evolucao-mensal.md) | Evolução mensal por atividade | Implementado localmente · CI pendente |
-| [0061](0061-desafio-mensal.md) | Desafio mensal personalizado | Proposto |
+| [0061](0061-desafio-mensal.md) | Desafio mensal personalizado | Piloto local · CI pendente |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);

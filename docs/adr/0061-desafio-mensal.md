@@ -1,6 +1,6 @@
 # 0061 — Desafio mensal personalizado
 
-**Status** — Proposto
+**Status** — Piloto local · CI pendente
 
 ## Contexto
 
@@ -13,3 +13,5 @@ Selecionar variações revisadas de habilidades estudadas, incluindo compreensã
 ## Consequências e validação
 
 Adiar até existir variedade suficiente. Testar banco insuficiente, questões repetidas e explicação por habilidade sem nota de proficiência.
+
+O piloto contém 14 pares de leitura e escrita nas seis primeiras aulas. A cada mês, selecionar três aulas distintas concluídas, priorizando erros locais na primeira tentativa. Um par usado em outro mês não volta. Sem três pares elegíveis, a atividade fica indisponível. O backup inclui o mês, os identificadores e os resultados, sem o texto digitado. A escrita segue modelos delimitados. Não há classificação de proficiência.

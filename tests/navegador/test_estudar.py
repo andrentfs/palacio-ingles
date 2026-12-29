@@ -322,3 +322,16 @@ def test_motivos_da_sessao_sem_ia(estudar):
     p.click('#es-motivos summary')
     assert 'Próxima aula da trilha' in p.inner_text('#es-motivos')
     assert 'avaliações externas' not in p.inner_text('#es-motivos')
+
+
+def test_desafio_retoma_sem_mudar_fsrs(estudar):
+    p = estudar('desafio')
+    p.wait_for_selector('#ds-form')
+    antes = salvo(p)['fsrs']
+    p.locator('#ds-form input').first.check()
+    p.click('#ds-form button')
+    p.wait_for_selector('#ds-seguir')
+    p.reload()
+    p.wait_for_selector('#ds-form textarea')
+    assert 'Questão 2 de 6' in p.inner_text('#desafio')
+    assert salvo(p)['fsrs'] == antes
