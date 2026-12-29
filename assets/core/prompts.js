@@ -19,6 +19,14 @@
   const rotulo = (lista, id) => (lista.find(x => x.id === id) || {}).nome || id;
   const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
+  const estilos = [
+    { id: 'livre', nome: 'Conversa livre', pedido: '' },
+    { id: 'rigoroso', nome: 'Professor rigoroso', pedido: 'Corrija cada erro e peça que eu reformule a frase antes de prosseguir.' },
+    { id: 'viagem', nome: 'Simulação de viagem', contexto: 'viagem', pedido: 'Simule uma viagem e introduza um imprevisto no aeroporto ou no hotel.' },
+    { id: 'entrevista', nome: 'Entrevista de emprego', contexto: 'profissional', pedido: 'Conduza uma entrevista de emprego. Pergunte sobre minha experiência e peça um exemplo concreto.' },
+    { id: 'erros', nome: 'Revisão dos meus erros', pedido: 'Pratique as dificuldades registradas em frases inéditas. Se faltarem dados, faça perguntas de diagnóstico.' },
+    { id: 'ingles', nome: 'Somente em inglês', pedido: 'Use apenas inglês na conversa, nas correções e no resumo. Preserve as chaves e os valores obrigatórios do JSON.' }
+  ];
   const IDIOMA = {
     pt: 'Explique em português do Brasil; use inglês apenas nos exemplos e nas frases de prática.',
     en: 'Explique em inglês simples e curto, e só use português se eu pedir ajuda.',
@@ -204,7 +212,13 @@
       '- Não prometa resultados nem diga que eu "vou aprender" algo em certo tempo; seja honesto sobre incertezas.',
     ].join('\n');
     const falaConectada = conectada.paraPrompt(estado, curso);
-    const estrat = ESTRATEGIA[mod](config).join('\n');
+    const estilo = mod === 'conversacao' && estilos.find(x => x.id === extras?.estilo);
+    const palavras = estilo && Array.isArray(extras.palavras) ? extras.palavras.slice(0, 8) : [];
+    const roteiro = ESTRATEGIA[mod](config);
+    if (estilo?.id === 'rigoroso') roteiro[2] = '2. ' + estilo.pedido;
+    else if (estilo?.pedido) roteiro.push(estilo.pedido);
+    if (palavras.length) roteiro.push('Inclua também estas palavras como vocabulário de prática: ' + palavras.map(p => citar(p, 40)).join(', '));
+    const estrat = roteiro.join('\n');
     const interacao = [
       'Como interagir:',
       '- Faça uma pergunta de cada vez e espere minha resposta antes de continuar.',
@@ -245,7 +259,7 @@
         `Você será meu tutor de inglês nesta sessão. Sou brasileiro, estou aprendendo inglês com o curso "Palácio do Inglês" e uso este prompt de forma opcional.`,
         `Objetivo da sessão: ${mod === 'revisao' && !temSinal ? 'fazer uma revisão geral do conteúdo (não há erros registrados para dirigir o reforço)' : OBJETIVO[mod]}.`,
         `Modalidade: ${rotulo(sessao.MODALIDADES, mod)}. Duração: ${config.duracao} minutos (cerca de ${nTrocas} trocas; você não tem relógio, então conte as trocas). Contexto: ${CONTEXTO[config.contexto]}.`,
-        `Idioma das explicações: ${IDIOMA[config.idioma]}`,
+        `Idioma das explicações: ${estilo?.id === 'ingles' ? 'Somente inglês.' : IDIOMA[config.idioma]}`,
         `Dificuldade desejada: ${NIVEL[config.nivel]}`,
       ].join('\n');
       let dadosTexto = [`Conteúdo e evidências do foco desta sessão (${rec.criterio}):`, ...foco.map(f => blocoAula(f, aulaDe(f.aula), (curso.ambientes || []).find(a => a.n === aulaDe(f.aula).semana) || null, qsDe(f.aula), o, ext.aulas.get(f.aula) || null))].join('\n\n');
@@ -339,5 +353,5 @@
     return texto.length <= MAX_CARACTERES ? texto : '';
   }
 
-  return { MAX_CARACTERES, citar, gerar, retomar };
+  return { MAX_CARACTERES, citar, gerar, retomar, estilos };
 });

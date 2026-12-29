@@ -1,6 +1,6 @@
 # 0057 — Estilos de conversa e palavras salvas
 
-**Status** — Proposto
+**Status** — Implementado localmente · CI pendente
 
 ## Contexto
 

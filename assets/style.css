@@ -1225,3 +1225,10 @@ html:has(.com-guia){scroll-padding-top:136px}
 #ai-retomar summary{font-weight:800;cursor:pointer}
 #ai-retomar .av-alvo{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;cursor:pointer}
 #ai-retomar input{flex:none;width:18px;height:18px}
+
+#ci-opcoes{margin-top:14px}
+#ci-opcoes select{max-width:100%}
+#ci-opcoes fieldset{min-width:0;border:1px solid var(--line);border-radius:12px;margin:12px 0 0}
+#ci-opcoes .row{margin:0}
+#ci-opcoes .row label{display:flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;cursor:pointer}
+#ci-opcoes input{flex:none;width:18px;height:18px}

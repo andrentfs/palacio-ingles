@@ -809,12 +809,18 @@ function promptsAcao(act, b) {
 
 /* ---------- conversar com a IA (ADR 0045) ----------
    O prompt sai do mesmo motor da seção Prompts. O tempo é uma estimativa do site: soma quando a pessoa diz que terminou ou importa a avaliação. */
-const CI = { texto: null, chave: '' };
+const CI = { texto: null, chave: '', estilo: 'livre', palavras: [] };
 function conversaIaTexto() {
-  const n = P.conversaIa.degrau(ST), min = P.conversaIa.minutos(ST), chave = `${today()}|${EPOCA}|${min}|${n}|${doneCount()}|${Object.keys(ST.conectada?.feitas || {}).length}`;
+  const n = P.conversaIa.degrau(ST), min = P.conversaIa.minutos(ST);
+  const estilo = P.prompts.estilos.find(x => x.id === CI.estilo);
+  const palavras = CI.palavras.filter(k => Object.hasOwn(P.vocabulario.itens(ST), k));
+  const contexto = estilo.contexto || PR.config.contexto || P.sessao.PADRAO.contexto;
+  const chave = JSON.stringify([today(), EPOCA, min, n, doneCount(), Object.keys(ST.conectada?.feitas || {}).length, estilo.id, contexto, palavras]);
   if (CI.chave !== chave) {
-    const config = { ...P.sessao.PADRAO, modalidade: 'conversacao', foco: 'auto', duracao: min, contexto: PR.config.contexto || P.sessao.PADRAO.contexto, idioma: 'misto', nivel: n ? 'adequado' : 'mais_facil', retorno: true };
-    CI.texto = P.prompts.gerar(ST, DATA, config, new Date(), { sessaoId: novoIdSessao() }).texto; CI.chave = chave;
+    const config = { ...P.sessao.PADRAO, modalidade: 'conversacao', foco: estilo.id === 'erros' ? 'dificuldade' : 'auto',
+      duracao: min, contexto, idioma: estilo.id === 'ingles' ? 'en' : 'misto', nivel: n ? 'adequado' : 'mais_facil', retorno: true };
+    CI.texto = P.prompts.gerar(ST, DATA, config, new Date(), { sessaoId: novoIdSessao(), estilo: estilo.id, palavras }).texto;
+    CI.chave = chave;
   }
   return CI.texto;
 }
@@ -835,16 +841,28 @@ function renderConversaIa() {
       <div class="row"><button class="btn honey" data-act="ci-avaliar">Conferir a avaliação</button><a class="btn ghost" href="#plano">Ver meu plano</a></div></div></div></section>`;
     return;
   }
+  const sugestoes = P.vocabulario.livre(ST, 8);
+  CI.palavras = sugestoes.filter(k => CI.palavras.includes(k));
   conversaIaTexto();
   app.innerHTML = `${topo}<p class="lead">Use o que você estudou em uma conversa de verdade, no ChatGPT ou no Claude. ${ligada ? `Conta ${min} minutos no seu plano de hoje.` : `Reserve uns ${min} minutos.`}</p>
     <ol class="ci-passos">
       <li class="panel"><h2>Clique no ChatGPT ou no Claude para começar</h2><p>A conversa acontece lá, em tempo real. O pedido já vai pronto, com as suas aulas e os seus erros recentes. Se ele não for enviado sozinho, toque em enviar.</p>
+        <div id="ci-opcoes">
+          <label class="pfield">Estilo de conversa <select id="ci-estilo">${P.prompts.estilos.map(x => `<option value="${x.id}"${CI.estilo === x.id ? ' selected' : ''}>${esc(x.nome)}</option>`).join('')}</select></label>
+          ${sugestoes.length ? `<fieldset><legend>Praticar palavras salvas (opcional)</legend><div class="row">${sugestoes.map(k => `<label><input type="checkbox" value="${esc(k)}"${CI.palavras.includes(k) ? ' checked' : ''}> ${esc(k)}</label>`).join('')}</div></fieldset>` : ''}
+        </div>
         <div class="row">${P.promptsTela.destinos('ci-abrir', 'Abrir no')}<button class="btn ghost" data-act="ci-copiar">Copiar o pedido</button></div>
         <details><summary>Ver o pedido</summary><textarea class="wide" readonly rows="10" aria-label="Pedido para a IA">${esc(CI.texto)}</textarea></details></li>
       <li class="panel"><h2>Responda e siga conversando</h2><p>A IA pergunta, você responde em inglês, e ela continua até o fim. Pode ser digitando ou pelo modo de voz do aplicativo. Quando acabar, ela manda um resumo e um bloco com a avaliação: copie essa resposta.</p></li>
       <li class="panel"><h2>Volte aqui</h2>${ligada ? `<p>Toque em Terminei para somar os ${min} minutos no seu dia.</p><button class="btn honey" data-act="ci-fim">Terminei a conversa</button>`
         : `<p>A conversa com IA está desligada no seu plano, então o tempo dela não é contado.</p><div class="row"><a class="btn" href="#plano">Abrir meu plano</a><a class="btn ghost" href="#avaliacoes">Importar a avaliação</a></div>`}</li>
     </ol></div></section>`;
+  $('#ci-opcoes').onchange = () => {
+    CI.estilo = $('#ci-estilo').value;
+    CI.palavras = [...document.querySelectorAll('#ci-opcoes input:checked')].map(el => el.value);
+    $('.ci-passos textarea').value = conversaIaTexto();
+    anunciar('Pedido atualizado.');
+  };
 }
 function conversaIaAcao(act, b) {
   if (act === 'ci-abrir') abrirPrompt(b, conversaIaTexto(), true);
@@ -3373,6 +3391,7 @@ function render() {
   cancelarRec();
   clearInterval(tick);
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
+  if (h !== 'conversar-ia') CI.palavras = [];
   if (!/^passeio/.test(h)) PS.hash = null;       // sair e voltar começa um passeio novo
   if (h !== 'ditado') dvEncerrar();
   SOMBRA.sair(); FALAR.sair(); CONECTADA.sair();

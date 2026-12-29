@@ -278,3 +278,16 @@ test('retomar aceita erros antigos e novos, separa os dados e pede uma nova revi
   assert.equal(prompts.retomar([], id, 10), '');
   assert.equal(prompts.retomar(erros, 'inválido', 10), '');
 });
+
+test('estilos preservam duração e contrato de conversa e limitam palavras a oito', () => {
+  const config = { ...sessao.PADRAO, modalidade: 'conversacao', duracao: 5 };
+  const palavras = Array.from({ length: 9 }, (_, i) => 'vocabulario' + i);
+  for (const estilo of prompts.estilos) {
+    const r = prompts.gerar(estado.vazio(), CURSO, config, AGORA, { sessaoId: 'ia-abcdefghij12', estilo: estilo.id, palavras });
+    assert.ok(r.texto.includes('Duração: 5 minutos'));
+    assert.ok(r.texto.includes('"modalidade":"conversacao"'));
+    assert.ok(r.texto.includes(estilo.pedido));
+    assert.ok(r.texto.includes('"vocabulario7"') && !r.texto.includes('vocabulario8'));
+    assert.ok(r.texto.length <= prompts.MAX_CARACTERES);
+  }
+});

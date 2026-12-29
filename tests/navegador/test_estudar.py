@@ -304,3 +304,14 @@ def test_conversa_com_ia_no_celular_nao_estoura(estudar):
     p.set_viewport_size({'width': 360, 'height': 740})
     p.wait_for_selector('.ci-passos')
     assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
+def test_estilos_da_conversa_respeitam_plano(estudar):
+    p = estudar('conversar-ia', estado=estado(**com_plano(conversa=True)), relogio=SEGUNDA)
+    p.select_option('#ci-estilo', 'entrevista')
+    t = p.input_value('.ci-passos textarea')
+    assert 'entrevista de emprego' in t and 'Duração: 5 minutos' in t
+    p.select_option('#ci-estilo', 'ingles')
+    t = p.input_value('.ci-passos textarea')
+    assert 'Somente inglês.' in t and 'entrevista de emprego' not in t
+    assert not salvo(p).get('conversaIa')
