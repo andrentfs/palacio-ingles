@@ -1,6 +1,6 @@
 # 0027 — Sincronização opcional entre dispositivos com Cloudflare Workers e D1
 
-**Status** — Escolha de arquitetura aceita em 12/12/2026 pelo mantenedor. Implementação pendente. Substitui parcialmente os itens 2, 3 e 7 da [ADR 0001](0001-restricoes-arquiteturais.md) apenas para a sincronização voluntária.
+**Status** — Escolha de arquitetura aceita em 12/12/2026 pelo mantenedor. Implementação adiada pela [ADR 0051](0051-custo-zero.md). Substitui parcialmente os itens 2, 3 e 7 da [ADR 0001](0001-restricoes-arquiteturais.md) apenas para a sincronização voluntária.
 
 ## Contexto
 

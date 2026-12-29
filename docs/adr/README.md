@@ -32,7 +32,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0024](0024-offline-e-atualizacoes.md) | Uso offline e atualização segura | Proposto |
 | [0025](0025-experiencia-mobile.md) | Navegação no celular | Implementado localmente (barra inferior) |
 | [0026](0026-lembretes-de-estudo.md) | Lembretes de estudo e revisão | Proposto |
-| [0027](0027-sincronizacao-workers-d1.md) | Sincronização opcional entre dispositivos com Cloudflare Workers e D1 | Aceito · implementação pendente |
+| [0027](0027-sincronizacao-workers-d1.md) | Sincronização opcional entre dispositivos com Cloudflare Workers e D1 | Adiado pela ADR 0051 |
 | [0028](0028-motor-local-correcao.md) | Motor local de correção de frases | Publicado |
 | [0029](0029-passeio-pelo-palacio.md) | Passeio pelo Palácio: recuperação livre pelas âncoras | Implementado localmente |
 | [0030](0030-ditado-com-trechos-do-video.md) | Ditado com trechos curtos dos vídeos das aulas | Implementado localmente |
@@ -56,6 +56,17 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0048](0048-prompt-de-fala-conectada.md) | Prompt de fala conectada, uma lição por vez | Implementado localmente |
 | [0049](0049-legenda-na-fala-conectada.md) | Legenda clicável na Fala conectada | Implementado localmente |
 | [0050](0050-legenda-pela-metade-no-video.md) | Legenda com metade dentro do vídeo | Proposto |
+| [0051](0051-custo-zero.md) | Operação gratuita no GitHub Pages | Aceito |
+| [0052](0052-evolucao-do-estudo.md) | Ordem das entregas de estudo | Aceito |
+| [0053](0053-acervo.md) | Busca local, favoritos e recentes | Implementado localmente · CI pendente |
+| [0054](0054-voz-escuta.md) | Voz na aula e compreensão oral | Proposto |
+| [0055](0055-recuperacao.md) | Recuperação em dias diferentes | Proposto |
+| [0056](0056-retomar-avaliacao.md) | Treinar erros de uma avaliação externa | Proposto |
+| [0057](0057-estilos-ia.md) | Estilos de conversa e palavras salvas | Proposto |
+| [0058](0058-diagnostico-plano.md) | Recomendações explicáveis no plano | Proposto |
+| [0059](0059-diario.md) | Diário e reescrita | Proposto |
+| [0060](0060-evolucao-mensal.md) | Evolução mensal por atividade | Proposto |
+| [0061](0061-desafio-mensal.md) | Desafio mensal personalizado | Proposto |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);
