@@ -1076,7 +1076,7 @@ function renderPalace(dia) {
   </div></section>
   <section class="band"><div class="wrap">
     ${hojeHTML()}
-    <h2>As aulas do Dia ${dia}</h2>
+    <div class="ac-topo"><h2>As aulas do Dia ${dia}</h2><a class="btn ghost" href="#acervo">Buscar no acervo</a></div>
     <div class="lessons">${ls.map(l => { const s = S(l.id), d = done(l.id); return `
       <a class="lcard${d ? ' done' : ''}" href="#aula-${l.id}">
         ${P.sala.miniSVG(env, d ? forcaDe(l.id).brilho || .8 : 0, l.ponto)}
@@ -2683,7 +2683,86 @@ function mapaMemoriaHTML() {
   const soma = k => amb.reduce((n, a) => n + (a.contagem[k] || 0), 0), ap = soma('apagando');
   return P.treinosTela.mapaHTML(amb, ap ? `${ap === 1 ? '1 está desbotando' : `${ap} estão desbotando`}: revise para a cor voltar.` : 'Nada desbotando agora.');
 }
-const MAIS = [['conectada', 'Fala conectada', 'Entender e imitar quem fala rápido'], ['palavras', 'Palavras', 'As que você guardou nos vídeos'], ['sombra', 'Sombra', 'Fale junto: repita as frases do professor'], ['plano', 'Meu plano', 'Rotina, agenda e previsão de término'], ['nivelamento', 'Por onde começar', 'Poucas perguntas para achar o seu cômodo'], ['prompts', 'Prompts', 'Leve sua aula para o ChatGPT ou o Claude'], ['avaliacoes', 'Avaliações de IA', 'Guarde o resultado das conversas com a IA']];
+/* ADR 0053. Os filtros sobrevivem à volta da atividade, só nesta página. */
+const filtrosAcervo = { q: '', tipo: '', modo: '' };
+function renderAcervo() {
+  const A = P.acervo, f = filtrosAcervo;
+  const erros = new Set(trPendentes().map(t => getEx(t.ref).src.id));
+  let itens = A.catalogo(DATA, FALAR.dados(), ST, erros), limite = 24;
+  app.innerHTML = `<section class="band"><div class="wrap" id="ac-pagina">
+    <h1>Acervo</h1>
+    <div class="ac-filtros">
+      <label>Buscar no acervo<input id="ac-q" type="search" maxlength="120" placeholder="Assunto, frase ou palavra" autocomplete="off"></label>
+      <label>Atividade<select id="ac-tipo"><option value="">Todas</option>
+        <option>Aula</option><option>Fala conectada</option><option>Conversa</option><option>Som</option></select></label>
+      <label>Mostrar<select id="ac-modo"><option value="">Tudo</option><option value="favoritos">Favoritos</option>
+        <option value="recentes">Recentes</option><option value="erros">Aulas com erros</option>
+        <option value="pendentes">Pendentes</option><option value="feitos">Concluídas</option></select></label>
+      <button class="btn ghost" id="ac-limpar">Limpar filtros</button>
+    </div>
+    <p id="ac-aviso" role="status"></p>
+    <p id="ac-total" class="muted" role="status"></p>
+    <div id="ac-itens"></div>
+    <button class="btn ghost" id="ac-mais">Mostrar mais</button>
+  </div></section>`;
+  const raiz = $('#ac-pagina'), lista = $('#ac-itens'), mais = $('#ac-mais'), avisoDados = $('#ac-aviso');
+  function mostrar() {
+    const a = ST.acervo || A.vazio(), resultados = A.filtrar(itens, a, f);
+    const n = resultados.length;
+    $('#ac-total').textContent = n ? (n === 1 ? '1 atividade' : n + ' atividades') :
+      f.modo === 'favoritos' && !a.favoritos.length ? 'Toque na estrela de uma atividade para guardá-la aqui.' :
+      f.modo === 'recentes' && !a.recentes.length ? 'As atividades que você abrir pelo acervo aparecem aqui.' :
+      'Nenhuma atividade encontrada. Tente outra busca ou limpe os filtros.';
+    lista.innerHTML = resultados.slice(0, limite).map(x => {
+      const fav = a.favoritos.includes(x.id);
+      return `<div class="ac-item">
+        <a href="#${esc(x.id)}"><span class="small muted">${esc(x.detalhe)}${x.feito ? ' · Concluída' : ''}${x.erro ? ' · Com erros' : ''}</span>
+          <b>${esc(x.titulo)}</b></a>
+        <button class="ac-fav" data-fav="${esc(x.id)}" aria-label="Favorito · ${esc(x.titulo)}" aria-pressed="${fav}" title="${fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}">${fav ? '★' : '☆'}</button>
+      </div>`;
+    }).join('');
+    mais.hidden = n <= limite;
+  }
+  for (const campo of Object.keys(f)) {
+    const el = $('#ac-' + campo);
+    el.value = f[campo];
+    el.oninput = () => { f[campo] = el.value; limite = 24; mostrar(); };
+  }
+  $('#ac-limpar').onclick = () => {
+    for (const campo of Object.keys(f)) $('#ac-' + campo).value = f[campo] = '';
+    limite = 24; mostrar(); $('#ac-q').focus();
+  };
+  mais.onclick = () => {
+    const i = limite; limite += 24; mostrar();
+    lista.children[i]?.querySelector('a').focus();
+  };
+  lista.onclick = e => {
+    const b = e.target.closest('[data-fav]'), link = e.target.closest('a');
+    if (!b && !link) return;
+    const a = ST.acervo ||= A.vazio();
+    if (link) A.abrir(a, link.hash.slice(1));
+    else {
+      const i = [...lista.querySelectorAll('button')].indexOf(b);
+      if (!A.favoritar(a, b.dataset.fav)) return toast('Limite de favoritos atingido.');
+      mostrar();
+      const botoes = lista.querySelectorAll('button');
+      (botoes[i] || botoes[i - 1] || $('#ac-modo')).focus({ preventScroll: true });
+    }
+    save();
+  };
+  mostrar();
+  if (!FALAR.pronto()) {
+    avisoDados.textContent = 'Carregando conversas e sons…';
+    FALAR.carregar().then(d => {
+      if (!raiz.isConnected) return;
+      itens = A.catalogo(DATA, d, ST, erros);
+      avisoDados.textContent = '';
+      mostrar();
+    }, () => { avisoDados.textContent = 'Conversas e sons indisponíveis. Reabra o acervo para tentar novamente.'; });
+  }
+}
+
+const MAIS = [['acervo', 'Acervo', 'Buscar atividades e rever favoritos'], ['conectada', 'Fala conectada', 'Entender e imitar quem fala rápido'], ['palavras', 'Palavras', 'As que você guardou nos vídeos'], ['sombra', 'Sombra', 'Fale junto: repita as frases do professor'], ['plano', 'Meu plano', 'Rotina, agenda e previsão de término'], ['nivelamento', 'Por onde começar', 'Poucas perguntas para achar o seu cômodo'], ['prompts', 'Prompts', 'Leve sua aula para o ChatGPT ou o Claude'], ['avaliacoes', 'Avaliações de IA', 'Guarde o resultado das conversas com a IA']];
 function renderMais() {
   app.innerHTML = `<section class="band"><div class="wrap"><h1>Mais</h1><div class="mais">${MAIS.map(([h, t, d]) => `<a href="#${h}"><b>${t}</b><span class="muted">${d}</span></a>`).join('')}</div></div></section>`;
 }
@@ -3215,6 +3294,7 @@ function render() {
   else if (h === 'palavras') renderPalavras();
   else if (h === 'palavras-treino' || h === 'palavras-livre') renderPalavrasTreino();
   else if (h === 'nivelamento') renderNivelamento();
+  else if (h === 'acervo') renderAcervo();
   else if (h === 'mais') renderMais();
   else if (h === 'progresso') renderProgresso();
   else if (h === 'plano') renderPlano();
@@ -3224,7 +3304,7 @@ function render() {
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^conectada/.test(h) ? 'conectada' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'conversar-ia' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || /^palavras/.test(h) ? h : 'palacio';
+const viewKind = h => /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^conectada/.test(h) ? 'conectada' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'conversar-ia' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || h === 'acervo' || /^palavras/.test(h) ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');

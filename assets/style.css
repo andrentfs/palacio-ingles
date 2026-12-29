@@ -1205,3 +1205,18 @@ html:has(.com-guia){scroll-padding-top:136px}
 .fc-modo{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
 .fc-modo .chip{min-height:44px;display:inline-flex;align-items:center;gap:6px}.fc-modo svg{width:16px;height:16px}
 .fc-modo .chip{cursor:pointer;color:var(--ink)}.fc-modo .chip.on{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#10201d)}
+
+/* Acervo (ADR 0053) */
+.ac-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ac-topo h2{margin:0}
+.ac-filtros{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:20px 0}
+.ac-filtros label{display:grid;gap:5px;font-weight:700;flex:1 1 160px;min-width:0}
+.ac-filtros label:first-child{flex:2 1 275px}
+.ac-filtros input,.ac-filtros select{width:100%;min-width:0;min-height:48px;font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:var(--card);padding:8px 12px;border:2px solid var(--line);border-radius:10px}
+#ac-itens{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));margin:16px 0}
+.ac-item{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding-right:10px}
+.ac-item a{flex:1;align-self:stretch;display:grid;align-content:center;gap:4px;padding:16px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.ac-item a:hover b{text-decoration:underline}
+.ac-fav{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:50%;font-size:24px;background:transparent;color:var(--ink);cursor:pointer}
+.ac-fav[aria-pressed=true]{background:var(--honey);color:#17212e}
+#ac-mais[hidden]{display:none}
