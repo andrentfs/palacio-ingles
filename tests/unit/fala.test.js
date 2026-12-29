@@ -68,3 +68,24 @@ test('sons e temas completos', () => {
   for (const s of D.sons) assert.ok(s.pares.length >= 2 && s.palavras.length === 5 && s.frase.length === 2 && s.trava);
 });
 test('dados gerados em dia', () => { require('node:child_process').execFileSync('node', [path.join(__dirname, '../../scripts/build_fala.js'), '--verifica']); });
+
+test('escuta preserva a primeira resposta, a última e o uso de apoio no backup', () => {
+  const s = E.vazio(), t = '2026-12-29T09:30:00Z';
+  const q = F.perguntas[0];
+  for (const p of F.perguntas) {
+    assert.ok(D.conversas.some(c => c.id === p.id));
+    assert.ok(p.opcoes[p.correta]);
+  }
+  const a = F.registrarEscuta(s, q.id, (q.correta + 1) % 3, { completo: true }, t);
+  assert.equal(a.modo, 'independente');
+  assert.equal(a.repeticao, false);
+  const b = F.registrarEscuta(s, q.id, q.correta, { completo: true, texto: true }, t);
+  assert.equal(b.repeticao, true);
+  assert.equal(b.modo, 'leitura');
+  assert.equal(s.fala.compreensao[q.id].primeira.ok, false);
+  assert.equal(s.fala.compreensao[q.id].ultima.ok, true);
+  assert.equal(F.registrarEscuta(s, 2, 0, {}, t).modo, 'incompleto');
+  assert.deepEqual(E.validarCompleto(JSON.parse(JSON.stringify(s))), []);
+  s.fala.compreensao[q.id].ultima.modo = 'inventado';
+  assert.ok(!F.valido(s.fala));
+});

@@ -30,7 +30,7 @@
   /** Fala e resolve quando termina (ou é interrompida). */
   function dizer(texto, { voz = 'f', taxa = 0.95, player } = {}) {
     const id = ++falaAtual;
-    if (ctx.cap.tts) return ctx.cap.tts.speak(texto, { language: 'en', rate: taxa }).catch(() => {});
+    if (ctx.cap.tts) return ctx.cap.tts.speak(texto, { language: 'en', rate: taxa }).catch(() => { if (player) player.falha = true; });
     if (!('speechSynthesis' in window)) { toast('Seu navegador não fala em voz alta. Tente o Chrome.'); return Promise.resolve(); }
     return new Promise(fim => {
       let lim, feito = false;
@@ -45,9 +45,10 @@
       const u = new SpeechSynthesisUtterance(texto), v = escolherVoz(voz);
       u.lang = 'en-US'; u.rate = taxa; if (v) u.voice = v;
       if (voz === 'm' && !(v && M_NOMES.test(v.name))) u.pitch = 0.8;
-      u.onend = u.onerror = acabou;
+      u.onend = acabou;
+      u.onerror = () => { if (player) player.falha = true; acabou(); };
       // Alguns navegadores não avisam o fim. A pausa não consome o prazo de segurança.
-      const armar = () => { lim = setTimeout(acabou, 2500 + texto.length * 130 / taxa); };
+      const armar = () => { lim = setTimeout(u.onerror, 2500 + texto.length * 130 / taxa); };
       if (player) player.fala = { suspender: () => clearTimeout(lim), armar, acabou };
       armar();
       speechSynthesis.speak(u);
@@ -163,6 +164,8 @@
         <p class="lead">Entender não basta: só aprende a falar quem fala. São uns 15 minutos: uma conversa, algumas frases e um minuto livre.</p>
         ${metaHTML()}</div><div>${missaoHTML()}</div></div></section>
       <section class="band fl"><div class="wrap">
+        <div class="panel"><h2>Compreensão oral</h2><p>Ouça um diálogo curto e descubra o que entendeu.</p>
+          <div class="row">${F.perguntas.map(q => nav('falar-escuta-' + q.id, (f.compreensao?.[q.id] ? '✓ ' : '') + esc(D.conversas.find(c => c.id === q.id).titulo))).join('')}</div></div>
         <div class="fl-tit"><h2>Conversas</h2><p class="muted">Situações reais, da mais fácil à mais difícil. A pessoa fala com você e você responde do seu jeito. <b>${fez(dia)} de ${dia.length}</b> feitas.</p></div>
         <div class="fl-convs" id="fl-dia">${dia.map(conversa).join('')}</div>
         <div class="fl-tit"><h2>Inglês para TI</h2><p class="muted">Daily, incidente, revisão de código e entrevista de SRE, em inglês. <b>${fez(ti)} de ${ti.length}</b> feitas.</p>
@@ -265,6 +268,43 @@
         <div class="row">${ctx.destinos('fl-cv-ia')}<button class="btn ghost" data-act="fl-cv-ia-copiar">Copiar prompt</button></div></div>`);
     window.scrollTo(0, 0); foco('h1'); anunciar(`Conversa concluída com ${g} de 3 estrelas.`);
   }
+  // ADR 0054. O áudio usa as respostas-modelo, sem expor a transcrição de saída.
+  function abrirEscuta(id) {
+    const q = F.perguntas.find(x => x.id === id), c = D.conversas.find(x => x.id === id);
+    if (!q || !c) return inicio();
+    const audio = !!(ctx.cap.tts || window.speechSynthesis);
+    const treino = { completo: false, texto: !audio, respondeu: false };
+    CV = { c, treino };
+    const proximas = F.perguntas.filter(x => x.id !== id);
+    const proxima = proximas.find(x => !ST().fala?.compreensao?.[x.id]) || proximas[0];
+    pagina(`${cab('Entenda a conversa', 'Ouça o diálogo e responda sobre o que aconteceu. Se abrir a transcrição, a prática fica registrada como leitura com apoio.')}
+      <div class="panel"><h2>${esc(c.titulo)}</h2>
+      ${audio ? `<div class="row"><button class="btn honey" data-act="fl-cv-tudo">${ICON.play} Ouvir conversa</button>
+        <button class="btn ghost" data-act="fl-cv-parar" hidden>${ICON.stop} Parar</button></div>` : '<p>Áudio indisponível neste navegador. Você pode praticar pela leitura.</p>'}
+      <p role="status" id="fl-audio-status"></p>
+      <details id="fl-transcricao" ${audio ? '' : 'open'}><summary>Ver transcrição</summary>
+        <div class="fl-chat" lang="en">${c.turnos.map(t => `<p class="fl-b npc">${esc(t.en)}</p><p class="fl-b eu">${esc(t.modelos[0])}</p>`).join('')}</div>
+      </details></div>
+      <div class="panel"><h2 lang="en">${esc(q.pergunta)}</h2>
+        <div class="row" lang="en">${q.opcoes.map((o,i) => `<button class="btn ghost" data-act="fl-entendi" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+        <div role="status" id="fl-resultado"></div>
+      </div>`);
+    const trans = $('#fl-transcricao');
+    trans.ontoggle = () => { if (trans.open) treino.texto = true; };
+    trans.querySelector('summary').onclick = () => { treino.texto = true; };
+    treino.responder = i => {
+      if (treino.respondeu) return;
+      treino.respondeu = true;
+      pararReplay();
+      const r = F.registrarEscuta(ST(), id, i, treino, agora());
+      ctx.gravar();
+      document.querySelectorAll('[data-act=fl-entendi]').forEach(b => { b.disabled = true; });
+      const motivo = { leitura: 'Com apoio da transcrição', incompleto: 'Áudio incompleto', independente: 'Sem apoio de texto' };
+      $('#fl-resultado').innerHTML = `<p><b>${r.ok ? 'Isso!' : 'Confira a resposta.'}</b> ${esc(q.explicacao)}</p>
+        <p class="small muted">${motivo[r.modo]}${r.repeticao ? ' · repetição' : ''}.</p>
+        <div class="row">${nav('falar-escuta-' + proxima.id, 'Próxima escuta', 'btn honey')}${nav('falar-conversa-' + id, 'Participar da conversa')}</div>`;
+    };
+  }
   let replay = null;
   function controlesReplay(p) {
     p.botao.innerHTML = replay !== p ? p.inicial : p.paused
@@ -310,7 +350,7 @@
       return;
     }
     if (!ctx.cap.tts && !window.speechSynthesis) return toast('Seu navegador não fala em voz alta. Tente o Chrome.');
-    const c = CV.c;
+    const { c, treino } = CV;
     const p = replay = { botao, inicial: botao.innerHTML, parar: $('[data-act=fl-cv-parar]'), paused: false };
     controlesReplay(p);
     try {
@@ -322,6 +362,10 @@
           if (p.paused) await new Promise(resolve => { p.liberar = resolve; });
           if (replay !== p) return;
         }
+      }
+      if (treino && !p.falha) {
+        treino.completo = true;
+        $('#fl-audio-status').textContent = 'Conversa ouvida até o fim.';
       }
     } finally {
       if (replay === p) pararReplay();
@@ -482,7 +526,8 @@ Responda em português: (1) a minha fala reescrita em inglês natural, mantendo 
       return;
     }
     let m;
-    if ((m = /^falar-conversa-(\d+)$/.exec(h))) abrirConversa(+m[1]);
+    if ((m = /^falar-escuta-(\d+)$/.exec(h))) abrirEscuta(+m[1]);
+    else if ((m = /^falar-conversa-(\d+)$/.exec(h))) abrirConversa(+m[1]);
     else if (h === 'falar-frases') abrirFrases();
     else if ((m = /^falar-som-(\w+)$/.exec(h))) abrirSom(m[1]);
     else if ((m = /^falar-minuto-aula-(\d+)$/.exec(h))) abrirMinuto(DA_AULA + +m[1]);
@@ -497,6 +542,7 @@ Responda em português: (1) a minha fala reescrita em inglês natural, mantendo 
     if (a === 'modo') { UI.escrever = !UI.escrever; cancelarMic(); return CV ? conversa() : FR ? frases() : SN ? som() : null; }
     if (a === 'dizer') { cancelarMic(); return void dizer(b.dataset.t, { voz: b.dataset.voz || 'f' }); }
     if (CV) {
+      if (a === 'entendi') return CV.treino.responder(+b.dataset.i);
       if (a === 'cv-ouvido') { CV.soOuvido = b.checked; return; }
       if (a === 'cv-comecar') return proximoTurno();
       if (a === 'cv-ouvir') return void falaNpc();

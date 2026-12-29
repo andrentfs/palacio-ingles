@@ -59,7 +59,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0051](0051-custo-zero.md) | Operação gratuita no GitHub Pages | Aceito |
 | [0052](0052-evolucao-do-estudo.md) | Ordem das entregas de estudo | Aceito |
 | [0053](0053-acervo.md) | Busca local, favoritos e recentes | Implementado localmente · CI pendente |
-| [0054](0054-voz-escuta.md) | Voz na aula e compreensão oral | Proposto |
+| [0054](0054-voz-escuta.md) | Voz na aula e compreensão oral | Implementado localmente · CI pendente |
 | [0055](0055-recuperacao.md) | Recuperação em dias diferentes | Proposto |
 | [0056](0056-retomar-avaliacao.md) | Treinar erros de uma avaliação externa | Proposto |
 | [0057](0057-estilos-ia.md) | Estilos de conversa e palavras salvas | Proposto |

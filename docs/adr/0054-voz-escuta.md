@@ -1,6 +1,6 @@
 # 0054 — Voz na aula e compreensão oral
 
-**Status** — Proposto
+**Status** — Implementado localmente · CI pendente
 
 ## Contexto
 

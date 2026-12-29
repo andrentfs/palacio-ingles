@@ -48,8 +48,30 @@
   const vazia = () => ({ v: 1, dias: {}, cartoes: {}, conversas: {}, sons: {}, minutos: [] });
   const OBJ = x => !!x && typeof x === 'object' && !Array.isArray(x), INT = x => Number.isInteger(x) && x >= 0;
   const DIA = x => /^\d{4}-\d{2}-\d{2}$/.test(x), ISO = x => typeof x === 'string' && !isNaN(Date.parse(x));
+  const perguntas = [
+    { id: 1, pergunta: 'Which floor does Emma live on?', opcoes: ['The first', 'The third', 'The second'], correta: 1, explicacao: 'Emma diz “I’m on the third”. Ela mora no terceiro andar.' },
+    { id: 2, pergunta: 'How much does the order cost?', opcoes: ['$7.50', '$5.70', '$7.15'], correta: 0, explicacao: 'No caixa, “seven fifty” significa sete dólares e cinquenta centavos.' },
+    { id: 3, pergunta: 'What is the speaker about to do at the end?', opcoes: ['Call a sister', 'Move house', 'Go to bed'], correta: 2, explicacao: 'A última fala termina com “I’m going to bed”.' },
+    { id: 4, pergunta: 'Where is the bakery?', opcoes: ['Next to the milk', 'At the back', 'Outside the store'], correta: 1, explicacao: '“The bakery is at the back” indica que a padaria fica nos fundos.' },
+    { id: 5, pergunta: 'Where does the ride end?', opcoes: ['At terminal two', 'At a hotel', 'At terminal one'], correta: 0, explicacao: 'Ao chegar, o motorista anuncia “Here we are, terminal two!”' }
+  ];
+  const modos = ['independente', 'leitura', 'incompleto'];
+  const respostaValida = r => OBJ(r) && ISO(r.t) && typeof r.ok === 'boolean' && modos.includes(r.modo);
+  function escutaValida(m) {
+    return m === undefined || (OBJ(m) && Object.entries(m).every(([id, x]) =>
+      perguntas.some(q => String(q.id) === id) && OBJ(x) && INT(x.n) && x.n > 0 &&
+      respostaValida(x.primeira) && respostaValida(x.ultima)));
+  }
+  function registrarEscuta(estado, id, i, treino, t) {
+    const q = perguntas.find(p => p.id === id);
+    const m = de(estado).compreensao ||= {}, anterior = m[id];
+    const modo = treino.texto ? 'leitura' : treino.completo ? 'independente' : 'incompleto';
+    const ultima = { t, modo, ok: i === q.correta };
+    m[id] = { primeira: anterior?.primeira || ultima, ultima, n: (anterior?.n || 0) + 1 };
+    return { ...ultima, repeticao: !!anterior };
+  }
   function valido(f) {
-    return OBJ(f) && f.v === 1 && OBJ(f.dias) && OBJ(f.cartoes) && OBJ(f.conversas) && OBJ(f.sons) && Array.isArray(f.minutos) && (f.trilha === undefined || f.trilha === 'ti')
+    return OBJ(f) && escutaValida(f.compreensao) && f.v === 1 && OBJ(f.dias) && OBJ(f.cartoes) && OBJ(f.conversas) && OBJ(f.sons) && Array.isArray(f.minutos) && (f.trilha === undefined || f.trilha === 'ti')
       && Object.entries(f.dias).every(([k, d]) => DIA(k) && OBJ(d) && INT(d.n) && INT(d.s))
       && Object.values(f.cartoes).every(c => OBJ(c) && INT(c.caixa) && c.caixa < CAIXAS.length && ISO(c.vence) && INT(c.n) && INT(c.erros))
       && Object.values(f.conversas).every(c => OBJ(c) && INT(c.n) && INT(c.estrelas) && c.estrelas <= 3 && ISO(c.t))
@@ -145,5 +167,5 @@
     return nova(vez) || nova(outra) || daqui(vez);
   }
 
-  return { norm, canon, comparar, melhor, numeros, temChave, avaliarTurno, vazia, valido, de, contar, doDia, META_DIA, sequencia, CAIXAS, SESSAO, responder, frases, sessao, vencidas, firmes, estrelas, registrarConversa, registrarSom, medir, registrarMinuto, daTrilha, proximaConversa };
+  return { perguntas, registrarEscuta, norm, canon, comparar, melhor, numeros, temChave, avaliarTurno, vazia, valido, de, contar, doDia, META_DIA, sequencia, CAIXAS, SESSAO, responder, frases, sessao, vencidas, firmes, estrelas, registrarConversa, registrarSom, medir, registrarMinuto, daTrilha, proximaConversa };
 });

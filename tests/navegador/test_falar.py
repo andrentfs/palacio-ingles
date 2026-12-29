@@ -206,3 +206,40 @@ def test_pausa_da_conversa_inteira_e_saida(falar):
     assert not p.evaluate('pausada')
     p.evaluate('fila[2].onend()')
     assert p.evaluate('fila.length') == 3
+
+
+def test_escuta_completa_e_repeticao_com_texto(falar):
+    p = falar('falar-escuta-1')
+    p.click('[data-act=fl-cv-tudo]')
+    p.wait_for_selector('#fl-audio-status:has-text("até o fim")')
+    p.click('[data-act=fl-entendi][data-i="1"]')
+    assert fala(p)['compreensao']['1']['primeira']['modo'] == 'independente'
+    p.reload()
+    p.click('#fl-transcricao summary')
+    p.click('#fl-transcricao summary')
+    p.click('[data-act=fl-entendi][data-i="0"]')
+    r = fala(p)['compreensao']['1']
+    assert r['n'] == 2 and r['primeira']['ok'] and r['ultima']['modo'] == 'leitura'
+
+
+def test_escuta_sem_audio(falar):
+    p = falar('falar-escuta-1', init="Object.defineProperty(window,'speechSynthesis',{value:null})")
+    p.wait_for_selector('#fl-transcricao[open]')
+    p.click('[data-act=fl-entendi][data-i="1"]')
+    assert fala(p)['compreensao']['1']['primeira']['modo'] == 'leitura'
+
+
+def test_ditar_e_falar_de_memoria(falar):
+    p = falar('aula-1', estado={'aulas': {'1': {'viu': True, 'pratica': True,
+               'veredito': 'correta', 'voz': {}}}, 'videos': {}, 'erros': {}})
+    p.click('[data-act=memoria-aula]')
+    assert CURSO['aulas'][0]['exemplos_pt'][2] in p.locator('.say .phrase').nth(2).inner_text()
+    p.evaluate('''__dizer.push(["something else", "I wake up at 6:00 every day."])''')
+    p.click('[data-row="1-2"]')
+    p.wait_for_selector('#score-1-2:has-text("100%")')
+    p.click('[data-act=step][data-n="3"]')
+    p.evaluate('''__dizer.push("He doesn't work today.")''')
+    p.click('[data-act=ditar]')
+    p.wait_for_selector('#heard-ditar:has-text("Confira")')
+    assert p.input_value('#frase') == "He doesn't work today."
+    assert sum(d['n'] for d in fala(p)['dias'].values()) == 2

@@ -474,7 +474,7 @@ function speakBrowser(text) {
   if (!('speechSynthesis' in window)) { toast('Seu navegador não fala em voz alta. Tente o Chrome.'); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9;
-  const v = speechSynthesis.getVoices().find(v => /en[-_]US/i.test(v.lang)); if (v) u.voice = v;
+  const v = FALAR.escolherVoz(); if (v) u.voice = v;
   speechSynthesis.speak(u);
 }
 const BrowserSR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -483,19 +483,58 @@ function startRec(row) {
   recRow = row; recText = ''; paintRecButtons();
   const heard = $(`#heard-${row}`); if (heard) heard.textContent = 'Ouvindo… fale a frase em inglês.';
   if (cap.dictation) { cap.dictation.start().catch(e => { recRow = null; paintRecButtons(); toast(e && e.code === 'not_granted' ? 'Microfone não autorizado.' : 'Não consegui ouvir agora.'); }); return; }
-  browserRec = new BrowserSR(); browserRec.lang = 'en-US'; browserRec.interimResults = true;
-  browserRec.onresult = e => { recText = Array.from(e.results).map(r => r[0].transcript).join(' '); const h = $(`#heard-${row}`); if (h) h.textContent = recText; };
-  browserRec.onerror = () => toast('Não consegui ouvir. Confira o microfone.');
-  browserRec.onend = finishRec;
-  try { browserRec.start(); } catch (e) { finishRec(); }
+  const campo = row === 'ditar' ? $('#frase') : null;
+  const antes = campo?.value;
+  browserRec = FALAR.ouvir({
+    parcial: texto => { if (heard?.isConnected) heard.textContent = texto; },
+    fim: ({ hipoteses, seg }) => {
+      if (recRow !== row) return;
+      if (campo) {
+        recText = hipoteses[0] || '';
+        if (recText && campo.isConnected && campo.value === antes) {
+          campo.value = [antes.trimEnd(), recText].filter(Boolean).join(' ');
+          campo.dispatchEvent(new Event('input', { bubbles: true }));
+          campo.focus();
+        } else if (recText) {
+          toast('A frase mudou enquanto você falava. Tente ditar novamente.');
+          recText = '';
+        }
+      } else {
+        const [lid, idx] = row.split('-').map(Number);
+        recText = P.fala.melhor(BYID.get(lid).exemplos[idx], hipoteses).ouvido;
+      }
+      finishRec(seg);
+    },
+    erro: motivo => {
+      recRow = browserRec = null;
+      paintRecButtons();
+      if (heard) heard.textContent = FALAR.MOTIVO(motivo);
+    }
+  });
 }
-function stopRec() { if (cap.dictation) cap.dictation.stop().catch(() => {}); else if (browserRec) browserRec.stop(); }
-function finishRec() {
+function stopRec() { if (cap.dictation) cap.dictation.stop().catch(() => {}); else browserRec?.parar(); }
+function cancelarRec() {
+  if (!recRow) return;
+  recRow = null;
+  if (cap.dictation) stopRec();
+  else browserRec?.cancelar();
+  browserRec = null;
+  paintRecButtons();
+}
+function finishRec(seg = 0) {
   const row = recRow; recRow = null; browserRec = null; paintRecButtons();
   if (row == null) return;
-  const [lid, idx] = row.split('-').map(Number); const l = BYID.get(lid); if (!l) return;
+
   const h = $(`#heard-${row}`);
   if (!recText.trim()) { if (h) h.textContent = 'Não captei nada. Tente de novo, mais perto do microfone.'; return; }
+  P.fala.contar(ST, today(), { n: 1, s: Math.min(seg, 90) });
+  renderMeta();
+  if (row === 'ditar') {
+    if (h) h.textContent = 'Confira a transcrição antes de verificar a resposta.';
+    save();
+    return;
+  }
+  const [lid, idx] = row.split('-').map(Number), l = BYID.get(lid);
   const r = compareWords(l.exemplos[idx], recText);
   const s = S(lid); s.voz[idx] = Math.max(s.voz[idx] || 0, r.score); save();
   if (h) h.innerHTML = `<span class="score" id="score-${row}">${r.score}%</span> Transcrição: “${esc(recText)}”<br>${r.html}`;
@@ -511,6 +550,8 @@ const ICON = {
   stop: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>'
 };
 function paintRecButtons() {
+  const ditar = $('[data-act=ditar]');
+  if (ditar) ditar.innerHTML = recRow === 'ditar' ? ICON.stop + ' Parar ditado' : ICON.mic + ' Dizer em vez de escrever';
   document.querySelectorAll('[data-act=rec]').forEach(b => { const on = b.dataset.row === recRow; b.classList.toggle('rec', on); b.setAttribute('aria-label', on ? 'Parar gravação' : 'Gravar minha voz'); b.innerHTML = on ? ICON.stop : ICON.mic; });
 }
 
@@ -1268,6 +1309,7 @@ function stepsBar(l, s, step) {
 }
 /* troca só a etapa da aula, sem redesenhar a página */
 function patchLesson(l, animate) {
+  cancelarRec();
   const ol = $('.steps'), box = $('#stepbox');
   if (!ol || !box) { render(); return; }
   const s = S(l.id);
@@ -1568,6 +1610,7 @@ function stepSentence(l, s) {
     <p><label for="frase"><b>${esc(l.tarefa)}</b></label></p>
     ${l.id===1 ? '<p class="muted small">Escreva uma declaração negativa sobre a rotina.</p>' : ''}
     <textarea id="frase" aria-describedby="frase-aviso" placeholder="Write your sentence in English…">${esc(s.frase)}</textarea>
+    ${FALAR.temMic() && !cap.dictation ? `<div class="row"><button class="btn ghost" data-act="ditar">${ICON.mic} Dizer em vez de escrever</button><span class="small muted" id="heard-ditar" role="status"></span></div>` : ''}
     <div id="frase-aviso" role="status"></div>
     <div class="row"><button class="btn honey" data-act="eval-local" ${v?'hidden':''}>Verificar resposta</button></div>
     <div id="evalout" tabindex="-1" role="status">${avaliacao || retornoLocal(l,s)}</div>
@@ -1654,6 +1697,7 @@ function stepSpeak(l, s) {
   return `<div class="panel"><h2>Fale em voz alta</h2>
     <p class="muted">Ouça, repita no microfone e veja quais palavras bateram.${rec ? '' : ' (Reconhecimento de voz indisponível aqui: use o Chrome para gravar.)'}</p>
     <div class="row"><a class="btn sb-ir" href="#sombra-${l.id}">${ICON.mic} Repetir com o professor</a><a class="btn ghost sb-ir" href="#falar-minuto-aula-${l.id}">Falar da sua vida</a></div>
+    ${l.exemplos_pt?.length ? '<div class="row"><button class="btn ghost" data-act="memoria-aula" aria-pressed="false">Falar de memória</button></div>' : ''}
     <div>${l.exemplos.map((e, i) => { const row = `${l.id}-${i}`, best = s.voz[i]; return `<div class="say">
       <div class="phrase">${esc(e)}</div>
       <button class="icon" data-act="say" data-text="${esc(e)}" aria-label="Ouvir">${ICON.play}</button>
@@ -3036,7 +3080,21 @@ document.addEventListener('click', async ev => {
     try { const r = await cap.sample(askPrompt(l, q), { onText: ({ text }) => { out.textContent = text; } }); out.textContent = r.text; }
     catch (e) { out.textContent = e && e.code === 'rate_limited' ? 'Muitas perguntas seguidas. Espere um pouco.' : 'Não consegui responder agora.'; if (e && e.code === 'not_granted') cap.sample = null; }
     b.disabled = false;
-  } else if (act === 'rec') { if (recRow === b.dataset.row) { stopRec(); return; } if (recRow) stopRec(); startRec(b.dataset.row); }
+  } else if (act === 'memoria-aula') {
+    cancelarRec();
+    const ocultar = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(ocultar));
+    b.textContent = ocultar ? 'Mostrar inglês' : 'Falar de memória';
+    document.querySelectorAll('.say .phrase').forEach((el, i) => {
+      el.textContent = ocultar ? l.exemplos_pt[i] || 'Diga a frase de memória' : l.exemplos[i];
+      el.closest('.say').querySelector('.heard').textContent = '';
+    });
+  } else if (act === 'rec' || act === 'ditar') {
+    const row = act === 'ditar' ? 'ditar' : b.dataset.row;
+    if (recRow === row) return stopRec();
+    cancelarRec();
+    startRec(row);
+  }
   else if (act === 'done') {
     s.status = 'concluido'; s.data = today(); P.estado.marcarParaRevisao(ST, l.id, s.data);
     // anuncia a conclusão só depois de gravada
@@ -3268,7 +3326,7 @@ setInterval(()=>{
 
 function render() {
   if (!DATA) return;
-  if (recRow) { stopRec(); recRow = null; }
+  cancelarRec();
   clearInterval(tick);
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
   if (!/^passeio/.test(h)) PS.hash = null;       // sair e voltar começa um passeio novo
