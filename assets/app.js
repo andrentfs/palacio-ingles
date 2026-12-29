@@ -3289,6 +3289,25 @@ function telaDaPraticaAtual(s) {
 /* ---------- roteador ---------- */
 /* F4. Somente os filtros ficam em memória. Ao voltar, reler inclusive exclusões. */
 const painel = { dias: 30, fonte: null, escolha: [1, 0] };
+function painelMensal(raiz) {
+  const m = P.aprendizagem.mensal(ST, new Date());
+  const rotulo = mes => mes.split('-').reverse().join('/');
+  raiz.insertAdjacentHTML('afterend', `<section class="band"><div class="wrap">
+    <details id="ap-mensal" class="panel"><summary>Evolução mensal</summary>
+      <p>Acertos sobre tentativas. O mês atual ainda está em andamento. Um traço indica que não há dados.</p>
+      <div class="av-scroll" tabindex="0" role="region" aria-label="Evolução mensal"><table class="av-tab">
+        <thead><tr><th>Atividade</th>${m.meses.map(k => `<th scope="col">${rotulo(k)}</th>`).join('')}</tr></thead>
+        <tbody>${m.linhas.map(l => `<tr><th scope="row">${esc(l.nome)}</th>${l.dados.map(d => `<td>${d.total ? d.acertos + '/' + d.total : '—'}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>
+      <p class="small muted">Nas aulas, revisões e treinos, vale a primeira tentativa de cada rodada. As tentativas com ajuda aparecem à parte. Na escuta, vale a primeira resposta por diálogo. Áudios incompletos ficam de fora.</p>
+      <p class="small muted">IA externa mostra acertos independentes sobre exercícios avaliados, pelo mês da importação. Esses relatos não são verificados. As atividades podem ter dificuldades diferentes.</p>
+      <label>Resumo editável para IA<textarea class="wide" rows="6">${esc(m.resumo)}</textarea></label>
+      <div class="row">${P.promptsTela.destinos('mensal-enviar')}<button class="btn ghost" id="mensal-copiar">Copiar prompt</button></div>
+    </details></div></section>`);
+  const pedido = $('#ap-mensal textarea');
+  $('#mensal-copiar').onclick = e => pedido.value.trim() && copy(pedido.value, e.currentTarget);
+  document.querySelectorAll('#ap-mensal [data-servico]').forEach(b => { b.onclick = () => abrirPrompt(b, pedido.value, true); });
+}
 function renderProgresso() {
   const a = P.aprendizagem;
   const m = a.analisar(ST, DATA, new Date(), painel.dias);
@@ -3297,6 +3316,7 @@ function renderProgresso() {
     titulos: new Map(LESSONS.map(l => [l.id, l.titulo])) });
   const raiz = $('.ap');
   raiz.insertAdjacentHTML('afterend', `<section class="band escuta-sec"><div class="wrap">${P.treinosTela.escutaHTML(P.escuta.resumo(ST, today()), P.escuta.texto)}</div></section>`);
+  painelMensal(raiz);
   $('#escuta-form').onsubmit = async e => {
     e.preventDefault();
     const m = Number(e.target.elements.min.value);

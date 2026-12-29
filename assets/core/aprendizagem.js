@@ -150,5 +150,36 @@
       aulas: [...aulas.values()].filter(a => avaliados(a.app) || avaliados(a.ia) || a.ia.naoAvaliados),
       atividade: [...atividade.values()].sort((a, b) => a.data.localeCompare(b.data)) };
   }
-  return { analisar, classificar, classificarErro, mapaExterno, avaliados, taxa };
+  /** Meses de calendário local. Só a primeira tentativa de cada rodada entra nas linhas do curso. */
+  function mensal(estado, agora) {
+    const meses = [-1, 0].map(i => tempo.diaLocal(new Date(agora.getFullYear(), agora.getMonth() + i, 1)).slice(0, 7));
+    const linhas = ['Aula', 'Revisão', 'Treino', 'Com ajuda', 'Escuta sem texto', 'Leitura com apoio', 'IA externa'].map(nome =>
+      ({ nome, dados: meses.map(() => ({ acertos: 0, total: 0 })) }));
+    function somar(t, linha, acertos, total = 1) {
+      if (!Number.isFinite(Date.parse(t)) || Date.parse(t) > agora.getTime()) return;
+      const i = meses.indexOf(tempo.diaLocal(t).slice(0, 7));
+      if (i < 0) return;
+      const d = linhas[linha].dados[i];
+      d.acertos += acertos;
+      d.total += total;
+    }
+    for (const e of estado.eventos) {
+      const i = ['aula', 'revisao', 'treino'].indexOf(e.ctx);
+      if (i >= 0 && e.k === 'tentativa' && e.n === 1 && !e.contestada && typeof e.ok === 'boolean') {
+        somar(e.t, e.assist ? 3 : i, Number(e.ok));
+      }
+    }
+    for (const { primeira: r } of Object.values(estado.fala?.compreensao || {})) {
+      if (r.modo !== 'incompleto') somar(r.t, r.modo === 'leitura' ? 5 : 4, Number(r.ok));
+    }
+    for (const { importadaEm, totais: t } of avaliacoes.listar(estado)) {
+      somar(importadaEm, 6, t.independentes, t.independentes + t.assistidos + t.erros);
+    }
+    const valor = d => d.total ? d.acertos + '/' + d.total : '—';
+    const resumo = ['Analise estes registros de estudo e sugira uma próxima prática. Evite inferir proficiência ou tendência com poucos dados.',
+      'Acertos sobre tentativas. Mês atual parcial. Traço indica ausência de dados. A linha de IA usa apenas acertos independentes sobre o total avaliado e é externa, sem verificação.',
+      meses.join(' | '), ...linhas.map(l => l.nome + ' · ' + l.dados.map(valor).join(' | '))].join('\n');
+    return { meses, linhas, resumo };
+  }
+  return { mensal, analisar, classificar, classificarErro, mapaExterno, avaliados, taxa };
 });

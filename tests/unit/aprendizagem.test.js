@@ -110,3 +110,16 @@ test('F6: no mapa externo o diagnóstico v2 prevalece sobre as palavras da evid�
   const temas = A.mapaExterno([r]);
   assert.deepEqual(temas.map(x => [x.grupo, x.dificuldades]), [['Gramática', 1], ['Interpretação', 1]]);
 });
+
+test('mensal separa ajuda, zero e ausência na virada do ano sem expor textos', () => {
+  const s = E.vazio(), jan = new Date(2027, 0, 1, 12);
+  s.eventos.push(tentativa(instante(31), { ctx: 'aula', n: 1 }),
+    tentativa(instante(31), { ctx: 'aula', n: 2, ok: true }),
+    tentativa(jan.toISOString(), { ctx: 'treino', n: 1, assist: true, ok: true }));
+  s.diario = { v: 1, itens: { '2026-12-31': { aula: 1, original: 'SEGREDO' } } };
+  const m = A.mensal(s, jan);
+  assert.deepEqual(m.meses, ['2026-12', '2027-01']);
+  assert.match(m.resumo, /Aula · 0\/1 . —/);
+  assert.match(m.resumo, /Com ajuda · — . 1\/1/);
+  assert.ok(!m.resumo.includes('SEGREDO'));
+});

@@ -65,7 +65,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0057](0057-estilos-ia.md) | Estilos de conversa e palavras salvas | Implementado localmente · CI pendente |
 | [0058](0058-diagnostico-plano.md) | Recomendações explicáveis no plano | Implementado localmente · CI pendente |
 | [0059](0059-diario.md) | Diário e reescrita | Implementado localmente · CI pendente |
-| [0060](0060-evolucao-mensal.md) | Evolução mensal por atividade | Proposto |
+| [0060](0060-evolucao-mensal.md) | Evolução mensal por atividade | Implementado localmente · CI pendente |
 | [0061](0061-desafio-mensal.md) | Desafio mensal personalizado | Proposto |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,

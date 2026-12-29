@@ -100,3 +100,14 @@ def test_relatorio_demonstracao_e_acesso_ao_painel(pagina):
     p.click('[data-fonte-ap=app]')
     assert 'Nenhuma resposta' in p.inner_text('.ap-vazio')
     assert not pg.estado()['fsrs']['cartoes']
+
+
+def test_mensal_nao_compartilha_diario(pagina):
+    e = estado_v2()
+    e['diario'] = {'v': 1, 'itens': {'2026-12-01': {'aula': 1, 'original': 'SEGREDO'}}}
+    pg = pagina(estado=e)
+    p = pg.abrir('progresso')
+    p.click('#ap-mensal summary')
+    assert 'SEGREDO' not in p.input_value('#ap-mensal textarea')
+    assert 'Aula · — | —' in p.input_value('#ap-mensal textarea')
+    assert p.locator('#ap-mensal [data-servico]').count() == 2
