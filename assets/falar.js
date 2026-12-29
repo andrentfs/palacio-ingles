@@ -28,18 +28,28 @@
   }
   let falaAtual = 0;
   /** Fala e resolve quando termina (ou é interrompida). */
-  function dizer(texto, { voz = 'f', taxa = 0.95 } = {}) {
+  function dizer(texto, { voz = 'f', taxa = 0.95, player } = {}) {
     const id = ++falaAtual;
     if (ctx.cap.tts) return ctx.cap.tts.speak(texto, { language: 'en', rate: taxa }).catch(() => {});
     if (!('speechSynthesis' in window)) { toast('Seu navegador não fala em voz alta. Tente o Chrome.'); return Promise.resolve(); }
     return new Promise(fim => {
-      let feito = false; const acabou = () => { if (!feito) { feito = true; clearTimeout(lim); fim(id === falaAtual); } };
+      let lim, feito = false;
+      const acabou = () => {
+        if (feito) return;
+        feito = true;
+        clearTimeout(lim);
+        if (player) player.fala = null;
+        fim(id === falaAtual);
+      };
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(texto), v = escolherVoz(voz);
       u.lang = 'en-US'; u.rate = taxa; if (v) u.voice = v;
       if (voz === 'm' && !(v && M_NOMES.test(v.name))) u.pitch = 0.8;
       u.onend = u.onerror = acabou;
-      const lim = setTimeout(acabou, 2500 + texto.length * 130 / taxa);   // há navegadores que não avisam o fim
+      // Alguns navegadores não avisam o fim. A pausa não consome o prazo de segurança.
+      const armar = () => { lim = setTimeout(acabou, 2500 + texto.length * 130 / taxa); };
+      if (player) player.fala = { suspender: () => clearTimeout(lim), armar, acabou };
+      armar();
       speechSynthesis.speak(u);
     });
   }
@@ -249,15 +259,73 @@
         <p>${g === 3 ? 'Sem ver respostas e só de ouvido: é assim que acontece na rua.' : g === 2 ? 'Sem ver nenhuma resposta. Para a terceira estrela, faça só de ouvido.' : 'Conversa feita. Agora tente de novo sem ver as respostas: a segunda vez é onde se aprende.'}</p>
         <div class="row">${g < 3 ? `<button class="btn honey" data-act="fl-cv-denovo" data-ouvido="${g === 2 ? 1 : 0}">${g === 2 ? 'Fazer só de ouvido' : 'Tentar sem ajuda'}</button>` : ''}${prox && prox.id !== c.id ? nav(`falar-conversa-${prox.id}`, `Próxima: ${esc(prox.titulo)}`, g < 3 ? 'btn ghost' : 'btn honey') : ''}${nav('falar-frases', 'Frases de memória')}</div></div>
       <div class="panel"><h3>A conversa inteira</h3><div class="fl-chat">${c.turnos.map((t, i) => `<div class="fl-b npc"><p lang="en">${esc(t.en)}</p></div><div class="fl-b eu"><p lang="en">${esc(CV.hist[i] ? bonito(CV.hist[i].eu) : t.modelos[0])}</p></div>`).join('')}</div>
-        <button class="btn ghost" data-act="fl-cv-tudo">${ICON.play} Ouvir com as respostas-modelo</button></div>
+        <div class="row"><button class="btn ghost" data-act="fl-cv-tudo">${ICON.play} Ouvir com as respostas-modelo</button>
+          <button class="btn ghost" data-act="fl-cv-parar" hidden>${ICON.stop} Parar</button></div></div>
       <div class="panel"><h3>Continuar sem roteiro (opcional)</h3><p>Uma IA com modo de voz pode fazer este papel e improvisar com você na mesma situação.</p>
         <div class="row">${ctx.destinos('fl-cv-ia')}<button class="btn ghost" data-act="fl-cv-ia-copiar">Copiar prompt</button></div></div>`);
     window.scrollTo(0, 0); foco('h1'); anunciar(`Conversa concluída com ${g} de 3 estrelas.`);
   }
-  async function ouvirTudo() {
-    const c = CV.c, id = ++falaAtual; let k = id;
-    for (const t of c.turnos) for (const [x, v] of [[t.en, c.voz], [t.modelos[0], c.voz === 'f' ? 'm' : 'f']]) { const segue = await dizer(x, { voz: v }); if (segue === false) return; k++; }
-    return k;
+  let replay = null;
+  function controlesReplay(p) {
+    p.botao.innerHTML = replay !== p ? p.inicial : p.paused
+      ? `${ICON.play} Continuar` : `${ICON.pause} Pausar`;
+    p.parar.hidden = replay !== p;
+  }
+  function pararReplay() {
+    const p = replay;
+    if (!p) return;
+    replay = null;
+    calar();
+    if (p.nativa) {
+      try { speechSynthesis.resume(); } catch { /* motor indisponível */ }
+    }
+    p.fala?.acabou();
+    p.liberar?.();
+    if (document.activeElement === p.parar) p.botao.focus();
+    controlesReplay(p);
+  }
+  async function ouvirTudo(botao) {
+    if (replay) {
+      const p = replay;
+      p.paused = !p.paused;
+      if (p.paused) {
+        if (p.fala && typeof speechSynthesis.pause === 'function' && typeof speechSynthesis.resume === 'function') {
+          try {
+            speechSynthesis.pause();
+            p.nativa = true;
+            p.fala?.suspender();
+          } catch { /* o motor só permite pausa entre falas */ }
+        }
+        if (!p.nativa) toast('A pausa começa ao fim desta fala.');
+      } else {
+        if (p.nativa) {
+          p.nativa = false;
+          p.fala?.armar();
+          try { speechSynthesis.resume(); } catch { pararReplay(); toast('Não foi possível continuar. Tente ouvir de novo.'); return; }
+        }
+        p.liberar?.();
+        p.liberar = null;
+      }
+      controlesReplay(p);
+      return;
+    }
+    if (!ctx.cap.tts && !window.speechSynthesis) return toast('Seu navegador não fala em voz alta. Tente o Chrome.');
+    const c = CV.c;
+    const p = replay = { botao, inicial: botao.innerHTML, parar: $('[data-act=fl-cv-parar]'), paused: false };
+    controlesReplay(p);
+    try {
+      for (const t of c.turnos) {
+        for (const [texto, voz] of [[t.en, c.voz], [t.modelos[0], c.voz === 'f' ? 'm' : 'f']]) {
+          const segue = await dizer(texto, { voz, player: p });
+          if (replay !== p || segue === false) return;
+          // Também segura a fila quando o motor só permite pausar entre falas.
+          if (p.paused) await new Promise(resolve => { p.liberar = resolve; });
+          if (replay !== p) return;
+        }
+      }
+    } finally {
+      if (replay === p) pararReplay();
+    }
   }
   const promptConversa = c => `Vamos conversar por voz em inglês. Você é ${c.nome} (${c.quem}). Situação: ${c.situacao}
 Eu sou brasileiro(a) e estou aprendendo inglês. Fale só em inglês, frases curtas, uma pergunta por vez, e espere a minha resposta.
@@ -401,6 +469,7 @@ Responda em português: (1) a minha fala reescrita em inglês natural, mantendo 
 
   /* ---------- rota e cliques ---------- */
   function sair() {
+    pararReplay();
     cancelarMic(); calar();
     if (MN) { if (MN.encerrar) MN.encerrar(true); clearInterval(MN.rel); fimAudio(); MN = null; }
     CV = FR = SN = null; UI.receber = null;
@@ -438,8 +507,9 @@ Responda em português: (1) a minha fala reescrita em inglês natural, mantendo 
       if (a === 'cv-ver') { CV.viu = true; CV.dicas++; CV.res = null; conversa(); return void dizer(CV.c.turnos[CV.i].modelos[0]); }
       if (a === 'cv-certo') { CV.res = { ...CV.res, ok: true, meu: true }; return conversa(); }
       if (a === 'cv-segue') return proximoTurno();
-      if (a === 'cv-denovo') { abrirConversa(CV.c.id, { soOuvido: b.dataset.ouvido === '1' }); return proximoTurno(); }
-      if (a === 'cv-tudo') return void ouvirTudo();
+      if (a === 'cv-denovo') { pararReplay(); abrirConversa(CV.c.id, { soOuvido: b.dataset.ouvido === '1' }); return proximoTurno(); }
+      if (a === 'cv-tudo') return void ouvirTudo(b);
+      if (a === 'cv-parar') return pararReplay();
       if (a === 'cv-ia') return ctx.abrirPrompt(b, promptConversa(CV.c));
       if (a === 'cv-ia-copiar') return ctx.copiar(promptConversa(CV.c), b);
     }

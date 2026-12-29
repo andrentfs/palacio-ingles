@@ -163,3 +163,46 @@ def test_nenhuma_tela_estoura_no_celular(falar):
         p.evaluate('h => { location.hash = h; }', h)
         p.wait_for_timeout(200)
         assert p.evaluate('document.documentElement.scrollWidth') <= 320, h
+
+
+def test_pausa_da_conversa_inteira_e_saida(falar):
+    p = falar('#falar-conversa-1', relogio='2026-12-29T14:00:00Z')
+    p.set_viewport_size({'width': 390, 'height': 844})
+    p.click('[data-act=fl-cv-comecar]')
+    turnos = D['conversas'][0]['turnos']
+    for t in turnos:
+        dizer(p, t['modelos'][0], '.fl-res.ok')
+        p.click('[data-act=fl-cv-segue]')
+    botao = p.locator('[data-act=fl-cv-tudo]')
+    parar = p.locator('[data-act=fl-cv-parar]')
+    botao.wait_for()
+    assert not parar.is_visible()
+    p.evaluate("""() => {
+      window.fila = [];
+      window.pausada = false;
+      speechSynthesis.speak = u => fila.push(u);
+      speechSynthesis.pause = () => { pausada = true; };
+      speechSynthesis.resume = () => { pausada = false; };
+    }""")
+    botao.click()
+    assert 'Pausar' in botao.inner_text()
+    botao.click()
+    assert 'Continuar' in botao.inner_text() and p.evaluate('pausada')
+    p.context.clock.fast_forward(60000)
+    botao.click()
+    assert not p.evaluate('pausada')
+    assert p.evaluate('fila.map(u => u.text)') == [turnos[0]['en']]
+    p.evaluate('fila[0].onend()')
+    assert p.evaluate('fila[1].text') == turnos[0]['modelos'][0]
+    botao.click()
+    parar.click()
+    assert not p.evaluate('pausada') and not parar.is_visible()
+    botao.click()
+    p.evaluate('fila[1].onend()')
+    assert p.evaluate('fila.length === 3 && fila[2].text === fila[0].text')
+    botao.click()
+    p.evaluate("location.hash = 'falar'")
+    botao.wait_for(state='detached')
+    assert not p.evaluate('pausada')
+    p.evaluate('fila[2].onend()')
+    assert p.evaluate('fila.length') == 3
