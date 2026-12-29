@@ -47,3 +47,16 @@ test('o plano reserva a estimativa e para de reservar hoje depois de feita', () 
   const itens = conversa => PL.montar(p, aulas, {}, { v: 600 }, agora, { conversa }).semana[0].itens.filter(x => x.tipo === 'conversa').reduce((n, x) => n + x.min, 0);
   assert.equal(itens({ min: 5, feita: false }), 5); assert.equal(itens({ min: 15, feita: false }), 15); assert.equal(itens({ min: 15, feita: true }), 0);
 });
+
+test('o pedido e o registro usam o tempo reservado na sessão curta', () => {
+  const s = com(true, 'fala');
+  const etapas = E.montar({ minutos: 20, aula: { id: 1, min: 30 }, ia: C.minutos(s) });
+  const ss = E.comecar(s, 20, etapas, dia, dia + 'T12:00:00Z');
+  ss.i = etapas.length - 1;
+  assert.equal(C.minutos(s), 10);
+  assert.equal(C.tempoDaSessao(s, dia), 5);
+  assert.equal(C.registrar(s, dia), 5);
+  assert.equal(C.registrar(s, dia), 0);
+  assert.equal(s.plano.hoje.conversa, 300);
+  assert.equal(ss.etapas[ss.i].seg, 300);
+});

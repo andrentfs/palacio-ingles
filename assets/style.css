@@ -1232,3 +1232,7 @@ html:has(.com-guia){scroll-padding-top:136px}
 #ci-opcoes .row{margin:0}
 #ci-opcoes .row label{display:flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;cursor:pointer}
 #ci-opcoes input{flex:none;width:18px;height:18px}
+
+#es-motivos{margin-top:10px;font-size:15px}
+#es-motivos summary{cursor:pointer;padding:12px 0;font-weight:800}
+#es-motivos p{margin:0 0 10px;overflow-wrap:anywhere}

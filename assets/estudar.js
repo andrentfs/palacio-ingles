@@ -80,6 +80,33 @@
   }
 
   /* ---------- começo (página do palácio e Meu plano) ---------- */
+  let reforco = false;
+  function proposta(T) {
+    const d = dados(T), base = E.montar(d), alternativa = E.reforcar(base, d.erros);
+    return { etapas: reforco && alternativa ? alternativa : base, alternativa };
+  }
+  function motivos(etapas, alternativa) {
+    const velocidade = String(ST().plano?.config.velocidade || 1).replace('.', ',');
+    const razoes = {
+      revisar: 'Sua revisão espaçada tem aulas para retomar.',
+      palavras: 'Há palavras salvas disponíveis para praticar.',
+      treino: 'Há erros ou recuperações pendentes nos exercícios do app.',
+      aula: 'Próxima aula da trilha, com o tempo restante estimado a ' + velocidade + '×.',
+      conectada: 'O ponto alcançado no curso liberou esta lição de escuta.',
+      conversa: 'Pratique a próxima situação da sua trilha de conversa.',
+      frases: 'Há frases para recordar sem o modelo.',
+      vida: 'Use uma aula estudada para falar da sua rotina.',
+      passeio: 'Recorde as aulas pelos objetos do seu palácio.',
+      ia: 'Você ativou a conversa no plano. A duração considera o tempo disponível e as conversas feitas.' +
+        (window.Palacio.conversaIa.dificil(ST()) ? ' As três avaliações externas mais recentes sugerem dificuldade. Isso pode encurtar a conversa.' : '')
+    };
+    const treino = alternativa?.find(e => e.tipo === 'treino');
+    return `<details id="es-motivos"><summary>Por que estas atividades?</summary>
+      ${etapas.map(e => `<p><b>${esc(titulo(e))}</b> · ${esc(razoes[e.tipo])}</p>`).join('')}
+      ${treino ? `<p>Você pode reservar ${treino.min} min da última aula para praticar erros, mantendo a duração da sessão.</p>
+        <button class="btn ghost" data-act="es-reforco">${reforco ? 'Restaurar distribuição' : 'Reservar tempo para erros'}</button>` : ''}
+    </details>`;
+  }
   function inicioHTML() {
     const ss = E.atual(ST(), ctx.hoje()), pl = ctx.plano();
     if (ss) {
@@ -87,11 +114,12 @@
       return `<div class="est" id="est">${planoHTML(pl)}<h2>Sua sessão está aberta</h2><p>Etapa ${ss.i + 1} de ${ss.etapas.length}: ${esc(titulo(e))}</p>
         <div class="row"><button class="btn honey" data-act="es-voltar">Continuar a sessão</button><button class="btn ghost" data-act="es-fim">Encerrar</button></div></div>`;
     }
-    const op = tempos(pl), T = op.marcado, etapas = E.montar(dados(T)), total = etapas.reduce((n, e) => n + e.min, 0);
+    const op = tempos(pl), T = op.marcado, { etapas, alternativa } = proposta(T), total = etapas.reduce((n, e) => n + e.min, 0);
     return `<div class="est" id="est">${planoHTML(pl)}
       <div class="est-tempos" role="group" aria-label="Quanto tempo você tem agora?">${op.opcoes.map(m => `<button data-act="es-min" data-m="${m}" aria-pressed="${m === T}">${m} min${m === op.sessao ? '<small>do plano</small>' : ''}</button>`).join('')}</div>
       <button class="btn honey est-ir" data-act="es-ir">Estudar agora</button>
       <ol class="est-plano" aria-label="O que vem nesta sessão, cerca de ${total} minutos">${etapas.map(e => `<li><span>${esc(titulo(e))}</span><i>${e.min} min</i></li>`).join('')}</ol>
+      ${motivos(etapas, alternativa)}
       ${avisoCopia(5)}</div>`;
   }
   /** Depois de carregar as conversas, refaz só o bloco do começo. */
@@ -129,10 +157,10 @@
   /* ---------- andar ---------- */
   function ir(h) { if (hash() === h) ctx.redesenhar(); else location.hash = h; }
   function comecar() {
-    const T = tempos().marcado, etapas = E.montar(dados(T));
+    const T = tempos().marcado, { etapas } = proposta(T);
     if (!etapas.length) return toast('Nada para estudar agora. Escolha uma aula no palácio.');
     if (ST().estudo && ST().estudo.atual) E.encerrar(ST(), ctx.hoje());          // a de ontem, que ficou aberta
-    const ss = E.comecar(ST(), T, etapas, ctx.hoje(), agora()); RES = null; minutos = null; ctx.gravar();
+    const ss = E.comecar(ST(), T, etapas, ctx.hoje(), agora()); RES = null; minutos = null; reforco = false; ctx.gravar();
     anunciar(`Sessão de ${T} minutos, ${s(etapas.length, 'etapa', 'etapas')}. Primeira: ${titulo(etapas[0])}.`);
     ir(destino(ss, etapas[0]));
   }
@@ -188,7 +216,14 @@
 
   function acao(act, b) {
     const a = act.slice(3);
-    if (a === 'min') { minutos = +b.dataset.m; repintar(); const x = $(`[data-act="es-min"][data-m="${minutos}"]`); if (x) x.focus({ preventScroll: true }); return anunciar(`${minutos} minutos: ${E.montar(dados(minutos)).map(titulo).join('; ')}.`); }
+    if (a === 'reforco') {
+      reforco = !reforco;
+      repintar();
+      $('#es-motivos').open = true;
+      $('[data-act="es-reforco"]')?.focus({ preventScroll: true });
+      return anunciar('Distribuição atualizada para esta sessão.');
+    }
+    if (a === 'min') { reforco = false; minutos = +b.dataset.m; repintar(); const x = $(`[data-act="es-min"][data-m="${minutos}"]`); if (x) x.focus({ preventScroll: true }); return anunciar(`${minutos} minutos: ${E.montar(dados(minutos)).map(titulo).join('; ')}.`); }
     if (a === 'ir') return comecar();
     if (a === 'outra') { if (RES) ctx.pausar(Math.round((Date.now() - RES.em) / 1000)); minutos = +b.dataset.m; return comecar(); }
     if (a === 'voltar') { const ss = E.atual(ST(), ctx.hoje()); return ss ? ir(destino(ss, ss.etapas[ss.i])) : ctx.redesenhar(); }

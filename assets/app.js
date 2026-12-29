@@ -811,7 +811,7 @@ function promptsAcao(act, b) {
    O prompt sai do mesmo motor da seção Prompts. O tempo é uma estimativa do site: soma quando a pessoa diz que terminou ou importa a avaliação. */
 const CI = { texto: null, chave: '', estilo: 'livre', palavras: [] };
 function conversaIaTexto() {
-  const n = P.conversaIa.degrau(ST), min = P.conversaIa.minutos(ST);
+  const n = P.conversaIa.degrau(ST), min = P.conversaIa.tempoDaSessao(ST, today());
   const estilo = P.prompts.estilos.find(x => x.id === CI.estilo);
   const palavras = CI.palavras.filter(k => Object.hasOwn(P.vocabulario.itens(ST), k));
   const contexto = estilo.contexto || PR.config.contexto || P.sessao.PADRAO.contexto;
@@ -832,7 +832,7 @@ function conversaIaFeita() {
   return min;
 }
 function renderConversaIa() {
-  const C = P.conversaIa, ligada = C.ligada(ST), feita = C.feitaEm(ST, today()), min = C.minutos(ST);
+  const C = P.conversaIa, ligada = C.ligada(ST), feita = C.feitaEm(ST, today()), min = C.tempoDaSessao(ST, today());
   const topo = `<section class="band hero"><div class="wrap ci"><h1 id="ci-t" tabindex="-1">Conversar com a IA</h1>`;
   if (feita && ligada) {
     app.innerHTML = `${topo}<p class="lead">Conversa de hoje feita. Ela já entrou no seu plano.</p>

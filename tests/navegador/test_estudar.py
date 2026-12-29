@@ -315,3 +315,10 @@ def test_estilos_da_conversa_respeitam_plano(estudar):
     t = p.input_value('.ci-passos textarea')
     assert 'Somente inglês.' in t and 'entrevista de emprego' not in t
     assert not salvo(p).get('conversaIa')
+
+
+def test_motivos_da_sessao_sem_ia(estudar):
+    p = estudar(estado=estado(0))
+    p.click('#es-motivos summary')
+    assert 'Próxima aula da trilha' in p.inner_text('#es-motivos')
+    assert 'avaliações externas' not in p.inner_text('#es-motivos')

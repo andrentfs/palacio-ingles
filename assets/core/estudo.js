@@ -63,6 +63,20 @@
     function inserir(tipo, min, extra) { por(tipo, min, extra); const e = out.pop(), k = out.findIndex(x => !['revisar', 'palavras', 'treino'].includes(x.tipo)); out.splice(k < 0 ? out.length : k, 0, e); }
   }
 
+  // Troca minutos da última aula por erros locais, sem deslocar revisão ou IA.
+  function reforcar(etapas, erros) {
+    if (!erros || etapas.some(e => e.tipo === 'treino')) return null;
+    const i = etapas.findLastIndex(e => e.tipo === 'aula');
+    if (i < 0) return null;
+    const n = Math.min(erros, 6, Math.floor((etapas[i].min - AULA_MINIMA) / MIN.erro));
+    if (n < 1) return null;
+    const min = Math.ceil(n * MIN.erro), nova = etapas.map(e => ({ ...e }));
+    nova[i].min -= min;
+    nova[i].continua = true;
+    nova.splice(nova.findIndex(e => e.tipo === 'aula'), 0, { tipo: 'treino', n, min, seg: 0 });
+    return nova;
+  }
+
   /**
    * O que o plano do dia oferece no Estudar agora (ADR 0044). d: { meta, usado, bloco } em minutos.
    * `sessao` é um bloco do plano, ou só o que falta; sem nada a cumprir, voltam os tempos comuns.
@@ -153,5 +167,5 @@
       && INT(a.i) && a.i < a.etapas.length && OBJ(a.base) && Object.values(a.base).every(n => INT(n)) && OBJ(a.antes) && INT(a.antes.aulas) && INT(a.antes.falas));
   }
 
-  return { TEMPOS, PADRAO, TIPOS, META_FRASES, montar, doPlano, contar, progresso, vazia, de, comecar, atual, segundos, encerrar, pedeCopia, lembrete, valido };
+  return { TEMPOS, PADRAO, TIPOS, META_FRASES, montar, reforcar, doPlano, contar, progresso, vazia, de, comecar, atual, segundos, encerrar, pedeCopia, lembrete, valido };
 });

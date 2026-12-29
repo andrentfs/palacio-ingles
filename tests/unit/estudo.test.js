@@ -92,3 +92,16 @@ test('o plano oferece um bloco, ou só o que falta; cumprido ou de folga, volta 
   assert.deepEqual(E.doPlano({ meta: 180, usado: 177, bloco: 50 }), { falta: 3, sessao: 10, opcoes: [10] });
   for (const d of [{ meta: 60, usado: 60 }, { meta: 60, usado: 90 }, { meta: 0, usado: 0 }]) assert.deepEqual(E.doPlano({ ...d, bloco: 50 }), { falta: 0, sessao: null, opcoes: [10, 20, 40] });
 });
+
+test('reforço opcional conserva o tempo, a revisão, o mínimo de aula e a conversa', () => {
+  const etapas = E.montar({ minutos: 40, revisar: 1, aulas: [{ id: 5, min: 40 }], ia: 10 });
+  const minutos = lista => lista.reduce((n, x) => n + x.min, 0);
+  const alternativa = E.reforcar(etapas, 5);
+  assert.deepEqual(alternativa.map(x => x.tipo), ['revisar', 'treino', 'aula', 'ia']);
+  assert.equal(minutos(alternativa), minutos(etapas));
+  assert.deepEqual(alternativa.at(-1), etapas.at(-1));
+  assert.equal(alternativa[2].continua, true);
+  assert.equal(E.reforcar(alternativa, 2), null);
+  assert.equal(E.reforcar(etapas, 0), null);
+  assert.equal(E.reforcar([{ tipo: 'aula', min: 6 }], 1), null);
+});
