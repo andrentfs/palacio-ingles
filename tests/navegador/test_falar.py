@@ -166,7 +166,8 @@ def test_nenhuma_tela_estoura_no_celular(falar):
 
 
 def test_pausa_da_conversa_inteira_e_saida(falar):
-    p = falar('#falar-conversa-1', mobile=True, relogio='2026-12-29T14:00:00Z')
+    p = falar('#falar-conversa-1', relogio='2026-12-29T14:00:00Z')
+    p.set_viewport_size({'width': 390, 'height': 844})
     p.click('[data-act=fl-cv-comecar]')
     turnos = D['conversas'][0]['turnos']
     for t in turnos:
