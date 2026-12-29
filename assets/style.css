@@ -955,6 +955,7 @@ h2.sec{margin-top:34px}
 .fl-op{display:flex;align-items:center;gap:12px;min-height:44px;margin:14px 0;cursor:pointer}
 .fl-op input{width:22px;height:22px;accent-color:var(--teal);flex:none}
 .fl-op b,.fl-op .small{display:block}
+.fl [data-act=fl-cv-parar][hidden]{display:none}
 .fl-chat{display:flex;flex-direction:column;gap:8px;margin:16px 0}
 .fl-b{max-width:84%;padding:10px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere}
 .fl-b p{margin:0}
