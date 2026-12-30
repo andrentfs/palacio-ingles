@@ -5,7 +5,7 @@ from test_estudar import estudar, salvo  # noqa: F401
 def test_acervo(estudar):
     p = estudar()
     p.set_viewport_size({'width': 360, 'height': 760})
-    p.click('#app a[href="#acervo"]')
+    p.click('.ac-topo a[href="#acervo"]')
     p.wait_for_selector('#ac-itens a[href="#aula-1"]')
     p.fill('#ac-q', 'símple present')
     p.click('[data-fav="aula-1"]')
