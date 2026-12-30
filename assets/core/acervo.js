@@ -1,9 +1,9 @@
 /* ADR 0053. Só os identificadores vão para o backup. */
 (function (raiz, criar) {
-  const m = criar();
+  const m = criar(typeof module === 'object' && module.exports ? require('./habilidades.js') : raiz.Palacio.habilidades);
   if (typeof module === 'object' && module.exports) module.exports = m;
   else (raiz.Palacio ||= {}).acervo = m;
-})(globalThis, function () {
+})(globalThis, function (habilidades) {
   const vazio = () => ({ v: 1, favoritos: [], recentes: [] });
   const lista = (a, max) => Array.isArray(a) && a.length <= max && new Set(a).size === a.length &&
     a.every(id => typeof id === 'string' && id.length <= 60 && /^(?:(?:aula|conectada|falar-conversa)-\d+|falar-som-\w+)$/.test(id));
@@ -27,7 +27,7 @@
     }
     for (const l of curso.aulas) {
       add('aula-' + l.id, 'Aula', l.titulo, 'Aula ' + l.id + ' · ' + l.movel,
-        estado.aulas[l.id]?.status === 'concluido', [l.foco, ...l.exemplos, ...(l.exemplos_pt || [])], erros.has(l.id));
+        estado.aulas[l.id]?.status === 'concluido', [habilidades.tema(l.id), l.foco, ...l.exemplos, ...(l.exemplos_pt || [])], erros.has(l.id));
     }
     for (const l of curso.conectada || []) {
       add('conectada-' + l.id, 'Fala conectada', l.titulo, 'Fala conectada · ' + l.cod,

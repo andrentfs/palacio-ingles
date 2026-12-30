@@ -13,6 +13,7 @@ test('acervo cobre as quatro fontes, sem colisão de rotas, inclusive sem dados 
 test('termos fora de ordem, acentos, tipo e situação combinados', () => {
   const buscar = (q, tipo, modo) => A.filtrar(itens, A.vazio(), { q, tipo, modo }).map(x => x.id);
   assert.deepEqual(buscar('síMple   Present', 'Aula', 'erros'), ['aula-1']);
+  assert.ok(buscar('rotinas habitos', 'Aula').includes('aula-58'));
   assert.ok(buscar('Emma', 'Conversa').includes('falar-conversa-1'));
   assert.deepEqual(buscar('', 'Som', 'erros'), []);
 });

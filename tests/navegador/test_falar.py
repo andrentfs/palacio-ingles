@@ -243,3 +243,15 @@ def test_ditar_e_falar_de_memoria(falar):
     p.wait_for_selector('#heard-ditar:has-text("Confira")')
     assert p.input_value('#frase') == "He doesn't work today."
     assert sum(d['n'] for d in fala(p)['dias'].values()) == 2
+
+
+def test_escuta_escolher_ultimo_e_voltar_ao_primeiro(falar):
+    p = falar('falar')
+    p.wait_for_selector('#fl-contagem:has-text("0 de 40")')
+    p.click('#fl-escutas summary')
+    p.click('#fl-escutas a[href="#falar-escuta-40"]')
+    p.click('#fl-transcricao summary')
+    p.click('[data-act=fl-entendi][data-i="0"]')
+    assert fala(p)['compreensao']['40']['primeira']['ok']
+    p.click('a[href="#falar-escuta-1"]')
+    p.wait_for_selector('#fl-transcricao')

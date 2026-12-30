@@ -2,10 +2,10 @@
 (function (raiz, fabrica) {
   const node = typeof module === 'object' && module.exports;
   const dep = nome => node ? require(`./${nome}.js`) : raiz.Palacio[nome];
-  const api = fabrica(dep('tempo'), dep('evidencias'), dep('avaliacoes'), dep('revisao'));
+  const api = fabrica(dep('tempo'), dep('evidencias'), dep('avaliacoes'), dep('revisao'), dep('habilidades'));
   if (node) module.exports = api;
   else raiz.Palacio.aprendizagem = api;
-})(globalThis, function (tempo, evidencias, avaliacoes, revisao) {
+})(globalThis, function (tempo, evidencias, avaliacoes, revisao, habilidades) {
   'use strict';
 
   // A habilidade da questão descreve o que foi praticado, não a causa de um erro.
@@ -14,18 +14,9 @@
     'a001-x4': 'Negativa com doesn’t', 'a001-x5': 'Negativa com doesn’t',
     'a001-x8': 'Do e does', 'a001-x9': 'Do e does', 'a001-x10': 'Do e does',
   };
-  const temas = [
-    [/^present simple$/i, 'Presente simples'], [/^past simple$/i, 'Passado simples'],
-    [/^present continuous/i, 'Presente contínuo'], [/^pronouns$/i, 'Pronomes'],
-    [/^articles$/i, 'Artigos'], [/^prepositions of time/i, 'Preposições de tempo'],
-    [/^prepositions of place/i, 'Preposições de lugar'], [/plural/i, 'Singular e plural'],
-    [/^adverbs of frequency/i, 'Advérbios de frequência'], [/^adjectives$/i, 'Adjetivos'],
-    [/^comparatives$/i, 'Comparativos'], [/^superlatives$/i, 'Superlativos'],
-  ];
   function habilidade(q, titulo) {
     if (q.v === 1 && focoV1[q.id]) return focoV1[q.id];
-    const tema = temas.find(([padrao]) => padrao.test(titulo));
-    return tema ? tema[1] : titulo;
+    return habilidades.tema(q.aula) || titulo;
   }
 
   // Correspondências locais em descrições explícitas. Não interpretar a resposta do aluno.

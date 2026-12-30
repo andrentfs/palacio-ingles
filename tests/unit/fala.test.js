@@ -89,3 +89,14 @@ test('escuta preserva a primeira resposta, a última e o uso de apoio no backup'
   s.fala.compreensao[q.id].ultima.modo = 'inventado';
   assert.ok(!F.valido(s.fala));
 });
+
+test('cada conversa tem uma pergunta de escuta e aceita registro no backup', () => {
+  const s = E.vazio();
+  assert.deepEqual(F.perguntas.map(q => q.id), D.conversas.map(c => c.id));
+  for (const q of F.perguntas) {
+    assert.equal(new Set(q.opcoes).size, 3);
+    assert.ok(q.pergunta && q.explicacao && q.opcoes[q.correta]);
+    assert.ok(F.registrarEscuta(s, q.id, q.correta, { completo: true }, '2026-12-29T10:00:00Z').ok);
+  }
+  assert.deepEqual(E.validarCompleto(JSON.parse(JSON.stringify(s))), []);
+});

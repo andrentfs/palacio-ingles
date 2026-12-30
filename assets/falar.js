@@ -159,13 +159,19 @@
   function inicio() {
     const vez = F.proximaConversa(ST(), D.conversas).id, dia = F.daTrilha(D.conversas, ''), ti = F.daTrilha(D.conversas, 'ti'), fez = l => l.filter(c => f.conversas[c.id]).length;
     const f = ST().fala || F.vazia(), feitas = Object.keys(f.conversas).length, firmes = F.firmes(ST()), min = f.minutos, sons = Object.values(f.sons).filter(x => x.ouvir + x.dizer >= 8).length;
+    const pendentes = D.conversas.filter(c => !f.compreensao?.[c.id]);
+    const escuta = pendentes[0] || D.conversas[0];
     const conversa = c => { const x = f.conversas[c.id]; return `<a class="fl-conv${x ? ' ok' : ''}${c.id === vez ? ' hoje' : ''}" href="#falar-conversa-${c.id}"><span class="n">${c.id}</span><span class="tx"><b lang="en">${esc(c.titulo)}</b><span class="muted small">${esc(c.sei)}</span></span>${x ? estrelasHTML(x.estrelas) : c.id === vez ? '<span class="tag">próxima</span>' : ''}</a>`; };
     app.innerHTML = `<section class="band hero"><div class="wrap fl-hero"><div><div class="kicker">Falar</div><h1>Abra a boca hoje</h1>
         <p class="lead">Entender não basta: só aprende a falar quem fala. São uns 15 minutos: uma conversa, algumas frases e um minuto livre.</p>
         ${metaHTML()}</div><div>${missaoHTML()}</div></div></section>
       <section class="band fl"><div class="wrap">
         <div class="panel"><h2>Compreensão oral</h2><p>Ouça um diálogo curto e descubra o que entendeu.</p>
-          <div class="row">${F.perguntas.map(q => nav('falar-escuta-' + q.id, (f.compreensao?.[q.id] ? '✓ ' : '') + esc(D.conversas.find(c => c.id === q.id).titulo))).join('')}</div></div>
+          <p class="muted" id="fl-contagem">${D.conversas.length - pendentes.length} de ${D.conversas.length} diálogos respondidos</p>
+          ${nav('falar-escuta-' + escuta.id, (pendentes.length ? 'Ouvir ' : 'Reouvir ') + esc(escuta.titulo), 'btn honey')}
+          <details id="fl-escutas"><summary>Escolher diálogo</summary>
+            <div class="fl-convs">${D.conversas.map(c => nav('falar-escuta-' + c.id, (f.compreensao?.[c.id] ? '✓ ' : '') + esc(c.titulo))).join('')}</div>
+          </details></div>
         <div class="fl-tit"><h2>Conversas</h2><p class="muted">Situações reais, da mais fácil à mais difícil. A pessoa fala com você e você responde do seu jeito. <b>${fez(dia)} de ${dia.length}</b> feitas.</p></div>
         <div class="fl-convs" id="fl-dia">${dia.map(conversa).join('')}</div>
         <div class="fl-tit"><h2>Inglês para TI</h2><p class="muted">Daily, incidente, revisão de código e entrevista de SRE, em inglês. <b>${fez(ti)} de ${ti.length}</b> feitas.</p>
@@ -275,7 +281,8 @@
     const audio = !!(ctx.cap.tts || window.speechSynthesis);
     const treino = { completo: false, texto: !audio, respondeu: false };
     CV = { c, treino };
-    const proximas = F.perguntas.filter(x => x.id !== id);
+    const pos = F.perguntas.indexOf(q);
+    const proximas = F.perguntas.slice(pos + 1).concat(F.perguntas.slice(0, pos));
     const proxima = proximas.find(x => !ST().fala?.compreensao?.[x.id]) || proximas[0];
     pagina(`${cab('Entenda a conversa', 'Ouça o diálogo e responda sobre o que aconteceu. Se abrir a transcrição, a prática fica registrada como leitura com apoio.')}
       <div class="panel"><h2>${esc(c.titulo)}</h2>

@@ -75,14 +75,15 @@ test('recuperação exige três dias independentes e a variação final, sem mex
   assert.equal(JSON.stringify(e.fsrs), fsrs);
 });
 
-test('as sete lacunas do piloto passam da palavra à frase inteira e a um exemplo novo', () => {
-  const piloto = CURSO.aulas.flatMap(a => a.exercicios).filter(x => T.temVariacao(x.id));
-  assert.equal(piloto.length, 7);
-  for (const x of piloto) {
+test('todas as lacunas passam da palavra à frase inteira e a um exemplo novo', () => {
+  const lacunas = CURSO.aulas.flatMap(a => a.exercicios).filter(x => x.tipo === 'lacuna');
+  assert.equal(lacunas.length, 265);
+  for (const x of lacunas) {
+    assert.ok(T.temVariacao(x.id), x.id);
     assert.equal(T.preparar(x, 0), x);
     const segunda = T.preparar(x, 1), terceira = T.preparar(x, 2);
-    assert.equal(segunda.resposta[0], x.frase.replace('___', x.resposta[0]));
-    assert.ok(!segunda.pt.includes('('));
+    assert.equal(segunda.resposta[0], x.frase.replace('___', x.resposta[0]).replace(/ +'/g, "'"));
+    assert.equal(segunda.pt, x.frase);
     assert.notEqual(terceira.resposta[0], segunda.resposta[0]);
     assert.ok(!terceira.resposta[0].includes('___'));
   }

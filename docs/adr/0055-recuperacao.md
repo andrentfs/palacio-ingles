@@ -1,6 +1,6 @@
 # 0055 — Recuperação em dias diferentes
 
-**Status** — Piloto local · CI pendente
+**Status** — Piloto ampliado na [ADR 0064](0064-variacoes.md) na branch de desenvolvimento
 
 ## Contexto
 

@@ -123,3 +123,17 @@ test('mensal separa ajuda, zero e ausência na virada do ano sem expor textos', 
   assert.match(m.resumo, /Com ajuda · — . 1\/1/);
   assert.ok(!m.resumo.includes('SEGREDO'));
 });
+
+test('cada aula tem um único tema e o mapa agrupa aulas relacionadas', () => {
+  const H = require('../../assets/core/habilidades');
+  const ids = H.grupos.flatMap(([, ...aulas]) => aulas).sort((a, b) => a - b);
+  assert.deepEqual(ids, curso.aulas.map(a => a.id));
+  const e = E.vazio();
+  for (const id of [19, 58]) {
+    const x = curso.aulas[id - 1].exercicios[0];
+    e.eventos.push(tentativa(instante(8), { id: 'e' + id, aula: id, q: x.id, v: x.v, n: 1, ctx: 'aula' }));
+  }
+  const h = A.analisar(e, curso, agora).habilidades[0];
+  assert.equal(h.nome, 'Falar de hábitos e rotinas');
+  assert.deepEqual(h.aulas, [19, 58]);
+});
