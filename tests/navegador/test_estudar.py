@@ -335,3 +335,17 @@ def test_desafio_retoma_sem_mudar_fsrs(estudar):
     p.wait_for_selector('#ds-form textarea')
     assert 'Questão 2 de 6' in p.inner_text('#desafio')
     assert salvo(p)['fsrs'] == antes
+
+
+def test_desafio_em_tela_estreita_e_foco_ao_avancar(estudar):
+    p = estudar('desafio')
+    p.set_viewport_size({'width': 360, 'height': 740})
+    p.wait_for_selector('#ds-form fieldset')
+    assert p.locator('#ds-form label').first.bounding_box()['height'] >= 44
+    assert p.eval_on_selector('#desafio', 'e => e.scrollWidth <= e.clientWidth')
+    p.locator('#ds-form label').first.click()
+    p.click('#ds-form button')
+    p.wait_for_selector('#ds-seguir')
+    assert p.get_attribute('#desafio progress', 'value') == '1'
+    p.click('#ds-seguir')
+    p.wait_for_selector('#ds-form textarea:focus')

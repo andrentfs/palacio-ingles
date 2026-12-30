@@ -99,13 +99,13 @@
       const cont = { independentes: q.acertosIndependentes, assistidos: q.acertosAssistidos, erros: q.erros };
       somar(app, cont); somar(a.app, cont);
       const nome = habilidade(q, a.titulo);
-      if (!mapa.has(nome)) mapa.set(nome, { nome, aulas: new Set(), ...vazio(), recuperadas: 0, comAjuda: 0, abertas: 0, retomar: null });
+      if (!mapa.has(nome)) mapa.set(nome, { nome, aulas: new Set(), ...vazio(), recuperadas: 0, comAjuda: 0, abertas: 0, pendentes: new Set(), retomar: null });
       const h = mapa.get(nome);
       h.aulas.add(a.id);
       somar(h, cont);
       if (q.situacao === 'recuperacao_independente') h.recuperadas++;
       if (q.situacao === 'recuperacao_assistida' || q.situacao === 'ajuda_apos_empate') h.comAjuda++;
-      if (q.situacao === 'erro') { h.abertas++; h.retomar ??= a.id; }
+      if (q.situacao === 'erro') { h.abertas++; h.pendentes.add(a.id); h.retomar ??= a.id; }
     }
     for (const e of eventos) {
       const q = ev.questoes.get(e.q);
@@ -120,7 +120,7 @@
         if (a) a.ia[chaves[ex.resultado]]++;
       }
     }
-    const habilidades = [...mapa.values()].map(h => ({ ...h, aulas: [...h.aulas] }))
+    const habilidades = [...mapa.values()].map(h => ({ ...h, aulas: [...h.aulas], pendentes: [...h.pendentes] }))
       .sort((a, b) => b.abertas - a.abertas || b.erros - a.erros);
     const frases = [];
     for (const a of curso.aulas) {

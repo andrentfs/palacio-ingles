@@ -3291,9 +3291,9 @@ function telaDaPraticaAtual(s) {
 const painel = { dias: 30, fonte: null, escolha: [1, 0] };
 function renderDesafio() {
   const D = P.desafio, mes = today().slice(0, 7), rodada = D.montar(ST, mes);
-  const tela = html => { app.innerHTML = `<section class="band"><div class="wrap"><div class="panel" id="desafio"><h1>Desafio mensal</h1>${html}
+  const tela = html => { app.innerHTML = `<section class="band"><div class="wrap"><div class="panel" id="desafio"><h1 tabindex="-1">Desafio mensal</h1>${html}
     <div class="row"><a class="btn ghost" href="#progresso">Voltar ao progresso</a></div></div></div></section>`; };
-  if (!rodada) return tela('<p>Para montar seis perguntas, precisamos de três aulas concluídas com exemplos inéditos. O piloto cobre as aulas 1 a 6. Quando os exemplos se esgotam, o desafio aguarda novos conteúdos.</p>');
+  if (!rodada) return tela('<p>Para montar seis perguntas, precisamos de três aulas concluídas com exemplos inéditos. O desafio cobre as aulas 1 a 30. Quando os exemplos se esgotam, o desafio aguarda novos conteúdos.</p>');
   const n = rodada.acertos.length;
   if (n === 6) {
     const resultado = ok => ok ? 'Acertou' : 'Rever';
@@ -3306,6 +3306,7 @@ function renderDesafio() {
   }
   const par = D.buscar(rodada.ids[Math.floor(n / 2)]), escrita = n % 2 === 1;
   tela(`<p class="muted">Questão ${n + 1} de 6 · ${escrita ? 'Escrita' : 'Leitura'}</p>
+    <progress aria-label="Questões respondidas" max="6" value="${n}"></progress>
     <form id="ds-form">${escrita ? `<label>${esc(par.tarefa)}<textarea lang="en" class="wide" rows="3" required maxlength="300"></textarea></label>
       <p class="small muted">Siga a estrutura pedida. A conferência local reconhece apenas as formas previstas.</p>` :
       `<fieldset lang="en"><legend>${esc(par.leitura)}</legend><div class="row">${par.opcoes.map((x,i) => `<label><input type="radio" name="opcao" value="${i}" required> ${esc(x)}</label>`).join('')}</div></fieldset>`}
@@ -3322,13 +3323,18 @@ function renderDesafio() {
     const d = ST.desafio ||= { v: 1, meses: [] };
     if (!d.meses.includes(rodada)) d.meses.push(rodada);
     rodada.acertos.push(ok);
+    $('#desafio progress').value = rodada.acertos.length;
     form.querySelectorAll('button,textarea,input').forEach(el => { el.disabled = true; });
     const salvo = await save();
     if (!form.isConnected) return;
     $('#ds-res').innerHTML = `<p><b>${ok ? 'Acertou!' : 'Confira o modelo.'}</b> <span lang="en">${esc(escrita ? par.respostas[0] : par.opcoes[par.correta])}</span></p>
       ${salvo ? '' : '<p>Não consegui confirmar a gravação. Confira o aviso no topo.</p>'}
       <button class="btn" id="ds-seguir">${n === 5 ? 'Ver resultado' : 'Continuar'}</button>`;
-    $('#ds-seguir').onclick = renderDesafio;
+    $('#ds-seguir').onclick = () => {
+      renderDesafio();
+      const alvo = $('#ds-form textarea, #ds-form input') || $('#desafio h1');
+      if (alvo) alvo.focus();
+    };
     $('#ds-seguir').focus();
   };
 }

@@ -111,3 +111,17 @@ def test_mensal_nao_compartilha_diario(pagina):
     assert 'SEGREDO' not in p.input_value('#ap-mensal textarea')
     assert 'Aula · — | —' in p.input_value('#ap-mensal textarea')
     assert p.locator('#ap-mensal [data-servico]').count() == 2
+
+
+def test_pendencias_do_mesmo_tema_em_aulas_distintas(pagina):
+    agora = datetime.now(timezone.utc)
+    def tentativa(i, q, aula, dias):
+        t = (agora - timedelta(days=dias)).isoformat(timespec='milliseconds').replace('+00:00', 'Z')
+        return ev(i, q, aula, False, t=t)
+    eventos = [tentativa(1, 'a019-x1', 19, 12), tentativa(2, 'a058-x1', 58, 1)]
+    p = pagina(estado=estado_v2(eventos=eventos, seq=2)).abrir('progresso')
+    p.set_viewport_size({'width': 360, 'height': 740})
+    assert 'Erros pendentes em 2 aulas' in p.inner_text('.ap-retomar')
+    assert p.locator('.ap-retomar a').evaluate_all('links => links.map(a => a.hash)') == ['#aula-19', '#aula-58']
+    p.select_option('#ap-periodo', '7')
+    p.wait_for_selector('.ap-retomar', state='detached')

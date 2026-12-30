@@ -1,6 +1,6 @@
 # 0061 — Desafio mensal personalizado
 
-**Status** — Piloto local · CI pendente
+**Status** — Piloto ampliado na [ADR 0066](0066-desafio.md) na branch de desenvolvimento
 
 ## Contexto
 

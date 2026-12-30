@@ -18,3 +18,22 @@ test('desafio prioriza dificuldades, retoma no mês e não repete pares', () => 
   b.ids[0] = a.ids[0];
   assert.ok(!D.valido(s.desafio));
 });
+
+test('aulas 7 a 30 sustentam oito meses distintos sem repetir pares', () => {
+  const s = E.vazio(), aulas = new Set();
+  s.desafio = { v: 1, meses: [] };
+  for (let i = 7; i <= 30; i++) s.aulas[i] = { status: 'concluido' };
+  for (let i = 1; i <= 8; i++) {
+    const rodada = D.montar(s, '2027-0' + i);
+    s.desafio.meses.push(rodada);
+    assert.ok(D.valido(s.desafio));
+    for (const id of rodada.ids) {
+      const p = D.buscar(id);
+      aulas.add(p.aula);
+      assert.ok(p.opcoes[p.correta] && p.explica && p.respostas[0]);
+      assert.ok(!p.respostas[0].includes('___'));
+    }
+  }
+  assert.equal(aulas.size, 24);
+  assert.equal(D.montar(s, '2027-09'), null);
+});

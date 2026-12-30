@@ -137,3 +137,20 @@ test('cada aula tem um único tema e o mapa agrupa aulas relacionadas', () => {
   assert.equal(h.nome, 'Falar de hábitos e rotinas');
   assert.deepEqual(h.aulas, [19, 58]);
 });
+
+test('pendências por tema contam aulas distintas e acompanham o período e a recuperação', () => {
+  const e = E.vazio();
+  function registrar(id, dia, ok) {
+    const x = curso.aulas[id - 1].exercicios[0];
+    e.eventos.push(tentativa(instante(dia), { aula: id, q: x.id, v: x.v, ok, n: 1, ctx: 'aula', id: 'e' + (e.eventos.length + 1) }));
+  }
+  const pendentes = periodo => A.analisar(e, curso, agora, periodo).habilidades[0].pendentes;
+  registrar(19, 1, false);
+  registrar(19, 2, false);
+  assert.deepEqual(pendentes(), [19]);
+  registrar(58, 8, false);
+  assert.deepEqual(pendentes(), [19, 58]);
+  assert.deepEqual(pendentes(7), [58]);
+  registrar(58, 10, true);
+  assert.deepEqual(pendentes(), [19]);
+});

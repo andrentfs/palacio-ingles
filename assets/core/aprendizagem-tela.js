@@ -27,14 +27,18 @@
   function mapa(m, externa) {
     const itens = externa ? m.externas : m.habilidades;
     const linhas = itens.map(h => {
+      const recorrente = !externa && h.pendentes.length >= 2;
+      const outras = recorrente ? h.aulas.filter(id => !h.pendentes.includes(id)) : h.aulas;
+      const revisar = recorrente ? `<div class="ap-retomar"><strong>Erros pendentes em ${h.pendentes.length} aulas</strong>
+        <div>${h.pendentes.map(id => aula(id, 'Rever aula ' + id)).join('')}</div></div>` : '';
       const sinais = externa
         ? [h.dificuldades && `Dificuldade em ${qtd(h.dificuldades, 'sessão', 'sessões')}`,
           h.recuperacoes && `Recuperação relatada em ${qtd(h.recuperacoes, 'sessão', 'sessões')}`]
-        : [resumo(h), h.erros > 1 && 'Erros repetidos',
+        : [resumo(h), !recorrente && h.erros > 1 && 'Erros repetidos',
           h.recuperadas && `Novo acerto sem ajuda em ${qtd(h.recuperadas, 'questão', 'questões')}`,
           h.comAjuda && `Novo acerto com ajuda em ${qtd(h.comAjuda, 'questão', 'questões')}`];
       return `<li><div>${externa ? `<small>${esc(h.grupo)}</small>` : ''}<h3>${esc(h.nome)}</h3>
-        <p>${sinais.filter(Boolean).join(' · ')}</p>${porAula(h.aulas)}</div>
+        <p>${sinais.filter(Boolean).join(' · ')}</p>${revisar}${outras.length && recorrente ? 'Também praticado em ' : ''}${porAula(outras)}</div>
         ${externa ? (h.dificuldades > 1 ? '<b class="ap-tag">Recorrente</b>' : '') : `<b>${percentual(h)}</b>`}</li>`;
     });
     return `<h2>Mapa de habilidades</h2>
