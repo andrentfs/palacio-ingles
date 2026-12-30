@@ -74,6 +74,12 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0066](0066-desafio.md) | Desafio mensal até a aula 30 | Implementado na branch de desenvolvimento |
 | [0067](0067-pendencias.md) | Erros pendentes em aulas do mesmo tema | Implementado na branch de desenvolvimento |
 | [0068](0068-interacao.md) | Acessibilidade do desafio e do mapa | Implementado na branch de desenvolvimento |
+| [0069](0069-inicio.md) | Retomada e atalhos pessoais | Implementado na branch de desenvolvimento |
+| [0070](0070-pratica.md) | Prática por situação e intenção | Implementado na branch de desenvolvimento |
+| [0071](0071-caderno.md) | Caderno pessoal | Implementado na branch de desenvolvimento |
+| [0072](0072-semanal.md) | Professor semanal opcional | Implementado na branch de desenvolvimento |
+
+[Comparação com o Palácio do Espanhol](../comparacao-espanhol.md)
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);

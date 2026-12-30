@@ -1267,3 +1267,20 @@ html:has(.com-guia){scroll-padding-top:136px}
   #desafio .btn{width:100%}
   .ap-lista li:has(.ap-retomar){display:grid}
 }
+
+/* ADR 0069. O resumo acompanha a sessão e o plano do dia. */
+.in-resumo{font-size:15px;margin-bottom:16px}
+.in-resumo p{margin:8px 0}
+.in-links{display:flex;flex-wrap:wrap;gap:0 22px}
+.in-links a,#in-opcoes summary,#in-opcoes label,.in-area article label{min-height:44px;align-content:center}
+.in-links a,.in-resumo a:not(.btn){font-weight:700;text-underline-offset:4px;color:var(--teal)}
+#in-opcoes{border-block:1px solid var(--line);padding:8px 0;margin-bottom:22px}
+#in-opcoes summary{cursor:pointer;font-weight:700}
+#in-opcoes fieldset,.in-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px 14px}
+#in-opcoes fieldset{min-width:0;border:1px solid var(--line);border-radius:12px}
+#in-opcoes label,.in-area article label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.in-area{max-width:900px;overflow-wrap:anywhere}
+.in-area h1,.in-area h2,.in-area article,.in-area textarea{margin-block:12px}
+.in-area table{width:100%;border-collapse:collapse}
+.in-area td,.in-area th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+.in-area td{font-variant-numeric:tabular-nums}

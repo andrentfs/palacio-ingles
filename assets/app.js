@@ -1140,7 +1140,9 @@ function checkinsHTML() {
 }
 
 /* ---------- palácio (dia) ---------- */
+const INICIO = P.criarInicio({ app, estado: () => ST, esc, save, today, copy, abrirPrompt, baixar });
 function renderPalace(dia) {
+  const atividade = atividades();
   const env = envOfDay(dia), ls = dayLessons(dia), feitas = ls.filter(l => done(l.id)).length, nx = nextLesson();
   const prox = ls.find(l => !done(l.id)), nova = !doneCount();
   const sem = ls[0].semana, semDays = [...new Set(LESSONS.filter(l => l.semana === sem).map(l => l.dia))];
@@ -1164,6 +1166,7 @@ function renderPalace(dia) {
       <p class="legenda-sala small" aria-hidden="true"><span class="lg firme">firme</span><span class="lg forte">bem guardada</span><span class="lg apagando">desbotando</span></p>
       <div class="dias-nav">${dia > 1 ? `<a href="#dia-${dia - 1}">← Dia ${dia - 1}</a>` : '<span></span>'}${dia < DAYS ? `<a href="#dia-${dia + 1}">Dia ${dia + 1} →</a>` : ''}</div></div></div>
     <div class="casa-acoes">
+      ${!nova || ST.revisaoAtual || ST.estudo || ST.videos[nx?.id]?.t || ST.aulas[nx?.id]?.viu ? INICIO.resumo(atividade, nx) : ''}
       <div class="daybar" role="progressbar" aria-label="Aulas do dia" aria-valuemin="0" aria-valuemax="${ls.length}" aria-valuenow="${feitas}"><i style="transform:scaleX(${feitas / ls.length})"></i></div>
       <div class="daynums"><span>${feitas} de ${ls.length} aulas do dia</span><span>${pctTotal.toLocaleString('pt-BR')}% das ${DATA.total}</span></div>
       ${ESTUDAR.inicioHTML()}
@@ -1171,7 +1174,8 @@ function renderPalace(dia) {
     </div>
   </div></section>
   <section class="band"><div class="wrap">
-    ${hojeHTML()}
+    ${INICIO.inicio()}
+    ${hojeHTML(atividade)}
     <div class="ac-topo"><h2>As aulas do Dia ${dia}</h2><a class="btn ghost" href="#acervo">Buscar no acervo</a></div>
     <div class="lessons">${ls.map(l => { const s = S(l.id), d = done(l.id); return `
       <a class="lcard${d ? ' done' : ''}" href="#aula-${l.id}">
@@ -1197,6 +1201,7 @@ function renderPalace(dia) {
       </div>
     </div>
   </div></section>`;
+  INICIO.ligar();
   ESTUDAR.preparar();
 }
 
@@ -2767,8 +2772,8 @@ function atividades() {
   const estudou = LESSONS.some(a => P.passeio.jaEstudada(ST, a.id));
   return { revisar: r.disponiveis, palavras: v, erros, estudou };
 }
-function hojeHTML() {
-  const a = atividades(); if (!a.estudou && !a.palavras.total) return '';
+function hojeHTML(a) {
+  if (!a.estudou && !a.palavras.total) return '';
   const itens = [
     a.revisar && { href: '#revisar', icone: 'revisar', n: a.revisar, titulo: 'Repintar', texto: a.revisar === 1 ? '1 aula desbotando' : `${a.revisar} aulas desbotando`, quente: true },
     a.palavras.disponiveis && { href: '#palavras-treino', icone: 'palavras', n: a.palavras.disponiveis, titulo: 'Palavras', texto: 'Suas palavras de hoje' },
@@ -2948,7 +2953,7 @@ function renderDiario(chave = today()) {
 
 const MAIS = [['diario', 'Diário de inglês', 'Escrever hoje e reescrever outro dia'], ['acervo', 'Acervo', 'Buscar atividades e rever favoritos'], ['conectada', 'Fala conectada', 'Entender e imitar quem fala rápido'], ['palavras', 'Palavras', 'As que você guardou nos vídeos'], ['sombra', 'Sombra', 'Fale junto: repita as frases do professor'], ['plano', 'Meu plano', 'Rotina, agenda e previsão de término'], ['nivelamento', 'Por onde começar', 'Poucas perguntas para achar o seu cômodo'], ['prompts', 'Prompts', 'Leve sua aula para o ChatGPT ou o Claude'], ['avaliacoes', 'Avaliações de IA', 'Guarde o resultado das conversas com a IA']];
 function renderMais() {
-  app.innerHTML = `<section class="band"><div class="wrap"><h1>Mais</h1><div class="mais">${MAIS.map(([h, t, d]) => `<a href="#${h}"><b>${t}</b><span class="muted">${d}</span></a>`).join('')}</div></div></section>`;
+  app.innerHTML = `<section class="band"><div class="wrap"><h1>Mais</h1><nav class="in-links">${Object.entries(P.inicio.areas).map(([h,t]) => `<a href="#${h}">${t}</a>`).join('')}</nav><div class="mais">${MAIS.map(([h, t, d]) => `<a href="#${h}"><b>${t}</b><span class="muted">${d}</span></a>`).join('')}</div></div></section>`;
 }
 
 /* ---------- câmera e comemoração ---------- */
@@ -3566,6 +3571,7 @@ function render() {
   else if (h === 'desafio') renderDesafio();
   else if (h === 'diario') renderDiario();
   else if (h === 'acervo') renderAcervo();
+  else if (Object.hasOwn(P.inicio.areas, h)) INICIO.render(h);
   else if (h === 'mais') renderMais();
   else if (h === 'progresso') renderProgresso();
   else if (h === 'plano') renderPlano();
@@ -3575,7 +3581,7 @@ function render() {
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^conectada/.test(h) ? 'conectada' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'conversar-ia' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || h === 'acervo' || h === 'diario' || h === 'desafio' || /^palavras/.test(h) ? h : 'palacio';
+const viewKind = h => Object.hasOwn(P.inicio.areas, h) ? h : /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^conectada/.test(h) ? 'conectada' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'conversar-ia' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || h === 'acervo' || h === 'diario' || h === 'desafio' || /^palavras/.test(h) ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
