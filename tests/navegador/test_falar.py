@@ -132,7 +132,7 @@ def test_menu_palacio_e_volta_da_sombra(falar):
     p.click('.fl-duo a[href="#sombra"]')
     p.wait_for_selector('#sb-meta')
     p.click('.sb .fl-voltar')
-    p.wait_for_selector('.fl-convs')
+    p.wait_for_selector('#fl-dia .fl-conv')
 
 
 def test_sombra_e_falar_somam_a_mesma_meta(falar):
