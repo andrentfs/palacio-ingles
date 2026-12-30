@@ -375,7 +375,7 @@ a039-p1	39	pausa	P:39:0	1	h2:acce77ed6b50	will you buy me a coffee ou would you 
 a039-p2	39	pausa	P:39:1	1	h2:1b68dbfcd04b	would you like me to close the door quem vai fechar a porta	ativo
 a039-p3	39	pausa	P:39:2	1	h2:fc7c435fa2e0	falado rápido give me vira o quê	ativo
 a039-x1	39	lacuna	39:0	1	h2:ce0d516a4df6	___ you pass me the salt please	ativo
-a039-x2	39	escolha	39:1	1	h2:18ba9f6196b3	a would you like some tea b ___	ativo
+a039-x2	39	escolha	39:1	2	h2:110cfd5fab0f	a would you like some tea b decline politely ___	ativo
 a039-x3	39	ordem	39:2	1	h2:e63551c5cf6a	can i help you	ativo
 a039-x4	39	erro	39:3	1	h2:403ecec75f8e	could you to close the window	ativo
 a039-x5	39	traduzir	39:4	1	h2:1f6137fdf18d	posso te ajudar	ativo
@@ -634,7 +634,7 @@ a066-x6	66	ditado	66:5	1	h2:6496336548f6	there aren't enough chairs for everyone
 a067-p1	67	pausa	P:67:0	1	h2:dfc34089e133	anna ___ you pass me the remote é uma amiga qual verbo é informal	ativo
 a067-p2	67	pausa	P:67:1	1	h2:9b4204d661b6	num pedido semiformal com could que palavra não pode faltar	ativo
 a067-p3	67	pausa	P:67:2	1	h2:99fc8d4c7155	could you show me como é melhor responder	ativo
-a067-x1	67	lacuna	67:0	1	h2:69f598a52d85	___ you mind closing the door	ativo
+a067-x1	67	lacuna	67:0	2	h2:6b238abef5f1	___ you mind closing the door	ativo
 a067-x2	67	escolha	67:1	1	h2:bffe9a89a67d	could you ___ me the time please	ativo
 a067-x3	67	ordem	67:2	1	h2:a321e4a5824c	could you help me with this bag	ativo
 a067-x4	67	erro	67:3	1	h2:10137c3b9af2	would you mind to help me	ativo
@@ -760,7 +760,7 @@ a079-x6	79	ditado	79:5	1	h2:0c21988d8b2e	i'd love to but i'm busy how about next
 a080-p1	80	pausa	P:80:0	1	h2:910348c32111	tomar uma decisão ___ a decision	ativo
 a080-p2	80	pausa	P:80:1	1	h2:397e640940c2	let's look at the pros and cons o que são	ativo
 a080-p3	80	pausa	P:80:2	1	h2:a8fb809e2622	comprou o celular sem ler nada sobre ele que decisão foi essa	ativo
-a080-x1	80	lacuna	80:0	1	h2:3d741594c061	i can't make ___ my mind	ativo
+a080-x1	80	lacuna	80:0	2	h2:ff6a55d01901	i can't make ___ my mind	ativo
 a080-x2	80	escolha	80:1	1	h2:bf1cff479547	a tea or coffee b hmm ___ have coffee	ativo
 a080-x3	80	ordem	80:2	1	h2:9950f34baff5	i've decided i'm going to accept the offer	ativo
 a080-x4	80	erro	80:3	1	h2:c22f174c1f22	i need to think on it	ativo
@@ -1014,7 +1014,7 @@ a107-x6	107	ditado	107:5	1	h2:5e2a469fb0b0	what were you doing last night	ativo
 a108-p1	108	pausa	P:108:0	1	h2:11d464aca225	o que o present perfect mostra	ativo
 a108-p2	108	pausa	P:108:1	1	h2:f9c5fbd3e4f8	numa pergunta com when qual tempo você usa	ativo
 a108-p3	108	pausa	P:108:2	1	h2:283c7b792769	have you ever fly in first class como corrigir	ativo
-a108-x1	108	lacuna	108:0	1	h2:ea8265073f4f	oh no i ___ lost my wallet	ativo
+a108-x1	108	lacuna	108:0	2	h2:ab3c08d2c840	oh no i ___ lost my wallet	ativo
 a108-x2	108	escolha	108:1	1	h2:a50daee798f4	have you ever ___ japanese food	ativo
 a108-x3	108	ordem	108:2	1	h2:71efc2ba92ee	she has just left the restaurant	ativo
 a108-x4	108	erro	108:3	1	h2:29c48c30c0df	i have went to that restaurant	ativo
@@ -1139,7 +1139,7 @@ a121-x6	121	ditado	121:5	1	h2:858ffac7bb04	do you mind if i ask how old you are	
 a122-p1	122	pausa	P:122:0	1	h2:c7422fdfbe2d	have you ___ sushi que forma do verbo vai com have	ativo
 a122-p2	122	pausa	P:122:1	1	h2:70b5acaf7e2d	i haven't never been there o que está errado	ativo
 a122-p3	122	pausa	P:122:2	1	h2:d12f3c056a9a	have you ever been abroad yes como você pergunta quando foi	ativo
-a122-x1	122	lacuna	122:0	1	h2:13981e498a3d	have you ever ___ a famous person	ativo
+a122-x1	122	lacuna	122:0	2	h2:039869750b25	have you ever ___ someone from another country	ativo
 a122-x2	122	escolha	122:1	1	h2:10ce1b2cba1a	i've been to chile i ___ there in 2018	ativo
 a122-x3	122	ordem	122:2	1	h2:eb9b32cee35d	once i missed my flight	ativo
 a122-x4	122	erro	122:3	1	h2:4874c137fb62	i have visited rome in 2015	ativo
@@ -1228,7 +1228,7 @@ a131-x6	131	ditado	131:5	1	h2:49622fc98a35	he's great with children	ativo
 a132-p1	132	pausa	P:132:0	1	h2:46b5c275db31	if it is sunny we ___ to the beach	ativo
 a132-p2	132	pausa	P:132:1	1	h2:a53e760cc38e	e se a frase começa pelo will precisa de vírgula antes do if	ativo
 a132-p3	132	pausa	P:132:2	1	h2:22392d4e88ed	if you ___ the bus you will be late	ativo
-a132-x1	132	lacuna	132:0	1	h2:0412be0ca74b	if you ___ the soup you'll love it	ativo
+a132-x1	132	lacuna	132:0	2	h2:0cea0f70dc93	if you ___ the soup you'll love it	ativo
 a132-x2	132	escolha	132:1	1	h2:b5f71e7a3e75	if i have time i ___ you tomorrow	ativo
 a132-x3	132	ordem	132:2	1	h2:1e1d27cf555a	if you don't hurry you'll miss the bus	ativo
 a132-x4	132	erro	132:3	1	h2:941fcf593295	if it will rain we will stay home	ativo

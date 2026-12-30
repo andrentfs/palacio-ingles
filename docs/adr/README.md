@@ -67,6 +67,7 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0059](0059-diario.md) | Diário e reescrita | Implementado localmente · CI pendente |
 | [0060](0060-evolucao-mensal.md) | Evolução mensal por atividade | Implementado localmente · CI pendente |
 | [0061](0061-desafio-mensal.md) | Desafio mensal personalizado | Piloto local · CI pendente |
+| [0062](0062-revisao-pedagogica.md) | Revisão pedagógica dos exercícios | Implementado na branch de desenvolvimento |
 
 Os ADRs 0003, 0004, 0006 e 0007 foram revistos depois da primeira auditoria independente de F0/F1,
 e os ADRs 0003, 0004 e 0007 de novo depois da segunda (que também levou ao 0010);

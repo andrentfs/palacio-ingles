@@ -138,7 +138,7 @@ A: Moeda girando = decisão ; I'll = decisão na hora ; Going to = já decidido
 R: na hora = I'll take the blue one. ; já decidido = I'm going to accept the offer. ; indeciso = I can't decide. I need to think about it. ; pesar = On one hand... on the other hand...
 P: decide = di-SÁID ; decision = di-SÍ-jân ; option = ÓP-xân ; hand = rénd
 X: OK, I'll take the morning shift. | I've decided. I'm going to accept the offer. | I can't make up my mind. | On the other hand, the salary is lower.
-L: I can't make ___ my mind. [up] = up | Make up my mind = me decidir.
+L: I can't make ___ my mind. [decidir-se] = up | Make up my mind = me decidir.
 M: A: Tea or coffee? B: Hmm, ___ have coffee. {I'm going to/I'll*/I} | Decisão no momento: I'll.
 E: I need to think on it. => I need to think about it. | Pensar a respeito = think about.
 T: Eu tomei uma decisão. => I've made a decision. / I made a decision. | Tomar uma decisão = make a decision.

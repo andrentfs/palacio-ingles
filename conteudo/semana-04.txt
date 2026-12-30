@@ -33,7 +33,7 @@ A: Prato vazio = resultado presente ; Have, has + particípio ; Ever, never, jus
 R: resultado = I've lost my keys (ainda estão perdidas) ; experiência = I've never eaten sushi. ; recente = She's just left. ; diferente do passado = I ate sushi yesterday (com tempo definido)
 P: eaten = Í-ten ; lost = lóst ; gone = gón ; been = bín
 X: I've eaten all the cake. | She has just left the restaurant. | Have you ever tried Thai food? | We've never been to this café before.
-L: Oh no! I ___ lost my wallet. [have] = 've / have | Resultado presente: have + particípio.
+L: Oh no! I ___ lost my wallet. [auxiliar do Present Perfect] = 've / have | Resultado presente: have + particípio.
 M: Have you ever ___ Japanese food? {ate/eaten*/eat} | Particípio de eat: eaten.
 E: I have went to that restaurant. => I have been to that restaurant. / I've been to that restaurant. | Particípio de go para experiência: been.
 T: Eles acabaram de chegar. => They've just arrived. / They have just arrived. | Acabar de = have just.
@@ -239,7 +239,7 @@ A: Barman de histórias = experiências pessoais ; Have you ever...? para abrir 
 R: abrir = Have you ever...? I've been to Peru. ; contar = I went there in 2019. It was amazing. ; ligar = Once, One day, At first, In the end ; reagir = Really? What happened next? That sounds amazing!
 P: once = uâns ; happened = RÉ-pend ; amazing = a-MÊI-zin ; story = STÓ-ri
 X: I've been to Peru twice. | Once I missed my flight. | At first I was scared, but in the end it was fun. | What happened next?
-L: Have you ever ___ a famous person? [meet] = met | Experiência: have you ever + particípio.
+L: Have you ever ___ someone from another country? [meet] = met | Experiência: have you ever + particípio.
 M: I've been to Chile. I ___ there in 2018. {have gone/went*/go} | Detalhe com data: Past Simple.
 E: I have visited Rome in 2015. => I visited Rome in 2015. | Com data definida, use Past Simple.
 T: No começo eu estava nervoso. => At first I was nervous. | No começo = at first.
@@ -382,7 +382,7 @@ A: Dominó de duas peças = first conditional ; IF + presente ; WILL + verbo
 R: estrutura = If + presente, will + verbo (If it rains, we'll stay home) ; ordem invertida = We'll stay home if it rains (sem vírgula) ; negativa = If you don't hurry, you'll miss the bus. ; unless = Unless you hurry = If you don't hurry
 P: if = if ; unless = ân-LÉS ; hurry = RÂ-ri ; stay = stêi
 X: If it rains, we'll stay inside. | If you don't hurry, you'll miss the bus. | I'll call you if I need help. | If she studies, she'll pass the exam.
-L: If you ___ the soup, you'll love it. [try] = try | Depois de IF, presente: try.
+L: If you ___ the soup, you'll love it. [provar] = try | Depois de IF, presente: try.
 M: If I have time, I ___ you tomorrow. {visit/will visit*/visited} | Resultado: will + verbo.
 E: If it will rain, we will stay home. => If it rains, we will stay home. / If it rains, we'll stay home. | Depois de IF, presente (sem will).
 T: Se você vier, eu cozinho. => If you come, I'll cook. / If you come, I will cook. | 1º condicional: if + presente, will.

@@ -52,7 +52,7 @@ R: pedir = Can you...? Could you...? (mais educado) Could you open the door, ple
 P: could = kud ; please = plíz ; would you = UU-djiu ; Can I = ké-nai
 X: Could you help me, please? | Can I help you? | Would you like some coffee? | Yes, please. That's very kind.
 L: ___ you pass me the salt, please? [pedido educado] = Could / Can | Pedido educado: Could you...?
-M: A: Would you like some tea? B: ___ {Yes, I would./No, thanks.*/No, I wouldn't like.} | Recusar uma oferta com naturalidade: No, thanks.
+M: A: Would you like some tea? B (decline politely): ___ {Yes, I would./No, thanks.*/No, I wouldn't like.} | Recusar uma oferta com naturalidade: No, thanks.
 E: Could you to close the window? => Could you close the window? | Depois de could, verbo base sem TO.
 T: Posso te ajudar? => Can I help you? / May I help you? | Oferecer ajuda: Can I help you?
 F: Escreva um pedido educado e uma oferta de ajuda numa loja.
@@ -470,7 +470,7 @@ A: Jovem com CAN = informal ; Senhor de terno com COULD = educado ; Possibly e W
 R: informal = Can you help me? ; educado = Could you help me, please? ; muito educado = Would you mind + ING? (Would you mind opening the window?) ; responder = Sure! No problem. Of course.
 P: could = kud ; mind = máind ; possibly = PÓ-si-bli ; lend = lénd
 X: Can you lend me a pen? | Could you help me with this bag? | Would you mind opening the window? | Sure, no problem.
-L: ___ you mind closing the door? [Would] = Would | Pedido muito educado: Would you mind + ING?
+L: ___ you mind closing the door? [pedido cortês com W] = Would | Pedido muito educado: Would you mind + ING?
 M: Could you ___ me the time, please? {telling/tell*/to tell} | Could you + verbo base.
 E: Would you mind to help me? => Would you mind helping me? | Would you mind + ING.
 T: Você poderia falar mais devagar? => Could you speak more slowly? / Could you speak slower, please? | Pedido educado: Could you...?
