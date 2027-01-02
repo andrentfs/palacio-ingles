@@ -107,7 +107,7 @@
         <button class="btn ghost" data-act="es-reforco">${reforco ? 'Restaurar distribuição' : 'Reservar tempo para erros'}</button>` : ''}
     </details>`;
   }
-  function inicioHTML() {
+  function inicioHTML(palacio = false, aberto = true) {
     const ss = E.atual(ST(), ctx.hoje()), pl = ctx.plano();
     if (ss) {
       const e = ss.etapas[ss.i];
@@ -115,15 +115,20 @@
         <div class="row"><button class="btn honey" data-act="es-voltar">Continuar a sessão</button><button class="btn ghost" data-act="es-fim">Encerrar</button></div></div>`;
     }
     const op = tempos(pl), T = op.marcado, { etapas, alternativa } = proposta(T), total = etapas.reduce((n, e) => n + e.min, 0);
-    return `<div class="est" id="est">${planoHTML(pl)}
-      <div class="est-tempos" role="group" aria-label="Quanto tempo você tem agora?">${op.opcoes.map(m => `<button data-act="es-min" data-m="${m}" aria-pressed="${m === T}">${m} min${m === op.sessao ? '<small>do plano</small>' : ''}</button>`).join('')}</div>
-      <button class="btn honey est-ir" data-act="es-ir">Estudar agora</button>
-      <ol class="est-plano" aria-label="O que vem nesta sessão, cerca de ${total} minutos">${etapas.map(e => `<li><span>${esc(titulo(e))}</span><i>${e.min} min</i></li>`).join('')}</ol>
-      ${motivos(etapas, alternativa)}
-      ${avisoCopia(5)}</div>`;
+    const controles = `<div class="est-tempos" role="group" aria-label="Quanto tempo você tem agora?">${op.opcoes.map(m => `<button data-act="es-min" data-m="${m}" aria-pressed="${m === T}">${m} min${m === op.sessao ? '<small>do plano</small>' : ''}</button>`).join('')}</div>
+      <button class="btn honey est-ir" data-act="es-ir">Estudar agora</button>`;
+    const lista = `<ol class="est-plano" aria-label="O que vem nesta sessão, cerca de ${total} minutos">${etapas.map(e => `<li><span>${esc(titulo(e))}</span><i>${e.min} min</i></li>`).join('')}</ol>`;
+    if (palacio) return `<div class="est" id="est">
+      <div class="hoje-escolha"><h2>Sua sessão</h2>${planoHTML(pl)}${controles}${avisoCopia(5)}</div>
+      <details class="hoje-etapas" ${aberto ? 'open' : ''}><summary>Atividades da sessão</summary>
+        ${lista}${motivos(etapas, alternativa)}</details></div>`;
+    return `<div class="est" id="est">${planoHTML(pl)}${controles}${lista}${motivos(etapas, alternativa)}${avisoCopia(5)}</div>`;
   }
-  /** Depois de carregar as conversas, refaz só o bloco do começo. */
-  function repintar() { const x = $('#est'); if (x) x.outerHTML = inicioHTML(); }
+  /** Atualiza a proposta sem reabrir uma lista que a pessoa recolheu. */
+  function repintar() {
+    const x = $('#est');
+    if (x) x.outerHTML = inicioHTML(!!x.closest('.hoje-sessao'), x.querySelector('.hoje-etapas')?.open);
+  }
   function preparar() { if (!FL().dados()) FL().carregar().then(() => { repintar(); atualizar(); }, () => {}); }
 
   function avisoCopia(minimo = 1) {

@@ -349,3 +349,22 @@ def test_desafio_em_tela_estreita_e_foco_ao_avancar(estudar):
     assert p.get_attribute('#desafio progress', 'value') == '1'
     p.click('#ds-seguir')
     p.wait_for_selector('#ds-form textarea:focus')
+
+
+def test_sessao_fora_do_comodo_e_recolhivel(estudar):
+    p = estudar(estado=estado(2, **com_plano(conversa=True)), relogio=SEGUNDA)
+    p.wait_for_selector('.hoje-etapas li:nth-child(4)')
+    for largura in [1440, 1050, 820, 360]:
+        p.set_viewport_size({'width': largura, 'height': 900})
+        assert p.eval_on_selector('.hoje-sessao', """s => s.getBoundingClientRect().top >=
+            document.querySelector('.hero.casa').getBoundingClientRect().bottom && s.scrollWidth <= s.clientWidth""")
+        assert p.eval_on_selector_all('.est-plano span', 'xs => xs.every(x => x.scrollWidth <= x.clientWidth + 1)')
+        if largura >= 1050:
+            assert p.eval_on_selector('.hoje-agenda', "a => a.getBoundingClientRect().left > document.querySelector('.hoje-etapas').getBoundingClientRect().right")
+    p.click('.hoje-etapas > summary')
+    p.click('[data-act=es-min][data-m="10"]')
+    assert not p.is_visible('.est-plano')
+    p.click('.hoje-etapas > summary')
+    p.wait_for_selector('.est-plano')
+    p.click('.hoje-agenda > summary')
+    assert not p.is_visible('.checkins')

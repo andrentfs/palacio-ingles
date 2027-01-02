@@ -1121,7 +1121,6 @@ html:has(.com-guia){scroll-padding-top:136px}
 .casa-pe .dias-nav a{color:var(--ink)}
 .casa-acoes{padding:14px;border-radius:20px;background:var(--card);box-shadow:0 18px 40px -26px rgba(23,32,45,.7)}
 .casa-acoes .daybar{margin-top:2px}
-.casa-acoes .est{margin-bottom:0}
 .est-tempos{background:var(--bg2);border:0}
 .est-tempos button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(23,32,45,.25)}
 .casa .daybar{height:10px;background:var(--bg2);border:0}
@@ -1166,7 +1165,6 @@ html:has(.com-guia){scroll-padding-top:136px}
 .est-tempos small{display:block;font-size:12px;line-height:1;margin-top:-1px;font-weight:700;color:var(--teal)}
 .est-fim .est-dia{max-width:560px;margin:14px 0;padding:14px;border-radius:16px;background:var(--card)}
 @media (min-width:821px){.est-plano-caixa .est .est-dia{grid-column:1/-1}.est-plano-caixa .est-plano{grid-row:auto/span 3}}
-.casa-acoes:has(.est-dia) .daybar{display:none}      /* com plano, a barra que vale é a dos minutos do dia */
 
 /* conversar com a IA (ADR 0045) */
 .ci{max-width:760px}
@@ -1284,3 +1282,34 @@ html:has(.com-guia){scroll-padding-top:136px}
 .in-area table{width:100%;border-collapse:collapse}
 .in-area td,.in-area th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
 .in-area td{font-variant-numeric:tabular-nums}
+
+/* A duração da sessão não deve determinar a altura do cômodo. */
+.hoje-sessao{--espaco:clamp(16px,2vw,28px);display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--espaco);padding:var(--espaco);margin-bottom:24px}
+.hoje-sessao .est,.hoje-escolha{display:grid;gap:12px;min-width:0;margin:0}
+.hoje-sessao .est:has(.hoje-escolha){display:contents}
+.hoje-sessao h2,.hoje-sessao details.hoje-etapas>summary,.hoje-agenda>summary{font:600 22px/1.2 Fredoka,sans-serif;margin:0;padding:9px 0;min-height:44px}
+.hoje-sessao summary{cursor:pointer}
+.hoje-sessao summary::marker{color:var(--teal);font-size:.7em}
+.hoje-sessao .est-plano span{overflow:visible;white-space:normal;overflow-wrap:anywhere}
+.hoje-sessao .est-plano li{padding-block:6px}
+.hoje-sessao .est-plano li::before{top:13px}
+.hoje-sessao .est-plano li:not(:last-child)::after{top:24px;bottom:-11px}
+.hoje-sessao .checkins{display:grid;gap:6px;margin-top:6px}
+.hoje-sessao .ck{display:flex;align-items:baseline;gap:8px;overflow-wrap:anywhere}
+.hoje-sessao a.ck{min-height:44px;align-items:center;justify-content:center;color:var(--teal);font-weight:800}
+.hoje-sessao .est-copia{margin:0}
+@media(min-width:760px){
+  .hoje-sessao:has(.hoje-etapas,.hoje-agenda){grid-template-columns:minmax(260px,1fr) minmax(0,1.25fr)}
+  .hoje-etapas,.hoje-sessao:not(:has(.hoje-etapas)) .hoje-agenda{border-left:1px solid var(--line);padding-left:var(--espaco)}
+}
+@media(min-width:760px) and (max-width:1049px){
+  .hoje-sessao:has(.hoje-etapas) .hoje-agenda{grid-column:1/-1;border-top:1px solid var(--line)}
+  .hoje-sessao:has(.hoje-etapas) .checkins{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1050px){
+  .hoje-sessao:has(.hoje-etapas):has(.hoje-agenda){grid-template-columns:minmax(260px,1fr) minmax(0,1.3fr) minmax(0,1fr)}
+  .hoje-agenda{border-left:1px solid var(--line);padding-left:var(--espaco)}
+}
+@media(max-width:759px){
+  .hoje-etapas,.hoje-agenda{border-top:1px solid var(--line);padding-top:6px}
+}

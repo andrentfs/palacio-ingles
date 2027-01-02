@@ -11,7 +11,7 @@ window.Palacio.criarInicio = function ({ app, estado, esc, save, today, copy, ab
       ${P.estudo.atual(e,d) ? '' : `<a class="btn" href="#${alvo}">${e.revisaoAtual ? 'Continuar revisão' : nx ? 'Continuar estudando' : 'Revisar o palácio'}</a>`}
       <p>Hoje · ${n} ${n === 1 ? 'aula concluída' : 'aulas concluídas'} · ${e.estudo?.dias[d]?.min || 0} min em sessões encerradas</p>
       ${nx ? `<p>Próxima aula · ${nx.id} · ${esc(nx.titulo)}</p>` : ''}
-      ${link('revisar', 'Revisões (' + a.revisar + ')')} · ${link('palavras', 'Palavras para revisar (' + a.palavras.disponiveis + ')')}
+      ${link('revisar', 'Revisões (' + a.revisar + ')')} · ${link('palavras', 'Palavras (' + a.palavras.disponiveis + ')')}
     </div>`;
   }
   function inicio() {

@@ -1169,11 +1169,13 @@ function renderPalace(dia) {
       ${!nova || ST.revisaoAtual || ST.estudo || ST.videos[nx?.id]?.t || ST.aulas[nx?.id]?.viu ? INICIO.resumo(atividade, nx) : ''}
       <div class="daybar" role="progressbar" aria-label="Aulas do dia" aria-valuemin="0" aria-valuemax="${ls.length}" aria-valuenow="${feitas}"><i style="transform:scaleX(${feitas / ls.length})"></i></div>
       <div class="daynums"><span>${feitas} de ${ls.length} aulas do dia</span><span>${pctTotal.toLocaleString('pt-BR')}% das ${DATA.total}</span></div>
-      ${ESTUDAR.inicioHTML()}
-      ${ST.plano ? checkinsHTML() : ''}
     </div>
   </div></section>
   <section class="band"><div class="wrap">
+    <section class="panel hoje-sessao" aria-label="Estudo de hoje">
+      ${ESTUDAR.inicioHTML(true)}
+      ${ST.plano ? `<details open class="hoje-agenda"><summary>Horários de hoje</summary>${checkinsHTML()}</details>` : ''}
+    </section>
     ${INICIO.inicio()}
     ${hojeHTML(atividade)}
     <div class="ac-topo"><h2>As aulas do Dia ${dia}</h2><a class="btn ghost" href="#acervo">Buscar no acervo</a></div>
