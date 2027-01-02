@@ -1,6 +1,6 @@
 # 0078 — Desafio mensal nas 264 aulas
 
-**Status** — Implementado localmente
+**Status** — Publicado
 
 ## Contexto
 

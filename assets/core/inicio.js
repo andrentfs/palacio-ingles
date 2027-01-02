@@ -9,7 +9,7 @@
     ouvido: 'Laboratório auditivo', situacoes: 'Simulador', caderno: 'Caderno', viagem: 'Inglês de viagem',
     blocos: 'Blocos de linguagem', cotidiano: 'Inglês da vida real', pronuncia: 'Pronúncia', semanal: 'Professor semanal'
   };
-  const rotas = { ...areas, acervo: 'Acervo', diario: 'Diário', sombra: 'Sombra', simulado: 'Simulado de 10 minutos', desafio: 'Desafio mensal', conectada: 'Fala conectada' };
+  const rotas = { 'falar-historia-1': 'Histórias com escolhas', 'falar-episodio-1': 'Escuta avançada', ...areas, acervo: 'Acervo', diario: 'Diário', sombra: 'Sombra', simulado: 'Simulado de 10 minutos', desafio: 'Desafio mensal', conectada: 'Fala conectada' };
   const vazio = () => ({ v: 1, avancado: false, atalhos: Object.keys(areas).slice(0, 4), notas: [] });
   const metas = { falar: 'Conversar', ouvido: 'Ouvir', diario: 'Escrever', treino: 'Corrigir erros', revisao: 'Revisar', blocos: 'Praticar blocos', pronuncia: 'Pronúncia' };
   const texto = (x, max) => typeof x === 'string' && x.length <= max && !!x.trim();

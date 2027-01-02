@@ -1,6 +1,6 @@
 # 0079 — Simulados curtos de compreensão e produção
 
-**Status** — Implementado localmente
+**Status** — Publicado
 
 ## Contexto
 

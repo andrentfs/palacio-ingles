@@ -125,6 +125,9 @@ class Pagina:
         self.locais = []
 
         def rota(route):
+            # O player nativo do WebKit cria blobs na origem do próprio servidor.
+            if route.request.url.startswith('blob:' + servidor + '/'):
+                return route.continue_()
             host = urlparse(route.request.url).hostname
             if host in ('127.0.0.1', 'localhost'):
                 self.locais.append(urlparse(route.request.url).path)

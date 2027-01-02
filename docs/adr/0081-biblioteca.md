@@ -1,6 +1,6 @@
 # 0081 — Biblioteca de gramática e vocabulário
 
-**Status** — Implementado localmente
+**Status** — Publicado
 
 ## Contexto
 

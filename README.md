@@ -50,6 +50,14 @@ O cômodo começa desenhado a lápis. Cada aula concluída **pinta o seu móvel*
 
 O progresso pode ser exportado sem criar conta. O arquivo não inclui as gravações.
 
+## Histórias e escuta em Falar
+
+Em **Histórias com escolhas**, siga Emma, Jake e Ryan em três situações do dia a dia. Você pode voltar uma cena, explorar outro final ou continuar depois. Cada história tem uma pergunta de compreensão. Suas escolhas na narrativa não recebem nota.
+
+Use **Imersão** para escolher inglês com tradução, inglês com tradução opcional ou áudio primeiro. A preferência também vale nas conversas. Ao terminar uma conversa, veja quantos turnos fez sem apoio em relação à tentativa anterior.
+
+Em **Escuta avançada**, ouça três [fábulas do LibriVox](assets/audio/README.md) com voz humana. Cada MP3 só é solicitado ao tocar em Ouvir episódio. Você pode pausar, abrir a transcrição e responder às perguntas de compreensão.
+
 ## Corrigir uma frase
 
 Em **Sua frase**, escolha **Verificar resposta**. O app confere padrões conhecidos no próprio navegador. Nas aulas 1 a 6 há regras específicas da tarefa. Na aula 1, por exemplo, a verificação procura uma declaração negativa com *he* ou *she*, *doesn’t* e verbo na forma base. Se houver erro, revise a orientação e tente outra vez. O app registra quando você usou ajuda.

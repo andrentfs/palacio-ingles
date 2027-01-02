@@ -1340,3 +1340,9 @@ dialog.comparar{margin:auto;color:var(--ink);width:min(32rem,94vw);max-height:90
 #simulado input[type=radio]{accent-color:var(--teal)}
 #simulado input[type=text]{display:block;margin-top:8px;width:100%}
 #simulado [hidden]{display:none}
+.im-cena{max-width:720px;margin-inline:auto;overflow-wrap:anywhere}
+.im-cena .row,.im-cena details,.im-cena audio,#im-quiz{margin-block:18px}
+.im-cena audio{width:100%}
+.im-cena [hidden]{display:none}
+#im-modo{max-width:100%;min-height:44px}
+.im-cena button:disabled{opacity:.65;cursor:default}

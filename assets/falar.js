@@ -156,6 +156,7 @@
   }
   const missaoHTML = () => `<div class="fl-missao">${missao().map((m, i) => `<a href="#${m.h}" class="${m.ok ? 'ok' : ''}"><span class="badge">${m.ok ? I.ok : i + 1}</span><span><b>${m.t}</b><span class="muted small">${esc(m.d)}</span></span></a>`).join('')}</div>`;
 
+  const oral = window.Palacio.praticaOral({ estado: ST, gravar: ctx.gravar, pagina, dizer, calar, esc });
   function inicio() {
     const vez = F.proximaConversa(ST(), D.conversas).id, dia = F.daTrilha(D.conversas, ''), ti = F.daTrilha(D.conversas, 'ti'), fez = l => l.filter(c => f.conversas[c.id]).length;
     const f = ST().fala || F.vazia(), feitas = Object.keys(f.conversas).length, firmes = F.firmes(ST()), min = f.minutos, sons = Object.values(f.sons).filter(x => x.ouvir + x.dizer >= 8).length;
@@ -172,6 +173,7 @@
           <details id="fl-escutas"><summary>Escolher diálogo</summary>
             <div class="fl-convs">${D.conversas.map(c => nav('falar-escuta-' + c.id, (f.compreensao?.[c.id] ? '✓ ' : '') + esc(c.titulo))).join('')}</div>
           </details></div>
+        ${oral.lista()}
         <div class="fl-tit"><h2>Conversas</h2><p class="muted">Situações reais, da mais fácil à mais difícil. A pessoa fala com você e você responde do seu jeito. <b>${fez(dia)} de ${dia.length}</b> feitas.</p></div>
         <div class="fl-convs" id="fl-dia">${dia.map(conversa).join('')}</div>
         <div class="fl-tit"><h2>Inglês para TI</h2><p class="muted">Daily, incidente, revisão de código e entrevista de SRE, em inglês. <b>${fez(ti)} de ${ti.length}</b> feitas.</p>
@@ -204,21 +206,25 @@
   let CV = null;
   function abrirConversa(id, op = {}) {
     const c = D.conversas.find(x => x.id === id); if (!c) { location.hash = 'falar'; return; }
-    CV = { c, i: -1, hist: [], dicas: 0, viu: false, ajuda: false, tentou: 0, res: null, trad: false, soOuvido: !!op.soOuvido, abriu: false, fim: false };
+    CV = { c, i: -1, hist: [], dicas: 0, viu: false, ajuda: false, tentou: 0, res: null, trad: false, soOuvido: op.soOuvido ?? (oral.modo() === 'audio'), abriu: false, fim: false };
     UI.receber = respostaConversa; conversa();
   }
   const papel = c => `<b>${esc(c.nome)}</b>, ${esc(c.quem)}`;
   const falaNpc = (taxa) => dizer(CV.c.turnos[CV.i].en, { voz: CV.c.voz, taxa });
   function conversa() {
     const { c } = CV;
-    if (CV.i < 0) return pagina(`${cab(`<span lang="en">${esc(c.titulo)}</span>`, '', `<span class="muted small">Conversa ${c.id} de ${D.conversas.length}</span>`)}
+    if (CV.i < 0) { pagina(`${cab(`<span lang="en">${esc(c.titulo)}</span>`, '', `<span class="muted small">Conversa ${c.id} de ${D.conversas.length}</span>`)}
       <div class="panel fl-cena"><p class="fl-situ">${esc(c.situacao)}</p>
         <p>Quem fala com você: ${papel(c)}. No fim, você já sabe <b>${esc(c.sei)}</b>.</p>
-        <label class="fl-op"><input type="checkbox" data-act="fl-cv-ouvido" ${CV.soOuvido ? 'checked' : ''}><span><b>Só de ouvido</b><span class="muted small">Esconde o texto do que a pessoa fala. Vale a terceira estrela.</span></span></label>
+        ${oral.seletor()}
+        <label class="fl-op"><input type="checkbox" data-act="fl-cv-ouvido" ${CV.soOuvido ? 'checked' : ''}><span><b>Só de ouvido nesta conversa</b><span class="muted small">Esconde o texto do que a pessoa fala. Vale a terceira estrela.</span></span></label>
         <div class="row"><button class="btn honey" data-act="fl-cv-comecar">Começar a conversa</button></div></div>
       <p class="muted small">Não existe uma resposta única: vale qualquer frase que cumpra o objetivo. Travou? Peça ajuda.</p>${avisoPrivacidade()}`);
+      return oral.ligar(() => { CV.soOuvido = oral.modo() === 'audio'; conversa(); });
+    }
     if (CV.fim) return fimConversa();
     const t = c.turnos[CV.i], r = CV.res, esconde = CV.soOuvido && !CV.abriu && !(r && r.ok);
+    if (!r?.ok && ((CV.trad && !esconde) || (CV.soOuvido && CV.abriu))) CV.apoio = true;
     const bolhas = CV.hist.map(h => `<div class="fl-b npc"><p lang="en">${esc(h.en)}</p></div><div class="fl-b eu"><p lang="en">${esc(bonito(h.eu))}</p></div>`).join('');
     const modelo = t.modelos[0];
     let vez;
@@ -234,8 +240,8 @@
     pagina(`<div class="fl-cab"><a class="fl-voltar" href="#falar">← Falar</a><span class="muted small">${CV.i + 1} de ${c.turnos.length}</span></div>
       <div class="meter"><i style="width:${Math.round((CV.i + (r && r.ok ? 1 : 0)) / c.turnos.length * 100)}%"></i></div>
       <div class="fl-chat">${bolhas}
-        <div class="fl-b npc atual"><span class="nome">${esc(c.nome)}</span>${esconde ? '<p class="muted">Ouça e responda.</p>' : `<p lang="en" id="fl-npc">${esc(t.en)}</p>`}${CV.trad ? `<p class="muted small">${esc(t.pt)}</p>` : ''}
-          <div class="fl-ctl"><button class="btn small ghost" data-act="fl-cv-ouvir">${ICON.play} Ouvir</button><button class="btn small ghost" data-act="fl-cv-lento" aria-label="Ouvir devagar">Devagar</button>${esconde ? `<button class="btn small ghost" data-act="fl-cv-texto">${I.olho} Texto</button>` : CV.trad ? '' : '<button class="btn small ghost" data-act="fl-cv-trad">Traduzir</button>'}</div></div>
+        <div class="fl-b npc atual"><span class="nome">${esc(c.nome)}</span>${esconde ? '<p class="muted">Ouça e responda.</p>' : `<p lang="en" id="fl-npc">${esc(t.en)}</p>`}${!esconde && CV.trad ? `<p class="muted small">${esc(t.pt)}</p>` : ''}
+          <div class="fl-ctl"><button class="btn small ghost" data-act="fl-cv-ouvir">${ICON.play} Ouvir</button><button class="btn small ghost" data-act="fl-cv-lento" aria-label="Ouvir devagar">Devagar</button>${esconde ? `<button class="btn small ghost" data-act="fl-cv-texto">${I.olho} Texto</button>` : `<button class="btn small ghost" data-act="fl-cv-trad">${CV.trad ? 'Ocultar tradução' : 'Traduzir'}</button>`}</div></div>
         ${r && r.ok ? `<div class="fl-b eu"><p lang="en">${esc(bonito(r.ouvido))}</p></div>` : ''}</div>
       ${vez}`, 'fl-conversa');
     const alvo = $('.fl-res') || $('.fl-vez'); if (alvo) alvo.scrollIntoView({ block: 'nearest', behavior: ctx.menosMovimento() ? 'auto' : 'smooth' });
@@ -243,10 +249,11 @@
     if (r && r.ok) { const s = $('#fl-segue'); if (s) s.focus({ preventScroll: true }); }
   }
   function proximoTurno() {
-    if (CV.i >= 0) CV.hist.push({ en: CV.c.turnos[CV.i].en, eu: CV.res.ouvido });
-    Object.assign(CV, { i: CV.i + 1, viu: false, ajuda: false, tentou: 0, res: null, trad: false });
+    if (CV.i >= 0) CV.hist.push({ en: CV.c.turnos[CV.i].en, eu: CV.res.ouvido, apoio: CV.apoio || CV.ajuda || CV.viu });
+    Object.assign(CV, { i: CV.i + 1, viu: false, ajuda: false, tentou: 0, res: null, apoio: false, trad: !CV.soOuvido && oral.modo() === 'traducao' });
     if (CV.i >= CV.c.turnos.length) {
       CV.fim = true; CV.antes = ((ST().fala || {}).conversas || {})[CV.c.id];
+      CV.semApoioAntes = window.Palacio.imersao.registrar(ST(), CV.c.id, CV.hist);
       CV.reg = F.registrarConversa(ST(), CV.c.id, { dicas: CV.dicas, soOuvido: CV.soOuvido && !CV.abriu }, agora());
       CV.ganhou = F.estrelas({ dicas: CV.dicas, soOuvido: CV.soOuvido && !CV.abriu }); ctx.gravar();
       return conversa();
@@ -265,6 +272,7 @@
     const { c } = CV, g = CV.ganhou, prox = F.proximaConversa(ST(), D.conversas, c.trilha || '');
     pagina(`${cab(`Você já sabe ${esc(c.sei)}`, '', '')}
       <div class="panel fl-fim">${estrelasHTML(g)}
+        <p>Turnos sem apoio · ${CV.hist.filter(h => !h.apoio).length} de ${CV.hist.length}. ${CV.semApoioAntes === null ? '' : `Na última vez nesta conversa, foram ${CV.semApoioAntes} de ${CV.hist.length}. `}Tradução, pistas e texto revelado contam como apoio.</p>
         <p>${g === 3 ? 'Sem ver respostas e só de ouvido: é assim que acontece na rua.' : g === 2 ? 'Sem ver nenhuma resposta. Para a terceira estrela, faça só de ouvido.' : 'Conversa feita. Agora tente de novo sem ver as respostas: a segunda vez é onde se aprende.'}</p>
         <div class="row">${g < 3 ? `<button class="btn honey" data-act="fl-cv-denovo" data-ouvido="${g === 2 ? 1 : 0}">${g === 2 ? 'Fazer só de ouvido' : 'Tentar sem ajuda'}</button>` : ''}${prox && prox.id !== c.id ? nav(`falar-conversa-${prox.id}`, `Próxima: ${esc(prox.titulo)}`, g < 3 ? 'btn ghost' : 'btn honey') : ''}${nav('falar-frases', 'Frases de memória')}</div></div>
       <div class="panel"><h3>A conversa inteira</h3><div class="fl-chat">${c.turnos.map((t, i) => `<div class="fl-b npc"><p lang="en">${esc(t.en)}</p></div><div class="fl-b eu"><p lang="en">${esc(CV.hist[i] ? bonito(CV.hist[i].eu) : t.modelos[0])}</p></div>`).join('')}</div>
@@ -520,7 +528,7 @@ Responda em português: (1) a minha fala reescrita em inglês natural, mantendo 
 
   /* ---------- rota e cliques ---------- */
   function sair() {
-    pararReplay();
+    oral.sair(); pararReplay();
     cancelarMic(); calar();
     if (MN) { if (MN.encerrar) MN.encerrar(true); clearInterval(MN.rel); fimAudio(); MN = null; }
     CV = FR = SN = null; UI.receber = null;
@@ -533,7 +541,9 @@ Responda em português: (1) a minha fala reescrita em inglês natural, mantendo 
       return;
     }
     let m;
-    if ((m = /^falar-escuta-(\d+)$/.exec(h))) abrirEscuta(+m[1]);
+    if ((m = /^falar-historia-([123])$/.exec(h))) oral.historia(+m[1]-1);
+    else if ((m = /^falar-episodio-([123])$/.exec(h))) oral.episodio(+m[1]-1);
+    else if ((m = /^falar-escuta-(\d+)$/.exec(h))) abrirEscuta(+m[1]);
     else if ((m = /^falar-conversa-(\d+)$/.exec(h))) abrirConversa(+m[1]);
     else if (h === 'falar-frases') abrirFrases();
     else if ((m = /^falar-som-(\w+)$/.exec(h))) abrirSom(m[1]);
@@ -554,8 +564,8 @@ Responda em português: (1) a minha fala reescrita em inglês natural, mantendo 
       if (a === 'cv-comecar') return proximoTurno();
       if (a === 'cv-ouvir') return void falaNpc();
       if (a === 'cv-lento') return void falaNpc(0.65);
-      if (a === 'cv-trad') { CV.trad = true; return conversa(); }
-      if (a === 'cv-texto') { CV.abriu = true; return conversa(); }
+      if (a === 'cv-trad') { CV.trad = !CV.trad; return conversa(); }
+      if (a === 'cv-texto') { CV.abriu = CV.apoio = true; return conversa(); }
       if (a === 'cv-ajuda') { CV.ajuda = true; return conversa(); }
       if (a === 'cv-ver') { CV.viu = true; CV.dicas++; CV.res = null; conversa(); return void dizer(CV.c.turnos[CV.i].modelos[0]); }
       if (a === 'cv-certo') { CV.res = { ...CV.res, ok: true, meu: true }; return conversa(); }

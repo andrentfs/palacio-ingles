@@ -1,6 +1,6 @@
 # 0080 — Comparação da mesma fala
 
-**Status** — Implementado localmente
+**Status** — Publicado
 
 ## Contexto
 
