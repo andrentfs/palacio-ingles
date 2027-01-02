@@ -60,6 +60,28 @@
     ["profissao", 30, "I design buildings. My brother fixes cars. Who is the mechanic?", ["My brother", "I am"], 0, "Escreva a frase inteira. Complete com a profissão de quem ensina, derivada de teach. My aunt is a ___.", ["My aunt is a teacher."], "Mechanic é mecânico. Teach com o sufixo er forma teacher."]
   ].map(([id, aula, leitura, opcoes, correta, tarefa, respostas, explica]) =>
     ({ id, aula, leitura, opcoes, correta, tarefa, respostas, explica }));
+  // IDs disponíveis inclusive durante a validação de backups antes de carregar o curso.
+  const novos = Array.from({ length: 234 }, (_, i) => ({ aula: i + 31, id: 'blocos-' + (i + 31) }));
+  pares.push(...novos);
+  function preparar(aulas) {
+    const porId = new Map(aulas.map(l => [l.id, l]));
+    for (const p of novos) {
+      const l = porId.get(p.aula), [a, b, alvo] = l.exemplos;
+      const correta = (p.aula * 37 % 101) % 2;
+      const blocos = alvo.replace(/[.,!?]+$/g, '').split(/\s+/);
+      // Ordem estável ao retomar, sem dar a resposta simplesmente lendo de trás para frente.
+      for (let i = blocos.length - 1; i > 0; i--) {
+        const j = (p.aula * 31 + 1) % i;
+        [blocos[i], blocos[j]] = [blocos[j], blocos[i]];
+      }
+      Object.assign(p, {
+        leitura: 'Which sentence means “' + l.exemplos_pt[0] + '”?',
+        opcoes: correta ? [b, a] : [a, b], correta,
+        tarefa: 'Escreva “' + l.exemplos_pt[2] + '” em inglês, usando todos os blocos uma vez. ' + blocos.join(' · '),
+        respostas: [alvo], explica: a + ' — ' + l.exemplos_pt[0] + ' ' + l.regra[0].join(' — ')
+      });
+    }
+  }
   const buscar = id => pares.find(p => p.id === id);
   function valido(d) {
     if (!d || d.v !== 1 || !Array.isArray(d.meses) || d.meses.length > Math.floor(pares.length / 3)) return false;
@@ -88,5 +110,5 @@
     const ids = [...aulas].sort(([a], [b]) => (erros.get(b) || 0) - (erros.get(a) || 0)).slice(0, 3).map(([, id]) => id);
     return { mes, ids, acertos: [] };
   }
-  return { valido, montar, buscar };
+  return { valido, montar, buscar, preparar };
 });

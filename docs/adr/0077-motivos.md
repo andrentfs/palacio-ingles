@@ -1,6 +1,6 @@
 # 0077 — Justificativa e escolha do reforço
 
-**Status** — Implementado localmente
+**Status** — Publicado
 
 ## Contexto
 

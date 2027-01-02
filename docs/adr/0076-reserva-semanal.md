@@ -1,6 +1,6 @@
 # 0076 — Reserva opcional do Professor semanal
 
-**Status** — Implementado localmente
+**Status** — Publicado
 
 ## Contexto
 

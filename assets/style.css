@@ -1211,7 +1211,7 @@ html:has(.com-guia){scroll-padding-top:136px}
 .ac-filtros label{display:grid;gap:5px;font-weight:700;flex:1 1 160px;min-width:0}
 .ac-filtros label:first-child{flex:2 1 275px}
 .ac-filtros input,.ac-filtros select{width:100%;min-width:0;min-height:48px;font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:var(--card);padding:8px 12px;border:2px solid var(--line);border-radius:10px}
-#ac-itens{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));margin:16px 0}
+#ac-itens{display:grid;align-items:start;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));margin:16px 0}
 .ac-item{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding-right:10px}
 .ac-item a{flex:1;align-self:stretch;display:grid;align-content:center;gap:4px;padding:16px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
 .ac-item a:hover b{text-decoration:underline}
@@ -1242,13 +1242,13 @@ html:has(.com-guia){scroll-padding-top:136px}
 #di-arquivo[hidden]{display:none}
 
 /* Desafio mensal e retorno às aulas pelo mapa de habilidades. */
-#desafio{max-width:720px;margin-inline:auto}
+#desafio,#simulado{max-width:720px;margin-inline:auto}
 #desafio progress{display:block;width:100%;height:10px;accent-color:var(--teal);margin-bottom:20px}
-#ds-form fieldset{border:0;padding:0;margin:0;min-width:0}
-#ds-form legend{padding:0;max-width:100%;font-weight:700}
-#ds-form fieldset label{display:flex;align-items:center;gap:10px;flex:1 1 180px;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;cursor:pointer}
-#ds-form fieldset label:has(:checked){border-color:var(--teal);background:var(--teal-bg)}
-#ds-form fieldset label:has(:focus-visible){outline:3px solid var(--honey);outline-offset:2px}
+:is(#ds-form,#simulado) fieldset{border:0;padding:0;margin:0;min-width:0}
+:is(#ds-form,#simulado) legend{padding:0;max-width:100%;font-weight:700}
+:is(#ds-form,#simulado .sm-opcoes) fieldset label{display:flex;align-items:center;gap:10px;flex:1 1 180px;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+:is(#ds-form,#simulado .sm-opcoes) fieldset label:has(:checked){border-color:var(--teal);background:var(--teal-bg)}
+:is(#ds-form,#simulado .sm-opcoes) fieldset label:has(:focus-visible){outline:3px solid var(--honey);outline-offset:2px}
 #ds-form input{margin:0;accent-color:var(--teal)}
 #ds-form textarea{display:block;margin-top:10px}
 #ds-form:has(button:disabled) .row:has(button){display:none}
@@ -1259,10 +1259,10 @@ html:has(.com-guia){scroll-padding-top:136px}
 .ap-retomar div{display:flex;flex-wrap:wrap;column-gap:16px}
 .ap-retomar a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal)}
 @media (hover:hover) and (pointer:fine){
-  #ds-form fieldset label:has(:enabled):hover{border-color:var(--teal)}
+  :is(#ds-form,#simulado .sm-opcoes) fieldset label:has(:enabled):hover{border-color:var(--teal)}
 }
 @media(max-width:540px){
-  #desafio .btn{width:100%}
+  #desafio .btn,#simulado .btn{width:100%}
   .ap-lista li:has(.ap-retomar){display:grid}
 }
 
@@ -1327,3 +1327,16 @@ html:has(.com-guia){scroll-padding-top:136px}
 @media(min-width:821px){.top .nav{min-width:0;overflow-x:auto;scrollbar-width:none}}
 .es-foco{background:var(--teal-bg);padding:12px;border-radius:12px;font-size:15px;overflow-wrap:anywhere}
 .es-foco p{margin:4px 0}
+.ac-info{flex:1;min-width:0}
+.ac-ref{padding:0 16px 16px;overflow-wrap:anywhere}
+.ac-ref summary{color:var(--ink);cursor:pointer;font-weight:700}
+.ac-ref p{margin:10px 0}
+dialog.comparar{margin:auto;color:var(--ink);width:min(32rem,94vw);max-height:90vh;overflow:auto}
+.comparar::backdrop{background:rgba(10,20,35,.6)}
+.comparar fieldset,.comparar .row{margin:16px 0}
+.comparar [hidden]{display:none}
+#simulado fieldset,#simulado .row,#simulado details{margin-block:16px}
+#simulado [role=timer]{font-variant-numeric:tabular-nums}
+#simulado input[type=radio]{accent-color:var(--teal)}
+#simulado input[type=text]{display:block;margin-top:8px;width:100%}
+#simulado [hidden]{display:none}

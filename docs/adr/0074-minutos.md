@@ -1,6 +1,6 @@
 # 0074 — Duração comum para revisão
 
-**Status** — Implementado localmente
+**Status** — Publicado
 
 ## Contexto
 

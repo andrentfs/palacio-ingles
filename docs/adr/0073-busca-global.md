@@ -1,6 +1,6 @@
 # 0073 — Busca global no cabeçalho
 
-**Status** — Implementado localmente
+**Status** — Publicado
 
 ## Contexto
 

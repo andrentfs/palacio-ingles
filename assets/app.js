@@ -2813,6 +2813,16 @@ function mapaMemoriaHTML() {
 /* ADR 0053. Os filtros sobrevivem à volta da atividade, só nesta página. */
 P.ligarBusca({ curso: () => DATA, estado: () => ST, fala: FALAR, esc });
 const filtrosAcervo = { q: '', tipo: '', modo: '' };
+function referenciaAcervo(l) {
+  return `<details class="ac-ref"><summary>Regra, exemplos e vocabulário</summary>
+    <h3>${esc(P.habilidades.tema(l.id))}</h3>
+    ${l.regra.map(([k,v]) => `<p><b>${esc(k)}</b> · ${esc(v)}</p>`).join('')}
+    <h3>Exemplos</h3>
+    ${l.exemplos.map((t,i) => `<p><span lang="en">${esc(t)}</span><br><span class="muted">${esc(l.exemplos_pt[i])}</span></p>`).join('')}
+    <h3>Vocabulário e pronúncia aproximada</h3>
+    <p>${l.pronuncia.map(x => `<b lang="en">${esc(x.en)}</b> (${esc(x.pt)})`).join(' · ')}</p>
+  </details>`;
+}
 function renderAcervo() {
   const A = P.acervo, f = filtrosAcervo;
   const erros = new Set(trPendentes().map(t => getEx(t.ref).src.id));
@@ -2843,9 +2853,10 @@ function renderAcervo() {
       'Nenhuma atividade encontrada. Tente outra busca ou limpe os filtros.';
     lista.innerHTML = resultados.slice(0, limite).map(x => {
       const fav = a.favoritos.includes(x.id);
-      return `<div class="ac-item">
+      return `<div class="ac-item"><div class="ac-info">
         <a href="#${esc(x.id)}"><span class="small muted">${esc(x.detalhe)}${x.feito ? ' · Concluída' : ''}${x.erro ? ' · Com erros' : ''}</span>
           <b>${esc(x.titulo)}</b></a>
+        ${x.tipo === 'Aula' ? referenciaAcervo(BYID.get(+x.id.slice(5))) : ''}</div>
         <button class="ac-fav" data-fav="${esc(x.id)}" aria-label="Favorito · ${esc(x.titulo)}" aria-pressed="${fav}" title="${fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}">${fav ? '★' : '☆'}</button>
       </div>`;
     }).join('');
@@ -3311,11 +3322,12 @@ function telaDaPraticaAtual(s) {
 /* ---------- roteador ---------- */
 /* F4. Somente os filtros ficam em memória. Ao voltar, reler inclusive exclusões. */
 const painel = { dias: 30, fonte: null, escolha: [1, 0] };
+const SIMULADO = P.criarSimulado({ app, estado: () => ST, save, sameText });
 function renderDesafio() {
   const D = P.desafio, mes = today().slice(0, 7), rodada = D.montar(ST, mes);
   const tela = html => { app.innerHTML = `<section class="band"><div class="wrap"><div class="panel" id="desafio"><h1 tabindex="-1">Desafio mensal</h1>${html}
     <div class="row"><a class="btn ghost" href="#progresso">Voltar ao progresso</a></div></div></div></section>`; };
-  if (!rodada) return tela('<p>Para montar seis perguntas, precisamos de três aulas concluídas com exemplos inéditos. O desafio cobre as aulas 1 a 30. Quando os exemplos se esgotam, o desafio aguarda novos conteúdos.</p>');
+  if (!rodada) return tela('<p>Para montar seis perguntas, precisamos de três aulas concluídas com exemplos inéditos. O desafio cobre as 264 aulas. Quando os exemplos se esgotam, o desafio aguarda novos conteúdos.</p>');
   const n = rodada.acertos.length;
   if (n === 6) {
     const resultado = ok => ok ? 'Acertou' : 'Rever';
@@ -3364,7 +3376,7 @@ function painelMensal(raiz) {
   const m = P.aprendizagem.mensal(ST, new Date());
   const rotulo = mes => mes.split('-').reverse().join('/');
   raiz.insertAdjacentHTML('afterend', `<section class="band"><div class="wrap">
-    <div class="row"><a class="btn ghost" href="#desafio">Desafio mensal</a></div>
+    <div class="row"><a class="btn ghost" href="#desafio">Desafio mensal</a><a class="btn ghost" href="#simulado">Simulado de 10 minutos</a></div>
     <details id="ap-mensal" class="panel"><summary>Evolução mensal</summary>
       <p>Acertos sobre tentativas. O mês atual ainda está em andamento. Um traço indica que não há dados.</p>
       <div class="av-scroll" tabindex="0" role="region" aria-label="Evolução mensal"><table class="av-tab">
@@ -3575,7 +3587,7 @@ function render() {
   if (h !== 'conversar-ia') CI.palavras = [];
   if (!/^passeio/.test(h)) PS.hash = null;       // sair e voltar começa um passeio novo
   if (h !== 'ditado') dvEncerrar();
-  SOMBRA.sair(); FALAR.sair(); CONECTADA.sair();
+  SIMULADO.sair(); SOMBRA.sair(); FALAR.sair(); CONECTADA.sair();
   if (h !== 'treino') TR.hash = null;
   if (!/^palavras-/.test(h)) PV.hash = null;
   if (h !== 'nivelamento') NV.hash = null;
@@ -3596,6 +3608,7 @@ function render() {
   else if (h === 'palavras') renderPalavras();
   else if (h === 'palavras-treino' || h === 'palavras-livre') renderPalavrasTreino();
   else if (h === 'nivelamento') renderNivelamento();
+  else if (h === 'simulado') SIMULADO.render();
   else if (h === 'desafio') renderDesafio();
   else if (h === 'diario') renderDiario();
   else if (/^diario-\d{4}-\d{2}-\d{2}$/.test(h)) renderDiario(ST.diario?.itens[h.slice(7)] ? h.slice(7) : today());
@@ -3610,7 +3623,7 @@ function render() {
   renderMeta();
 }
 /* navegação sem recarregar: troca dias no lugar, mantém a rolagem e anima só o que mudou */
-const viewKind = h => Object.hasOwn(P.inicio.areas, h) ? h : /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^conectada/.test(h) ? 'conectada' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'conversar-ia' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || h === 'acervo' || h === 'diario' || h === 'desafio' || /^palavras/.test(h) ? h : 'palacio';
+const viewKind = h => Object.hasOwn(P.inicio.areas, h) ? h : /^aula-/.test(h) ? 'aula' : /^sombra/.test(h) ? 'sombra' : /^falar/.test(h) ? 'falar' : /^conectada/.test(h) ? 'conectada' : /^passeio/.test(h) ? 'passeio' : h === 'revisao' || h === 'revisar' || h === 'ditado' || h === 'prompts' || h === 'avaliacoes' || h === 'conversar-ia' || h === 'progresso' || h === 'plano' || h === 'treino' || h === 'nivelamento' || h === 'mais' || h === 'acervo' || h === 'diario' || h === 'simulado' || h === 'desafio' || /^palavras/.test(h) ? h : 'palacio';
 let lastHash = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '') || (ST.plano ? 'plano' : 'palacio');
@@ -3663,7 +3676,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pai
 Promise.all([fetch(P.versao.dado('data/curso.json')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   fetch(P.versao.dado('data/simbolos.json')).then(r => (r.ok ? r.json() : null)).catch(() => null)]).then(([d, sb]) => {
   SIMBOLOS = (sb && sb.aulas) || {};
-  DATA = d; LESSONS = d.aulas; BYID = new Map(LESSONS.map(l => [l.id, l])); DAYS = Math.max(...LESSONS.map(l => l.dia));
+  DATA = d; LESSONS = d.aulas; P.desafio.preparar(LESSONS); BYID = new Map(LESSONS.map(l => [l.id, l])); DAYS = Math.max(...LESSONS.map(l => l.dia));
   for (const l of LESSONS) {
     l.exercicios.forEach(e => QBYID.set(e.id, { src: l, ex: e }));
     (l.paradas || []).forEach(p => QBYID.set(p.id, { src: l, ex: { tipo: 'parada', frase: p.frase, opcoes: p.opcoes, resposta: p.resposta, explica: p.explica, t: p.t, id: p.id, v: p.v } }));

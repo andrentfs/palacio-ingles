@@ -34,3 +34,13 @@ test('recentes têm limite, sem duplicação, e favoritos vão para o backup', (
   assert.ok(E.validarCompleto(s).includes('acervo inválido'));
   assert.equal(A.valido({ ...A.vazio(), favoritos: ['aula-1', 'aula-1'] }), false);
 });
+
+test('todas as referências têm tema e indexam regras e vocabulário nas duas línguas', () => {
+  const H = require('../../assets/core/habilidades.js');
+  for (const aula of curso.aulas) {
+    const item = itens.find(x => x.id === 'aula-' + aula.id);
+    const termos = [H.tema(aula.id), ...aula.regra.flat(), ...aula.exemplos, ...aula.exemplos_pt,
+      ...aula.pronuncia.flatMap(x => [x.en, x.pt])];
+    for (const t of termos) assert.ok(t && item.busca.includes(A.norm(t)), aula.id + ' · ' + t);
+  }
+});

@@ -43,7 +43,12 @@ O cômodo começa desenhado a lápis. Cada aula concluída **pinta o seu móvel*
 - **Sombra:** ouça uma frase do professor, repita e veja quais palavras saíram, com o seu ritmo ao lado do dele ([ADR 0038](docs/adr/0038-sombra.md)).
 - **Inglês ouvido:** horas de escuta em Progresso ([ADR 0036](docs/adr/0036-horas-de-escuta.md)).
 
-Tudo roda no navegador, sem conta, e entra no arquivo de progresso exportado.
+- **Desafio mensal** (`#desafio`) combina leitura e escrita em três aulas concluídas. Há atividades para as 264 aulas.
+- **Simulado** (`#simulado`) oferece seis questões com tempo opcional. Confira em Progresso os resultados da última tentativa, separados por modalidade e uso da transcrição.
+- **Comparar duas gravações** fica em Repetir com o professor. Grave a mesma frase duas vezes e ouça em sequência. Ao fechar a comparação, as gravações são descartadas.
+- **Acervo** (`#acervo`) reúne regras, exemplos bilíngues e vocabulário. Busque pelo cabeçalho ou com Ctrl/⌘ + K.
+
+O progresso pode ser exportado sem criar conta. O arquivo não inclui as gravações.
 
 ## Corrigir uma frase
 

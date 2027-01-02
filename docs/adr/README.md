@@ -78,15 +78,15 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0070](0070-pratica.md) | Prática por situação e intenção | Publicado |
 | [0071](0071-caderno.md) | Caderno pessoal | Publicado |
 | [0072](0072-semanal.md) | Professor semanal opcional | Publicado |
-| [0073](0073-busca-global.md) | Busca global no cabeçalho | Implementado localmente |
-| [0074](0074-minutos.md) | Duração comum para revisão | Implementado localmente |
-| [0075](0075-professor-local.md) | Professor adaptativo local | Implementado localmente |
-| [0076](0076-reserva-semanal.md) | Reserva opcional do Professor semanal | Implementado localmente |
-| [0077](0077-motivos.md) | Justificativa e escolha do reforço | Implementado localmente |
-| [0078](0078-desafio-curso.md) | Desafio mensal nas 264 aulas | Proposto · fase 2 |
-| [0079](0079-simulados.md) | Simulados curtos de compreensão e produção | Proposto · fase 2 |
-| [0080](0080-gravacoes.md) | Comparação da mesma fala | Proposto · fase 2 |
-| [0081](0081-biblioteca.md) | Biblioteca de gramática e vocabulário | Proposto · fase 2 |
+| [0073](0073-busca-global.md) | Busca global no cabeçalho | Publicado |
+| [0074](0074-minutos.md) | Duração comum para revisão | Publicado |
+| [0075](0075-professor-local.md) | Professor adaptativo local | Publicado |
+| [0076](0076-reserva-semanal.md) | Reserva opcional do Professor semanal | Publicado |
+| [0077](0077-motivos.md) | Justificativa e escolha do reforço | Publicado |
+| [0078](0078-desafio-curso.md) | Desafio mensal nas 264 aulas | Implementado localmente |
+| [0079](0079-simulados.md) | Simulados curtos de compreensão e produção | Implementado localmente |
+| [0080](0080-gravacoes.md) | Comparação da mesma fala | Implementado localmente |
+| [0081](0081-biblioteca.md) | Biblioteca de gramática e vocabulário | Implementado localmente |
 | [0082](0082-historias.md) | Histórias com decisões e personagens recorrentes | Proposto · fase 3 |
 | [0083](0083-imersao.md) | Imersão progressiva | Proposto · fase 3 |
 | [0084](0084-podcast.md) | Escuta avançada em episódios curtos | Proposto · fase 3 |

@@ -162,6 +162,7 @@
       <p class="sb-frase" lang="en">${some ? '<span class="muted">Texto escondido. Vá pelo ouvido.</span>' : palavras(t.en.split(/\s+/).filter(x => F.norm(x)), r && !r.semNota ? r.palavras : null)}</p>${t.pt && !some ? `<p class="muted sb-pt">${esc(t.pt)}</p>` : ''}${some ? '' : palavraHTML()}
       <div class="row sb-ctl"><button class="btn small ghost" data-act="sb-taxa" aria-pressed="${SB.taxa !== 1}">Devagar</button><button class="btn small ghost" data-act="sb-oculto" aria-pressed="${SB.oculto}">Sem ler</button></div>
       ${r ? resultadoHTML() : ''}<div class="sb-entrada${r ? ' menor' : ''}">${entradaHTML()}</div>
+      ${!SB.mic && !some ? '<button class="sb-link" data-act="sb-comparar">Comparar duas gravações</button>' : ''}
       <div class="sb-segue">${(temFala() || podeGravar()) && !SB.mic ? `<button class="sb-link" data-act="sb-modo">${escrever ? 'Usar o microfone' : 'Escrever'}</button>` : ''}<button class="btn ${r ? 'honey' : 'ghost'}" data-act="sb-segue">${r ? (SB.i + 1 < SB.ts.length ? 'Próxima frase' : 'Terminar') : 'Pular'}</button></div>`;
   }
   function capaHTML() {
@@ -196,7 +197,9 @@
   }
 
   /* ---------- rota e cliques ---------- */
+  let fecharComparacao;
   function sair() {
+    fecharComparacao?.(); fecharComparacao = null;
     if (!SB) return; cancelarMic(); clearInterval(SB.vig); largarVoz(); if (SB.som) SB.som.pause();
     try { speechSynthesis.cancel(); } catch (e) { /* sem voz */ }
     if (SB.player) { try { SB.player.destroy(); } catch (e) { /* já saiu */ } } SB = null;
@@ -212,6 +215,11 @@
   }
   function acao(act, b) {
     if (!SB || !SB.ts) return; const a = act.slice(3);
+    if (a === 'comparar') {
+      cancelarMic(); pararVideo(); SB.som?.pause(); window.speechSynthesis?.cancel();
+      fecharComparacao = window.Palacio.comparar(SB.ts[SB.i].en);
+      return;
+    }
     if (a === 'ouvir') return ouvir();
     if (a === 'mic') return falar();
     if (a === 'palavra') return tocarPalavra(+b.dataset.k);

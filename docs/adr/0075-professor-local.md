@@ -1,6 +1,6 @@
 # 0075 — Professor adaptativo local
 
-**Status** — Implementado localmente
+**Status** — Publicado
 
 ## Contexto
 

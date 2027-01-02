@@ -37,3 +37,29 @@ test('aulas 7 a 30 sustentam oito meses distintos sem repetir pares', () => {
   assert.equal(aulas.size, 24);
   assert.equal(D.montar(s, '2027-09'), null);
 });
+
+test('31–264 têm 78 meses completos com leitura e produção distintas', () => {
+  const aulas = require('../../data/curso.json').aulas;
+  D.preparar(aulas);
+  const s = E.vazio(), vistos = new Set();
+  s.desafio = { v: 1, meses: [] };
+  for (let i = 31; i <= 264; i++) s.aulas[i] = { status: 'concluido' };
+  for (let i = 0; i < 78; i++) {
+    const mes = new Date(Date.UTC(2027, i)).toISOString().slice(0, 7);
+    const r = D.montar(s, mes);
+    s.desafio.meses.push(r);
+    for (const id of r.ids) {
+      const p = D.buscar(id), l = aulas[p.aula - 1];
+      assert.equal(new Set(p.opcoes).size, 2);
+      assert.equal(p.opcoes[p.correta], l.exemplos[0]);
+      assert.ok(p.leitura.includes(l.exemplos_pt[0]));
+      assert.ok(p.tarefa.includes(l.exemplos_pt[2]));
+      assert.equal(p.respostas[0], l.exemplos[2]);
+      assert.ok(!p.opcoes.includes(l.exemplos[2]));
+      vistos.add(p.aula);
+    }
+  }
+  assert.equal(vistos.size, 234);
+  assert.ok(D.valido(s.desafio));
+  assert.equal(D.montar(s, '2035-01'), null);
+});

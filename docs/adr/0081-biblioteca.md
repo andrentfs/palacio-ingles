@@ -1,6 +1,6 @@
 # 0081 — Biblioteca de gramática e vocabulário
 
-**Status** — Proposto · fase 2
+**Status** — Implementado localmente
 
 ## Contexto
 
@@ -17,3 +17,7 @@ Uma biblioteca independente duplicaria manutenção e navegação.
 ## Consequências e validação
 
 Validar referências, consultas em português e inglês, e pesquisa de conteúdo pessoal somente com opção marcada.
+
+## Implementação
+
+O catálogo cobre todas as aulas. A consulta expansível apresenta o tema, as regras, os pares bilíngues e o vocabulário com pronúncia aproximada, mantendo o título como link para a aula.

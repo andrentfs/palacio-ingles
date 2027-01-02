@@ -27,7 +27,7 @@
     }
     for (const l of curso.aulas) {
       add('aula-' + l.id, 'Aula', l.titulo, 'Aula ' + l.id + ' · ' + l.movel,
-        estado.aulas[l.id]?.status === 'concluido', [habilidades.tema(l.id), l.foco, ...l.exemplos, ...(l.exemplos_pt || [])], erros.has(l.id));
+        estado.aulas[l.id]?.status === 'concluido', [habilidades.tema(l.id), l.foco, ...(l.regra || []).flat(), ...(l.pronuncia || []).flatMap(x => [x.en, x.pt]), ...l.exemplos, ...(l.exemplos_pt || [])], erros.has(l.id));
     }
     for (const l of curso.conectada || []) {
       add('conectada-' + l.id, 'Fala conectada', l.titulo, 'Fala conectada · ' + l.cod,
