@@ -1,6 +1,6 @@
 # 0064 — Recuperação nas 265 lacunas
 
-**Status** — Implementado na branch de desenvolvimento
+**Status** — Publicado
 
 ## Contexto
 

@@ -1,6 +1,6 @@
 # 0061 — Desafio mensal personalizado
 
-**Status** — Piloto ampliado na [ADR 0066](0066-desafio.md) na branch de desenvolvimento
+**Status** — Publicado · ampliado pela ADR 0066
 
 ## Contexto
 

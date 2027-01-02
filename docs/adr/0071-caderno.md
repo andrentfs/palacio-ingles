@@ -1,6 +1,6 @@
 # 0071 — Caderno pessoal
 
-**Status** — Implementado na branch de desenvolvimento
+**Status** — Publicado
 
 ## Contexto
 

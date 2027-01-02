@@ -1,6 +1,6 @@
 # 0068 — Acessibilidade do desafio e do mapa
 
-**Status** — Implementado na branch de desenvolvimento
+**Status** — Publicado
 
 ## Contexto
 

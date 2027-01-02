@@ -1,6 +1,6 @@
 # 0063 — Temas das 264 aulas
 
-**Status** — Implementado na branch de desenvolvimento
+**Status** — Publicado
 
 ## Contexto
 

@@ -59,25 +59,37 @@ substitui o anterior; o antigo fica, com o status "Substituído por NNNN".
 | [0051](0051-custo-zero.md) | Operação gratuita no GitHub Pages | Aceito |
 | [0052](0052-evolucao-do-estudo.md) | Ordem das entregas de estudo | Aceito |
 | [0053](0053-acervo.md) | Busca local, favoritos e recentes | Validado na CI em c9e733f |
-| [0054](0054-voz-escuta.md) | Voz na aula e compreensão oral | Implementado localmente · CI pendente |
-| [0055](0055-recuperacao.md) | Recuperação em dias diferentes | Piloto local · CI pendente |
-| [0056](0056-retomar-avaliacao.md) | Treinar erros de uma avaliação externa | Implementado localmente · CI pendente |
-| [0057](0057-estilos-ia.md) | Estilos de conversa e palavras salvas | Implementado localmente · CI pendente |
-| [0058](0058-diagnostico-plano.md) | Recomendações explicáveis no plano | Implementado localmente · CI pendente |
-| [0059](0059-diario.md) | Diário e reescrita | Implementado localmente · CI pendente |
-| [0060](0060-evolucao-mensal.md) | Evolução mensal por atividade | Implementado localmente · CI pendente |
-| [0061](0061-desafio-mensal.md) | Desafio mensal personalizado | Piloto local · CI pendente |
-| [0062](0062-revisao-pedagogica.md) | Revisão pedagógica dos exercícios | Implementado na branch de desenvolvimento |
-| [0063](0063-temas.md) | Temas das 264 aulas | Implementado na branch de desenvolvimento |
-| [0064](0064-variacoes.md) | Recuperação nas 265 lacunas | Implementado na branch de desenvolvimento |
-| [0065](0065-escuta.md) | Compreensão oral nos 40 diálogos | Implementado na branch de desenvolvimento |
-| [0066](0066-desafio.md) | Desafio mensal até a aula 30 | Implementado na branch de desenvolvimento |
-| [0067](0067-pendencias.md) | Erros pendentes em aulas do mesmo tema | Implementado na branch de desenvolvimento |
-| [0068](0068-interacao.md) | Acessibilidade do desafio e do mapa | Implementado na branch de desenvolvimento |
-| [0069](0069-inicio.md) | Retomada e atalhos pessoais | Implementado na branch de desenvolvimento |
-| [0070](0070-pratica.md) | Prática por situação e intenção | Implementado na branch de desenvolvimento |
-| [0071](0071-caderno.md) | Caderno pessoal | Implementado na branch de desenvolvimento |
-| [0072](0072-semanal.md) | Professor semanal opcional | Implementado na branch de desenvolvimento |
+| [0054](0054-voz-escuta.md) | Voz na aula e compreensão oral | Publicado |
+| [0055](0055-recuperacao.md) | Recuperação em dias diferentes | Publicado |
+| [0056](0056-retomar-avaliacao.md) | Treinar erros de uma avaliação externa | Publicado |
+| [0057](0057-estilos-ia.md) | Estilos de conversa e palavras salvas | Publicado |
+| [0058](0058-diagnostico-plano.md) | Recomendações explicáveis no plano | Publicado |
+| [0059](0059-diario.md) | Diário e reescrita | Publicado |
+| [0060](0060-evolucao-mensal.md) | Evolução mensal por atividade | Publicado |
+| [0061](0061-desafio-mensal.md) | Desafio mensal personalizado | Publicado |
+| [0062](0062-revisao-pedagogica.md) | Revisão pedagógica dos exercícios | Publicado |
+| [0063](0063-temas.md) | Temas das 264 aulas | Publicado |
+| [0064](0064-variacoes.md) | Recuperação nas 265 lacunas | Publicado |
+| [0065](0065-escuta.md) | Compreensão oral nos 40 diálogos | Publicado |
+| [0066](0066-desafio.md) | Desafio mensal até a aula 30 | Publicado |
+| [0067](0067-pendencias.md) | Erros pendentes em aulas do mesmo tema | Publicado |
+| [0068](0068-interacao.md) | Acessibilidade do desafio e do mapa | Publicado |
+| [0069](0069-inicio.md) | Retomada e atalhos pessoais | Publicado |
+| [0070](0070-pratica.md) | Prática por situação e intenção | Publicado |
+| [0071](0071-caderno.md) | Caderno pessoal | Publicado |
+| [0072](0072-semanal.md) | Professor semanal opcional | Publicado |
+| [0073](0073-busca-global.md) | Busca global no cabeçalho | Implementado localmente |
+| [0074](0074-minutos.md) | Duração comum para revisão | Implementado localmente |
+| [0075](0075-professor-local.md) | Professor adaptativo local | Implementado localmente |
+| [0076](0076-reserva-semanal.md) | Reserva opcional do Professor semanal | Implementado localmente |
+| [0077](0077-motivos.md) | Justificativa e escolha do reforço | Implementado localmente |
+| [0078](0078-desafio-curso.md) | Desafio mensal nas 264 aulas | Proposto · fase 2 |
+| [0079](0079-simulados.md) | Simulados curtos de compreensão e produção | Proposto · fase 2 |
+| [0080](0080-gravacoes.md) | Comparação da mesma fala | Proposto · fase 2 |
+| [0081](0081-biblioteca.md) | Biblioteca de gramática e vocabulário | Proposto · fase 2 |
+| [0082](0082-historias.md) | Histórias com decisões e personagens recorrentes | Proposto · fase 3 |
+| [0083](0083-imersao.md) | Imersão progressiva | Proposto · fase 3 |
+| [0084](0084-podcast.md) | Escuta avançada em episódios curtos | Proposto · fase 3 |
 
 [Comparação com o Palácio do Espanhol](../comparacao-espanhol.md)
 

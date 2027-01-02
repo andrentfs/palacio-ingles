@@ -1,6 +1,6 @@
 # 0060 — Evolução mensal por atividade
 
-**Status** — Implementado localmente · CI pendente
+**Status** — Publicado
 
 ## Contexto
 

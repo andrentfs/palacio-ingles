@@ -154,3 +154,18 @@ test('pendências por tema contam aulas distintas e acompanham o período e a re
   registrar(58, 10, true);
   assert.deepEqual(pendentes(), [19]);
 });
+
+test('o foco exige dois erros distintos ainda praticáveis e sai após recuperação', () => {
+  const e = E.vazio(), fila = [{ref:'a001-x8'}, {ref:'a001-x9'}];
+  const foco = () => A.recomendar(A.analisar(e, curso, agora).habilidades, fila);
+  assert.equal(foco(), null);
+  e.eventos.push(tentativa(instante(1)),tentativa(instante(2)));
+  assert.equal(foco(), null);
+  e.eventos.push(tentativa(instante(3), { q:'a001-x9', k:'pulou' }));
+  assert.equal(foco(), null);
+  e.eventos.push(tentativa(instante(4), { q:'a001-x9' }));
+  assert.equal(foco().nome, 'Do e does');
+  assert.equal(A.recomendar(A.analisar(e, curso, agora).habilidades, fila.slice(1)), null);
+  e.eventos.push(tentativa(instante(5), { ok:true }));
+  assert.equal(foco(), null);
+});

@@ -1,6 +1,6 @@
 # 0070 — Prática por situação e intenção
 
-**Status** — Implementado na branch de desenvolvimento
+**Status** — Publicado
 
 ## Contexto
 

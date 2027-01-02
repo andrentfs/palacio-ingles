@@ -1,6 +1,6 @@
 # 0066 — Desafio mensal até a aula 30
 
-**Status** — Implementado na branch de desenvolvimento
+**Status** — Publicado
 
 ## Contexto
 

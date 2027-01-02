@@ -106,7 +106,7 @@ test('folga preserva revisão disponível para o próximo dia de estudo',()=>{
   const r=montar(p,{}, {revisoes:2,alvo:4});
   assert.equal(r.semana[0].itens.length,0);
   assert.equal(r.semana[1].itens[0].tipo,'revisao');
-  assert.equal(r.semana[1].itens[0].min,8);
+  assert.equal(r.semana[1].itens[0].min,6);
   assert.equal(r.semana[1].itens[1].tipo,'reforco');
   assert.equal(r.semana[2].itens[0].tipo,'aula');
 });
@@ -120,4 +120,17 @@ test('vídeo curto a 2× libera prática sem contar saltos ou repetições',()=>
   assert.equal(vistas(),84);
   A.marcarTrecho(faixas,60,10,59,2);
   assert.equal(vistas(),85);
+});
+
+test('sessão e agenda usam o mesmo tempo por revisão e a reserva respeita o saldo', () => {
+  const p = novo(), estudo = require('../../assets/core/estudo');
+  const sinais = { revisoes:2, semanal:{atividade:'diario',min:15} };
+  p.hoje.meta = 10;
+  const d = montar(p, {}, sinais).semana[0];
+  const sessao = estudo.montar({ minutos:20, revisar:2 });
+  assert.equal(d.itens[0].min, sessao[0].min);
+  assert.deepEqual(d.itens.map(x=>[x.tipo,x.min]), [['revisao',6],['semanal',4]]);
+  assert.ok(montar(p,{},sinais).semana.slice(1).every(d=>!d.itens.some(x=>x.tipo==='semanal')));
+  p.hoje.meta = 0;
+  assert.equal(montar(p, {}, sinais).semana[0].itens.length, 0);
 });

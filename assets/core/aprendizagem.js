@@ -77,6 +77,16 @@
       recuperacoes: h.recuperacoes.size })).sort((a, b) => b.dificuldades - a.dificuldades);
   }
 
+  // Só erros locais ainda praticáveis entram na recomendação.
+  function recomendar(habilidades, fila) {
+    const ids = new Set(fila.map(x => x.ref));
+    for (const h of habilidades) {
+      const refs = h.questoesPendentes.filter(id => ids.has(id));
+      if (refs.length >= 2) return { nome: h.nome, refs };
+    }
+    return null;
+  }
+
   function analisar(estado, curso, agora, periodo = 30) {
     const dias = [7, 30, 0].includes(periodo) ? periodo : 30;
     const idade = t => tempo.diasDeCalendario(t, agora);
@@ -99,13 +109,18 @@
       const cont = { independentes: q.acertosIndependentes, assistidos: q.acertosAssistidos, erros: q.erros };
       somar(app, cont); somar(a.app, cont);
       const nome = habilidade(q, a.titulo);
-      if (!mapa.has(nome)) mapa.set(nome, { nome, aulas: new Set(), ...vazio(), recuperadas: 0, comAjuda: 0, abertas: 0, pendentes: new Set(), retomar: null });
+      if (!mapa.has(nome)) mapa.set(nome, { nome, aulas: new Set(), ...vazio(), recuperadas: 0, comAjuda: 0, abertas: 0, pendentes: new Set(), questoesPendentes: [], retomar: null });
       const h = mapa.get(nome);
       h.aulas.add(a.id);
       somar(h, cont);
       if (q.situacao === 'recuperacao_independente') h.recuperadas++;
       if (q.situacao === 'recuperacao_assistida' || q.situacao === 'ajuda_apos_empate') h.comAjuda++;
-      if (q.situacao === 'erro') { h.abertas++; h.pendentes.add(a.id); h.retomar ??= a.id; }
+      if (q.situacao === 'erro') {
+        h.abertas++;
+        h.pendentes.add(a.id);
+        if (!q.ultimo?.pulou) h.questoesPendentes.push(q.id);
+        h.retomar ??= a.id;
+      }
     }
     for (const e of eventos) {
       const q = ev.questoes.get(e.q);
@@ -172,5 +187,5 @@
       meses.join(' | '), ...linhas.map(l => l.nome + ' · ' + l.dados.map(valor).join(' | '))].join('\n');
     return { meses, linhas, resumo };
   }
-  return { mensal, analisar, classificar, classificarErro, mapaExterno, avaliados, taxa };
+  return { recomendar, mensal, analisar, classificar, classificarErro, mapaExterno, avaliados, taxa };
 });

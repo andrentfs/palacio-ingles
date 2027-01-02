@@ -23,7 +23,7 @@
 <link rel="preload" href="assets/fontes/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="versao-dados" content="e2e42475b5">
 <!-- os ?v= são escritos por scripts/versionar.js (ADR 0040) -->
-<link rel="stylesheet" href="assets/style.css?v=efb7d9fbaa">
+<link rel="stylesheet" href="assets/style.css?v=f475772faf">
 <script>try{var t=localStorage.getItem('palacio-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -43,9 +43,16 @@
   </nav>
   <div class="top-end">
     <div class="meta" id="meta">Carregando…</div>
+    <button class="theme" id="abrir-busca" aria-label="Buscar no Palácio" title="Buscar (Ctrl ou ⌘ + K)" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
     <button class="theme" id="theme" data-act="theme" aria-label="Mudar o tema"></button>
   </div>
 </header>
+<dialog id="busca-global" aria-label="Buscar no Palácio">
+  <form method="dialog"><input type="search" maxlength="120" placeholder="Buscar no Palácio" aria-label="Buscar no Palácio" class="wide" autocomplete="off" autofocus><button class="btn ghost">Fechar</button></form>
+  <label><input type="checkbox"> Incluir minhas palavras, diário e caderno</label>
+  <p role="status" class="small muted"></p><section></section>
+  <button id="busca-mais" class="btn ghost" hidden>Mais resultados</button>
+</dialog>
 
 <aside id="guia" class="guia" aria-label="Sessão de estudo" hidden></aside>
 
@@ -75,13 +82,13 @@
 <script src="assets/core/classificar.js?v=bc4439a7bd"></script>
 <script src="assets/core/avaliacoes.js?v=754bb005ca"></script>
 <script src="assets/core/duracoes.js?v=838b3b527c"></script>
-<script src="assets/core/plano.js?v=dbc261fe8b"></script>
-<script src="assets/core/plano-tela.js?v=c9daefb3e2"></script>
-<script src="assets/core/inicio.js?v=a5fb569e2a"></script>
+<script src="assets/core/plano.js?v=68a5ff42f6"></script>
+<script src="assets/core/plano-tela.js?v=67cf51bdc1"></script>
+<script src="assets/core/inicio.js?v=42e23217e0"></script>
 <script src="assets/core/desafio.js?v=1a09b03c68"></script>
 <script src="assets/core/diario.js?v=5f64417178"></script>
 <script src="assets/core/habilidades.js?v=61835c9fd9"></script>
-<script src="assets/core/acervo.js?v=cda767d5ee"></script>
+<script src="assets/core/acervo.js?v=2c8a8b2d57"></script>
 <script src="assets/core/estado.js?v=56e0389a97"></script>
 <script src="assets/core/armazem.js?v=ef0238fe4b"></script>
 <script src="assets/core/banco.js?v=0eeea1033a"></script>
@@ -95,7 +102,7 @@
 <script src="assets/core/conectada.js?v=256a3d66bc"></script>
 <script src="assets/core/prompts.js?v=a2f8c92016"></script>
 <script src="assets/core/prompts-tela.js?v=1f85a159c2"></script>
-<script src="assets/core/aprendizagem.js?v=890febeb33"></script>
+<script src="assets/core/aprendizagem.js?v=34f20ea073"></script>
 <script src="assets/core/aprendizagem-tela.js?v=bd12312dac"></script>
 <script src="assets/core/avaliacoes-tela.js?v=124692b5a7"></script>
 <script src="assets/core/correcao.js?v=a13ee234c8"></script>
@@ -109,7 +116,7 @@
 <script src="assets/core/portingles.js?v=ddb42c8acb"></script>
 <script src="assets/core/fala.js?v=5c7338af7a"></script>
 <script src="assets/core/conversaIa.js?v=915904e2ca"></script>
-<script src="assets/core/estudo.js?v=e8dff315d8"></script>
+<script src="assets/core/estudo.js?v=84d271125a"></script>
 <script src="assets/core/vocabulario.js?v=75959836ae"></script>
 <script src="assets/core/treino.js?v=4283548eeb"></script>
 <script src="assets/core/nivelamento.js?v=f1397ea9a7"></script>
@@ -120,8 +127,9 @@
 <script src="assets/sombra.js?v=bb4bfaa9d2"></script>
 <script src="assets/falar.js?v=751e83bbc5"></script>
 <script src="assets/conectada.js?v=c220c3a900"></script>
-<script src="assets/inicio.js?v=e0e536438f"></script>
-<script src="assets/estudar.js?v=e517ab1207"></script>
-<script src="assets/app.js?v=5f4391fe41"></script>
+<script src="assets/busca.js?v=0381288bc4"></script>
+<script src="assets/inicio.js?v=6137fd6b74"></script>
+<script src="assets/estudar.js?v=0597c3df1e"></script>
+<script src="assets/app.js?v=ffd26a0f87"></script>
 </body>
 </html>

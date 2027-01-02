@@ -10,7 +10,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, 'estudo', function (raiz) {
   const dep = n => (typeof module === 'object' && module.exports) ? require(`./${n}.js`) : raiz.Palacio[n];
   const TEMPOS = [10, 20, 40], PADRAO = 20, TIPOS = ['revisar', 'palavras', 'treino', 'aula', 'conversa', 'frases', 'vida', 'passeio', 'ia', 'conectada'];
-  const MIN = { revisar: 3, palavra: 0.5, erro: 0.5 };       // minutos por aula revista, por palavra e por questão
+  const MIN = { get revisar() { return dep('plano').MIN_REVISAO; }, palavra: 0.5, erro: 0.5 };       // minutos por aula revista, por palavra e por questão
   const AULA_MINIMA = 6, META_FRASES = 6, DIAS_COPIA = 7;
   const tempoValido = n => Number.isInteger(n) && n >= 10 && n <= 90;
   const teto = (n, max) => Math.max(0, Math.min(n, max));

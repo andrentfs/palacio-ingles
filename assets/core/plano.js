@@ -5,6 +5,7 @@
   else root.Palacio.plano = api;
 })(globalThis, function () {
   'use strict';
+  const MIN_REVISAO = 3;
   const inteiro = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
   const padrao = () => ({ dias: [0,180,180,180,180,180,180], inicio: 1140, velocidade: 1,
     bloco: 50, pausa: 10, objetivo: 'geral', ritmo: 'regular', conversa: false });
@@ -87,7 +88,7 @@
     let indice = 0, parcial = 0, fim = null, diasEstudo = 0;
     const hoje = dia(p,data(cursor));
     const ritmo = {leve:15,regular:10,intensivo:5}[c.ritmo];
-    let revisao = sinais.revisoes ? Math.max(1,sinais.revisoes*4-Math.floor((sinais.parcial || 0)/60)) : 0;
+    let revisao = sinais.revisoes ? Math.max(1,sinais.revisoes*MIN_REVISAO-Math.floor((sinais.parcial || 0)/60)) : 0;
     let reforco = sinais.alvo ? Math.max(0,ritmo-Math.floor(hoje.reforco/60)) : 0;
     const conversa = c.conversa ? sinais.conversa?.min ?? (c.objetivo==='fala'?15:10) : 0;
     const conversaHoje = sinais.conversa ? (sinais.conversa.feita?0:conversa) : Math.max(0,conversa-Math.floor(hoje.conversa/60));
@@ -121,6 +122,11 @@
       }
       // Em dias curtos ou de folga, projetar o saldo já conhecido no próximo dia ativo.
       revisao -= encaixar({tipo:'revisao'},revisao);
+      // Uma sugestão aceita ocupa somente o saldo de hoje, depois do FSRS.
+      if (!n && sinais.semanal && tempo) {
+        const { atividade, min } = sinais.semanal;
+        encaixar({tipo:'semanal', atividade}, min);
+      }
       reforco -= encaixar({tipo:'reforco',id:sinais.alvo},reforco);
       if (tempo && indice<lista.length) {
         diasEstudo++;
@@ -137,5 +143,5 @@
     }
     return {semana, fim, carga, diasEstudo, medias};
   }
-  return { padrao, valido, data, dia, novoDia, medir, marcarTrecho, retomar, montar, tarefas };
+  return { MIN_REVISAO, padrao, valido, data, dia, novoDia, medir, marcarTrecho, retomar, montar, tarefas };
 });

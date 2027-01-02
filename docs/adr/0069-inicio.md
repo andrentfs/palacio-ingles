@@ -1,6 +1,6 @@
 # 0069 — Retomada e atalhos pessoais
 
-**Status** — Implementado na branch de desenvolvimento
+**Status** — Publicado
 
 ## Contexto
 

@@ -1,6 +1,6 @@
 # 0056 — Treinar erros de uma avaliação externa
 
-**Status** — Implementado localmente · CI pendente
+**Status** — Publicado
 
 ## Contexto
 

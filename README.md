@@ -17,6 +17,14 @@ Depois de concluída, a aula entra na **revisão espaçada** a partir do dia seg
 
 Na seção **Prompts** (`#prompts`) o app gera, a partir do que você já estudou, um prompt em seis modalidades. A geração é local. Depois de conferir o texto, escolha **Enviar para ChatGPT**, **Enviar para Claude**, **Copiar prompt** ou **Baixar como .txt**. O envio abre uma nova aba e pode incluir dados do estudo na URL. Se o serviço não preencher o campo, copie e cole o prompt. Ver o [ADR 0011](docs/adr/0011-gerador-adaptativo-de-prompts.md).
 
+## Como encontrar e priorizar atividades
+
+Abra a lupa ou use **Ctrl + K** (no Mac, **⌘ + K**). A busca consulta o curso e as áreas de prática. Para buscar também nas suas palavras, no diário e no caderno, marque a opção no diálogo. Ela volta a ficar desmarcada quando você fecha a busca.
+
+Em **Estudar agora**, o professor local destaca um tema quando há pelo menos duas questões diferentes com erros ainda pendentes nos últimos 30 dias e disponíveis para treino. Quando cabe, o app usa até três minutos da última aula para reforçar esse tema. Use **Manter a aula inteira** para recusar a troca. A agenda e a sessão estimam três minutos por aula a revisar.
+
+Em **Professor semanal**, confira o JSON da IA e guarde a semana. Se já tiver um plano, escolha **Reservar para hoje** em uma atividade. Em **Meu plano**, confira quantos minutos couberam depois das revisões. A reserva vale só hoje e pode ser retirada. A revisão espaçada segue a própria fila. O plano semanal é opcional e as sugestões externas não geram notas.
+
 ## O palácio mostra a sua memória
 
 O cômodo começa desenhado a lápis. Cada aula concluída **pinta o seu móvel** e deixa nele os símbolos da cena. A cor desbota quando a revisão vence e volta quando você revisa. Na tela Revisão, o **mapa da memória** mostra as 264 aulas na mesma escala ([ADR 0032](docs/adr/0032-palacio-vivo.md)).

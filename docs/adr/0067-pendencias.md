@@ -1,6 +1,6 @@
 # 0067 — Erros pendentes em aulas do mesmo tema
 
-**Status** — Implementado na branch de desenvolvimento
+**Status** — Publicado
 
 ## Contexto
 

@@ -1,6 +1,6 @@
 # 0062 — Revisão pedagógica dos exercícios
 
-**Status** — Implementado na branch de desenvolvimento
+**Status** — Publicado
 
 ## Contexto
 

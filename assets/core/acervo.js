@@ -53,5 +53,16 @@
     if (modo === 'recentes') lista.sort((x, y) => a.recentes.indexOf(x.id) - a.recentes.indexOf(y.id));
     return lista;
   }
-  return { vazio, valido, abrir, favoritar, catalogo, filtrar };
+  function pessoais(e, q) {
+    const itens = [];
+    function incluir(id, detalhe, titulo) {
+      itens.push({ id, detalhe, titulo, busca: norm(titulo) });
+    }
+    for (const x of Object.values(e.vocab?.itens || {})) incluir('palavras', 'Palavra salva', x.forma + ' · ' + x.pt);
+    for (const t of e.inicio?.notas || []) incluir('caderno', 'Caderno', t);
+    for (const [dia,x] of Object.entries(e.diario?.itens || {}))
+      incluir('diario-' + dia, 'Diário · ' + dia, [x.original, x.reescrita].filter(Boolean).join(' · '));
+    return filtrar(itens, vazio(), { q });
+  }
+  return { norm, pessoais, vazio, valido, abrir, favoritar, catalogo, filtrar };
 });

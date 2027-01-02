@@ -1,6 +1,6 @@
 # 0058 — Recomendações explicáveis no plano
 
-**Status** — Implementado localmente · CI pendente
+**Status** — Publicado
 
 ## Contexto
 

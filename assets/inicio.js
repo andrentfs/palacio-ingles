@@ -118,7 +118,7 @@ Proponha sete dias de prática. Responda apenas com JSON no formato {"schema":"p
       <label>Revise o prompt antes de compartilhar<textarea id="in-prompt" class="wide" rows="5">${esc(prompt)}</textarea></label>
       <div class="row">${P.promptsTela.destinos('in-enviar')}<button class="btn ghost" id="in-copiar">Copiar prompt</button>
       <button class="btn ghost" id="in-txt">Baixar como .txt</button></div>
-      <p>Plano externo e não verificado. As sugestões ficam separadas da agenda de estudos.</p>
+      <p>Plano externo e não verificado. Escolha uma atividade para reservar tempo hoje, depois das revisões e dentro da meta disponível.</p>
       <label>Resposta JSON da IA<textarea id="in-json" class="wide" maxlength="15000" rows="4"></textarea></label>
       <button class="btn" id="in-ver">Conferir plano</button><div id="in-previa"></div><p role="status"></p>`;
     const texto = $('#in-prompt'), json = $('#in-json'), previa = $('#in-previa'), msg = $('#in-corpo [role=status]');
@@ -127,14 +127,42 @@ Proponha sete dias de prática. Responda apenas com JSON no formato {"schema":"p
     app.querySelectorAll('#in-corpo [data-servico]').forEach(b => { b.onclick = () => abrirPrompt(b, texto.value, true); });
     const linhas = (p, editar) => p.dias.map((d,i) => `<article class="panel"><b>Dia ${i+1} · ${d.minutos} min</b>
       <p>${esc(d.meta)}</p>${link(d.atividade,I.metas[d.atividade])}
-      ${editar ? `<label><input type="checkbox" data-dia="${i}" ${d.feito ? 'checked' : ''}> Feito</label>` : ''}</article>`).join('');
+      ${editar ? `<label><input type="checkbox" data-dia="${i}" ${d.feito ? 'checked' : ''}> Feito</label>
+        ${d.feito ? '' : d.atividade === 'revisao' ? 'As revisões já têm prioridade no plano.' :
+          !estado().plano ? link('plano','Configurar meu plano') :
+          `<button class="btn ghost" data-reservar="${i}">${p.reserva?.data === today() && p.reserva.indice === i ? 'Retirar de hoje' : 'Reservar para hoje'}</button>`}` : ''}</article>`).join('');
     function plano() {
       const p = dados().plano;
       if (!p) return;
       $('#in-plano').innerHTML = '<h2>Semana sugerida pela IA</h2>' + linhas(p,true);
+      const aviso = document.createElement('p');
+      aviso.setAttribute('role','status');
+      $('#in-plano').prepend(aviso);
+      $('#in-plano').onclick = async e => {
+        const b = e.target.closest('[data-reservar]');
+        if (!b) return;
+        const indice = +b.dataset.reservar, d = p.dias[indice];
+        const atual = p.reserva?.data === today() ? p.reserva : null;
+        if (atual?.indice === indice) delete p.reserva;
+        else {
+          if (!confirm(`${atual ? 'Substituir a reserva atual e ' : ''}Reservar até ${d.minutos} min da agenda de hoje para ${I.metas[d.atividade]}? Isso pode adiar aulas. A sessão já iniciada não muda.`)) return;
+          p.reserva = { indice, data: today(), seg: 0 };
+        }
+        const ok = await save();
+        if (!b.isConnected) return;
+        plano();
+        $('#in-plano [role=status]').textContent = !ok ? 'Não consegui confirmar a gravação.' : p.reserva ? 'Reserva solicitada. Confira o tempo disponível em Meu plano.' : 'Reserva retirada.';
+        $('#in-plano [data-reservar="' + indice + '"]').focus({preventScroll:true});
+      };
       $('#in-plano').onchange = async e => {
-        p.dias[+e.target.dataset.dia].feito = e.target.checked;
-        if (!await save()) msg.textContent = 'Não consegui confirmar a gravação.';
+        const i = +e.target.dataset.dia;
+        p.dias[i].feito = e.target.checked;
+        if (p.reserva?.indice === i && e.target.checked) delete p.reserva;
+        const ok = await save();
+        if (!e.target.isConnected) return;
+        plano();
+        if (!ok) $('#in-plano [role=status]').textContent = 'Não consegui confirmar a gravação.';
+        $('#in-plano [data-dia="' + i + '"]').focus({preventScroll:true});
       };
     }
     plano();

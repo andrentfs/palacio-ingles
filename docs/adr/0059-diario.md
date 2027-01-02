@@ -1,6 +1,6 @@
 # 0059 — Diário e reescrita
 
-**Status** — Implementado localmente · CI pendente
+**Status** — Publicado
 
 ## Contexto
 

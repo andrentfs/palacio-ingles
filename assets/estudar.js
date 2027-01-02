@@ -13,7 +13,7 @@
   /* ---------- montar ---------- */
   function dados(min) {
     const a = ctx.atividades(), aulas = ctx.proximasAulas(), d = FL().dados(), agr = agora();
-    return { minutos: min, revisar: a.revisar, palavras: a.palavras.disponiveis, erros: a.erros, aulas, frases: d ? F.sessao(ST(), FL().todasFrases(), agr).length : 0,
+    return { foco: a.foco, minutos: min, revisar: a.revisar, palavras: a.palavras.disponiveis, erros: a.erros, aulas, frases: d ? F.sessao(ST(), FL().todasFrases(), agr).length : 0,
       conversa: d ? F.proximaConversa(ST(), d.conversas).id : null, passeio: ctx.passos(), vida: !!ctx.ultimaAula(), ia: ctx.conversaIa(), conectada: ctx.conectada() };
   }
   const FL = () => ctx.falar();
@@ -80,12 +80,13 @@
   }
 
   /* ---------- começo (página do palácio e Meu plano) ---------- */
-  let reforco = false;
+  let reforco = null;
   function proposta(T) {
     const d = dados(T), base = E.montar(d), alternativa = E.reforcar(base, d.erros);
-    return { etapas: reforco && alternativa ? alternativa : base, alternativa };
+    const usar = !!alternativa && (reforco ?? !!d.foco);
+    return { etapas: usar ? alternativa : base, alternativa, usar, d };
   }
-  function motivos(etapas, alternativa) {
+  function motivos(etapas, alternativa, usar) {
     const velocidade = String(ST().plano?.config.velocidade || 1).replace('.', ',');
     const razoes = {
       revisar: 'Sua revisão espaçada tem aulas para retomar.',
@@ -104,7 +105,7 @@
     return `<details id="es-motivos"><summary>Por que estas atividades?</summary>
       ${etapas.map(e => `<p><b>${esc(titulo(e))}</b> · ${esc(razoes[e.tipo])}</p>`).join('')}
       ${treino ? `<p>Você pode reservar ${treino.min} min da última aula para praticar erros, mantendo a duração da sessão.</p>
-        <button class="btn ghost" data-act="es-reforco">${reforco ? 'Restaurar distribuição' : 'Reservar tempo para erros'}</button>` : ''}
+        <button class="btn ghost" data-act="es-reforco">${usar ? 'Restaurar distribuição' : 'Reservar tempo para erros'}</button>` : ''}
     </details>`;
   }
   function inicioHTML(palacio = false, aberto = true) {
@@ -114,15 +115,22 @@
       return `<div class="est" id="est">${planoHTML(pl)}<h2>Sua sessão está aberta</h2><p>Etapa ${ss.i + 1} de ${ss.etapas.length}: ${esc(titulo(e))}</p>
         <div class="row"><button class="btn honey" data-act="es-voltar">Continuar a sessão</button><button class="btn ghost" data-act="es-fim">Encerrar</button></div></div>`;
     }
-    const op = tempos(pl), T = op.marcado, { etapas, alternativa } = proposta(T), total = etapas.reduce((n, e) => n + e.min, 0);
+    const op = tempos(pl), T = op.marcado, { etapas, alternativa, usar, d } = proposta(T), total = etapas.reduce((n, e) => n + e.min, 0);
+    const foco = d.foco;
+    const motivo = foco ? `<aside class="es-foco"><b>Pratique ${esc(foco.nome)}</b>
+      <p>${foco.refs.length} questões com erro nos últimos 30 dias ainda estão pendentes.</p>
+      ${etapas.some(e => e.tipo === 'treino') ? 'O treino começa por esse tema.' : '<a href="#treino">Praticar separadamente</a>'}
+      ${alternativa ? `<p>${usar ? 'Reservei' : 'Você pode reservar'} ${alternativa.find(x=>x.tipo==='treino').min} min da última aula, sem aumentar a sessão.</p>
+        <button class="btn ghost" data-act="es-reforco">${usar ? 'Manter a aula inteira' : 'Incluir reforço'}</button>` : ''}</aside>` : '';
+    const porque = motivos(etapas, foco ? null : alternativa, usar);
     const controles = `<div class="est-tempos" role="group" aria-label="Quanto tempo você tem agora?">${op.opcoes.map(m => `<button data-act="es-min" data-m="${m}" aria-pressed="${m === T}">${m} min${m === op.sessao ? '<small>do plano</small>' : ''}</button>`).join('')}</div>
       <button class="btn honey est-ir" data-act="es-ir">Estudar agora</button>`;
     const lista = `<ol class="est-plano" aria-label="O que vem nesta sessão, cerca de ${total} minutos">${etapas.map(e => `<li><span>${esc(titulo(e))}</span><i>${e.min} min</i></li>`).join('')}</ol>`;
     if (palacio) return `<div class="est" id="est">
       <div class="hoje-escolha"><h2>Sua sessão</h2>${planoHTML(pl)}${controles}${avisoCopia(5)}</div>
       <details class="hoje-etapas" ${aberto ? 'open' : ''}><summary>Atividades da sessão</summary>
-        ${lista}${motivos(etapas, alternativa)}</details></div>`;
-    return `<div class="est" id="est">${planoHTML(pl)}${controles}${lista}${motivos(etapas, alternativa)}${avisoCopia(5)}</div>`;
+        ${motivo}${lista}${porque}</details></div>`;
+    return `<div class="est" id="est">${planoHTML(pl)}${controles}${motivo}${lista}${porque}${avisoCopia(5)}</div>`;
   }
   /** Atualiza a proposta sem reabrir uma lista que a pessoa recolheu. */
   function repintar() {
@@ -165,7 +173,7 @@
     const T = tempos().marcado, { etapas } = proposta(T);
     if (!etapas.length) return toast('Nada para estudar agora. Escolha uma aula no palácio.');
     if (ST().estudo && ST().estudo.atual) E.encerrar(ST(), ctx.hoje());          // a de ontem, que ficou aberta
-    const ss = E.comecar(ST(), T, etapas, ctx.hoje(), agora()); RES = null; minutos = null; reforco = false; ctx.gravar();
+    const ss = E.comecar(ST(), T, etapas, ctx.hoje(), agora()); RES = null; minutos = null; reforco = null; ctx.gravar();
     anunciar(`Sessão de ${T} minutos, ${s(etapas.length, 'etapa', 'etapas')}. Primeira: ${titulo(etapas[0])}.`);
     ir(destino(ss, etapas[0]));
   }
@@ -222,13 +230,13 @@
   function acao(act, b) {
     const a = act.slice(3);
     if (a === 'reforco') {
-      reforco = !reforco;
+      reforco = !proposta(tempos().marcado).usar;
       repintar();
-      $('#es-motivos').open = true;
+      if (b.closest('#es-motivos')) $('#es-motivos').open = true;
       $('[data-act="es-reforco"]')?.focus({ preventScroll: true });
       return anunciar('Distribuição atualizada para esta sessão.');
     }
-    if (a === 'min') { reforco = false; minutos = +b.dataset.m; repintar(); const x = $(`[data-act="es-min"][data-m="${minutos}"]`); if (x) x.focus({ preventScroll: true }); return anunciar(`${minutos} minutos: ${E.montar(dados(minutos)).map(titulo).join('; ')}.`); }
+    if (a === 'min') { reforco = null; minutos = +b.dataset.m; repintar(); const x = $(`[data-act="es-min"][data-m="${minutos}"]`); if (x) x.focus({ preventScroll: true }); return anunciar(`${minutos} minutos: ${proposta(minutos).etapas.map(titulo).join('; ')}.`); }
     if (a === 'ir') return comecar();
     if (a === 'outra') { if (RES) ctx.pausar(Math.round((Date.now() - RES.em) / 1000)); minutos = +b.dataset.m; return comecar(); }
     if (a === 'voltar') { const ss = E.atual(ST(), ctx.hoje()); return ss ? ir(destino(ss, ss.etapas[ss.i])) : ctx.redesenhar(); }

@@ -1110,9 +1110,10 @@ function renderMeta() {
 function contextoPlano(p, agora) {
   const A = P.plano, chave = A.data(agora);
   const m = P.aprendizagem.analisar(ST,DATA,agora,30);
-  const aberto = m.habilidades.find(h=>h.abertas)?.retomar;
+  const foco = P.aprendizagem.recomendar(m.habilidades, trPendentes());
+  const aberto = foco ? getEx(foco.refs[0]).src.id : m.habilidades.find(h=>h.abertas)?.retomar;
   const alvo = aberto || m.aulas.find(a=>a.ia.erros)?.id;
-  const sinais = { revisoes:m.resumo.disponiveis, parcial:ST.revisaoAtual ? A.dia(p,chave).revisao : 0, alvo, externo:!aberto, concluidas:m.concluidas,
+  const sinais = { semanal:P.inicio.reserva(ST,chave), revisoes:m.resumo.disponiveis, parcial:ST.revisaoAtual ? A.dia(p,chave).revisao : 0, alvo, externo:!aberto, concluidas:m.concluidas,
     conectada:P.conectada.paraPlano(ST,DATA,p.config.velocidade,chave),
     conversa:{ min:P.conversaIa.minutos(ST), feita:P.conversaIa.feitaEm(ST,chave) } };
   const calcular = (plano,sim) => A.montar(plano,percurso(),ST.aulas,P.duracoes.segundos,agora,sinais,sim);
@@ -1845,7 +1846,7 @@ function copiasGuardadasHTML() {
 const RV = () => P.revisao;
 const aulaExiste = id => BYID.has(+id);
 const REV = { fb: null, pick: [], tentadas: [], tr: null, rascunho: null, resultado: null, naoSalvo: null, ocupado: false, erro: null, feitas: 0, foco: null, anunciado: null };
-function reiniciarRevisaoEmMemoria() { Object.assign(REV, { fb: null, pick: [], tentadas: [], tr: null, rascunho: null, resultado: null, naoSalvo: null, erro: null }); }
+function reiniciarRevisaoEmMemoria() { $('#busca-global')?.close(); Object.assign(REV, { fb: null, pick: [], tentadas: [], tr: null, rascunho: null, resultado: null, naoSalvo: null, erro: null }); }
 let AGENDADOR = null;
 function agendador() {
   if (!AGENDADOR) AGENDADOR = P.fsrs.carregarNoNavegador(document).then(lib => P.fsrs.criarAgendador(lib)).catch(e => { AGENDADOR = null; throw e; });
@@ -2629,6 +2630,10 @@ async function clipeOferecer(aula, e, dentro) {
 
 /* ---------- treino dos erros (ADR 0033) ---------- */
 const TR = { hash: null, s: null, fim: null, pick: [], dado: '' };
+function focoLocal(fila, agora) {
+  if (fila.length < 2) return null;
+  return P.aprendizagem.recomendar(P.aprendizagem.analisar(ST, DATA, agora, 30).habilidades, fila);
+}
 const trPendentes = () => P.treino.pendentes(ST, DATA, new Date(), r => { const g = getEx(r); return !!g && (g.ex.tipo !== 'ditado' || temAudio()); });
 function questaoTreino(ref) {
   const { ex, src } = getEx(ref);
@@ -2638,7 +2643,16 @@ function questaoTreino(ref) {
 }
 function renderTreino() {
   const T = P.treinosTela;
-  if (TR.hash !== location.hash) { Object.assign(TR, { hash: location.hash, s: null, fim: null, pick: [], dado: '' }); const refs = trPendentes().map(x => x.ref); if (refs.length) TR.s = P.treino.iniciar(refs, RV().novoId('t')); }
+  if (TR.hash !== location.hash) {
+    Object.assign(TR, { hash: location.hash, s: null, fim: null, pick: [], dado: '' });
+    const fila = trPendentes(), foco = focoLocal(fila, new Date());
+    const refs = fila.map(x => x.ref);
+    if (foco) {
+      const prioridade = new Set(foco.refs);
+      refs.sort((a,b) => prioridade.has(b) - prioridade.has(a));
+    }
+    if (refs.length) TR.s = P.treino.iniciar(refs, RV().novoId('t'));
+  }
   const s = TR.s; if (!s) { app.innerHTML = T.treinoVazioHTML(); return; }
   const ref = P.treino.atual(s);
   if (!ref) {
@@ -2770,9 +2784,9 @@ async function nivelamentoAcao(act, b) {
 
 /* ---------- painel de hoje, treinos e mapa ---------- */
 function atividades() {
-  const agora = new Date(), r = RV().resumo(ST, agora, aulaExiste), v = P.vocabulario.resumo(ST, agora), erros = trPendentes().length;
+  const agora = new Date(), r = RV().resumo(ST, agora, aulaExiste), v = P.vocabulario.resumo(ST, agora), fila = trPendentes(), erros = fila.length;
   const estudou = LESSONS.some(a => P.passeio.jaEstudada(ST, a.id));
-  return { revisar: r.disponiveis, palavras: v, erros, estudou };
+  return { revisar: r.disponiveis, palavras: v, erros, estudou, foco: focoLocal(fila, agora) };
 }
 function hojeHTML(a) {
   if (!a.estudou && !a.palavras.total) return '';
@@ -2797,6 +2811,7 @@ function mapaMemoriaHTML() {
   return P.treinosTela.mapaHTML(amb, ap ? `${ap === 1 ? '1 está desbotando' : `${ap} estão desbotando`}: revise para a cor voltar.` : 'Nada desbotando agora.');
 }
 /* ADR 0053. Os filtros sobrevivem à volta da atividade, só nesta página. */
+P.ligarBusca({ curso: () => DATA, estado: () => ST, fala: FALAR, esc });
 const filtrosAcervo = { q: '', tipo: '', modo: '' };
 function renderAcervo() {
   const A = P.acervo, f = filtrosAcervo;
@@ -3525,11 +3540,22 @@ setInterval(()=>{
   ultimaMedicao+=segundos*1000;
   if (!ST.plano || GRAVAR_BLOQUEADO || document.hidden || segundos>5) return;
   const l=currentLesson(), outro=/^#(falar-|sombra|conectada-|palavras-(treino|livre)|treino|passeio|ditado)/.test(location.hash);
-  const etapa=l ? curStep[l.id] : outro ? 'outro' : null;
+  const reserva = P.inicio.reserva(ST,today());
+  const rota = location.hash.slice(1);
+  const semanal = reserva && (rota === reserva.atividade ||
+    (reserva.atividade === 'ouvido' && rota.startsWith('falar-escuta-')) ||
+    (reserva.atividade === 'pronuncia' && rota.startsWith('falar-som-')) ||
+    (reserva.atividade === 'blocos' && rota.startsWith('falar-conversa-')) ||
+    (reserva.atividade === 'falar' && rota.startsWith('falar-')));
+  const etapa=l ? curStep[l.id] : (outro || semanal) ? 'outro' : null;
   if (!etapa && (location.hash!=='#revisar' || !ST.revisaoAtual)) return;
   if (etapa===1 ? (!$('#yt') || player?.getPlayerState?.()!==1) : !CONECTADA.tocando() && agora-ultimaAcao>90000) return;
   const chave=today(), d=ST.plano.hoje;
   if (d.data!==chave) ST.plano.hoje=P.plano.novoDia(chave);
+  if (semanal) {
+    const r = ST.inicio.plano.reserva;
+    r.seg = Math.min(r.seg + segundos, 5400);
+  }
   const antes=ST.plano.hoje.ativo;
   const reforco=reforcoPlano?.epoca===EPOCA && reforcoPlano.id===l?.id;
   P.plano.medir(ST.plano,chave,l?.id,reforco?'reforco':etapa,segundos);
@@ -3572,6 +3598,7 @@ function render() {
   else if (h === 'nivelamento') renderNivelamento();
   else if (h === 'desafio') renderDesafio();
   else if (h === 'diario') renderDiario();
+  else if (/^diario-\d{4}-\d{2}-\d{2}$/.test(h)) renderDiario(ST.diario?.itens[h.slice(7)] ? h.slice(7) : today());
   else if (h === 'acervo') renderAcervo();
   else if (Object.hasOwn(P.inicio.areas, h)) INICIO.render(h);
   else if (h === 'mais') renderMais();

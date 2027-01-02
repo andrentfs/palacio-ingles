@@ -40,6 +40,7 @@
       bloco:+f.get('bloco'), pausa:+f.get('pausa'), objetivo:f.get('objetivo'), ritmo:f.get('ritmo'), conversa:f.has('conversa') };
   }
   function titulo(x, esc) {
+    if (x.tipo==='semanal') return 'Professor semanal · ' + P.inicio.metas[x.atividade];
     if (x.tipo==='aula') return nome[x.etapa]+' · Aula '+x.id+(esc?' — '+esc(x.titulo):'');
     if (x.tipo==='conectada') return 'Fala conectada'+(esc?': '+esc(x.titulo):'');
     return {pausa:'Intervalo',revisao:'Revisão espaçada',reforco:'Reforçar a aula '+x.id,conversa:'Conversação com IA'}[x.tipo];
@@ -58,6 +59,7 @@
     const inicio=p.config.inicio;
     const horario=d.meta ? ' · '+hora(inicio)+'–'+hora(inicio+d.meta)+(inicio+d.meta>=1440?' (+1)':'') : '';
     function destino(x) {
+      if (x.tipo==='semanal') return '#' + x.atividade;
       return x.tipo==='revisao'?'#revisao':x.tipo==='conversa'?'#conversar-ia':x.tipo==='conectada'?'#conectada-'+x.lic:x.tipo==='pausa'?'#plano':'#aula-'+x.id;
     }
     function linha(x,i) {
@@ -80,6 +82,7 @@
           ${['reforco','conversa'].includes(primeiro?.tipo)?`<button class="btn ghost" data-pl-final="${primeiro.tipo}">Já fiz esta atividade</button>`:''}</div>
           <form id="pl-hoje"><label>Só hoje (min) <input required name="meta" type="number" min="0" max="720" value="${d.meta}"></label> <button class="btn ghost">Replanejar</button></form>`:'<p>Previsão sujeita às revisões e ao seu avanço.</p>'}
         </div>
+        ${hoje && sinais.semanal ? `<p class="es-foco"><b>Sugestão da IA · ${d.itens.filter(x=>x.tipo==='semanal').reduce((s,x)=>s+x.min,0)} min reservados hoje</b><br>${esc(sinais.semanal.meta)}<br><a href="#semanal">Alterar reserva</a></p>` : ''}
         ${d.itens.length?`<h2>Agenda ${hoje?'de hoje':'de '+data(d.data)}</h2><ol class="panel pl-agenda">${d.itens.map(linha).join('')}</ol>
         <p class="muted">Horários sugeridos. As etapas são liberadas conforme você completa as anteriores. Volte ao plano para recalcular.</p>`:''}
       </div><aside><div class="panel"><h2>Minha jornada</h2>

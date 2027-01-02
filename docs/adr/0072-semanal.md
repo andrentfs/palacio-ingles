@@ -1,6 +1,6 @@
 # 0072 — Professor semanal opcional
 
-**Status** — Implementado na branch de desenvolvimento
+**Status** — Publicado · integração opcional proposta na ADR 0076
 
 ## Contexto
 

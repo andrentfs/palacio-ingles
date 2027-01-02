@@ -1313,3 +1313,17 @@ html:has(.com-guia){scroll-padding-top:136px}
 @media(max-width:759px){
   .hoje-etapas,.hoje-agenda{border-top:1px solid var(--line);padding-top:6px}
 }
+
+/* Busca transversal e recomendação diária */
+#busca-global{width:min(94%,640px);max-height:82dvh;margin:auto;padding:18px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+#busca-global::backdrop{background:rgba(12,20,34,.55)}
+#busca-global form,#busca-global label{display:flex;gap:10px;align-items:center;min-height:44px}
+#busca-global input[type=search]{min-width:0}
+#busca-global section a{display:grid;overflow-wrap:anywhere;text-decoration:none;padding:12px 6px;border-top:1px solid var(--line);color:var(--ink)}
+#busca-global small{color:var(--teal)}
+#busca-global section a:focus-visible{outline-offset:-3px}
+@media(hover:hover){#busca-global section a:hover{background:var(--bg2)}}
+@media(max-width:440px){.top-end .meta{display:none}.top-end{gap:4px}}
+@media(min-width:821px){.top .nav{min-width:0;overflow-x:auto;scrollbar-width:none}}
+.es-foco{background:var(--teal-bg);padding:12px;border-radius:12px;font-size:15px;overflow-wrap:anywhere}
+.es-foco p{margin:4px 0}

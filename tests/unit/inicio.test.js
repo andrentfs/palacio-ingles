@@ -30,3 +30,22 @@ test('semanas locais separam períodos e excluem texto, ajuda e repetição', ()
     anterior:{aulas:0,minutos:9,tentativas:0,acertos:0}
   });
 });
+
+test('reserva é local, opcional, validada e só vale no dia escolhido', () => {
+  const e = E.vazio(), hoje = '2027-01-02';
+  e.inicio = I.vazio();
+  const p = e.inicio.plano = I.importar(JSON.stringify({
+    schema: 'palacio/semana-1', reserva:{indice:1, data:hoje, seg:0},
+    dias:Array(7).fill({ atividade:'diario', minutos:10, meta:'Escrever' })
+  }));
+  assert.equal(p.reserva, undefined);
+  e.plano = {};
+  p.reserva = {indice:1, data:hoje, seg:125};
+  assert.ok(I.valido(e.inicio));
+  assert.equal(I.reserva(e, hoje).min, 8);
+  assert.equal(I.reserva(e, '2027-01-03'), null);
+  p.dias[1].feito = true;
+  assert.equal(I.reserva(e, hoje), null);
+  p.reserva.indice = 7;
+  assert.ok(!I.valido(e.inicio));
+});

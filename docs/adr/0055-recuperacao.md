@@ -1,6 +1,6 @@
 # 0055 — Recuperação em dias diferentes
 
-**Status** — Piloto ampliado na [ADR 0064](0064-variacoes.md) na branch de desenvolvimento
+**Status** — Publicado · ampliado pela ADR 0064
 
 ## Contexto
 

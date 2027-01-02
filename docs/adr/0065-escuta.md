@@ -1,6 +1,6 @@
 # 0065 — Compreensão oral nos 40 diálogos
 
-**Status** — Implementado na branch de desenvolvimento
+**Status** — Publicado
 
 ## Contexto
 
